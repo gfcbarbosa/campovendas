@@ -505,6 +505,58 @@ html.d-compact h1{font-size:1.38rem}
 .mg-sims{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .mg-res{background:var(--surface-2,#f6f8f5);border:1px solid var(--line);border-radius:12px;padding:10px}
 .seg.sm button{font-size:.8rem;padding:6px 8px}
+/* mapa de talhões */
+.mp-top{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.mp-top select{flex:1;min-width:0}
+.mp-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1f2a24}
+#mp-map{position:absolute;inset:0}
+.mm{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#24302a}
+.mm:active{cursor:grabbing}
+.mm-tiles{position:absolute;inset:0;pointer-events:none}
+.mm-tiles img{position:absolute;max-width:none;image-rendering:auto}
+.mm-svg{position:absolute;left:0;top:0;overflow:visible}
+.mm-svg polygon,.mm-svg circle[data-fid]{cursor:pointer}
+.mm-attr{position:absolute;right:6px;bottom:4px;font-size:9px;color:#fff;text-shadow:0 0 3px #000;pointer-events:none;opacity:.85}
+.mp-lbl{font:700 13px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:3px;pointer-events:none}
+.mp-lbl.sm{font-size:11px;font-weight:600}
+.mp-fabs{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mp-fab{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.95);color:#14231b;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
+.mp-add{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:3;border:0;border-radius:999px;padding:12px 18px;font-weight:800;color:#fff;background:var(--grad-accent,#e8730c);box-shadow:0 6px 18px rgba(232,115,12,.45);display:flex;gap:6px;align-items:center;cursor:pointer}
+.mp-add[hidden],.mp-drawbar[hidden],.mp-card[hidden]{display:none}
+.mp-drawbar,.mp-card{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:var(--surface,#fff);color:var(--ink);border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.mp-drawbar{top:auto}
+.mp-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mp-listbox{margin-top:10px}
+.mp-li{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer;align-items:center}
+.mm-tiles img{border:0!important;outline:0;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0;padding:0;transition:opacity .25s}
+.mm-tiles img.ld{opacity:0}
+
+/* radar de preços */
+.rd-box{background:var(--surface-2,#f6f8f5);border:1px solid var(--line);border-radius:12px;padding:10px;margin:4px 0}
+.rd-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rd-cmp>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rd-cmp b{font-size:1rem}
+.list>button.item{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:0;margin:0;box-shadow:none;background:transparent;border:0;border-bottom:1px solid var(--line)}
+.list>button.item:last-child{border-bottom:0}
+.bad{color:var(--bad)} .ok{color:var(--ok)} .value.bad{color:var(--bad)}
+/* visita técnica */
+.vt-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.vt-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--surface-2);display:block}
+.vt-cap{width:100%;margin-top:6px;font-size:.88rem}
+.ai-card{margin-top:8px;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;padding:10px;background:var(--surface-2,#f6f8f5)}
+.ai-h{display:block;padding:6px 0;border-top:1px solid var(--line)}
+.ai-ht{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ai-h.ai-top b{color:var(--primary-ink,var(--primary))}
+.ai-ul{margin:2px 0 6px;padding-left:18px;font-size:.84rem}
+.ai-prod{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+/* satélite */
+.sat-img{margin-top:10px}
+.sat-frame{position:relative;width:100%;max-height:420px;background:#1f2a24;border-radius:12px;overflow:hidden}
+.sat-frame img,.sat-frame svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;image-rendering:pixelated}
+.sat-legend{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);margin-top:6px}
+.sat-legend i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#a50026,#f46d43,#fee08b,#d9ef8b,#66bd63,#006837)}
+.sat-spark{width:100%;height:auto;color:var(--ink)}
+.home-tools2{margin:-6px 0 12px;gap:6px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller){window.CV_UPDATE=true;try{App.toast("Nova versão disponível: feche e abra o app para atualizar")}catch(e){}}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -1331,7 +1383,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const CHUNK = 100;
   const TABLES = ["clients", "farms", "fields", "crop_cycles", "products", "needs", "quotes", "quote_items", "sales", "sale_items",
     "sale_returns", "sale_return_items", "receipts", "deliveries", "delivery_items", "plan_templates", "plan_steps", "visits",
-    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas"];
+    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas", "competitor_prices", "sat_areas", "sat_readings"];
   const S = (B.store = { t: {}, maxId: {}, dirty: new Set(), dirtyRows: new Map(), journal: null, db: null, base: null, media: null, pendingWrites: 0, mem: false, lastError: null });
   TABLES.forEach((t) => { S.t[t] = new Map(); S.maxId[t] = 0; });
   const ck = (table, id) => `${table}~${Math.floor(id / CHUNK)}`;
@@ -3121,6 +3173,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   /* ---------------- backup e restauração ---------------- */
   B.backupData = async (withPhotos = true) => {
     const tables = {}; Object.keys(B.store.t).forEach((t) => (tables[t] = B.all(t)));
+    tables.settings = tables.settings.map((r) => ({ ...r, values: { ...(r.values || {}), ai_key: "" } }));   // a chave da IA não vai no backup
     const media = {};
     if (withPhotos) { for (const p of B.all("photos")) { const d = await B.getMedia("photo-" + p.id); if (d) media["photo-" + p.id] = d; } const lg = B.settings().logo_file ? await B.getMedia("logo") : null; if (lg) media.logo = lg; }
     return { format: "campovendas-backup", version: 1, created_at: now(), tables, media };
@@ -3128,13 +3181,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("POST", "/api/backup/restore", async (req) => {
     const data = req.body;
     if (!data || data.format !== "campovendas-backup" || !data.tables) throw new ApiError(400, "Arquivo de backup inválido");
-    const S = B.store;
+    const S = B.store; const keepKey = B.settings().ai_key || "";
     Object.keys(S.t).forEach((t) => {
       for (const id of S.t[t].keys()) B.markDirty(t, id);
       S.t[t] = new Map(); S.maxId[t] = 0;
       (data.tables[t] || []).forEach((r) => { if (r && typeof r.id === "number") { S.t[t].set(r.id, r); B.markDirty(t, r.id); if (r.id > S.maxId[t]) S.maxId[t] = r.id; } });
     });
     for (const [k, v] of Object.entries(data.media || {})) await B.putMedia(k, v);
+    if (keepKey && !B.settings().ai_key) B.setSettings({ ai_key: keepKey });
     B.audit("backup", null, "backup restaurado", { de: data.created_at });
     return { ok: true };
   });
@@ -3262,7 +3316,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const brd = (s) => (s ? B.br(s) : "—");
 
   class Pdf {
-    async init(title) {
+    async init(title, o = {}) {
       const { PDFDocument, StandardFonts } = PDFLib;
       this.st = B.settings();
       this.doc = await PDFDocument.create();
@@ -3273,7 +3327,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       this.gray = PDFLib.rgb(0.4, 0.4, 0.4); this.black = PDFLib.rgb(0.1, 0.12, 0.11); this.line = PDFLib.rgb(0.86, 0.88, 0.87);
       this.W = 595.28; this.H = 841.89; this.M = 42; this.CW = this.W - 2 * this.M;
       this.logo = null;
-      if (this.st.logo_file) { const d = await B.getMedia("logo"); if (d) { try { const bytes = Uint8Array.from(atob(d.split(",")[1]), (c) => c.charCodeAt(0)); this.logo = d.startsWith("data:image/png") ? await this.doc.embedPng(bytes) : await this.doc.embedJpg(bytes); } catch (e) { this.logo = null; } } }
+      if (o.brand && window.CV_BRAND) { try { const d = window.CV_BRAND.green; this.logo = await this.doc.embedPng(Uint8Array.from(atob(d.split(",")[1]), (c) => c.charCodeAt(0))); } catch (e) { this.logo = null; } }
+      else if (this.st.logo_file) { const d = await B.getMedia("logo"); if (d) { try { const bytes = Uint8Array.from(atob(d.split(",")[1]), (c) => c.charCodeAt(0)); this.logo = d.startsWith("data:image/png") ? await this.doc.embedPng(bytes) : await this.doc.embedJpg(bytes); } catch (e) { this.logo = null; } } }
       this.newPage(); this.header(title);
       return this;
     }
@@ -3585,6 +3640,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return { filename: `${s.number}.pdf`, data: await d.bytes() };
   };
 
+  Docs.Pdf = Pdf; Docs.clean = clean;
   Docs.visitPdf = async (id) => {
     const v = await B.handle("GET", `/api/visits/${id}`);
     const d = await new Pdf().init("Relatório de visita técnica");
@@ -3810,6 +3866,212 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     }
     return { ok: true };
   });
+})();
+
+/* ---- b8_campo.js ---- */
+/* Campo: radar de preços da concorrência, visita técnica (fotos, diagnóstico por IA, recomendações)
+   e lavouras monitoradas por satélite (área desenhada + leituras de NDVI). */
+(function () {
+  "use strict";
+  const B = window.Backend;
+  const { ApiError, route } = B;
+  const now = () => B.nowIso();
+  Object.assign(B.DEFAULT_SETTINGS, { ai_key: "", ai_model: "" });
+
+  /* ================= Radar de preços ================= */
+  const COND = ["avista", "prazo"], OUT = { perdi: "Perdi a venda", ganhei: "Ganhei mesmo assim", info: "Só informação" };
+  B.RADAR_OUTCOMES = OUT;
+  function radarValues(d) {
+    const date = B.dateIso(d.date, "Data", true) || B.todayIso();
+    const clientId = B.intOrNone(d.client_id); if (clientId) B.owned("clients", clientId, "Cliente");
+    const productId = B.intOrNone(d.product_id); const p = productId ? B.owned("products", productId, "Produto") : null;
+    const name = String(d.product_name || (p && p.name) || "").trim();
+    if (!name) throw new ApiError(400, "Informe o produto");
+    const price = B.money(d, "price_cents", "Preço do concorrente");
+    if (!price || price <= 0) throw new ApiError(400, "Informe o preço do concorrente");
+    const cond = COND.includes(d.cond) ? d.cond : "avista";
+    const pay = cond === "prazo" ? B.dateIso(d.pay_date, "Data de pagamento", true) : null;
+    if (cond === "prazo" && !pay) throw new ApiError(400, "Informe a data de pagamento do preço a prazo");
+    const competitor = String(d.competitor || "").trim().slice(0, 120);
+    if (!competitor) throw new ApiError(400, "Informe o concorrente");
+    return { date, client_id: clientId, product_id: p ? p.id : null, product_name: name.slice(0, 200), competitor, price_cents: price, unit: String(d.unit || (p && p.unit) || "").slice(0, 10),
+      cond, pay_date: pay, outcome: OUT[d.outcome] ? d.outcome : "info", quote_id: B.intOrNone(d.quote_id), notes: B.s(d, "notes", 1000) };
+  }
+  // nosso preço na mesma condição do concorrente (regra GFB: à vista até o limite; depois juros compostos)
+  function ours(r) {
+    const p = r.product_id ? B.get("products", r.product_id) : B.find("products", (x) => B.norm(x.name) === B.norm(r.product_name));
+    if (!p || p.ref_price_cents == null) return { product: p || null };
+    const st = B.settings();
+    const h = { issue_date: r.date, pay_date: r.cond === "prazo" ? r.pay_date : r.date, rate_pct: st.gfb_rate, cash_limit_days: st.gfb_cash_limit };
+    const c = B.gfbCalc(h, [{ product_name: p.name, quantity: 1, table_price: p.ref_price_cents / 100, discount_input: 0 }]);
+    const full = c.items[0].G;                       // preço cheio na mesma condição (centavos)
+    const maxD = B.gnum(p.max_discount_pct);
+    const cm = maxD ? B.gfbCalc(h, [{ product_name: p.name, quantity: 1, table_price: p.ref_price_cents / 100, discount_input: maxD }]).items[0].G : null;
+    const need = full ? (1 - r.price_cents / full) * 100 : null;   // desconto que eu precisaria dar para empatar
+    return { product: p, full_cents: full, min_cents: cm, max_disc: maxD, need_disc: need, gap_pct: full ? (r.price_cents / full - 1) * 100 : null, factor: c.items[0].U === "A PRAZO" ? full / Math.max(c.items[0].R, 1) : 1 };
+  }
+  function radarRow(r) {
+    const o = ours(r); const c = r.client_id ? B.get("clients", r.client_id) : null;
+    return { ...r, client_name: c ? c.name : null, outcome_label: OUT[r.outcome], our_full_cents: o.full_cents ?? null, our_min_cents: o.min_cents ?? null, max_disc: o.max_disc ?? null,
+      need_disc: o.need_disc ?? null, gap_pct: o.gap_pct ?? null, above_max: o.need_disc != null && o.max_disc != null ? o.need_disc > o.max_disc + 1e-9 : null,
+      cash_equiv_cents: o.factor ? Math.round(r.price_cents / o.factor) : r.price_cents, unit: r.unit || (o.product && o.product.unit) || "" };
+  }
+  route("GET", "/api/radar", (req) => {
+    const days = Math.min(Math.max(parseInt(req.query.days || "90", 10) || 90, 1), 3650);
+    const from = B.addDays(B.todayIso(), -days);
+    let rows = B.filter("competitor_prices", (r) => r.date >= from);
+    if (req.query.product) rows = rows.filter((r) => B.norm(r.product_name) === B.norm(req.query.product));
+    if (req.query.client_id) rows = rows.filter((r) => r.client_id === Number(req.query.client_id));
+    const items = rows.map(radarRow).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+    const group = (key) => {
+      const m = new Map();
+      items.forEach((x) => { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); });
+      return [...m.entries()].map(([k, arr]) => {
+        const g = arr.filter((x) => x.gap_pct != null);
+        const nd = arr.filter((x) => x.need_disc != null);
+        return { key: k, n: arr.length, lost: arr.filter((x) => x.outcome === "perdi").length, won: arr.filter((x) => x.outcome === "ganhei").length,
+          avg_gap: g.length ? g.reduce((s, x) => s + x.gap_pct, 0) / g.length : null, avg_need: nd.length ? nd.reduce((s, x) => s + x.need_disc, 0) / nd.length : null,
+          above_max: arr.filter((x) => x.above_max).length, last: arr[0], min_cents: Math.min(...arr.map((x) => x.cash_equiv_cents)), unit: arr[0].unit,
+          competitors: [...new Set(arr.map((x) => x.competitor))], products: [...new Set(arr.map((x) => x.product_name))] };
+      }).sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
+    };
+    const byProduct = group((x) => x.product_name), byCompetitor = group((x) => x.competitor);
+    const competitors = [...new Set(B.all("competitor_prices").map((r) => r.competitor))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    return { days, items, by_product: byProduct, by_competitor: byCompetitor, competitors,
+      summary: { n: items.length, lost: items.filter((x) => x.outcome === "perdi").length, above_max: items.filter((x) => x.above_max).length,
+        below: items.filter((x) => x.gap_pct != null && x.gap_pct < 0).length, compared: items.filter((x) => x.gap_pct != null).length } };
+  });
+  route("POST", "/api/radar/preview", (req) => { try { return radarRow({ ...radarValues(req.body), id: 0 }); } catch (e) { return { error: e.message }; } });
+  route("POST", "/api/radar", (req) => { const v = radarValues(req.body); const r = B.insert("competitor_prices", { ...v, created_at: now(), updated_at: now() }); return radarRow(r); });
+  route("PUT", "/api/radar/{id}", (req) => { const r = B.owned("competitor_prices", B.param(req, "id"), "Registro"); B.update("competitor_prices", r.id, { ...radarValues(req.body), updated_at: now() }); return { ok: true }; });
+  route("DELETE", "/api/radar/{id}", (req) => { const r = B.owned("competitor_prices", B.param(req, "id"), "Registro"); B.remove("competitor_prices", r.id); return { ok: true }; });
+
+  /* ================= Visita técnica ================= */
+  const recClean = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((x) => ({
+    product_id: B.intOrNone(x.product_id), product_name: String(x.product_name || "").trim().slice(0, 200), dose: String(x.dose == null ? "" : x.dose).trim().slice(0, 30),
+    dose_unit: String(x.dose_unit || "").trim().slice(0, 20), target: String(x.target || "").trim().slice(0, 200), notes: String(x.notes || "").trim().slice(0, 400) })).filter((x) => x.product_name);
+  function tecRow(v) {
+    const c = B.get("clients", v.client_id) || {};
+    const photos = B.filter("photos", (p) => p.visit_id === v.id).sort((a, b) => a.id - b.id)
+      .map((p) => ({ id: p.id, caption: p.caption, created_at: p.created_at, ai: p.ai || null }));
+    return { id: v.id, client_id: v.client_id, client_name: c.name || "", client_phone: c.phone || "", client_city: c.city || "", status: v.status, kind: v.kind || null,
+      date: v.done_date || v.planned_date, crop: v.tec_crop || "", stage: v.observed_stage || "", place: v.tec_place || "", area_ha: v.tec_area || "",
+      observations: v.observations || "", conclusion: v.conclusion || "", next_followup_date: v.next_followup_date || "", recs: v.recs || [], photos };
+  }
+  route("GET", "/api/tec-visits", (req) => {
+    let vs = B.filter("visits", (v) => v.kind === "tecnica" || (v.status === "realizada" && B.find("photos", (p) => p.visit_id === v.id)));
+    if (req.query.client_id) vs = vs.filter((v) => v.client_id === Number(req.query.client_id));
+    return { items: vs.map(tecRow).sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id - a.id).slice(0, 300) };
+  });
+  route("POST", "/api/tec-visits", (req) => {
+    const d = req.body || {}; const cid = B.intOrNone(d.client_id); if (!cid) throw new ApiError(400, "Escolha o cliente");
+    B.owned("clients", cid, "Cliente");
+    const date = B.dateIso(d.date, "Data", true) || B.todayIso();
+    const r = B.insert("visits", { client_id: cid, farm_id: null, field_id: null, crop_cycle_id: null, plan_step_id: null, planned_date: date, planned_time: null, date_is_estimate: 0,
+      date_manually_set: 0, done_date: date, status: "realizada", kind: "tecnica", objective: null, observations: null, observed_stage: B.s(d, "stage", 100), conclusion: null,
+      next_followup_date: null, conflict_note: null, tec_crop: B.s(d, "crop", 80), tec_place: B.s(d, "place", 200), tec_area: null, recs: [], created_at: now(), updated_at: now() });
+    B.audit("visit", r.id, "visita técnica criada"); return { id: r.id };
+  });
+  route("GET", "/api/tec-visits/{id}", (req) => tecRow(B.owned("visits", B.param(req, "id"), "Visita")));
+  route("PUT", "/api/tec-visits/{id}", (req) => {
+    const v = B.owned("visits", B.param(req, "id"), "Visita"); const d = req.body || {}; const ch = { updated_at: now() };
+    if (d.client_id !== undefined) { const cid = B.intOrNone(d.client_id); if (!cid) throw new ApiError(400, "Escolha o cliente"); B.owned("clients", cid, "Cliente"); ch.client_id = cid;
+      B.filter("photos", (p) => p.visit_id === v.id).forEach((p) => B.update("photos", p.id, { client_id: cid })); }
+    if (d.date !== undefined) { const dt = B.dateIso(d.date, "Data", true) || B.todayIso(); ch.done_date = dt; if (v.kind === "tecnica") ch.planned_date = dt; }
+    if (d.crop !== undefined) ch.tec_crop = B.s(d, "crop", 80);
+    if (d.stage !== undefined) ch.observed_stage = B.s(d, "stage", 100);
+    if (d.place !== undefined) ch.tec_place = B.s(d, "place", 200);
+    if (d.area_ha !== undefined) ch.tec_area = B.s(d, "area_ha", 20);
+    if (d.observations !== undefined) ch.observations = B.s(d, "observations", 8000);
+    if (d.conclusion !== undefined) ch.conclusion = B.s(d, "conclusion", 8000);
+    if (d.next_followup_date !== undefined) ch.next_followup_date = B.dateIso(d.next_followup_date, "Próximo retorno", true);
+    if (d.recs !== undefined) ch.recs = recClean(d.recs);
+    B.update("visits", v.id, ch); return tecRow(B.get("visits", v.id));
+  });
+  route("DELETE", "/api/tec-visits/{id}", async (req) => {
+    const v = B.owned("visits", B.param(req, "id"), "Visita");
+    for (const p of B.filter("photos", (x) => x.visit_id === v.id)) { B.remove("photos", p.id); await B.delMedia("photo-" + p.id); }
+    B.remove("visits", v.id); B.audit("visit", v.id, "visita técnica excluída"); return { ok: true };
+  });
+  route("PUT", "/api/photos/{id}", (req) => {
+    const p = B.owned("photos", B.param(req, "id"), "Foto"); const d = req.body || {}; const ch = {};
+    if (d.caption !== undefined) ch.caption = B.s(d, "caption", 300);
+    if (d.ai !== undefined) ch.ai = d.ai && typeof d.ai === "object" ? JSON.parse(JSON.stringify(d.ai).slice(0, 20000)) : null;
+    B.update("photos", p.id, ch); return { ok: true };
+  });
+
+  /* ================= Lavouras por satélite ================= */
+  function cleanPoly(g) {
+    let arr = g; if (typeof g === "string") { try { arr = JSON.parse(g); } catch (e) { arr = null; } }
+    if (!Array.isArray(arr) || arr.length < 3 || arr.length > 1500) throw new ApiError(400, "Contorne a lavoura no mapa (pelo menos 3 pontos)");
+    return arr.map((p) => { const la = Number(p[0]), lo = Number(p[1]); if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) throw new ApiError(400, "Ponto fora do mapa"); return [Math.round(la * 1e6) / 1e6, Math.round(lo * 1e6) / 1e6]; });
+  }
+  B.geoAreaHa = (pts) => {
+    if (!Array.isArray(pts) || pts.length < 3) return 0;
+    const R = 6378137, rad = Math.PI / 180; let a = 0;
+    for (let i = 0; i < pts.length; i++) { const [la1, lo1] = pts[i], [la2, lo2] = pts[(i + 1) % pts.length]; a += (lo2 - lo1) * rad * (2 + Math.sin(la1 * rad) + Math.sin(la2 * rad)); }
+    return Math.abs((a * R * R) / 2) / 10000;
+  };
+  // alerta: queda de vigor entre as duas últimas leituras boas (sem nuvem)
+  B.satStatus = (areaId) => {
+    const rs = B.filter("sat_readings", (r) => r.area_id === areaId && r.ok).sort((a, b) => b.date.localeCompare(a.date));
+    const last = rs[0] || null, prev = rs[1] || null;
+    const drop = last && prev ? prev.mean - last.mean : 0;
+    const lowShare = last && last.low_pct != null ? last.low_pct : null;
+    const alert = !!(last && prev && drop >= 0.08 && last.mean < 0.75 && B.addDays(prev.date, 45) >= last.date) || (lowShare != null && lowShare >= 20);
+    return { last, prev, drop, alert, low_pct: lowShare };
+  };
+  function areaRow(a) {
+    const c = B.get("clients", a.client_id) || {};
+    const st = B.satStatus(a.id);
+    return { ...a, client_name: c.name || "", alert: st.alert, drop: st.drop, last: st.last, prev: st.prev, low_pct: st.low_pct };
+  }
+  route("GET", "/api/sat", (req) => {
+    let as = B.all("sat_areas"); if (req.query.client_id) as = as.filter((a) => a.client_id === Number(req.query.client_id));
+    const clients = B.filter("clients", (c) => !c.deleted_at).map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    return { areas: as.map(areaRow).sort((a, b) => (b.alert - a.alert) || a.client_name.localeCompare(b.client_name, "pt-BR") || a.name.localeCompare(b.name, "pt-BR")), clients };
+  });
+  route("GET", "/api/sat/{id}", (req) => {
+    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura");
+    return { ...areaRow(a), readings: B.filter("sat_readings", (r) => r.area_id === a.id).sort((x, y) => y.date.localeCompare(x.date)) };
+  });
+  const satValues = (d, cur) => {
+    const v = {};
+    if (d.client_id !== undefined || !cur) { const cid = B.intOrNone(d.client_id); if (!cid) throw new ApiError(400, "Escolha o cliente"); B.owned("clients", cid, "Cliente"); v.client_id = cid; }
+    if (d.name !== undefined || !cur) v.name = B.reqS(d, "name", "Nome da lavoura", 120);
+    if (d.crop !== undefined) v.crop = B.s(d, "crop", 80);
+    if (d.planting_date !== undefined) v.planting_date = B.dateIso(d.planting_date, "Plantio", true);
+    if (d.geometry !== undefined || !cur) { const g = cleanPoly(d.geometry); v.geometry = g; v.area_ha = Math.round(B.geoAreaHa(g) * 100) / 100; }
+    return v;
+  };
+  route("POST", "/api/sat", (req) => { const r = B.insert("sat_areas", { ...satValues(req.body, null), created_at: now(), updated_at: now(), checked_at: null }); return { id: r.id }; });
+  route("PUT", "/api/sat/{id}", (req) => {
+    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura"); const v = satValues(req.body || {}, a);
+    if (v.geometry) B.filter("sat_readings", (r) => r.area_id === a.id).forEach((r) => B.remove("sat_readings", r.id));   // contorno novo: leituras antigas não valem
+    B.update("sat_areas", a.id, { ...v, updated_at: now(), ...(v.geometry ? { checked_at: null } : {}) }); return { ok: true };
+  });
+  route("DELETE", "/api/sat/{id}", (req) => {
+    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura");
+    B.filter("sat_readings", (r) => r.area_id === a.id).forEach((r) => B.remove("sat_readings", r.id));
+    B.remove("sat_areas", a.id); return { ok: true };
+  });
+  // grava leituras vindas do satélite (uma por imagem)
+  route("POST", "/api/sat/{id}/readings", (req) => {
+    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura");
+    const list = Array.isArray(req.body.readings) ? req.body.readings : [];
+    let added = 0;
+    list.forEach((x) => {
+      const date = B.dateIso(String(x.date || "").slice(0, 10), "Data", true); if (!date || !x.item) return;
+      const row = { area_id: a.id, date, item: String(x.item).slice(0, 120), ok: !!x.ok, mean: x.mean != null ? Math.round(Number(x.mean) * 1000) / 1000 : null,
+        p10: x.p10 != null ? Math.round(Number(x.p10) * 1000) / 1000 : null, p90: x.p90 != null ? Math.round(Number(x.p90) * 1000) / 1000 : null,
+        low_pct: x.low_pct != null ? Math.round(Number(x.low_pct) * 10) / 10 : null, cloud_pct: x.cloud_pct != null ? Math.round(Number(x.cloud_pct)) : null };
+      const ex = B.find("sat_readings", (r) => r.area_id === a.id && r.item === row.item);
+      if (ex) B.update("sat_readings", ex.id, row); else { B.insert("sat_readings", row); added++; }
+    });
+    B.update("sat_areas", a.id, { checked_at: now() });
+    return { added, ...areaRow(B.get("sat_areas", a.id)) };
+  });
+  route("GET", "/api/sat-alerts", () => ({ items: B.all("sat_areas").map(areaRow).filter((a) => a.alert) }));
 })();
 
 /* ---- core.js ---- */
@@ -4637,6 +4899,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <a class="btn sm primary" href="#/cotacoes/nova?client=${c.id}">${App.icon("plus","sm")} Cotação</a>
         <button class="btn sm" id="visit">${App.icon("plus","sm")} Visita</button><button class="btn sm" id="task">${App.icon("plus","sm")} Tarefa</button>
         <button class="btn sm" id="note">${App.icon("plus","sm")} Observação</button><button class="btn sm" id="need">${App.icon("plus","sm")} Necessidade</button>
+        <a class="btn sm" href="#/visita-tecnica?client=${c.id}">${App.icon("camera","sm")} Visita técnica</a>
+        <a class="btn sm" href="#/satelite?client=${c.id}">${App.icon("map","sm")} Satélite</a>
+        <button class="btn sm" id="radar">${App.icon("tag","sm")} Preço concorrente</button>
         <button class="btn sm" id="edit">Editar</button>
         <button class="btn sm" data-pdf="client:${c.id}">PDF resumo</button>
       </div>
@@ -4668,6 +4933,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         ${e.type === "foto" ? html`<img data-photo="${e.id}" data-zoom="1" alt="" style="max-width:140px;border-radius:8px;margin-top:4px">` : ""}</div>`; })}</div></div>`
         : html`<p class="muted small">Sem histórico ainda.</p>`}
       <div class="btn-bar"><button class="btn danger sm" id="del">Excluir cliente</button></div>`.s;
+    if (view.querySelector("#radar")) view.querySelector("#radar").onclick = () => App.radarForm({ client_id: c.id });
 
     view.querySelector("#edit").onclick = () => editClient(c);
     view.querySelector("#visit").onclick = () => App.visitForm({ client_id: c.id });
@@ -5919,7 +6185,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="card tight"><div class="row between"><div><b>Modo simples</b><div class="tiny muted">Só cotação, vendas/entregas e painel.</div></div><button class="btn sm primary" id="tosimple">Voltar ao simples</button></div></div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Vale só para este aparelho. "Compacto" mostra mais informação sem rolar.</div></div>${App.densityControl()}</div></div><div class="list menu-list">${L("#/agenda", "calendar", "Agenda", "visitas e tarefas")}</div>
-      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
+      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, IA e relatório")}${L("#/satelite", "map", "Lavouras por satélite")}${L("#/radar", "tag", "Radar de preços")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
         ${L("#/calculadoras", "calc", "Calculadoras", "dose × área, sementes, sacas de soja")}</div>
       <div class="list menu-list">${L("#/metas", "target", "Metas")}
         ${L("#/planejamentos", "sprout", "Planejamentos de visitas", "dias após o plantio")}</div>
@@ -6190,7 +6456,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   /* ================= Início ================= */
   route("/", async (view) => {
-    const [d, sales] = await Promise.all([App.get("/api/today"), App.get("/api/sales?status=ativa")]);
+    const [d, sales, satAl] = await Promise.all([App.get("/api/today"), App.get("/api/sales?status=ativa"), App.get("/api/sat-alerts").catch(() => ({ items: [] }))]);
     const s = d.summary, g = s.goal;
     const follow = ["contatos", "vencendo", "sem_acompanhamento"].flatMap((k) => (d.sections[k] || []).filter((x) => x.ref.startsWith("quote")))
       .filter((x, i, a) => a.findIndex((y) => y.link === x.link) === i).slice(0, 6);
@@ -6212,6 +6478,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <a class="btn" href="#/margem">${I("percent")} Margem</a>
         <a class="btn" href="#/calculadora">${I("calc")} Juros</a>
         <a class="btn" href="#/solo">${I("sprout")} Solo</a></div>
+      <div class="grid g3f home-tools home-tools2"><a class="btn" href="#/visita-tecnica">${I("camera")} Visita</a>
+        <a class="btn" href="#/satelite">${I("map")} Satélite${satAl.items.length ? html` <span class="chip red">${satAl.items.length}</span>` : ""}</a>
+        <a class="btn" href="#/radar">${I("tag")} Radar</a></div>
+      ${satAl.items.length ? html`<div class="list" style="margin-bottom:10px">${satAl.items.slice(0, 3).map((a) => html`<a class="item prio-alta" href="#/satelite/${a.id}"><div class="grow">
+          <div class="title">${a.name} · ${nm(a.client_name)}</div><div class="meta bad">Satélite: ${a.drop >= 0.08 ? "queda de vigor" : "manchas de vigor baixo"} · imagem de ${App.date(a.last.date)}</div></div><span class="chev">${I("right", "sm")}</span></a>`)}</div>` : ""}
       <div class="grid g2" style="margin-bottom:6px">
         <a class="kpi" href="#/cotacoes"><div class="stat-ic">${I("file")}</div><div class="label">Em negociação</div><div class="value" data-count="${s.open_quotes_cents}">${brl(s.open_quotes_cents)}</div><div class="sub">${s.open_quotes} cotação(ões)</div></a>
         <a class="kpi" href="#/vendas"><div class="stat-ic o">${I("truck")}</div><div class="label">A entregar</div><div class="value">${toDeliver.length}</div><div class="sub">venda(s) com saldo</div></a>
@@ -6348,7 +6619,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const L = (h, i, t, s) => html`<a class="item" href="${h}">${I(i)}<div class="grow"><div class="title">${t}</div>${s ? html`<div class="meta">${s}</div>` : ""}</div><span class="chev">${I("right", "sm")}</span></a>`;
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
-      <div class="list menu-list">${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, diagnóstico com IA, recomendações e relatório")}${L("#/satelite", "map", "Lavouras por satélite", "vigor (NDVI) e alerta de queda")}${L("#/radar", "tag", "Radar de preços", "preços da concorrência por produto")}
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       <div class="card tight"><div class="row between"><div><b>Modo completo</b><div class="tiny muted">Mostra agenda de visitas, talhões, dose × área, margens e mais filtros.</div></div>
@@ -6683,6 +6955,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (q.editable) add(more, "Editar", "edit", "", () => App.go(`#/cotacoes/${q.id}/editar`));
     if (q.can_revise && !q.editable) add(more, "Alterar preços (nova versão)", "edit", "", async (b) => { const r = await App.busy(b, () => App.post(`/api/quotes/${q.id}/revise`)); App.go(`#/cotacoes/${r.id}/editar`); });
     add(more, "Duplicar", "copy", "", async (b) => { const r = await App.busy(b, () => App.post(`/api/quotes/${q.id}/duplicate`, {})); App.toast(`Nova cotação ${r.number}`, "ok"); App.go(`#/cotacoes/${r.id}`); });
+    add(more, "Preço da concorrência", "tag", "", () => App.radarForm({ client_id: q.client_id || (q.client && q.client.id), quote_id: q.id, date: App.todayISO(),
+      product_name: q.items.length === 1 ? q.items[0].product_name : "", outcome: q.status === "perdida" ? "perdi" : "info", competitor: q.competitor || "" }));
     add(more, "Barter", "coins", "", () => App.go(`#/cotacoes/${q.id}/barter`));
     add(more, "Receita agronômica", "sprout", "", (b) => App.agroAbrirReceita(q, b));
     if (open && !App.simple()) add(more, "Registrar contato", "", "", () => A.contact(q));
@@ -7812,6 +8086,871 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     };
     draw();
   }, { tab: "painel" });
+})();
+
+/* ---- radar.js ---- */
+/* Radar de preços da concorrência: registro rápido e painel por produto e por concorrente.
+   Compara o preço do concorrente com o SEU preço cheio na mesma condição (à vista ou a prazo, regra GFB)
+   e mostra o desconto que seria preciso para empatar, contra o seu desconto máximo do produto. */
+(function () {
+  "use strict";
+  const { html, route, brl } = App;
+  const I = App.icon;
+  const nf = (v, d = 1) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  const OUTC = { perdi: ["Perdi", "red"], ganhei: ["Ganhei", "green"], info: ["Informação", "gray"] };
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const gapTxt = (g) => (g == null ? "" : g < 0 ? `${nf(-g)}% abaixo` : g > 0 ? `${nf(g)}% acima` : "igual");
+  const gapCls = (g) => (g == null ? "gray" : g < -0.05 ? "red" : g > 0.05 ? "green" : "gray");
+
+  function compareBox(r) {
+    if (!r || r.error) return html`<div class="small muted">${r && r.error ? r.error : "Preencha produto, concorrente e preço para comparar."}</div>`;
+    if (r.our_full_cents == null) return html`<div class="small muted">Produto sem preço no seu catálogo: o registro fica salvo, mas sem comparação.</div>`;
+    return html`<div class="rd-cmp">
+      <div><span class="muted tiny">Seu preço cheio ${r.cond === "prazo" ? "a prazo" : "à vista"}</span><b>${brl(r.our_full_cents)}</b></div>
+      <div><span class="muted tiny">Concorrente</span><b class="${r.gap_pct < 0 ? "bad" : "ok"}">${gapTxt(r.gap_pct)}</b></div>
+      <div><span class="muted tiny">Desconto p/ empatar</span><b>${r.need_disc > 0 ? nf(r.need_disc) + "%" : "nenhum"}</b>${r.max_disc != null ? html`<span class="tiny ${r.above_max ? "bad" : "muted"}">seu máx. ${nf(r.max_disc)}%${r.above_max ? " · acima do máximo" : ""}</span>` : ""}</div></div>`;
+  }
+
+  /* formulário (também aberto pela cotação e pela visita) */
+  App.radarForm = async (pre = {}, onDone) => {
+    const [prods, clients, radar] = await Promise.all([App.get("/api/products"), App.get("/api/sat"), App.get("/api/radar?days=3650")]);
+    const items = prods.items; const byName = {}; items.forEach((p) => (byName[p.name.trim().toLowerCase()] = p));
+    const cl = clients.clients.map((c) => [c.id, nm(c.name)]);
+    const edit = pre.id ? pre : null;
+    let cond = pre.cond || "avista", outcome = pre.outcome || "perdi";
+    App.modal({
+      title: edit ? "Editar preço da concorrência" : "Preço da concorrência",
+      body: html`<form class="form" autocomplete="off">
+        <label class="field"><span>Produto <span class="req">*</span></span><input name="product_name" list="rd-prods" value="${pre.product_name || ""}" placeholder="Digite ou escolha do catálogo"></label>
+        <datalist id="rd-prods">${items.map((p) => html`<option value="${p.name}">${p.unit}</option>`)}</datalist>
+        <div class="f2"><label class="field"><span>Concorrente <span class="req">*</span></span><input name="competitor" list="rd-comp" value="${pre.competitor || ""}" placeholder="Empresa ou vendedor"></label>
+          <datalist id="rd-comp">${radar.competitors.map((c) => html`<option value="${c}"></option>`)}</datalist>
+          ${App.money("price", "Preço dele por unidade (R$)", pre.price_cents, { required: true })}</div>
+        <div class="seg sm" id="rd-cond" style="margin:2px 0 8px"><button type="button" data-c="avista" class="${cond === "avista" ? "on" : ""}">À vista</button><button type="button" data-c="prazo" class="${cond === "prazo" ? "on" : ""}">A prazo</button></div>
+        <div class="f2" id="rd-pay" ${cond === "prazo" ? "" : "hidden"}>${App.field("pay_date", "Pagamento em", { type: "date", value: pre.pay_date || "" })}<div></div></div>
+        <div class="rd-box" id="rd-box"></div>
+        <div class="seg sm" id="rd-out" style="margin:10px 0 8px">${Object.entries(OUTC).map(([k, [l]]) => html`<button type="button" data-o="${k}" class="${outcome === k ? "on" : ""}">${l}</button>`)}</div>
+        <div class="f2">${App.field("client_id", "Cliente (opcional)", { type: "select", empty: "—", options: cl, value: pre.client_id || "" })}${App.field("date", "Data", { type: "date", value: pre.date || App.todayISO() })}</div>
+        ${App.field("notes", "Observação (opcional)", { value: pre.notes || "", placeholder: "Ex.: prazo safra, frete incluso, ouvi do produtor" })}</form>`.s,
+      onOpen: (m) => {
+        const body = () => { const v = App.readForm(m); const p = byName[(v.product_name || "").trim().toLowerCase()]; return { ...v, product_id: p ? p.id : null, cond, outcome, quote_id: pre.quote_id || null }; };
+        const upd = App.debounce(async () => { const r = await App.post("/api/radar/preview", body()).catch((e) => ({ error: e.message })); const box = m.querySelector("#rd-box"); if (box) box.innerHTML = compareBox(r).s; }, 250);
+        m.addEventListener("input", upd);
+        App.on(m, "[data-c]", "click", (e, b) => { cond = b.dataset.c; m.querySelectorAll("[data-c]").forEach((x) => x.classList.toggle("on", x === b)); m.querySelector("#rd-pay").hidden = cond !== "prazo"; upd(); });
+        App.on(m, "[data-o]", "click", (e, b) => { outcome = b.dataset.o; m.querySelectorAll("[data-o]").forEach((x) => x.classList.toggle("on", x === b)); });
+        m._body = body; upd();
+      },
+      actions: [
+        ...(edit ? [{ label: "Excluir", cls: "danger", onClick: async (close) => { if (!(await App.confirm("Excluir registro", "Excluir este preço da concorrência?", "Excluir"))) return; await App.del(`/api/radar/${edit.id}`); close(1); App.toast("Excluído"); onDone ? onDone() : App.render(); } }] : []),
+        { label: "Salvar", cls: "primary", onClick: async (close, m) => {
+          const b = m._body();
+          if (edit) await App.put(`/api/radar/${edit.id}`, b); else await App.post("/api/radar", b);
+          close(1); App.toast("Preço da concorrência salvo", "ok"); onDone ? onDone() : App.render();
+        } }],
+    });
+  };
+
+  const P = [["30", "30 dias"], ["90", "90 dias"], ["365", "1 ano"]];
+  route("/radar", async (view, p, q) => {
+    const days = P.some(([k]) => k === q.d) ? q.d : "90", tab = q.t || "produtos";
+    const d = await App.get(`/api/radar?days=${days}`);
+    const s = d.summary;
+    const go = (o) => App.go("#/radar?" + new URLSearchParams({ d: days, t: tab, ...o }), { replace: true });
+    const groupList = (arr, kind) => arr.length ? html`<div class="list">${arr.map((g) => html`<button type="button" class="item rd-g" data-${kind}="${g.key}">
+        <div class="grow"><div class="title">${nm(g.key)}</div>
+          <div class="meta">${g.n} registro(s)${g.lost ? ` · ${g.lost} perdida(s)` : ""} · ${kind === "p" ? g.competitors.slice(0, 3).join(", ") + (g.competitors.length > 3 ? "…" : "") : g.products.length + " produto(s)"}</div>
+          ${g.avg_need != null && g.avg_need > 0 ? html`<div class="meta">Desconto médio p/ empatar <b>${nf(g.avg_need)}%</b>${g.above_max ? html` · <span class="bad">${g.above_max}× acima do seu máximo</span>` : ""}</div>` : ""}</div>
+        <div class="right">${g.avg_gap != null ? html`<span class="chip ${gapCls(g.avg_gap)}">${gapTxt(g.avg_gap)}</span>` : html`<span class="chip gray">sem comparação</span>`}
+          ${kind === "p" ? html`<div class="tiny muted" style="margin-top:3px">menor ${brl(g.min_cents)}${g.unit ? "/" + g.unit : ""} à vista</div>` : ""}</div></button>`)}</div>`
+      : html`<div class="card empty">Nenhum preço registrado neste período.</div>`;
+    const entries = (arr) => arr.length ? html`<div class="list">${arr.map((x) => html`<button type="button" class="item rd-g" data-e="${x.id}"><div class="grow">
+        <div class="title">${nm(x.product_name)} · ${x.competitor}</div>
+        <div class="meta">${App.date(x.date)}${x.client_name ? " · " + nm(x.client_name) : ""} · ${x.cond === "prazo" ? "a prazo até " + App.date(x.pay_date) : "à vista"}</div>
+        ${x.our_full_cents != null ? html`<div class="meta">Seu cheio ${brl(x.our_full_cents)} · ${x.need_disc > 0 ? `p/ empatar ${nf(x.need_disc)}%` : "você já está abaixo"}${x.above_max ? html` · <span class="bad">acima do máx.</span>` : ""}</div>` : ""}</div>
+        <div class="right"><div class="amount">${brl(x.price_cents)}${x.unit ? html`<span class="tiny muted">/${x.unit}</span>` : ""}</div>${App.chip(x.outcome, OUTC)}</div></button>`)}</div>`
+      : html`<div class="card empty">Nenhum registro.</div>`;
+    view.innerHTML = html`
+      <div class="page-head"><h1>Radar de preços</h1><button class="btn accent sm" id="rd-new">${I("plus", "sm")} Registrar</button></div>
+      <p class="small muted" style="margin:-4px 0 10px">Anote cada preço de concorrente que você ouvir ou perder. O app compara com o seu preço cheio na mesma condição.</p>
+      <div class="seg" style="margin-bottom:10px">${P.map(([k, l]) => html`<button data-d="${k}" class="${days === k ? "on" : ""}">${l}</button>`)}</div>
+      <div class="grid g3f" style="margin-bottom:10px">
+        <div class="kpi"><div class="label">Registros</div><div class="value">${s.n}</div><div class="sub">${s.lost} venda(s) perdida(s)</div></div>
+        <div class="kpi"><div class="label">Concorrente mais barato</div><div class="value">${s.below}</div><div class="sub">de ${s.compared} comparado(s)</div></div>
+        <div class="kpi"><div class="label">Acima do seu máximo</div><div class="value ${s.above_max ? "bad" : ""}">${s.above_max}</div><div class="sub">desconto p/ empatar</div></div></div>
+      <div class="seg" style="margin-bottom:8px">${[["produtos", "Por produto"], ["concorrentes", "Por concorrente"], ["registros", "Registros"]].map(([k, l]) => html`<button data-t="${k}" class="${tab === k ? "on" : ""}">${l}</button>`)}</div>
+      ${tab === "produtos" ? groupList(d.by_product, "p") : tab === "concorrentes" ? groupList(d.by_competitor, "c") : entries(d.items)}`.s;
+    view.querySelector("#rd-new").onclick = () => App.radarForm({});
+    App.on(view, "[data-d]", "click", (e, b) => go({ d: b.dataset.d }));
+    App.on(view, "[data-t]", "click", (e, b) => go({ t: b.dataset.t }));
+    App.on(view, "[data-e]", "click", (e, b) => App.radarForm(d.items.find((x) => x.id === Number(b.dataset.e))));
+    const detail = (title, arr) => App.modal({ title, wide: true, body: entries(arr).s, onOpen: (m) => App.on(m, "[data-e]", "click", (e, b) => { m.closest(".overlay").remove(); document.body.style.overflow = ""; App.radarForm(d.items.find((x) => x.id === Number(b.dataset.e))); }),
+      actions: [{ label: "Registrar outro", cls: "primary", onClick: async (close) => { close(1); const x = arr[0]; App.radarForm(title.startsWith("Produto") ? { product_name: x.product_name } : { competitor: x.competitor }); } }] });
+    App.on(view, "[data-p]", "click", (e, b) => detail("Produto · " + nm(b.dataset.p), d.items.filter((x) => x.product_name === b.dataset.p)));
+    App.on(view, "[data-c]", "click", (e, b) => detail("Concorrente · " + b.dataset.c, d.items.filter((x) => x.competitor === b.dataset.c)));
+  }, { tab: "mais" });
+})();
+
+/* ---- visita_tec.js ---- */
+/* Visita técnica: fotos do campo, anotações, diagnóstico por foto com IA (Claude, chave própria do usuário),
+   recomendações de produtos, relatório em PDF com a logo para mandar ao produtor e cotação das recomendações. */
+(function () {
+  "use strict";
+  const { html, route, brl, raw } = App;
+  const I = App.icon;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const CROPS = ["Soja", "Milho", "Milho safrinha", "Sorgo", "Feijão", "Algodão", "Cana-de-açúcar", "Café", "Tomate", "Trigo", "Pastagem", "Outra"];
+  const DOSE_U = ["L/ha", "mL/ha", "kg/ha", "g/ha", "t/ha", "sc/ha", "un/ha", "L/100 L", "mL/100 L", "% v/v"];
+  const MODELS = ["claude-sonnet-5-5", "claude-opus-5-5", "claude-sonnet-4-5"];
+  const TIPO = { praga: "Praga", doenca: "Doença", deficiencia: "Deficiência nutricional", planta_daninha: "Planta daninha", fitotoxidez: "Fitotoxidez", estresse: "Estresse (clima/manejo)", outro: "Outro" };
+  const PROB = { alta: ["alta", "red"], media: ["média", "yellow"], baixa: ["baixa", "gray"] };
+
+  /* ---------- reduzir foto (JPEG ~1280 px, até ~175 KB) ---------- */
+  App.resizeImage = async function (file, max = 1280) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      const cx = c.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(img, 0, 0, c.width, c.height);
+      let qual = 0.82, blob = await new Promise((res) => c.toBlob(res, "image/jpeg", qual));
+      while (blob.size > 175000 && qual > 0.35) { qual -= 0.12; blob = await new Promise((res) => c.toBlob(res, "image/jpeg", qual)); }
+      if (blob.size > 175000) { c.width = Math.round(c.width * 0.7); c.height = Math.round(c.height * 0.7); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); blob = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.6)); }
+      return { blob, type: "image/jpeg" };
+    } catch (e) { return { blob: file, type: file.type }; }
+    finally { URL.revokeObjectURL(url); }
+  };
+
+  /* ================= IA (Claude) ================= */
+  const TOOL = {
+    name: "registrar_diagnostico",
+    description: "Registra a avaliação agronômica da foto.",
+    input_schema: {
+      type: "object",
+      properties: {
+        foto_adequada: { type: "boolean", description: "false se a foto não permite avaliar (desfocada, longe, escura, sem planta)" },
+        resumo: { type: "string", description: "1 a 2 frases, em português, para o consultor" },
+        hipoteses: { type: "array", maxItems: 3, items: { type: "object", properties: {
+          nome: { type: "string" }, tipo: { type: "string", enum: Object.keys(TIPO) }, probabilidade: { type: "string", enum: ["alta", "media", "baixa"] },
+          sinais: { type: "string", description: "o que na foto sustenta esta hipótese" } }, required: ["nome", "tipo", "probabilidade", "sinais"] } },
+        confirmar_em_campo: { type: "array", items: { type: "string" }, description: "o que olhar/medir no campo para confirmar" },
+        manejo: { type: "array", items: { type: "string" }, description: "medidas de manejo, com grupo químico ou princípio ativo quando couber" },
+        produtos_catalogo: { type: "array", items: { type: "object", properties: { produto: { type: "string", description: "nome EXATO como aparece no catálogo" }, motivo: { type: "string" } }, required: ["produto", "motivo"] } },
+        foto_melhor: { type: "string", description: "como tirar uma foto melhor, se precisar" },
+      },
+      required: ["foto_adequada", "resumo", "hipoteses", "confirmar_em_campo", "manejo", "produtos_catalogo"],
+    },
+  };
+  const SYSTEM = `Você é um engenheiro agrônomo experiente no Cerrado (Goiás), apoiando um consultor técnico de vendas de insumos (fertilizantes, defensivos, sementes, foliares e biológicos).
+Analise a foto da lavoura e responda SEMPRE chamando a ferramenta registrar_diagnostico, em português do Brasil, linguagem de campo, direta.
+Regras:
+- Dê no máximo 3 hipóteses, da mais provável para a menos provável. Seja honesto: se a foto não permitir concluir, diga isso, marque probabilidade baixa e explique o que fotografar.
+- Considere a cultura, o estádio, a época do ano e o que o consultor anotou.
+- Em "manejo", cite grupos químicos/princípios ativos e boas práticas (monitoramento, nível de controle, rotação de modos de ação). Não invente doses.
+- Em "produtos_catalogo", liste só produtos que existem no catálogo enviado e que fazem sentido para o alvo e a cultura; use o nome exatamente como está. Se nenhum servir, devolva lista vazia.
+- Lembre que a decisão final é do agrônomo responsável, com receituário agronômico e bula.`;
+
+  function catalogText(prods) {
+    const rel = ["Fungicidas", "Inseticidas", "Herbicidas", "Nutrição foliar", "Biológicos", "Adjuvantes", "Fertilizantes", "Sementes"];
+    const list = prods.slice().sort((a, b) => (rel.indexOf(a.category) + 99) % 99 - (rel.indexOf(b.category) + 99) % 99).slice(0, 300);
+    return list.map((p) => `- ${p.name} | ${p.category}${p.active_ingredient ? " | " + p.active_ingredient : ""}`).join("\n");
+  }
+  App.aiReady = () => !!(App.state.settings && App.state.settings.ai_key);
+  App.aiDiagnose = async (dataUrl, ctx) => {
+    const st = App.state.settings || {}; const key = (st.ai_key || "").trim();
+    if (!key) throw new Error("Configure a chave da IA primeiro");
+    const m = /^data:(image\/[a-z]+);base64,(.*)$/.exec(dataUrl || ""); if (!m) throw new Error("Foto inválida");
+    const prods = (await App.get("/api/products")).items;
+    const text = [`Cultura: ${ctx.crop || "não informada"}`, `Estádio: ${ctx.stage || "não informado"}`, `Data: ${App.date(ctx.date || App.todayISO())} (região de Morrinhos/Piracanjuba/Caldas Novas – GO)`,
+      ctx.caption ? `Legenda da foto: ${ctx.caption}` : "", ctx.observations ? `Anotações do consultor: ${ctx.observations}` : "",
+      `\nCatálogo de produtos do consultor (nome | categoria | princípio ativo):\n${catalogText(prods) || "(vazio)"}`].filter(Boolean).join("\n");
+    const models = [st.ai_model, ...MODELS].filter((x, i, a) => x && a.indexOf(x) === i);
+    let lastErr = null;
+    for (const model of models) {
+      let r;
+      try {
+        r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
+          headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+          body: JSON.stringify({ model, max_tokens: 2000, system: SYSTEM, tools: [TOOL], tool_choice: { type: "tool", name: TOOL.name },
+            messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } }, { type: "text", text }] }] }) });
+      } catch (e) { throw new Error(navigator.onLine ? "Não consegui falar com a IA agora. Tente de novo." : "Sem internet. A foto fica salva; diagnostique quando tiver sinal."); }
+      let body = null; try { body = await r.json(); } catch (e) { /* ignora */ }
+      const msg = (body && body.error && body.error.message) || "";
+      if (r.ok) {
+        const tu = (body.content || []).find((c) => c.type === "tool_use");
+        if (!tu) throw new Error("A IA não devolveu o diagnóstico. Tente de novo.");
+        if (model !== st.ai_model) App.put("/api/settings", { ai_model: model }).then((s) => (App.state.settings = s)).catch(() => {});
+        return { ...tu.input, model, at: new Date().toISOString() };
+      }
+      if (r.status === 401 || r.status === 403) throw new Error("Chave da IA recusada. Confira a chave em Mais → Visita técnica → IA.");
+      if (r.status === 404 || /model/i.test(msg) && r.status === 400 && /not.*found|invalid model|does not exist/i.test(msg)) { lastErr = new Error("Modelo indisponível"); continue; }
+      if (/credit|balance|billing/i.test(msg)) throw new Error("Sua conta da Anthropic está sem crédito. Adicione crédito em console.anthropic.com (Billing).");
+      if (r.status === 429) throw new Error("Muitos pedidos seguidos. Espere 1 minuto e tente de novo.");
+      if (r.status >= 500) throw new Error("A IA está sobrecarregada agora. Tente de novo em instantes.");
+      throw new Error("A IA recusou o pedido: " + (msg || r.status));
+    }
+    throw lastErr || new Error("Nenhum modelo de IA disponível na sua conta.");
+  };
+
+  App.aiSetup = () => App.modal({
+    title: "IA do diagnóstico por foto",
+    body: html`<div class="small" style="margin-bottom:10px">O diagnóstico usa o <b>Claude</b>, com a <b>sua</b> chave da Anthropic. Custa poucos centavos por foto, cobrado no cartão da sua conta. As fotos não são usadas para treinar a IA.</div>
+      <ol class="small" style="padding-left:18px;margin:0 0 10px">
+        <li>Entre em <b>console.anthropic.com</b> e crie a conta (pode usar o login do Google).</li>
+        <li>Em <b>Billing</b>, adicione um cartão e um crédito (ex.: US$ 5 dão para centenas de fotos).</li>
+        <li>Em <b>API Keys</b>, toque em <b>Create Key</b>, copie a chave (começa com <code>sk-ant-</code>) e cole abaixo.</li></ol>
+      <form class="form">${App.field("ai_key", "Chave da Anthropic", { value: (App.state.settings || {}).ai_key || "", placeholder: "sk-ant-...", attrs: 'autocomplete="off" autocapitalize="off" spellcheck="false"' })}</form>
+      <div class="tiny muted">A chave fica guardada na sua conta do app (vale no Mac, iPhone e iPad) e não vai junto no backup. Para desligar a IA, apague a chave e salve.</div>`.s,
+    actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => {
+      const k = (App.readForm(m).ai_key || "").trim();
+      if (k && !/^sk-ant-/.test(k)) throw new Error("A chave da Anthropic começa com sk-ant-");
+      App.state.settings = await App.put("/api/settings", { ai_key: k }); close(1); App.toast(k ? "Chave da IA salva" : "IA desligada", "ok"); App.render();
+    } }],
+  });
+
+  function aiCard(ai, photoId, prods) {
+    if (!ai) return "";
+    const byName = new Set(prods.map((p) => p.name));
+    return html`<div class="ai-card">
+      <div class="row between" style="gap:6px"><b class="small">${I("sprout", "sm")} Diagnóstico sugerido pela IA</b>
+        <label class="check tiny"><input type="checkbox" data-aiuse="${photoId}" ${ai.use ? raw("checked") : ""}> no relatório</label></div>
+      ${ai.foto_adequada === false ? html`<div class="warnbox small" style="margin:6px 0">A foto não permite avaliar bem.${ai.foto_melhor ? " " + ai.foto_melhor : ""}</div>` : ""}
+      <p class="small" style="margin:6px 0">${ai.resumo}</p>
+      ${(ai.hipoteses || []).map((h, i) => html`<div class="ai-h ${i ? "" : "ai-top"}"><div class="ai-ht"><span><b>${h.nome}</b> <span class="tiny muted">${TIPO[h.tipo] || h.tipo}</span></span>
+        <span class="chip ${(PROB[h.probabilidade] || PROB.baixa)[1]}">${(PROB[h.probabilidade] || PROB.baixa)[0]}</span></div><p class="tiny muted" style="margin:2px 0 0">${h.sinais}</p></div>`)}
+      ${(ai.confirmar_em_campo || []).length ? html`<div class="tiny bold" style="margin-top:6px">Confirmar no campo</div><ul class="ai-ul">${ai.confirmar_em_campo.map((x) => html`<li>${x}</li>`)}</ul>` : ""}
+      ${(ai.manejo || []).length ? html`<div class="tiny bold">Manejo</div><ul class="ai-ul">${ai.manejo.map((x) => html`<li>${x}</li>`)}</ul>` : ""}
+      ${(ai.produtos_catalogo || []).filter((x) => byName.has(x.produto)).length ? html`<div class="tiny bold">Do seu catálogo</div>${ai.produtos_catalogo.filter((x) => byName.has(x.produto)).map((x) => html`
+        <div class="ai-prod"><div class="grow small"><b>${x.produto}</b><div class="tiny muted">${x.motivo}</div></div><button type="button" class="btn sm" data-addrec="${x.produto}">${I("plus", "sm")} Recomendar</button></div>`)}` : ""}
+      <div class="tiny muted" style="margin-top:6px">Sugestão para apoiar a sua avaliação. Confirme em campo; a recomendação final segue o receituário agronômico e a bula.</div></div>`;
+  }
+
+  /* ================= Lista ================= */
+  route("/visita-tecnica", async (view, p, q) => {
+    const d = await App.get("/api/tec-visits" + (q.client ? "?client_id=" + q.client : ""));
+    view.innerHTML = html`
+      <div class="page-head"><h1>Visitas técnicas</h1><button class="btn accent sm" id="vt-new">${I("plus", "sm")} Nova</button></div>
+      <p class="small muted" style="margin:-4px 0 10px">Fotos, anotações e recomendações viram um relatório com a sua logo para mandar ao produtor na hora.${App.aiReady() ? "" : html` <a href="javascript:void 0" id="vt-ai">Ligar diagnóstico por foto com IA</a>`}</p>
+      ${d.items.length ? html`<div class="list">${d.items.map((v) => html`<a class="item" href="#/visita-tecnica/${v.id}"><div class="grow">
+          <div class="title">${nm(v.client_name)}</div><div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}${v.place ? " · " + v.place : ""}</div>
+          <div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}${v.photos.some((x) => x.ai) ? " · com diagnóstico" : ""}</div></div>
+          <span class="chev">${I("right", "sm")}</span></a>`)}</div>`
+        : html`<div class="card empty">Nenhuma visita técnica ainda. Toque em <b>Nova</b> quando estiver no campo.</div>`}`.s;
+    view.querySelector("#vt-new").onclick = () => App.newTecVisit(q.client ? Number(q.client) : null);
+    const ai = view.querySelector("#vt-ai"); if (ai) ai.onclick = App.aiSetup;
+  }, { tab: "mais" });
+
+  App.newTecVisit = async (clientId) => {
+    const cl = (await App.get("/api/sat")).clients;
+    App.modal({
+      title: "Nova visita técnica",
+      body: html`<form class="form">${App.field("client_id", "Cliente", { type: "select", required: true, empty: "Escolha o cliente…", options: cl.map((c) => [c.id, nm(c.name)]), value: clientId || "" })}
+        <div class="f2">${App.field("crop", "Cultura", { type: "select", empty: "—", options: CROPS })}${App.field("stage", "Estádio", { placeholder: "Ex.: V6, R3" })}</div>
+        ${App.field("place", "Local / talhão (opcional)", { placeholder: "Ex.: Faz. Boa Vista · pivô 2" })}</form>`.s,
+      actions: [{ label: "Começar", cls: "primary", onClick: async (close, m) => { const r = await App.post("/api/tec-visits", App.readForm(m)); close(1); App.go(`#/visita-tecnica/${r.id}`); } }],
+    });
+  };
+
+  /* ================= Visita ================= */
+  route("/visita-tecnica/:id", async (view, { id }) => {
+    const [v, prods, cl] = await Promise.all([App.get(`/api/tec-visits/${id}`), App.get("/api/products"), App.get("/api/sat")]);
+    const P = prods.items; const byName = {}; P.forEach((p) => (byName[p.name.trim().toLowerCase()] = p));
+    const save = async (patch) => { try { Object.assign(v, await App.put(`/api/tec-visits/${v.id}`, patch)); flash(); } catch (e) { App.error(e); } };
+    const flash = () => { const s = view.querySelector("#vt-saved"); if (s) { s.textContent = "salvo"; clearTimeout(s._t); s._t = setTimeout(() => (s.textContent = ""), 1500); } };
+    const draw = () => {
+      view.innerHTML = html`
+        ${App.backLink("#/visita-tecnica", "Visitas técnicas")}
+        <div class="row between" style="flex-wrap:nowrap"><h1 style="margin:0">Visita técnica</h1><span class="tiny muted" id="vt-saved"></span></div>
+        <div class="card form" style="margin-top:8px">
+          ${App.field("client_id", "Cliente", { type: "select", options: cl.clients.map((c) => [c.id, nm(c.name)]), value: v.client_id })}
+          <div class="f2">${App.field("date", "Data", { type: "date", value: v.date })}${App.field("crop", "Cultura", { type: "select", empty: "—", options: CROPS, value: v.crop })}</div>
+          <div class="f2">${App.field("stage", "Estádio observado", { value: v.stage, placeholder: "Ex.: V6, R3" })}${App.field("area_ha", "Área (ha)", { value: v.area_ha, inputmode: "decimal", placeholder: "opcional" })}</div>
+          ${App.field("place", "Local / talhão", { value: v.place, placeholder: "opcional" })}
+          ${App.field("observations", "O que você viu no campo", { type: "textarea", value: v.observations, placeholder: "Ex.: mancha em reboleira na baixada, desfolha 10%, presença de percevejo marrom 2/pano" })}</div>
+        <div class="section-title"><h2>${I("camera", "")}Fotos</h2><label class="btn sm primary">${I("camera", "sm")} Tirar / escolher<input type="file" accept="image/*" capture="environment" id="vt-photo" multiple hidden></label></div>
+        ${!App.aiReady() ? html`<div class="infobox small" style="margin-bottom:8px">Quer que a IA sugira a praga, doença ou deficiência pela foto? <a href="javascript:void 0" id="vt-ai">Ligar diagnóstico com IA</a></div>` : ""}
+        <div id="vt-upl" class="small muted"></div>
+        ${v.photos.length ? html`<div class="vt-photos">${v.photos.map((ph) => html`<div class="vt-ph card tight">
+            <img data-photo="${ph.id}" alt="${ph.caption || "foto"}" data-zoom="1">
+            <input class="vt-cap" data-cap="${ph.id}" value="${ph.caption || ""}" placeholder="Legenda (ex.: folha do baixeiro, talhão 3)">
+            <div class="row" style="gap:6px;margin-top:6px">
+              <button type="button" class="btn sm ${ph.ai ? "" : "accent"}" data-ai="${ph.id}">${I("sprout", "sm")} ${ph.ai ? "Diagnosticar de novo" : "Diagnosticar com IA"}</button>
+              <button type="button" class="btn sm ghost" data-delph="${ph.id}" aria-label="Excluir foto">${I("trash", "sm")}</button></div>
+            <div data-aibox="${ph.id}">${aiCard(ph.ai, ph.id, P)}</div></div>`)}</div>`
+          : html`<div class="card tight small muted">Nenhuma foto. As fotos ficam salvas mesmo sem internet e sobem depois.</div>`}
+        <div class="section-title"><h2>${I("file", "")}Recomendações</h2><button type="button" class="btn sm" id="vt-addrec">${I("plus", "sm")} Produto</button></div>
+        ${v.recs.length ? html`<div class="list">${v.recs.map((r, i) => html`<button type="button" class="item" data-rec="${i}"><div class="grow"><div class="title">${r.product_name}</div>
+            <div class="meta">${[r.dose ? `${r.dose} ${r.dose_unit}` : "", r.target, r.notes].filter(Boolean).join(" · ") || "toque para completar dose e alvo"}</div></div><span class="chev">${I("right", "sm")}</span></button>`)}</div>`
+          : html`<div class="card tight small muted">Nenhum produto recomendado ainda.</div>`}
+        <div class="card form" style="margin-top:12px">
+          ${App.field("conclusion", "Conclusão e orientações ao produtor", { type: "textarea", value: v.conclusion, placeholder: "Ex.: aplicar fungicida em até 3 dias; reavaliar em 10 dias" })}
+          ${App.field("next_followup_date", "Próximo retorno", { type: "date", value: v.next_followup_date })}</div>
+        <div class="grid g2" style="margin-top:4px">
+          <button type="button" class="btn primary" id="vt-pdf">${I("download", "sm")} Relatório PDF</button>
+          <button type="button" class="btn wa" id="vt-wa">${I("wa", "sm")} WhatsApp</button></div>
+        <div class="btn-bar" style="margin-top:8px">
+          ${v.recs.length ? html`<button type="button" class="btn accent" id="vt-quote">${I("file", "sm")} Cotação das recomendações</button>` : ""}
+          <button type="button" class="btn" id="vt-radar">${I("tag", "sm")} Preço da concorrência</button>
+          <button type="button" class="btn ghost danger" id="vt-del">${I("trash", "sm")} Excluir visita</button></div>`.s;
+      wire();
+    };
+    function wire() {
+      const $ = (s) => view.querySelector(s);
+      view.querySelectorAll(".card.form [name]").forEach((el) => {
+        let t = null, last = el.value;
+        const push = () => { clearTimeout(t); t = null; if (el.value === last) return; last = el.value; save({ [el.name]: el.value }); };
+        if (el.tagName === "SELECT" || el.type === "date") el.addEventListener("change", push);
+        else { el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(push, 800); }); el.addEventListener("blur", push); }
+      });
+      App.on(view, "[data-cap]", "change", async (e, el) => { await App.put(`/api/photos/${el.dataset.cap}`, { caption: el.value }); const ph = v.photos.find((x) => x.id === Number(el.dataset.cap)); if (ph) ph.caption = el.value; flash(); });
+      const ai = $("#vt-ai"); if (ai) ai.onclick = App.aiSetup;
+      $("#vt-photo").onchange = async (e) => {
+        const files = [...e.target.files]; const out = $("#vt-upl");
+        for (let i = 0; i < files.length; i++) {
+          out.innerHTML = `<span class="spinner"></span> Salvando foto ${i + 1} de ${files.length}…`;
+          try { const { blob, type } = await App.resizeImage(files[i]); await App.api("POST", `/api/visits/${v.id}/photos`, undefined, { raw: blob, contentType: type }); }
+          catch (err) { App.error(err); }
+        }
+        Object.assign(v, await App.get(`/api/tec-visits/${v.id}`)); draw();
+        App.toast(files.length > 1 ? "Fotos salvas" : "Foto salva", "ok");
+      };
+      App.on(view, "[data-delph]", "click", async (e, b) => {
+        if (!(await App.confirm("Excluir foto", "Excluir esta foto da visita?", "Excluir"))) return;
+        await App.del(`/api/photos/${b.dataset.delph}`); v.photos = v.photos.filter((x) => x.id !== Number(b.dataset.delph)); draw();
+      });
+      App.on(view, "[data-ai]", "click", async (e, b) => {
+        if (!App.aiReady()) return App.aiSetup();
+        const ph = v.photos.find((x) => x.id === Number(b.dataset.ai));
+        const box = view.querySelector(`[data-aibox="${ph.id}"]`);
+        b.disabled = true; box.innerHTML = `<div class="small muted" style="margin-top:6px"><span class="spinner"></span> A IA está olhando a foto…</div>`;
+        try {
+          const data = (await App.get(`/api/photos/${ph.id}`)).data;
+          const vals = App.readForm(view.querySelector(".card.form"));
+          const res = await App.aiDiagnose(data, { crop: vals.crop, stage: vals.stage, date: vals.date, observations: vals.observations, caption: ph.caption });
+          res.use = !!(res.hipoteses && res.hipoteses.length && res.foto_adequada !== false);
+          await App.put(`/api/photos/${ph.id}`, { ai: res }); ph.ai = res; draw();
+        } catch (err) { box.innerHTML = html`<div class="errbox small" style="margin-top:6px">${err.message || err}</div>`.s; b.disabled = false; }
+      });
+      App.on(view, "[data-aiuse]", "change", async (e, el) => { const ph = v.photos.find((x) => x.id === Number(el.dataset.aiuse)); ph.ai = { ...ph.ai, use: el.checked }; await App.put(`/api/photos/${ph.id}`, { ai: ph.ai }); flash(); });
+      App.on(view, "[data-addrec]", "click", (e, b) => recForm(null, { product_name: b.dataset.addrec, target: (() => { const ph = v.photos.find((x) => x.ai && (x.ai.produtos_catalogo || []).some((y) => y.produto === b.dataset.addrec)); return ph && ph.ai.hipoteses && ph.ai.hipoteses[0] ? ph.ai.hipoteses[0].nome : ""; })() }));
+      $("#vt-addrec").onclick = () => recForm(null, {});
+      App.on(view, "[data-rec]", "click", (e, b) => recForm(Number(b.dataset.rec), v.recs[Number(b.dataset.rec)]));
+      $("#vt-pdf").onclick = (e) => App.busy(e.currentTarget, async () => { const f = await tecPdf(v.id); await App.save(f.filename, f.data); }, "Gerando…");
+      $("#vt-wa").onclick = (e) => App.busy(e.currentTarget, async () => {
+        const f = await tecPdf(v.id);
+        const file = new File([f.data], f.filename, { type: "application/pdf" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Relatório de visita técnica" }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
+        await App.save(f.filename, f.data);
+        App.waShare(v.client_phone, `Olá! Segue o relatório da visita técnica de ${App.date(v.date)}. Qualquer dúvida estou à disposição.`, "Relatório");
+      }, "Gerando…");
+      const qb = $("#vt-quote"); if (qb) qb.onclick = () => {
+        const area = Number(String(v.area_ha || "").replace(",", ".")) || 0;
+        App.state.quoteDraft = { H: { client_id: v.client_id, area_ha: v.area_ha || "" }, items: v.recs.map((r) => {
+          const p = (r.product_id && P.find((x) => x.id === r.product_id)) || byName[r.product_name.trim().toLowerCase()];
+          const dose = Number(String(r.dose || "").replace(",", "."));
+          const sameU = p && r.dose_unit && r.dose_unit.split("/")[0] === p.unit && r.dose_unit.endsWith("/ha");
+          const qty = area > 0 && dose > 0 && sameU ? Math.round(area * dose * 100) / 100 : "";
+          return { product_id: p ? p.id : null, name: r.product_name, unit: p ? p.unit : "", quantity: qty === "" ? "" : App.decInput(String(qty)), price: p && p.ref_price_cents != null ? App.centsInput(p.ref_price_cents) : "", disc: "", cash: "", pay_date: "" };
+        }) };
+        App.go("#/cotacoes/nova");
+      };
+      $("#vt-radar").onclick = () => App.radarForm({ client_id: v.client_id, date: App.todayISO() });
+      $("#vt-del").onclick = async () => { if (!(await App.confirm("Excluir visita", "Excluir esta visita técnica, com fotos e recomendações?", "Excluir"))) return; await App.del(`/api/tec-visits/${v.id}`); App.toast("Visita excluída"); App.go("#/visita-tecnica", { replace: true }); };
+    }
+    function recForm(idx, r) {
+      r = r || {};
+      App.modal({
+        title: idx == null ? "Recomendar produto" : "Recomendação",
+        body: html`<form class="form" autocomplete="off">
+          <label class="field"><span>Produto <span class="req">*</span></span><input name="product_name" list="vt-prods" value="${r.product_name || ""}" placeholder="Digite ou escolha do catálogo"></label>
+          <datalist id="vt-prods">${P.map((p) => html`<option value="${p.name}">${p.category}</option>`)}</datalist>
+          <div class="f2">${App.field("dose", "Dose", { value: r.dose || "", inputmode: "decimal", placeholder: "Ex.: 0,5" })}${App.field("dose_unit", "Unidade", { type: "select", options: DOSE_U, value: r.dose_unit || "L/ha" })}</div>
+          ${App.field("target", "Alvo / objetivo", { value: r.target || "", placeholder: "Ex.: ferrugem asiática, percevejo, correção de K" })}
+          ${App.field("notes", "Observação", { value: r.notes || "", placeholder: "Ex.: aplicar com adjuvante, intervalo de 14 dias" })}</form>`.s,
+        onOpen: (m) => {
+          const pn = m.querySelector("[name=product_name]"), du = m.querySelector("[name=dose_unit]");
+          pn.addEventListener("change", () => { const p = byName[pn.value.trim().toLowerCase()]; if (p && !r.dose_unit) { const u = p.unit + "/ha"; if (DOSE_U.includes(u)) du.value = u; } });
+        },
+        actions: [
+          ...(idx != null ? [{ label: "Remover", cls: "danger", onClick: async (close) => { const recs = v.recs.slice(); recs.splice(idx, 1); await save({ recs }); close(1); draw(); } }] : []),
+          { label: "Salvar", cls: "primary", onClick: async (close, m) => {
+            const f = App.readForm(m); if (!String(f.product_name || "").trim()) throw new Error("Informe o produto");
+            const p = byName[f.product_name.trim().toLowerCase()];
+            const rec = { ...f, product_id: p ? p.id : null }; const recs = v.recs.slice();
+            if (idx == null) recs.push(rec); else recs[idx] = rec;
+            await save({ recs }); close(1); draw();
+          } }],
+      });
+    }
+    draw();
+  }, { tab: "mais" });
+
+  /* ================= PDF do relatório ================= */
+  async function tecPdf(id) {
+    const B = window.Backend, D = window.Docs;
+    const v = await B.handle("GET", `/api/tec-visits/${id}`);
+    const d = await new D.Pdf().init("Relatório de visita técnica", { brand: true });
+    const c = B.get("clients", v.client_id) || {};
+    d.kv([["Produtor", nm(v.client_name)], ["Propriedade / local", [c.property_name, v.place].filter(Boolean).join(" · ") || null], ["Município", c.city], ["Data da visita", B.br(v.date)],
+      ["Cultura", v.crop || null], ["Estádio observado", v.stage || null], ["Área", v.area_ha ? `${v.area_ha} ha` : null], ["Consultor", [d.st.seller_name, d.st.seller_phone].filter(Boolean).join(" · ") || null]]);
+    if (v.observations) { d.h2("O que foi observado no campo"); d.para(v.observations); }
+    if (v.photos.length) {
+      d.h2("Registro fotográfico");
+      const colW = (d.CW - 12) / 2, maxH = 200;
+      for (let i = 0; i < v.photos.length; i += 2) {
+        const pair = [];
+        for (const ph of v.photos.slice(i, i + 2)) {
+          const data = await B.getMedia("photo-" + ph.id); if (!data) continue;
+          try {
+            const bytes = Uint8Array.from(atob(data.split(",")[1]), (ch) => ch.charCodeAt(0));
+            const img = data.startsWith("data:image/png") ? await d.doc.embedPng(bytes) : await d.doc.embedJpg(bytes);
+            const s = Math.min(colW / img.width, maxH / img.height);
+            const ai = ph.ai && ph.ai.use && ph.ai.hipoteses && ph.ai.hipoteses[0] ? `Avaliação: ${ph.ai.hipoteses[0].nome}` : "";
+            const lines = [...(ph.caption ? d.wrap(ph.caption, d.f, 8.5, colW) : []), ...(ai ? d.wrap(ai, d.fb, 8.5, colW) : [])];
+            pair.push({ img, w: img.width * s, h: img.height * s, lines, aiN: ai ? d.wrap(ai, d.fb, 8.5, colW).length : 0 });
+          } catch (e) { /* formato não suportado */ }
+        }
+        if (!pair.length) continue;
+        const h = Math.max(...pair.map((x) => x.h + 6 + x.lines.length * 11)) + 10;
+        d.ensure(h);
+        pair.forEach((x, j) => {
+          const x0 = d.M + j * (colW + 12);
+          d.page.drawImage(x.img, { x: x0, y: d.y - x.h, width: x.w, height: x.h });
+          x.lines.forEach((l, k) => d.text(l, x0, d.y - x.h - 12 - k * 11, { size: 8.5, bold: k >= x.lines.length - x.aiN, color: k >= x.lines.length - x.aiN ? d.primary : d.gray }));
+        });
+        d.y -= h;
+      }
+    }
+    if (v.recs.length) {
+      d.h2("Recomendações");
+      d.table(["Produto", "Dose", "Alvo / objetivo", "Observação"], v.recs.map((r) => [[{ t: r.product_name, bold: true }], r.dose ? `${r.dose} ${r.dose_unit}` : "—", r.target || "", r.notes || ""]), [44, 18, 38, 40], ["l", "l", "l", "l"]);
+    }
+    if (v.conclusion) { d.h2("Conclusão e orientações"); d.para(v.conclusion); }
+    if (v.next_followup_date) { d.h2("Próximo retorno"); d.para(B.br(v.next_followup_date)); }
+    d.y -= 8; d.para("Recomendações técnicas sujeitas a receituário agronômico. Siga sempre as orientações da bula e use EPI.", { size: 8.5, color: d.gray });
+    const safe = nm(v.client_name).normalize("NFD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").toLowerCase().slice(0, 40) || "cliente";
+    return { filename: `visita-${safe}-${v.date}.pdf`, data: await d.bytes() };
+  }
+  App.tecPdf = tecPdf;
+})();
+
+/* ---- satelite.js ---- */
+/* Lavouras por satélite: o consultor contorna a lavoura no mapa uma vez; o app lê as imagens gratuitas do
+   Sentinel-2 (Microsoft Planetary Computer), calcula o vigor (NDVI) e avisa quando ele cai ou aparecem manchas. */
+(function () {
+  "use strict";
+  const { html, route, raw } = App;
+  const I = App.icon;
+  const TS = 256, RAD = Math.PI / 180;
+  const LAYERS = {
+    sat: { base: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
+      over: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${z}/${y}/${x}`,
+      max: 19, attr: "Imagens © Esri, Maxar, Earthstar Geographics" },
+    map: { base: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, over: null, max: 19, attr: "© colaboradores do OpenStreetMap" },
+  };
+
+  /* ---------- projeção (Web Mercator) ---------- */
+  const project = (lat, lng, z) => {
+    const s = TS * Math.pow(2, z), sin = Math.min(Math.max(Math.sin(lat * RAD), -0.9999), 0.9999);
+    return { x: ((lng + 180) / 360) * s, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * s };
+  };
+  const unproject = (x, y, z) => {
+    const s = TS * Math.pow(2, z), n = Math.PI - (2 * Math.PI * y) / s;
+    return { lat: (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lng: (x / s) * 360 - 180 };
+  };
+  const distM = (a, b) => {
+    const R = 6371000, dLa = (b[0] - a[0]) * RAD, dLo = (b[1] - a[1]) * RAD;
+    const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * RAD) * Math.cos(b[0] * RAD) * Math.sin(dLo / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const areaHa = (pts) => window.Backend.geoAreaHa(pts);
+
+  /* ---------- mini mapa ---------- */
+  function MiniMap(el, o) {
+    const self = this;
+    this.el = el; this.lat = o.lat; this.lng = o.lng; this.z = o.zoom; this.layer = o.layer || "sat";
+    this.minZ = 3; this.onTap = o.onTap || (() => {}); this.onView = o.onView || (() => {}); this.draw = o.draw || (() => "");
+    el.classList.add("mm");
+    el.innerHTML = `<div class="mm-tiles"></div><div class="mm-tiles mm-over"></div><svg class="mm-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mm-attr"></div>`;
+    this.tilesEl = el.children[0]; this.overEl = el.children[1]; this.svg = el.children[2]; this.attrEl = el.children[3];
+    this.imgs = new Map(); this.overImgs = new Map();
+    const ptrs = new Map(); let start = null, moved = false, downTarget = null, lastTap = 0;
+    const pos = (e) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".mm-ui")) return;
+      try { el.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } ptrs.set(e.pointerId, pos(e));
+      downTarget = e.target; moved = false;
+      start = { ptrs: new Map([...ptrs].map(([k, v]) => [k, { ...v }])), lat: self.lat, lng: self.lng, z: self.z };
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; start.mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; start.d = Math.hypot(a.x - b.x, a.y - b.y) || 1; start.ll = self.toLatLng(start.mid.x, start.mid.y); }
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!ptrs.has(e.pointerId) || !start) return;
+      ptrs.set(e.pointerId, pos(e));
+      if (ptrs.size === 1) {
+        const p = ptrs.get(e.pointerId), p0 = start.ptrs.get(e.pointerId); if (!p0) return;
+        const dx = p.x - p0.x, dy = p.y - p0.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+        if (!moved) return;
+        const c = project(start.lat, start.lng, self.z), ll = unproject(c.x - dx, c.y - dy, self.z);
+        self.lat = ll.lat; self.lng = ll.lng; self.render();
+      } else if (ptrs.size === 2 && start.d) {
+        moved = true;
+        const [a, b] = [...ptrs.values()]; const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        self.zoomAround(start.ll, mid, start.z + Math.log2(d / start.d));
+      }
+    });
+    const up = (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
+      if (ptrs.size === 1) { const [k, v] = [...ptrs][0]; start = { ptrs: new Map([[k, { ...v }]]), lat: self.lat, lng: self.lng, z: self.z }; return; }
+      if (ptrs.size === 0) {
+        if (!moved && e.type === "pointerup") {
+          const t = Date.now();
+          if (t - lastTap < 280 && !o.drawing()) { self.zoomAround(self.toLatLng(p.x, p.y), p, Math.round(self.z) + 1); lastTap = 0; }
+          else { lastTap = t; const ll = self.toLatLng(p.x, p.y); self.onTap(ll, downTarget); }
+        }
+        start = null; self.onView();
+      }
+    };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", (e) => { e.preventDefault(); const p = pos(e); self.zoomAround(self.toLatLng(p.x, p.y), p, self.z - e.deltaY * 0.0025); clearTimeout(self._wt); self._wt = setTimeout(() => self.onView(), 200); }, { passive: false });
+    this.ro = new ResizeObserver(() => this.render()); this.ro.observe(el);
+    this.render();
+  }
+  MiniMap.prototype.size = function () { return { W: this.el.clientWidth, H: this.el.clientHeight }; };
+  MiniMap.prototype.maxZ = function () { return LAYERS[this.layer].max; };
+  MiniMap.prototype.toScreen = function (lat, lng) { const { W, H } = this.size(), c = project(this.lat, this.lng, this.z), p = project(lat, lng, this.z); return { x: p.x - c.x + W / 2, y: p.y - c.y + H / 2 }; };
+  MiniMap.prototype.toLatLng = function (x, y) { const { W, H } = this.size(), c = project(this.lat, this.lng, this.z); const ll = unproject(c.x + x - W / 2, c.y + y - H / 2, this.z); return [ll.lat, ll.lng]; };
+  MiniMap.prototype.zoomAround = function (ll, scr, z) {
+    z = Math.min(Math.max(z, this.minZ), this.maxZ());
+    const { W, H } = this.size(), p = project(ll[0], ll[1], z), c = unproject(p.x - (scr.x - W / 2), p.y - (scr.y - H / 2), z);
+    this.z = z; this.lat = c.lat; this.lng = c.lng; this.render();
+  };
+  MiniMap.prototype.setView = function (lat, lng, z) { this.lat = lat; this.lng = lng; if (z != null) this.z = Math.min(Math.max(z, this.minZ), this.maxZ()); this.render(); this.onView(); };
+  MiniMap.prototype.fit = function (pts, pad = 40, maxZ = 17) {
+    if (!pts.length) return;
+    let a = 90, b = -90, c = 180, d = -180; pts.forEach(([la, lo]) => { a = Math.min(a, la); b = Math.max(b, la); c = Math.min(c, lo); d = Math.max(d, lo); });
+    const { W, H } = this.size(); let z = maxZ;
+    for (; z > this.minZ; z--) { const p1 = project(b, c, z), p2 = project(a, d, z); if (p2.x - p1.x <= W - 2 * pad && p2.y - p1.y <= H - 2 * pad) break; }
+    this.setView((a + b) / 2, (c + d) / 2, z);
+  };
+  MiniMap.prototype.setLayer = function (k) { this.layer = k; this.tilesEl.innerHTML = ""; this.overEl.innerHTML = ""; this.imgs.clear(); this.overImgs.clear(); this.z = Math.min(this.z, this.maxZ()); this.render(); };
+  MiniMap.prototype.render = function () {
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(() => { this._raf = null; this._render(); });
+  };
+  MiniMap.prototype._render = function () {
+    const { W, H } = this.size(); if (!W || !H) return;
+    const L = LAYERS[this.layer], tz = Math.min(Math.max(Math.round(this.z), this.minZ), L.max), sc = Math.pow(2, this.z - tz), ts = TS * sc;
+    const ct = project(this.lat, this.lng, tz), n = Math.pow(2, tz);
+    const x0 = Math.floor((ct.x - W / 2 / sc) / TS), x1 = Math.floor((ct.x + W / 2 / sc) / TS), y0 = Math.max(0, Math.floor((ct.y - H / 2 / sc) / TS)), y1 = Math.min(n - 1, Math.floor((ct.y + H / 2 / sc) / TS));
+    const place = (store, parent, urlf) => {
+      const used = new Set();
+      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+        const wx = ((x % n) + n) % n, key = `${tz}/${wx}/${y}/${x}`; used.add(key);
+        let img = store.get(key);
+        if (!img) { img = new Image(); img.alt = ""; img.draggable = false; img.decoding = "async"; img.className = "ld"; img.onload = () => img.classList.remove("ld"); img.onerror = () => img.classList.add("ld"); img.src = urlf(tz, wx, y); parent.appendChild(img); store.set(key, img); }
+        img.style.cssText = `left:${Math.round((x * TS - ct.x) * sc + W / 2)}px;top:${Math.round((y * TS - ct.y) * sc + H / 2)}px;width:${Math.ceil(ts) + 1}px;height:${Math.ceil(ts) + 1}px`;
+      }
+      store.forEach((img, k) => { if (!used.has(k)) { img.remove(); store.delete(k); } });
+    };
+    place(this.imgs, this.tilesEl, L.base);
+    if (L.over) place(this.overImgs, this.overEl, L.over); else if (this.overImgs.size) { this.overEl.innerHTML = ""; this.overImgs.clear(); }
+    this.attrEl.textContent = L.attr;
+    this.svg.setAttribute("viewBox", `0 0 ${W} ${H}`); this.svg.setAttribute("width", W); this.svg.setAttribute("height", H);
+    this.svg.innerHTML = this.draw(this);
+  };
+  App.MiniMap = MiniMap;
+
+  /* ================= Satélite: Sentinel-2 (gratuito) via Microsoft Planetary Computer ================= */
+  const PC = "https://planetarycomputer.microsoft.com/api";
+  const geoOf = (pts) => ({ type: "Polygon", coordinates: [[...pts.map(([la, lo]) => [lo, la]), [pts[0][1], pts[0][0]]]] });
+  const bboxOf = (pts) => { let a = 90, b = -90, c = 180, d = -180; pts.forEach(([la, lo]) => { a = Math.min(a, la); b = Math.max(b, la); c = Math.min(c, lo); d = Math.max(d, lo); }); return [c, a, d, b]; };
+  const ndviExpr = (item) => (String((item.properties || {})["s2:processing_baseline"] || "00") >= "04.00" ? "(B08-B04)/(B08+B04-2000)" : "(B08-B04)/(B08+B04)");
+  const VIG = (v) => (v == null ? ["sem leitura", "gray"] : v >= 0.7 ? ["vigor alto", "green"] : v >= 0.5 ? ["vigor médio", "yellow"] : v >= 0.3 ? ["vigor baixo", "orange"] : ["solo / palhada", "gray"]);
+  const qs = (o) => Object.entries(o).flatMap(([k, v]) => (Array.isArray(v) ? v.map((x) => [k, x]) : [[k, v]])).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+  async function pcJson(url, body) {
+    let r;
+    try { r = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {}); }
+    catch (e) { throw new Error(navigator.onLine ? "O serviço de satélite não respondeu. Tente de novo mais tarde." : "Sem internet agora."); }
+    if (!r.ok) { const t = await r.text().catch(() => ""); const e = new Error(`Satélite: erro ${r.status}`); e.status = r.status; e.detail = t.slice(0, 300); throw e; }
+    return r.json();
+  }
+  const firstStats = (j) => { const f = j && j.type === "FeatureCollection" ? j.features[0] : j; const s = (f && f.properties && f.properties.statistics) || j; const k = Object.keys(s || {})[0]; return k ? s[k] : null; };
+  async function itemStats(item, feature, extra) {
+    const base = { collection: "sentinel-2-l2a", item: item.id, ...extra };
+    try { return firstStats(await pcJson(`${PC}/data/v1/item/statistics?${qs(base)}`, feature)); }
+    catch (e) {
+      if (extra.expression && e.status && e.status < 500) {   // versões antigas do serviço usam B08_b1
+        const alt = { ...base, expression: extra.expression.replace(/B0(\d)/g, "B0$1_b1") }; delete alt.asset_as_band;
+        return firstStats(await pcJson(`${PC}/data/v1/item/statistics?${qs(alt)}`, feature));
+      }
+      throw e;
+    }
+  }
+  // lê as imagens novas da lavoura e grava as leituras
+  App.satCheck = async (area, days = 120) => {
+    const pts = area.geometry, feature = { type: "Feature", properties: {}, geometry: geoOf(pts) };
+    const [x0, y0, x1, y1] = bboxOf(pts);
+    const have = new Set((area.readings || []).map((r) => r.item));
+    const from = App.addDays(App.todayISO(), -days);
+    const res = await pcJson(`${PC}/stac/v1/search`, { collections: ["sentinel-2-l2a"], intersects: feature.geometry, datetime: `${from}T00:00:00Z/${App.todayISO()}T23:59:59Z`,
+      query: { "eo:cloud_cover": { lt: 70 } }, sortby: [{ field: "datetime", direction: "desc" }], limit: 40 });
+    // uma imagem por dia, a que cobre a lavoura inteira
+    const byDay = new Map();
+    (res.features || []).forEach((it) => {
+      const b = it.bbox || [], full = b.length >= 4 && b[0] <= x0 && b[1] <= y0 && b[2] >= x1 && b[3] >= y1;
+      const day = String(it.properties.datetime).slice(0, 10);
+      const cur = byDay.get(day);
+      if (!cur || (full && !cur.full) || (full === cur.full && it.properties["eo:cloud_cover"] < cur.it.properties["eo:cloud_cover"])) byDay.set(day, { it, full });
+    });
+    const todo = [...byDay.values()].map((x) => x.it).filter((it) => !have.has(it.id)).slice(0, 10);
+    const out = [];
+    for (const it of todo) {
+      const date = String(it.properties.datetime).slice(0, 10);
+      let cloud = null;
+      try {
+        const s = await itemStats(it, feature, { assets: "SCL", categorical: "true" });
+        const h = s && s.histogram; let tot = 0, bad = 0;
+        if (h && h.length === 2) h[1].forEach((v, i) => { const n = h[0][i]; if (Number(v) === 0) return; tot += n; if ([3, 8, 9, 10, 1].includes(Number(v))) bad += n; });
+        cloud = tot ? (bad / tot) * 100 : null;
+      } catch (e) { cloud = it.properties["eo:cloud_cover"]; }
+      if (cloud != null && cloud > 15) { out.push({ date, item: it.id, ok: false, cloud_pct: cloud }); continue; }
+      try {
+        const s = await itemStats(it, feature, { expression: ndviExpr(it), asset_as_band: "true", p: ["10", "90"], histogram_bins: "30", histogram_range: "-0.2,1" });
+        if (!s || s.mean == null || !isFinite(s.mean)) { out.push({ date, item: it.id, ok: false, cloud_pct: cloud }); continue; }
+        let low = null;
+        if (s.histogram && s.histogram.length === 2) {
+          const [cnt, edges] = s.histogram; const tot = cnt.reduce((a, b) => a + b, 0); const th = s.mean - 0.15; let n = 0;
+          cnt.forEach((c, i) => { if ((edges[i] + edges[i + 1]) / 2 < th) n += c; });
+          low = tot ? (n / tot) * 100 : null;
+        }
+        out.push({ date, item: it.id, ok: true, mean: s.mean, p10: s.percentile_10 ?? s.p10 ?? null, p90: s.percentile_90 ?? s.p90 ?? null, low_pct: low, cloud_pct: cloud });
+      } catch (e) { if (!out.length && e.status) throw e; }
+    }
+    const r = await App.post(`/api/sat/${area.id}/readings`, { readings: out });
+    return { ...r, read: out.length, found: byDay.size };
+  };
+  // imagem colorida do vigor (NDVI) recortada no contorno
+  App.satImage = async (area, reading) => {
+    const pts = area.geometry; const [x0, y0, x1, y1] = bboxOf(pts);
+    const midLat = (y0 + y1) / 2, wM = (x1 - x0) * Math.cos(midLat * RAD), hM = y1 - y0;
+    const W = wM >= hM ? 640 : Math.max(120, Math.round(640 * (wM / hM))), H = wM >= hM ? Math.max(120, Math.round(640 * (hM / wM))) : 640;
+    const p = { collection: "sentinel-2-l2a", item: reading.item, expression: ndviExpr({ properties: { "s2:processing_baseline": reading.date >= "2022-01-25" ? "04.00" : "03.00" } }),
+      asset_as_band: "true", rescale: "0.15,0.9", colormap_name: "rdylgn", nodata: "0" };
+    const feat = { type: "Feature", properties: {}, geometry: geoOf(pts) };
+    const tries = [
+      [`${PC}/data/v1/item/feature/${W}x${H}.png?${qs(p)}`, feat],
+      [`${PC}/data/v1/item/crop/${W}x${H}.png?${qs(p)}`, feat],
+      [`${PC}/data/v1/item/bbox/${x0},${y0},${x1},${y1}/${W}x${H}.png?${qs(p)}`, null],
+      [`${PC}/data/v1/item/crop/${x0},${y0},${x1},${y1}/${W}x${H}.png?${qs(p)}`, null],
+    ];
+    for (const [url, body] of tries) {
+      try {
+        const r = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
+        if (r.ok && /image/.test(r.headers.get("content-type") || "")) return { url: URL.createObjectURL(await r.blob()), W, H, bbox: [x0, y0, x1, y1] };
+      } catch (e) { /* tenta o próximo formato */ }
+    }
+    return null;
+  };
+  // confere sozinho (no máximo 1x por dia neste aparelho) as lavouras sem leitura há 3 dias
+  App.satAutoCheck = async () => {
+    try {
+      if (!navigator.onLine || App.ls("cv_sat_auto") === App.todayISO()) return;
+      const d = await App.get("/api/sat"); const old = App.addDays(App.todayISO(), -3);
+      const due = d.areas.filter((a) => !a.checked_at || a.checked_at.slice(0, 10) <= old);
+      if (!due.length) { App.ls("cv_sat_auto", App.todayISO()); return; }
+      App.ls("cv_sat_auto", App.todayISO());
+      let alerts = 0;
+      for (const a of due) { try { const full = await App.get(`/api/sat/${a.id}`); const r = await App.satCheck(full); if (r.alert) alerts++; } catch (e) { /* tenta amanhã */ } }
+      if (alerts) App.toast(`Satélite: ${alerts} lavoura(s) com queda de vigor`, "error");
+      if (location.hash === "" || location.hash === "#/" || location.hash.startsWith("#/satelite")) App.render();
+    } catch (e) { /* silencioso */ }
+  };
+  setTimeout(() => App.satAutoCheck(), 9000);
+
+  const sparkline = (rs) => {
+    const pts = rs.filter((r) => r.ok && r.mean != null).slice().reverse();
+    if (pts.length < 2) return "";
+    const W = 320, H = 90, t0 = Date.parse(pts[0].date), t1 = Date.parse(pts[pts.length - 1].date) || t0 + 1;
+    const X = (d) => 8 + ((Date.parse(d) - t0) / Math.max(t1 - t0, 1)) * (W - 16), Y = (v) => H - 14 - Math.max(0, Math.min(1, v)) * (H - 26);
+    const path = pts.map((r, i) => `${i ? "L" : "M"}${X(r.date).toFixed(1)},${Y(r.mean).toFixed(1)}`).join(" ");
+    return `<svg viewBox="0 0 ${W} ${H}" class="sat-spark" role="img" aria-label="Evolução do vigor">
+      <rect x="0" y="${Y(1)}" width="${W}" height="${Y(0.7) - Y(1)}" fill="#1a9850" opacity=".08"/><rect x="0" y="${Y(0.5)}" width="${W}" height="${Y(0.3) - Y(0.5)}" fill="#f46d43" opacity=".08"/>
+      <path d="${path}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
+      ${pts.map((r) => `<circle cx="${X(r.date).toFixed(1)}" cy="${Y(r.mean).toFixed(1)}" r="3" fill="var(--primary)"/>`).join("")}
+      <text x="8" y="${H - 2}" font-size="10" fill="currentColor" opacity=".6">${App.date(pts[0].date)}</text>
+      <text x="${W - 8}" y="${H - 2}" font-size="10" fill="currentColor" opacity=".6" text-anchor="end">${App.date(pts[pts.length - 1].date)}</text></svg>`;
+  };
+  const nf = (v, d = 2) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  const nmc = (s) => String(s || "").replace("[DEMO] ", "");
+
+  /* ---------- lista ---------- */
+  route("/satelite", async (view, p, q) => {
+    const d = await App.get("/api/sat" + (q.client ? "?client_id=" + q.client : ""));
+    view.innerHTML = html`
+      <div class="page-head"><h1>Lavouras por satélite</h1><a class="btn accent sm" href="#/satelite/nova${q.client ? "?client=" + q.client : ""}">${I("plus", "sm")} Lavoura</a></div>
+      <p class="small muted" style="margin:-4px 0 10px">Imagens gratuitas do satélite Sentinel-2 (a cada ~5 dias, quando não há nuvem). O app avisa quando o vigor de uma lavoura cai.</p>
+      ${d.areas.length ? html`<div class="list">${d.areas.map((a) => { const [vl, vc] = VIG(a.last ? a.last.mean : null); return html`<a class="item ${a.alert ? "prio-alta" : ""}" href="#/satelite/${a.id}"><div class="grow">
+          <div class="title">${a.name} · ${nmc(a.client_name)}</div>
+          <div class="meta">${nf(a.area_ha, 1)} ha${a.crop ? " · " + a.crop : ""}${a.last ? ` · imagem de ${App.date(a.last.date)}` : a.checked_at ? " · sem imagem limpa ainda" : " · aguardando primeira leitura"}</div>
+          ${a.alert ? html`<div class="meta bad"><b>${a.drop >= 0.08 ? `Vigor caiu ${nf(a.drop * 100, 0)} pontos` : `${nf(a.low_pct, 0)}% da área com vigor abaixo da média`}</b></div>` : ""}</div>
+          <div class="right"><span class="chip ${vc}">${vl}</span>${a.last ? html`<div class="tiny muted" style="margin-top:3px">NDVI ${nf(a.last.mean)}</div>` : ""}</div></a>`; })}</div>
+          <button type="button" class="btn" id="sat-all" style="width:100%;margin-top:10px">${I("history", "sm")} Buscar imagens novas de todas</button>`
+        : html`<div class="card empty">Nenhuma lavoura monitorada. Toque em <b>Lavoura</b> e contorne a área no mapa (uma vez só).</div>`}`.s;
+    const all = view.querySelector("#sat-all");
+    if (all) all.onclick = (e) => App.busy(e.currentTarget, async () => {
+      let n = 0, err = null;
+      for (const a of d.areas) { try { const full = await App.get(`/api/sat/${a.id}`); const r = await App.satCheck(full); n += r.read; } catch (x) { err = x; } }
+      if (err && !n) App.error(err); else App.toast(n ? `${n} imagem(ns) nova(s) lida(s)` : "Nenhuma imagem nova ainda", "ok");
+      App.render();
+    }, "Buscando…");
+  }, { tab: "mais" });
+
+  /* ---------- desenhar / redesenhar ---------- */
+  async function drawPage(view, area, q) {
+    const cl = (await App.get("/api/sat")).clients;
+    let pts = area ? area.geometry.slice() : [], me = null, watch = null;
+    let saved = {}; try { saved = JSON.parse(App.ls("cv_mapa") || "{}"); } catch (e) { /* ok */ }
+    view.innerHTML = html`
+      ${App.backLink(area ? `#/satelite/${area.id}` : "#/satelite", area ? area.name : "Lavouras")}
+      <div class="mp-wrap" id="mp-wrap"><div id="mp-map"></div>
+        <div class="mm-ui mp-fabs">
+          <button type="button" class="mp-fab" id="mp-layer" title="Satélite ou mapa">${I("map")}</button>
+          <button type="button" class="mp-fab" id="mp-me" title="Minha localização">${I("pin")}</button></div>
+        <div class="mm-ui mp-drawbar" id="mp-drawbar"></div></div>`.s;
+    const wrap = view.querySelector("#mp-wrap");
+    const fitHeight = () => { const tab = document.querySelector(".tabbar"); const r = wrap.getBoundingClientRect(); const bottom = tab && getComputedStyle(tab).display !== "none" ? tab.getBoundingClientRect().top : window.innerHeight; wrap.style.height = Math.max(340, Math.floor(bottom - r.top - 8)) + "px"; };
+    const onRs = () => { if (!document.body.contains(wrap)) { window.removeEventListener("resize", onRs); return; } fitHeight(); };
+    fitHeight(); window.addEventListener("resize", onRs); setTimeout(onRs, 400);
+    const svgDraw = (m) => {
+      let s = "";
+      if (pts.length) {
+        const P = pts.map(([a, b]) => m.toScreen(a, b)); const ps = P.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+        s += P.length >= 3 ? `<polygon points="${ps}" fill="#f2b705" fill-opacity="0.22" stroke="#f2b705" stroke-width="3"/>` : `<polyline points="${ps}" fill="none" stroke="#f2b705" stroke-width="3"/>`;
+        P.forEach((p, i) => { s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === P.length - 1 ? 7 : 5}" fill="#fff" stroke="#f2b705" stroke-width="3"/>`; });
+      }
+      if (me) { const p = m.toScreen(me[0], me[1]); s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="#1a73e8" fill-opacity=".2"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#1a73e8" stroke="#fff" stroke-width="2.5"/>`; }
+      return s;
+    };
+    const st = saved.v || [-17.731, -49.101, 11];
+    const map = new MiniMap(view.querySelector("#mp-map"), { lat: st[0], lng: st[1], zoom: st[2], layer: "sat", draw: svgDraw, drawing: () => true,
+      onView: () => App.ls("cv_mapa", JSON.stringify({ v: [map.lat, map.lng, map.z], layer: map.layer })),
+      onTap: (ll) => { pts.push(ll); upd(); map.render(); } });
+    if (pts.length) setTimeout(() => map.fit(pts, 50, 17), 40);
+    const gpsErr = (err) => (err && err.code === 1 ? "Permita o acesso à localização para usar o GPS" : "Não foi possível pegar a localização agora");
+    const stopWatch = () => { if (watch != null) { navigator.geolocation.clearWatch(watch); watch = null; } };
+    const bar = view.querySelector("#mp-drawbar");
+    function upd() {
+      const n = pts.length, ha = n >= 3 ? areaHa(pts) : 0;
+      bar.innerHTML = html`<div class="small"><b>${area ? "Redesenhar lavoura" : "Contorne a lavoura"}</b> · ${n ? `${n} ponto(s)` : "toque nos cantos da lavoura, em volta"}${n >= 3 ? html` · <b>${nf(ha, 1)} ha</b>` : ""}</div>
+        <div class="mp-actions">
+          <button type="button" class="btn sm ${watch != null ? "primary" : ""}" id="md-walk">${watch != null ? "Parar GPS" : "Contornar andando (GPS)"}</button>
+          <button type="button" class="btn sm" id="md-undo" ${n ? "" : "disabled"}>Desfazer</button>
+          <button type="button" class="btn sm ghost" id="md-clear" ${n ? "" : "disabled"}>Limpar</button>
+          <button type="button" class="btn sm primary" id="md-ok" ${n >= 3 ? "" : "disabled"}>Concluir</button></div>`.s;
+      bar.querySelector("#md-undo").onclick = () => { pts.pop(); upd(); map.render(); };
+      bar.querySelector("#md-clear").onclick = () => { pts = []; upd(); map.render(); };
+      bar.querySelector("#md-walk").onclick = () => {
+        if (watch != null) { stopWatch(); upd(); return; }
+        if (!navigator.geolocation) return App.toast("GPS indisponível neste aparelho", "error");
+        watch = navigator.geolocation.watchPosition((pos) => {
+          if (!document.body.contains(wrap)) { stopWatch(); return; }
+          const p = [pos.coords.latitude, pos.coords.longitude]; me = p;
+          const last = pts[pts.length - 1]; if (!last || distM(last, p) >= 8) { pts.push(p); upd(); }
+          map.setView(p[0], p[1], Math.max(map.z, 16));
+        }, (err) => { App.toast(gpsErr(err), "error"); stopWatch(); upd(); }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+        upd();
+      };
+      bar.querySelector("#md-ok").onclick = () => { stopWatch(); if (areaHa(pts) < 0.5) return App.toast("Área muito pequena para o satélite (mínimo ~0,5 ha)", "error"); form(); };
+    }
+    function form() {
+      if (area) { App.busy(bar.querySelector("#md-ok"), async () => { await App.put(`/api/sat/${area.id}`, { geometry: pts }); App.toast("Contorno atualizado", "ok"); App.go(`#/satelite/${area.id}`, { replace: true }); }); return; }
+      App.modal({
+        title: "Salvar lavoura",
+        body: html`<form class="form">${App.field("client_id", "Cliente", { type: "select", required: true, empty: "Escolha o cliente…", options: cl.map((c) => [c.id, nmc(c.name)]), value: q.client || "" })}
+          ${App.field("name", "Nome da lavoura", { required: true, placeholder: "Ex.: Pivô 2, Talhão da baixada" })}
+          <div class="f2">${App.field("crop", "Cultura", { placeholder: "Ex.: Soja" })}${App.field("planting_date", "Plantio", { type: "date" })}</div>
+          <div class="tiny muted">${nf(areaHa(pts), 1)} ha pelo desenho.</div></form>`.s,
+        actions: [{ label: "Salvar e buscar imagens", cls: "primary", onClick: async (close, m) => {
+          const r = await App.post("/api/sat", { ...App.readForm(m), geometry: pts }); close(1); App.go(`#/satelite/${r.id}`, { replace: true });
+        } }],
+      });
+    }
+    view.querySelector("#mp-layer").onclick = () => { map.setLayer(map.layer === "sat" ? "map" : "sat"); };
+    view.querySelector("#mp-me").onclick = () => {
+      if (!navigator.geolocation) return App.toast("GPS indisponível neste aparelho", "error");
+      navigator.geolocation.getCurrentPosition((pos) => { me = [pos.coords.latitude, pos.coords.longitude]; map.setView(me[0], me[1], Math.max(map.z, 15)); }, (err) => App.toast(gpsErr(err), "error"), { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
+    };
+    upd();
+  }
+  route("/satelite/nova", async (view, p, q) => drawPage(view, null, q), { tab: "mais" });
+  route("/satelite/:id/contorno", async (view, { id }, q) => drawPage(view, await App.get(`/api/sat/${id}`), q), { tab: "mais" });
+
+  /* ---------- detalhe ---------- */
+  route("/satelite/:id", async (view, { id }, q) => {
+    let a = await App.get(`/api/sat/${id}`);
+    const draw = () => {
+      const good = a.readings.filter((r) => r.ok && r.mean != null);
+      const last = good[0] || null; const [vl, vc] = VIG(last ? last.mean : null);
+      const ctr = pts2c(a.geometry);
+      view.innerHTML = html`
+        ${App.backLink("#/satelite", "Lavouras")}
+        <div class="card">
+          <div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><div class="eyebrow">${nmc(a.client_name)}</div>
+            <h1 style="margin:2px 0">${a.name}</h1><div class="small muted">${nf(a.area_ha, 1)} ha${a.crop ? " · " + a.crop : ""}${a.planting_date ? " · plantio " + App.date(a.planting_date) : ""}</div></div>
+            <span class="chip ${vc}">${vl}</span></div>
+          ${a.alert ? html`<div class="errbox" style="margin-top:8px"><b>Atenção:</b> ${a.drop >= 0.08 ? `o vigor caiu ${nf(a.drop * 100, 0)} pontos entre ${App.date(a.prev.date)} e ${App.date(a.last.date)}.` : `${nf(a.low_pct, 0)}% da área está bem abaixo da média da lavoura (manchas).`} Vale uma visita.</div>` : ""}
+          <div class="sat-img" id="sat-img">${last ? html`<div class="small muted"><span class="spinner"></span> Carregando imagem de ${App.date(last.date)}…</div>` : html`<div class="small muted" id="sat-wait">${!a.checked_at ? html`<span class="spinner"></span> Buscando as imagens dos últimos 4 meses…` : "Ainda sem imagem limpa (sem nuvem) desta lavoura. O satélite passa a cada ~5 dias."}</div>`}</div>
+          ${last ? html`<div class="sat-legend"><span>baixo</span><i></i><span>alto</span></div>
+            <div class="grid g3f" style="margin-top:8px">
+              <div class="kpi"><div class="label">NDVI médio</div><div class="value">${nf(last.mean)}</div><div class="sub">${App.date(last.date)}</div></div>
+              <div class="kpi"><div class="label">Variação</div><div class="value">${last.p10 != null && last.p90 != null ? nf(last.p90 - last.p10) : "—"}</div><div class="sub">entre manchas e o melhor</div></div>
+              <div class="kpi"><div class="label">Abaixo da média</div><div class="value">${last.low_pct != null ? nf(last.low_pct, 0) + "%" : "—"}</div><div class="sub">da área</div></div></div>` : ""}
+        </div>
+        ${good.length >= 2 ? html`<div class="card"><h3>Evolução do vigor</h3>${raw(sparkline(a.readings))}<div class="tiny muted">Faixa verde: vigor alto · faixa laranja: vigor baixo.</div></div>` : ""}
+        <div class="grid g2">
+          <button type="button" class="btn primary" id="sat-check">${I("history", "sm")} Buscar imagem nova</button>
+          <button type="button" class="btn accent" id="sat-visit">${I("camera", "sm")} Visita técnica</button></div>
+        <div class="btn-bar" style="margin-top:8px">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ctr[0]},${ctr[1]}">${I("pin", "sm")} Como chegar</a>
+          <button type="button" class="btn" id="sat-quote">${I("file", "sm")} Cotação</button>
+          <a class="btn" href="#/satelite/${a.id}/contorno">Redesenhar</a>
+          <button type="button" class="btn" id="sat-edit">${I("edit", "sm")} Editar</button>
+          <button type="button" class="btn ghost danger" id="sat-del">${I("trash", "sm")}</button></div>
+        ${a.readings.length ? html`<details class="card"><summary>Imagens lidas (${a.readings.length})</summary><table class="t small">${a.readings.map((r) => html`<tr><td>${App.date(r.date)}</td>
+          <td>${r.ok ? html`NDVI <b>${nf(r.mean)}</b>` : html`<span class="muted">nuvem${r.cloud_pct != null ? " " + nf(r.cloud_pct, 0) + "%" : ""}</span>`}</td><td class="num">${r.ok && r.low_pct != null ? nf(r.low_pct, 0) + "% baixo" : ""}</td></tr>`)}</table></details>` : ""}
+        <p class="tiny muted">NDVI é um índice de verde da planta (0 = solo, 1 = muito vigor), do satélite Sentinel-2 (10 m por pixel). Mostra onde olhar; o diagnóstico é no campo.</p>`.s;
+      const $ = (s) => view.querySelector(s);
+      $("#sat-check").onclick = (e) => App.busy(e.currentTarget, async () => { await runCheck(); }, "Buscando…");
+      $("#sat-visit").onclick = async () => { const r = await App.post("/api/tec-visits", { client_id: a.client_id, crop: a.crop || "", place: a.name }); App.go(`#/visita-tecnica/${r.id}`); };
+      $("#sat-quote").onclick = () => { App.state.quoteDraft = { H: { client_id: a.client_id, area_ha: App.decInput(String(a.area_ha)) }, items: [] }; App.go("#/cotacoes/nova"); };
+      $("#sat-edit").onclick = () => App.modal({
+        title: "Editar lavoura",
+        body: html`<form class="form">${App.field("name", "Nome", { value: a.name, required: true })}<div class="f2">${App.field("crop", "Cultura", { value: a.crop || "" })}${App.field("planting_date", "Plantio", { type: "date", value: a.planting_date || "" })}</div></form>`.s,
+        actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => { await App.put(`/api/sat/${a.id}`, App.readForm(m)); close(1); a = await App.get(`/api/sat/${a.id}`); draw(); } }],
+      });
+      $("#sat-del").onclick = async () => { if (!(await App.confirm("Excluir lavoura", `Parar de monitorar "${a.name}"?`, "Excluir"))) return; await App.del(`/api/sat/${a.id}`); App.go("#/satelite", { replace: true }); };
+      if (last) App.satImage(a, last).then((img) => {
+        const box = view.querySelector("#sat-img"); if (!box) return;
+        if (!img) { box.innerHTML = `<div class="small muted">Não foi possível carregar a imagem agora (os números acima continuam valendo).</div>`; return; }
+        const [x0, y0, x1, y1] = img.bbox; const X = (lo) => ((lo - x0) / (x1 - x0)) * img.W, Y = (la) => ((y1 - la) / (y1 - y0)) * img.H;
+        box.innerHTML = `<div class="sat-frame" style="aspect-ratio:${img.W}/${img.H}"><img src="${img.url}" alt="Mapa de vigor da lavoura"><svg viewBox="0 0 ${img.W} ${img.H}" preserveAspectRatio="none"><polygon points="${a.geometry.map(([la, lo]) => X(lo).toFixed(1) + "," + Y(la).toFixed(1)).join(" ")}" fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div><div class="tiny muted" style="margin-top:4px">Imagem de ${App.date(last.date)} · vermelho = menos vigor, verde = mais vigor</div>`;
+      });
+    };
+    async function runCheck(first) {
+      try {
+        const r = await App.satCheck(a, first ? 120 : 60);
+        a = await App.get(`/api/sat/${a.id}`); draw();
+        if (!first) App.toast(r.read ? `${r.read} imagem(ns) nova(s)` : "Nenhuma imagem nova ainda (o satélite passa a cada ~5 dias)", "ok");
+      } catch (e) {
+        draw(); const w = view.querySelector("#sat-img");
+        if (w) w.innerHTML = html`<div class="errbox small">${e.message || e}</div>`.s;
+      }
+    }
+    draw();
+    if (!a.checked_at) runCheck(true);
+  }, { tab: "mais" });
+  const pts2c = (pts) => { let la = 0, lo = 0; pts.forEach(([x, y]) => { la += x; lo += y; }); return [(la / pts.length).toFixed(6), (lo / pts.length).toFixed(6)]; };
 })();
 
 /* ---- solo.js ---- */
