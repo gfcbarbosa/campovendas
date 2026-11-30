@@ -505,35 +505,6 @@ html.d-compact h1{font-size:1.38rem}
 .mg-sims{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .mg-res{background:var(--surface-2,#f6f8f5);border:1px solid var(--line);border-radius:12px;padding:10px}
 .seg.sm button{font-size:.8rem;padding:6px 8px}
-/* mapa de talhões */
-.mp-top{display:flex;gap:8px;margin-bottom:8px;align-items:center}
-.mp-top select{flex:1;min-width:0}
-.mp-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1f2a24}
-#mp-map{position:absolute;inset:0}
-.mm{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#24302a}
-.mm:active{cursor:grabbing}
-.mm-tiles{position:absolute;inset:0;pointer-events:none}
-.mm-tiles img{position:absolute;max-width:none;image-rendering:auto}
-.mm-svg{position:absolute;left:0;top:0;overflow:visible}
-.mm-svg polygon,.mm-svg circle[data-fid]{cursor:pointer}
-.mm-attr{position:absolute;right:6px;bottom:4px;font-size:9px;color:#fff;text-shadow:0 0 3px #000;pointer-events:none;opacity:.85}
-.mp-lbl{font:700 13px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:3px;pointer-events:none}
-.mp-lbl.sm{font-size:11px;font-weight:600}
-.mp-fabs{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:3}
-.mp-fab{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.95);color:#14231b;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
-.mp-add{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:3;border:0;border-radius:999px;padding:12px 18px;font-weight:800;color:#fff;background:var(--grad-accent,#e8730c);box-shadow:0 6px 18px rgba(232,115,12,.45);display:flex;gap:6px;align-items:center;cursor:pointer}
-.mp-add[hidden],.mp-drawbar[hidden],.mp-card[hidden]{display:none}
-.mp-drawbar,.mp-card{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:var(--surface,#fff);color:var(--ink);border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
-.mp-drawbar{top:auto}
-.mp-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.mp-listbox{margin-top:10px}
-.mp-li{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer;align-items:center}
-.mm-tiles img{border:0!important;outline:0;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0;padding:0;transition:opacity .25s}
-.mm-tiles img.ld{opacity:0}
-
-.list>button.item{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:0;margin:0;box-shadow:none;background:transparent;border:0;border-bottom:1px solid var(--line)}
-.list>button.item:last-child{border-bottom:0}
-.bad{color:var(--bad)} .ok{color:var(--ok)} .value.bad{color:var(--bad)}
 /* visita técnica */
 .vt-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .vt-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--surface-2);display:block}
@@ -544,14 +515,7 @@ html.d-compact h1{font-size:1.38rem}
 .ai-h.ai-top b{color:var(--primary-ink,var(--primary))}
 .ai-ul{margin:2px 0 6px;padding-left:18px;font-size:.84rem}
 .ai-prod{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-/* satélite */
-.sat-img{margin-top:10px}
-.sat-frame{position:relative;width:100%;max-height:420px;background:#1f2a24;border-radius:12px;overflow:hidden}
-.sat-frame img,.sat-frame svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;image-rendering:pixelated}
-.sat-legend{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);margin-top:6px}
-.sat-legend i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#a50026,#f46d43,#fee08b,#d9ef8b,#66bd63,#006837)}
-.sat-spark{width:100%;height:auto;color:var(--ink)}
-.home-tools2{margin:-6px 0 12px;gap:6px}
+.home-tools2{margin:-6px 0 12px;display:flex;justify-content:center;gap:6px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller){window.CV_UPDATE=true;try{App.toast("Nova versão disponível: feche e abra o app para atualizar")}catch(e){}}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -1378,7 +1342,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const CHUNK = 100;
   const TABLES = ["clients", "farms", "fields", "crop_cycles", "products", "needs", "quotes", "quote_items", "sales", "sale_items",
     "sale_returns", "sale_return_items", "receipts", "deliveries", "delivery_items", "plan_templates", "plan_steps", "visits",
-    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas", "sat_areas", "sat_readings"];
+    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas"];
   const S = (B.store = { t: {}, maxId: {}, dirty: new Set(), dirtyRows: new Map(), journal: null, db: null, base: null, media: null, pendingWrites: 0, mem: false, lastError: null });
   TABLES.forEach((t) => { S.t[t] = new Map(); S.maxId[t] = 0; });
   const ck = (table, id) => `${table}~${Math.floor(id / CHUNK)}`;
@@ -3864,8 +3828,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 })();
 
 /* ---- b8_campo.js ---- */
-/* Campo: visita técnica (fotos, diagnóstico por IA, recomendações)
-   e lavouras monitoradas por satélite (área desenhada + leituras de NDVI). */
+/* Campo: visita técnica (fotos, diagnóstico por IA, recomendações). */
 (function () {
   "use strict";
   const B = window.Backend;
@@ -3927,78 +3890,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     B.update("photos", p.id, ch); return { ok: true };
   });
 
-  /* ================= Lavouras por satélite ================= */
-  function cleanPoly(g) {
-    let arr = g; if (typeof g === "string") { try { arr = JSON.parse(g); } catch (e) { arr = null; } }
-    if (!Array.isArray(arr) || arr.length < 3 || arr.length > 1500) throw new ApiError(400, "Contorne a lavoura no mapa (pelo menos 3 pontos)");
-    return arr.map((p) => { const la = Number(p[0]), lo = Number(p[1]); if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) throw new ApiError(400, "Ponto fora do mapa"); return [Math.round(la * 1e6) / 1e6, Math.round(lo * 1e6) / 1e6]; });
-  }
-  B.geoAreaHa = (pts) => {
-    if (!Array.isArray(pts) || pts.length < 3) return 0;
-    const R = 6378137, rad = Math.PI / 180; let a = 0;
-    for (let i = 0; i < pts.length; i++) { const [la1, lo1] = pts[i], [la2, lo2] = pts[(i + 1) % pts.length]; a += (lo2 - lo1) * rad * (2 + Math.sin(la1 * rad) + Math.sin(la2 * rad)); }
-    return Math.abs((a * R * R) / 2) / 10000;
-  };
-  // alerta: queda de vigor entre as duas últimas leituras boas (sem nuvem)
-  B.satStatus = (areaId) => {
-    const rs = B.filter("sat_readings", (r) => r.area_id === areaId && r.ok).sort((a, b) => b.date.localeCompare(a.date));
-    const last = rs[0] || null, prev = rs[1] || null;
-    const drop = last && prev ? prev.mean - last.mean : 0;
-    const lowShare = last && last.low_pct != null ? last.low_pct : null;
-    const alert = !!(last && prev && drop >= 0.08 && last.mean < 0.75 && B.addDays(prev.date, 45) >= last.date) || (lowShare != null && lowShare >= 20);
-    return { last, prev, drop, alert, low_pct: lowShare };
-  };
-  function areaRow(a) {
-    const c = B.get("clients", a.client_id) || {};
-    const st = B.satStatus(a.id);
-    return { ...a, client_name: c.name || "", alert: st.alert, drop: st.drop, last: st.last, prev: st.prev, low_pct: st.low_pct };
-  }
-  route("GET", "/api/sat", (req) => {
-    let as = B.all("sat_areas"); if (req.query.client_id) as = as.filter((a) => a.client_id === Number(req.query.client_id));
-    const clients = B.filter("clients", (c) => !c.deleted_at).map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    return { areas: as.map(areaRow).sort((a, b) => (b.alert - a.alert) || a.client_name.localeCompare(b.client_name, "pt-BR") || a.name.localeCompare(b.name, "pt-BR")), clients };
-  });
-  route("GET", "/api/sat/{id}", (req) => {
-    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura");
-    return { ...areaRow(a), readings: B.filter("sat_readings", (r) => r.area_id === a.id).sort((x, y) => y.date.localeCompare(x.date)) };
-  });
-  const satValues = (d, cur) => {
-    const v = {};
-    if (d.client_id !== undefined || !cur) { const cid = B.intOrNone(d.client_id); if (!cid) throw new ApiError(400, "Escolha o cliente"); B.owned("clients", cid, "Cliente"); v.client_id = cid; }
-    if (d.name !== undefined || !cur) v.name = B.reqS(d, "name", "Nome da lavoura", 120);
-    if (d.crop !== undefined) v.crop = B.s(d, "crop", 80);
-    if (d.planting_date !== undefined) v.planting_date = B.dateIso(d.planting_date, "Plantio", true);
-    if (d.geometry !== undefined || !cur) { const g = cleanPoly(d.geometry); v.geometry = g; v.area_ha = Math.round(B.geoAreaHa(g) * 100) / 100; }
-    return v;
-  };
-  route("POST", "/api/sat", (req) => { const r = B.insert("sat_areas", { ...satValues(req.body, null), created_at: now(), updated_at: now(), checked_at: null }); return { id: r.id }; });
-  route("PUT", "/api/sat/{id}", (req) => {
-    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura"); const v = satValues(req.body || {}, a);
-    if (v.geometry) B.filter("sat_readings", (r) => r.area_id === a.id).forEach((r) => B.remove("sat_readings", r.id));   // contorno novo: leituras antigas não valem
-    B.update("sat_areas", a.id, { ...v, updated_at: now(), ...(v.geometry ? { checked_at: null } : {}) }); return { ok: true };
-  });
-  route("DELETE", "/api/sat/{id}", (req) => {
-    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura");
-    B.filter("sat_readings", (r) => r.area_id === a.id).forEach((r) => B.remove("sat_readings", r.id));
-    B.remove("sat_areas", a.id); return { ok: true };
-  });
-  // grava leituras vindas do satélite (uma por imagem)
-  route("POST", "/api/sat/{id}/readings", (req) => {
-    const a = B.owned("sat_areas", B.param(req, "id"), "Lavoura");
-    const list = Array.isArray(req.body.readings) ? req.body.readings : [];
-    let added = 0;
-    list.forEach((x) => {
-      const date = B.dateIso(String(x.date || "").slice(0, 10), "Data", true); if (!date || !x.item) return;
-      const row = { area_id: a.id, date, item: String(x.item).slice(0, 120), ok: !!x.ok, mean: x.mean != null ? Math.round(Number(x.mean) * 1000) / 1000 : null,
-        p10: x.p10 != null ? Math.round(Number(x.p10) * 1000) / 1000 : null, p90: x.p90 != null ? Math.round(Number(x.p90) * 1000) / 1000 : null,
-        low_pct: x.low_pct != null ? Math.round(Number(x.low_pct) * 10) / 10 : null, cloud_pct: x.cloud_pct != null ? Math.round(Number(x.cloud_pct)) : null };
-      const ex = B.find("sat_readings", (r) => r.area_id === a.id && r.item === row.item);
-      if (ex) B.update("sat_readings", ex.id, row); else { B.insert("sat_readings", row); added++; }
-    });
-    B.update("sat_areas", a.id, { checked_at: now() });
-    return { added, ...areaRow(B.get("sat_areas", a.id)) };
-  });
-  route("GET", "/api/sat-alerts", () => ({ items: B.all("sat_areas").map(areaRow).filter((a) => a.alert) }));
+  route("GET", "/api/client-names", () => ({ clients: B.filter("clients", (c) => !c.deleted_at).map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) }));
 })();
 
 /* ---- core.js ---- */
@@ -4827,7 +4719,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <button class="btn sm" id="visit">${App.icon("plus","sm")} Visita</button><button class="btn sm" id="task">${App.icon("plus","sm")} Tarefa</button>
         <button class="btn sm" id="note">${App.icon("plus","sm")} Observação</button><button class="btn sm" id="need">${App.icon("plus","sm")} Necessidade</button>
         <a class="btn sm" href="#/visita-tecnica?client=${c.id}">${App.icon("camera","sm")} Visita técnica</a>
-        <a class="btn sm" href="#/satelite?client=${c.id}">${App.icon("map","sm")} Satélite</a>
         <button class="btn sm" id="edit">Editar</button>
         <button class="btn sm" data-pdf="client:${c.id}">PDF resumo</button>
       </div>
@@ -6110,7 +6001,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="card tight"><div class="row between"><div><b>Modo simples</b><div class="tiny muted">Só cotação, vendas/entregas e painel.</div></div><button class="btn sm primary" id="tosimple">Voltar ao simples</button></div></div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Vale só para este aparelho. "Compacto" mostra mais informação sem rolar.</div></div>${App.densityControl()}</div></div><div class="list menu-list">${L("#/agenda", "calendar", "Agenda", "visitas e tarefas")}</div>
-      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, IA e relatório")}${L("#/satelite", "map", "Lavouras por satélite")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
+      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, IA e relatório")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
         ${L("#/calculadoras", "calc", "Calculadoras", "dose × área, sementes, sacas de soja")}</div>
       <div class="list menu-list">${L("#/metas", "target", "Metas")}
         ${L("#/planejamentos", "sprout", "Planejamentos de visitas", "dias após o plantio")}</div>
@@ -6381,7 +6272,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   /* ================= Início ================= */
   route("/", async (view) => {
-    const [d, sales, satAl] = await Promise.all([App.get("/api/today"), App.get("/api/sales?status=ativa"), App.get("/api/sat-alerts").catch(() => ({ items: [] }))]);
+    const [d, sales] = await Promise.all([App.get("/api/today"), App.get("/api/sales?status=ativa")])
     const s = d.summary, g = s.goal;
     const follow = ["contatos", "vencendo", "sem_acompanhamento"].flatMap((k) => (d.sections[k] || []).filter((x) => x.ref.startsWith("quote")))
       .filter((x, i, a) => a.findIndex((y) => y.link === x.link) === i).slice(0, 6);
@@ -6403,10 +6294,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <a class="btn" href="#/margem">${I("percent")} Margem</a>
         <a class="btn" href="#/calculadora">${I("calc")} Juros</a>
         <a class="btn" href="#/solo">${I("sprout")} Solo</a></div>
-      <div class="grid g2 home-tools home-tools2"><a class="btn" href="#/visita-tecnica">${I("camera")} Visita</a>
-        <a class="btn" href="#/satelite">${I("map")} Satélite${satAl.items.length ? html` <span class="chip red">${satAl.items.length}</span>` : ""}</a></div>
-      ${satAl.items.length ? html`<div class="list" style="margin-bottom:10px">${satAl.items.slice(0, 3).map((a) => html`<a class="item prio-alta" href="#/satelite/${a.id}"><div class="grow">
-          <div class="title">${a.name} · ${nm(a.client_name)}</div><div class="meta bad">Satélite: ${a.drop >= 0.08 ? "queda de vigor" : "manchas de vigor baixo"} · imagem de ${App.date(a.last.date)}</div></div><span class="chev">${I("right", "sm")}</span></a>`)}</div>` : ""}
+      <a class="btn home-tools2" href="#/visita-tecnica" style="width:100%">${I("camera")} Visita técnica</a>
       <div class="grid g2" style="margin-bottom:6px">
         <a class="kpi" href="#/cotacoes"><div class="stat-ic">${I("file")}</div><div class="label">Em negociação</div><div class="value" data-count="${s.open_quotes_cents}">${brl(s.open_quotes_cents)}</div><div class="sub">${s.open_quotes} cotação(ões)</div></a>
         <a class="kpi" href="#/vendas"><div class="stat-ic o">${I("truck")}</div><div class="label">A entregar</div><div class="value">${toDeliver.length}</div><div class="sub">venda(s) com saldo</div></a>
@@ -6543,7 +6431,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const L = (h, i, t, s) => html`<a class="item" href="${h}">${I(i)}<div class="grow"><div class="title">${t}</div>${s ? html`<div class="meta">${s}</div>` : ""}</div><span class="chev">${I("right", "sm")}</span></a>`;
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
-      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, diagnóstico com IA, recomendações e relatório")}${L("#/satelite", "map", "Lavouras por satélite", "vigor (NDVI) e alerta de queda")}
+      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, diagnóstico com IA, recomendações e relatório")}
         ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
@@ -8160,7 +8048,7 @@ Regras:
   }, { tab: "mais" });
 
   App.newTecVisit = async (clientId) => {
-    const cl = (await App.get("/api/sat")).clients;
+    const cl = (await App.get("/api/client-names")).clients;
     App.modal({
       title: "Nova visita técnica",
       body: html`<form class="form">${App.field("client_id", "Cliente", { type: "select", required: true, empty: "Escolha o cliente…", options: cl.map((c) => [c.id, nm(c.name)]), value: clientId || "" })}
@@ -8172,7 +8060,7 @@ Regras:
 
   /* ================= Visita ================= */
   route("/visita-tecnica/:id", async (view, { id }) => {
-    const [v, prods, cl] = await Promise.all([App.get(`/api/tec-visits/${id}`), App.get("/api/products"), App.get("/api/sat")]);
+    const [v, prods, cl] = await Promise.all([App.get(`/api/tec-visits/${id}`), App.get("/api/products"), App.get("/api/client-names")]);
     const P = prods.items; const byName = {}; P.forEach((p) => (byName[p.name.trim().toLowerCase()] = p));
     const save = async (patch) => { try { Object.assign(v, await App.put(`/api/tec-visits/${v.id}`, patch)); flash(); } catch (e) { App.error(e); } };
     const flash = () => { const s = view.querySelector("#vt-saved"); if (s) { s.textContent = "salvo"; clearTimeout(s._t); s._t = setTimeout(() => (s.textContent = ""), 1500); } };
@@ -8349,426 +8237,6 @@ Regras:
     return { filename: `visita-${safe}-${v.date}.pdf`, data: await d.bytes() };
   }
   App.tecPdf = tecPdf;
-})();
-
-/* ---- satelite.js ---- */
-/* Lavouras por satélite: o consultor contorna a lavoura no mapa uma vez; o app lê as imagens gratuitas do
-   Sentinel-2 (Microsoft Planetary Computer), calcula o vigor (NDVI) e avisa quando ele cai ou aparecem manchas. */
-(function () {
-  "use strict";
-  const { html, route, raw } = App;
-  const I = App.icon;
-  const TS = 256, RAD = Math.PI / 180;
-  const LAYERS = {
-    sat: { base: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
-      over: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${z}/${y}/${x}`,
-      max: 19, attr: "Imagens © Esri, Maxar, Earthstar Geographics" },
-    map: { base: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, over: null, max: 19, attr: "© colaboradores do OpenStreetMap" },
-  };
-
-  /* ---------- projeção (Web Mercator) ---------- */
-  const project = (lat, lng, z) => {
-    const s = TS * Math.pow(2, z), sin = Math.min(Math.max(Math.sin(lat * RAD), -0.9999), 0.9999);
-    return { x: ((lng + 180) / 360) * s, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * s };
-  };
-  const unproject = (x, y, z) => {
-    const s = TS * Math.pow(2, z), n = Math.PI - (2 * Math.PI * y) / s;
-    return { lat: (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lng: (x / s) * 360 - 180 };
-  };
-  const distM = (a, b) => {
-    const R = 6371000, dLa = (b[0] - a[0]) * RAD, dLo = (b[1] - a[1]) * RAD;
-    const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * RAD) * Math.cos(b[0] * RAD) * Math.sin(dLo / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(h));
-  };
-  const areaHa = (pts) => window.Backend.geoAreaHa(pts);
-
-  /* ---------- mini mapa ---------- */
-  function MiniMap(el, o) {
-    const self = this;
-    this.el = el; this.lat = o.lat; this.lng = o.lng; this.z = o.zoom; this.layer = o.layer || "sat";
-    this.minZ = 3; this.onTap = o.onTap || (() => {}); this.onView = o.onView || (() => {}); this.draw = o.draw || (() => "");
-    el.classList.add("mm");
-    el.innerHTML = `<div class="mm-tiles"></div><div class="mm-tiles mm-over"></div><svg class="mm-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mm-attr"></div>`;
-    this.tilesEl = el.children[0]; this.overEl = el.children[1]; this.svg = el.children[2]; this.attrEl = el.children[3];
-    this.imgs = new Map(); this.overImgs = new Map();
-    const ptrs = new Map(); let start = null, moved = false, downTarget = null, lastTap = 0;
-    const pos = (e) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-    el.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".mm-ui")) return;
-      try { el.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } ptrs.set(e.pointerId, pos(e));
-      downTarget = e.target; moved = false;
-      start = { ptrs: new Map([...ptrs].map(([k, v]) => [k, { ...v }])), lat: self.lat, lng: self.lng, z: self.z };
-      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; start.mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; start.d = Math.hypot(a.x - b.x, a.y - b.y) || 1; start.ll = self.toLatLng(start.mid.x, start.mid.y); }
-    });
-    el.addEventListener("pointermove", (e) => {
-      if (!ptrs.has(e.pointerId) || !start) return;
-      ptrs.set(e.pointerId, pos(e));
-      if (ptrs.size === 1) {
-        const p = ptrs.get(e.pointerId), p0 = start.ptrs.get(e.pointerId); if (!p0) return;
-        const dx = p.x - p0.x, dy = p.y - p0.y;
-        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
-        if (!moved) return;
-        const c = project(start.lat, start.lng, self.z), ll = unproject(c.x - dx, c.y - dy, self.z);
-        self.lat = ll.lat; self.lng = ll.lng; self.render();
-      } else if (ptrs.size === 2 && start.d) {
-        moved = true;
-        const [a, b] = [...ptrs.values()]; const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-        self.zoomAround(start.ll, mid, start.z + Math.log2(d / start.d));
-      }
-    });
-    const up = (e) => {
-      if (!ptrs.has(e.pointerId)) return;
-      const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
-      if (ptrs.size === 1) { const [k, v] = [...ptrs][0]; start = { ptrs: new Map([[k, { ...v }]]), lat: self.lat, lng: self.lng, z: self.z }; return; }
-      if (ptrs.size === 0) {
-        if (!moved && e.type === "pointerup") {
-          const t = Date.now();
-          if (t - lastTap < 280 && !o.drawing()) { self.zoomAround(self.toLatLng(p.x, p.y), p, Math.round(self.z) + 1); lastTap = 0; }
-          else { lastTap = t; const ll = self.toLatLng(p.x, p.y); self.onTap(ll, downTarget); }
-        }
-        start = null; self.onView();
-      }
-    };
-    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
-    el.addEventListener("wheel", (e) => { e.preventDefault(); const p = pos(e); self.zoomAround(self.toLatLng(p.x, p.y), p, self.z - e.deltaY * 0.0025); clearTimeout(self._wt); self._wt = setTimeout(() => self.onView(), 200); }, { passive: false });
-    this.ro = new ResizeObserver(() => this.render()); this.ro.observe(el);
-    this.render();
-  }
-  MiniMap.prototype.size = function () { return { W: this.el.clientWidth, H: this.el.clientHeight }; };
-  MiniMap.prototype.maxZ = function () { return LAYERS[this.layer].max; };
-  MiniMap.prototype.toScreen = function (lat, lng) { const { W, H } = this.size(), c = project(this.lat, this.lng, this.z), p = project(lat, lng, this.z); return { x: p.x - c.x + W / 2, y: p.y - c.y + H / 2 }; };
-  MiniMap.prototype.toLatLng = function (x, y) { const { W, H } = this.size(), c = project(this.lat, this.lng, this.z); const ll = unproject(c.x + x - W / 2, c.y + y - H / 2, this.z); return [ll.lat, ll.lng]; };
-  MiniMap.prototype.zoomAround = function (ll, scr, z) {
-    z = Math.min(Math.max(z, this.minZ), this.maxZ());
-    const { W, H } = this.size(), p = project(ll[0], ll[1], z), c = unproject(p.x - (scr.x - W / 2), p.y - (scr.y - H / 2), z);
-    this.z = z; this.lat = c.lat; this.lng = c.lng; this.render();
-  };
-  MiniMap.prototype.setView = function (lat, lng, z) { this.lat = lat; this.lng = lng; if (z != null) this.z = Math.min(Math.max(z, this.minZ), this.maxZ()); this.render(); this.onView(); };
-  MiniMap.prototype.fit = function (pts, pad = 40, maxZ = 17) {
-    if (!pts.length) return;
-    let a = 90, b = -90, c = 180, d = -180; pts.forEach(([la, lo]) => { a = Math.min(a, la); b = Math.max(b, la); c = Math.min(c, lo); d = Math.max(d, lo); });
-    const { W, H } = this.size(); let z = maxZ;
-    for (; z > this.minZ; z--) { const p1 = project(b, c, z), p2 = project(a, d, z); if (p2.x - p1.x <= W - 2 * pad && p2.y - p1.y <= H - 2 * pad) break; }
-    this.setView((a + b) / 2, (c + d) / 2, z);
-  };
-  MiniMap.prototype.setLayer = function (k) { this.layer = k; this.tilesEl.innerHTML = ""; this.overEl.innerHTML = ""; this.imgs.clear(); this.overImgs.clear(); this.z = Math.min(this.z, this.maxZ()); this.render(); };
-  MiniMap.prototype.render = function () {
-    if (this._raf) return;
-    this._raf = requestAnimationFrame(() => { this._raf = null; this._render(); });
-  };
-  MiniMap.prototype._render = function () {
-    const { W, H } = this.size(); if (!W || !H) return;
-    const L = LAYERS[this.layer], tz = Math.min(Math.max(Math.round(this.z), this.minZ), L.max), sc = Math.pow(2, this.z - tz), ts = TS * sc;
-    const ct = project(this.lat, this.lng, tz), n = Math.pow(2, tz);
-    const x0 = Math.floor((ct.x - W / 2 / sc) / TS), x1 = Math.floor((ct.x + W / 2 / sc) / TS), y0 = Math.max(0, Math.floor((ct.y - H / 2 / sc) / TS)), y1 = Math.min(n - 1, Math.floor((ct.y + H / 2 / sc) / TS));
-    const place = (store, parent, urlf) => {
-      const used = new Set();
-      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
-        const wx = ((x % n) + n) % n, key = `${tz}/${wx}/${y}/${x}`; used.add(key);
-        let img = store.get(key);
-        if (!img) { img = new Image(); img.alt = ""; img.draggable = false; img.decoding = "async"; img.className = "ld"; img.onload = () => img.classList.remove("ld"); img.onerror = () => img.classList.add("ld"); img.src = urlf(tz, wx, y); parent.appendChild(img); store.set(key, img); }
-        img.style.cssText = `left:${Math.round((x * TS - ct.x) * sc + W / 2)}px;top:${Math.round((y * TS - ct.y) * sc + H / 2)}px;width:${Math.ceil(ts) + 1}px;height:${Math.ceil(ts) + 1}px`;
-      }
-      store.forEach((img, k) => { if (!used.has(k)) { img.remove(); store.delete(k); } });
-    };
-    place(this.imgs, this.tilesEl, L.base);
-    if (L.over) place(this.overImgs, this.overEl, L.over); else if (this.overImgs.size) { this.overEl.innerHTML = ""; this.overImgs.clear(); }
-    this.attrEl.textContent = L.attr;
-    this.svg.setAttribute("viewBox", `0 0 ${W} ${H}`); this.svg.setAttribute("width", W); this.svg.setAttribute("height", H);
-    this.svg.innerHTML = this.draw(this);
-  };
-  App.MiniMap = MiniMap;
-
-  /* ================= Satélite: Sentinel-2 (gratuito) via Microsoft Planetary Computer ================= */
-  const PC = "https://planetarycomputer.microsoft.com/api";
-  const geoOf = (pts) => ({ type: "Polygon", coordinates: [[...pts.map(([la, lo]) => [lo, la]), [pts[0][1], pts[0][0]]]] });
-  const bboxOf = (pts) => { let a = 90, b = -90, c = 180, d = -180; pts.forEach(([la, lo]) => { a = Math.min(a, la); b = Math.max(b, la); c = Math.min(c, lo); d = Math.max(d, lo); }); return [c, a, d, b]; };
-  const ndviExpr = (item) => (String((item.properties || {})["s2:processing_baseline"] || "00") >= "04.00" ? "(B08-B04)/(B08+B04-2000)" : "(B08-B04)/(B08+B04)");
-  const VIG = (v) => (v == null ? ["sem leitura", "gray"] : v >= 0.7 ? ["vigor alto", "green"] : v >= 0.5 ? ["vigor médio", "yellow"] : v >= 0.3 ? ["vigor baixo", "orange"] : ["solo / palhada", "gray"]);
-  const qs = (o) => Object.entries(o).flatMap(([k, v]) => (Array.isArray(v) ? v.map((x) => [k, x]) : [[k, v]])).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
-  async function pcJson(url, body) {
-    let r;
-    try { r = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {}); }
-    catch (e) { throw new Error(navigator.onLine ? "O serviço de satélite não respondeu. Tente de novo mais tarde." : "Sem internet agora."); }
-    if (!r.ok) { const t = await r.text().catch(() => ""); const e = new Error(`Satélite: erro ${r.status}`); e.status = r.status; e.detail = t.slice(0, 300); throw e; }
-    return r.json();
-  }
-  const firstStats = (j) => { const f = j && j.type === "FeatureCollection" ? j.features[0] : j; const s = (f && f.properties && f.properties.statistics) || j; const k = Object.keys(s || {})[0]; return k ? s[k] : null; };
-  async function itemStats(item, feature, extra) {
-    const base = { collection: "sentinel-2-l2a", item: item.id, ...extra };
-    try { return firstStats(await pcJson(`${PC}/data/v1/item/statistics?${qs(base)}`, feature)); }
-    catch (e) {
-      if (extra.expression && e.status && e.status < 500) {   // versões antigas do serviço usam B08_b1
-        const alt = { ...base, expression: extra.expression.replace(/B0(\d)/g, "B0$1_b1") }; delete alt.asset_as_band;
-        return firstStats(await pcJson(`${PC}/data/v1/item/statistics?${qs(alt)}`, feature));
-      }
-      throw e;
-    }
-  }
-  // lê as imagens novas da lavoura e grava as leituras
-  App.satCheck = async (area, days = 120) => {
-    const pts = area.geometry, feature = { type: "Feature", properties: {}, geometry: geoOf(pts) };
-    const [x0, y0, x1, y1] = bboxOf(pts);
-    const have = new Set((area.readings || []).map((r) => r.item));
-    const from = App.addDays(App.todayISO(), -days);
-    const res = await pcJson(`${PC}/stac/v1/search`, { collections: ["sentinel-2-l2a"], intersects: feature.geometry, datetime: `${from}T00:00:00Z/${App.todayISO()}T23:59:59Z`,
-      query: { "eo:cloud_cover": { lt: 70 } }, sortby: [{ field: "datetime", direction: "desc" }], limit: 40 });
-    // uma imagem por dia, a que cobre a lavoura inteira
-    const byDay = new Map();
-    (res.features || []).forEach((it) => {
-      const b = it.bbox || [], full = b.length >= 4 && b[0] <= x0 && b[1] <= y0 && b[2] >= x1 && b[3] >= y1;
-      const day = String(it.properties.datetime).slice(0, 10);
-      const cur = byDay.get(day);
-      if (!cur || (full && !cur.full) || (full === cur.full && it.properties["eo:cloud_cover"] < cur.it.properties["eo:cloud_cover"])) byDay.set(day, { it, full });
-    });
-    const todo = [...byDay.values()].map((x) => x.it).filter((it) => !have.has(it.id)).slice(0, 10);
-    const out = [];
-    for (const it of todo) {
-      const date = String(it.properties.datetime).slice(0, 10);
-      let cloud = null;
-      try {
-        const s = await itemStats(it, feature, { assets: "SCL", categorical: "true" });
-        const h = s && s.histogram; let tot = 0, bad = 0;
-        if (h && h.length === 2) h[1].forEach((v, i) => { const n = h[0][i]; if (Number(v) === 0) return; tot += n; if ([3, 8, 9, 10, 1].includes(Number(v))) bad += n; });
-        cloud = tot ? (bad / tot) * 100 : null;
-      } catch (e) { cloud = it.properties["eo:cloud_cover"]; }
-      if (cloud != null && cloud > 15) { out.push({ date, item: it.id, ok: false, cloud_pct: cloud }); continue; }
-      try {
-        const s = await itemStats(it, feature, { expression: ndviExpr(it), asset_as_band: "true", p: ["10", "90"], histogram_bins: "30", histogram_range: "-0.2,1" });
-        if (!s || s.mean == null || !isFinite(s.mean)) { out.push({ date, item: it.id, ok: false, cloud_pct: cloud }); continue; }
-        let low = null;
-        if (s.histogram && s.histogram.length === 2) {
-          const [cnt, edges] = s.histogram; const tot = cnt.reduce((a, b) => a + b, 0); const th = s.mean - 0.15; let n = 0;
-          cnt.forEach((c, i) => { if ((edges[i] + edges[i + 1]) / 2 < th) n += c; });
-          low = tot ? (n / tot) * 100 : null;
-        }
-        out.push({ date, item: it.id, ok: true, mean: s.mean, p10: s.percentile_10 ?? s.p10 ?? null, p90: s.percentile_90 ?? s.p90 ?? null, low_pct: low, cloud_pct: cloud });
-      } catch (e) { if (!out.length && e.status) throw e; }
-    }
-    const r = await App.post(`/api/sat/${area.id}/readings`, { readings: out });
-    return { ...r, read: out.length, found: byDay.size };
-  };
-  // imagem colorida do vigor (NDVI) recortada no contorno
-  App.satImage = async (area, reading) => {
-    const pts = area.geometry; const [x0, y0, x1, y1] = bboxOf(pts);
-    const midLat = (y0 + y1) / 2, wM = (x1 - x0) * Math.cos(midLat * RAD), hM = y1 - y0;
-    const W = wM >= hM ? 640 : Math.max(120, Math.round(640 * (wM / hM))), H = wM >= hM ? Math.max(120, Math.round(640 * (hM / wM))) : 640;
-    const p = { collection: "sentinel-2-l2a", item: reading.item, expression: ndviExpr({ properties: { "s2:processing_baseline": reading.date >= "2022-01-25" ? "04.00" : "03.00" } }),
-      asset_as_band: "true", rescale: "0.15,0.9", colormap_name: "rdylgn", nodata: "0" };
-    const feat = { type: "Feature", properties: {}, geometry: geoOf(pts) };
-    const tries = [
-      [`${PC}/data/v1/item/feature/${W}x${H}.png?${qs(p)}`, feat],
-      [`${PC}/data/v1/item/crop/${W}x${H}.png?${qs(p)}`, feat],
-      [`${PC}/data/v1/item/bbox/${x0},${y0},${x1},${y1}/${W}x${H}.png?${qs(p)}`, null],
-      [`${PC}/data/v1/item/crop/${x0},${y0},${x1},${y1}/${W}x${H}.png?${qs(p)}`, null],
-    ];
-    for (const [url, body] of tries) {
-      try {
-        const r = await fetch(url, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
-        if (r.ok && /image/.test(r.headers.get("content-type") || "")) return { url: URL.createObjectURL(await r.blob()), W, H, bbox: [x0, y0, x1, y1] };
-      } catch (e) { /* tenta o próximo formato */ }
-    }
-    return null;
-  };
-  // confere sozinho (no máximo 1x por dia neste aparelho) as lavouras sem leitura há 3 dias
-  App.satAutoCheck = async () => {
-    try {
-      if (!navigator.onLine || App.ls("cv_sat_auto") === App.todayISO()) return;
-      const d = await App.get("/api/sat"); const old = App.addDays(App.todayISO(), -3);
-      const due = d.areas.filter((a) => !a.checked_at || a.checked_at.slice(0, 10) <= old);
-      if (!due.length) { App.ls("cv_sat_auto", App.todayISO()); return; }
-      App.ls("cv_sat_auto", App.todayISO());
-      let alerts = 0;
-      for (const a of due) { try { const full = await App.get(`/api/sat/${a.id}`); const r = await App.satCheck(full); if (r.alert) alerts++; } catch (e) { /* tenta amanhã */ } }
-      if (alerts) App.toast(`Satélite: ${alerts} lavoura(s) com queda de vigor`, "error");
-      if (location.hash === "" || location.hash === "#/" || location.hash.startsWith("#/satelite")) App.render();
-    } catch (e) { /* silencioso */ }
-  };
-  setTimeout(() => App.satAutoCheck(), 9000);
-
-  const sparkline = (rs) => {
-    const pts = rs.filter((r) => r.ok && r.mean != null).slice().reverse();
-    if (pts.length < 2) return "";
-    const W = 320, H = 90, t0 = Date.parse(pts[0].date), t1 = Date.parse(pts[pts.length - 1].date) || t0 + 1;
-    const X = (d) => 8 + ((Date.parse(d) - t0) / Math.max(t1 - t0, 1)) * (W - 16), Y = (v) => H - 14 - Math.max(0, Math.min(1, v)) * (H - 26);
-    const path = pts.map((r, i) => `${i ? "L" : "M"}${X(r.date).toFixed(1)},${Y(r.mean).toFixed(1)}`).join(" ");
-    return `<svg viewBox="0 0 ${W} ${H}" class="sat-spark" role="img" aria-label="Evolução do vigor">
-      <rect x="0" y="${Y(1)}" width="${W}" height="${Y(0.7) - Y(1)}" fill="#1a9850" opacity=".08"/><rect x="0" y="${Y(0.5)}" width="${W}" height="${Y(0.3) - Y(0.5)}" fill="#f46d43" opacity=".08"/>
-      <path d="${path}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
-      ${pts.map((r) => `<circle cx="${X(r.date).toFixed(1)}" cy="${Y(r.mean).toFixed(1)}" r="3" fill="var(--primary)"/>`).join("")}
-      <text x="8" y="${H - 2}" font-size="10" fill="currentColor" opacity=".6">${App.date(pts[0].date)}</text>
-      <text x="${W - 8}" y="${H - 2}" font-size="10" fill="currentColor" opacity=".6" text-anchor="end">${App.date(pts[pts.length - 1].date)}</text></svg>`;
-  };
-  const nf = (v, d = 2) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
-  const nmc = (s) => String(s || "").replace("[DEMO] ", "");
-
-  /* ---------- lista ---------- */
-  route("/satelite", async (view, p, q) => {
-    const d = await App.get("/api/sat" + (q.client ? "?client_id=" + q.client : ""));
-    view.innerHTML = html`
-      <div class="page-head"><h1>Lavouras por satélite</h1><a class="btn accent sm" href="#/satelite/nova${q.client ? "?client=" + q.client : ""}">${I("plus", "sm")} Lavoura</a></div>
-      <p class="small muted" style="margin:-4px 0 10px">Imagens gratuitas do satélite Sentinel-2 (a cada ~5 dias, quando não há nuvem). O app avisa quando o vigor de uma lavoura cai.</p>
-      ${d.areas.length ? html`<div class="list">${d.areas.map((a) => { const [vl, vc] = VIG(a.last ? a.last.mean : null); return html`<a class="item ${a.alert ? "prio-alta" : ""}" href="#/satelite/${a.id}"><div class="grow">
-          <div class="title">${a.name} · ${nmc(a.client_name)}</div>
-          <div class="meta">${nf(a.area_ha, 1)} ha${a.crop ? " · " + a.crop : ""}${a.last ? ` · imagem de ${App.date(a.last.date)}` : a.checked_at ? " · sem imagem limpa ainda" : " · aguardando primeira leitura"}</div>
-          ${a.alert ? html`<div class="meta bad"><b>${a.drop >= 0.08 ? `Vigor caiu ${nf(a.drop * 100, 0)} pontos` : `${nf(a.low_pct, 0)}% da área com vigor abaixo da média`}</b></div>` : ""}</div>
-          <div class="right"><span class="chip ${vc}">${vl}</span>${a.last ? html`<div class="tiny muted" style="margin-top:3px">NDVI ${nf(a.last.mean)}</div>` : ""}</div></a>`; })}</div>
-          <button type="button" class="btn" id="sat-all" style="width:100%;margin-top:10px">${I("history", "sm")} Buscar imagens novas de todas</button>`
-        : html`<div class="card empty">Nenhuma lavoura monitorada. Toque em <b>Lavoura</b> e contorne a área no mapa (uma vez só).</div>`}`.s;
-    const all = view.querySelector("#sat-all");
-    if (all) all.onclick = (e) => App.busy(e.currentTarget, async () => {
-      let n = 0, err = null;
-      for (const a of d.areas) { try { const full = await App.get(`/api/sat/${a.id}`); const r = await App.satCheck(full); n += r.read; } catch (x) { err = x; } }
-      if (err && !n) App.error(err); else App.toast(n ? `${n} imagem(ns) nova(s) lida(s)` : "Nenhuma imagem nova ainda", "ok");
-      App.render();
-    }, "Buscando…");
-  }, { tab: "mais" });
-
-  /* ---------- desenhar / redesenhar ---------- */
-  async function drawPage(view, area, q) {
-    const cl = (await App.get("/api/sat")).clients;
-    let pts = area ? area.geometry.slice() : [], me = null, watch = null;
-    let saved = {}; try { saved = JSON.parse(App.ls("cv_mapa") || "{}"); } catch (e) { /* ok */ }
-    view.innerHTML = html`
-      ${App.backLink(area ? `#/satelite/${area.id}` : "#/satelite", area ? area.name : "Lavouras")}
-      <div class="mp-wrap" id="mp-wrap"><div id="mp-map"></div>
-        <div class="mm-ui mp-fabs">
-          <button type="button" class="mp-fab" id="mp-layer" title="Satélite ou mapa">${I("map")}</button>
-          <button type="button" class="mp-fab" id="mp-me" title="Minha localização">${I("pin")}</button></div>
-        <div class="mm-ui mp-drawbar" id="mp-drawbar"></div></div>`.s;
-    const wrap = view.querySelector("#mp-wrap");
-    const fitHeight = () => { const tab = document.querySelector(".tabbar"); const r = wrap.getBoundingClientRect(); const bottom = tab && getComputedStyle(tab).display !== "none" ? tab.getBoundingClientRect().top : window.innerHeight; wrap.style.height = Math.max(340, Math.floor(bottom - r.top - 8)) + "px"; };
-    const onRs = () => { if (!document.body.contains(wrap)) { window.removeEventListener("resize", onRs); return; } fitHeight(); };
-    fitHeight(); window.addEventListener("resize", onRs); setTimeout(onRs, 400);
-    const svgDraw = (m) => {
-      let s = "";
-      if (pts.length) {
-        const P = pts.map(([a, b]) => m.toScreen(a, b)); const ps = P.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
-        s += P.length >= 3 ? `<polygon points="${ps}" fill="#f2b705" fill-opacity="0.22" stroke="#f2b705" stroke-width="3"/>` : `<polyline points="${ps}" fill="none" stroke="#f2b705" stroke-width="3"/>`;
-        P.forEach((p, i) => { s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === P.length - 1 ? 7 : 5}" fill="#fff" stroke="#f2b705" stroke-width="3"/>`; });
-      }
-      if (me) { const p = m.toScreen(me[0], me[1]); s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="#1a73e8" fill-opacity=".2"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#1a73e8" stroke="#fff" stroke-width="2.5"/>`; }
-      return s;
-    };
-    const st = saved.v || [-17.731, -49.101, 11];
-    const map = new MiniMap(view.querySelector("#mp-map"), { lat: st[0], lng: st[1], zoom: st[2], layer: "sat", draw: svgDraw, drawing: () => true,
-      onView: () => App.ls("cv_mapa", JSON.stringify({ v: [map.lat, map.lng, map.z], layer: map.layer })),
-      onTap: (ll) => { pts.push(ll); upd(); map.render(); } });
-    if (pts.length) setTimeout(() => map.fit(pts, 50, 17), 40);
-    const gpsErr = (err) => (err && err.code === 1 ? "Permita o acesso à localização para usar o GPS" : "Não foi possível pegar a localização agora");
-    const stopWatch = () => { if (watch != null) { navigator.geolocation.clearWatch(watch); watch = null; } };
-    const bar = view.querySelector("#mp-drawbar");
-    function upd() {
-      const n = pts.length, ha = n >= 3 ? areaHa(pts) : 0;
-      bar.innerHTML = html`<div class="small"><b>${area ? "Redesenhar lavoura" : "Contorne a lavoura"}</b> · ${n ? `${n} ponto(s)` : "toque nos cantos da lavoura, em volta"}${n >= 3 ? html` · <b>${nf(ha, 1)} ha</b>` : ""}</div>
-        <div class="mp-actions">
-          <button type="button" class="btn sm ${watch != null ? "primary" : ""}" id="md-walk">${watch != null ? "Parar GPS" : "Contornar andando (GPS)"}</button>
-          <button type="button" class="btn sm" id="md-undo" ${n ? "" : "disabled"}>Desfazer</button>
-          <button type="button" class="btn sm ghost" id="md-clear" ${n ? "" : "disabled"}>Limpar</button>
-          <button type="button" class="btn sm primary" id="md-ok" ${n >= 3 ? "" : "disabled"}>Concluir</button></div>`.s;
-      bar.querySelector("#md-undo").onclick = () => { pts.pop(); upd(); map.render(); };
-      bar.querySelector("#md-clear").onclick = () => { pts = []; upd(); map.render(); };
-      bar.querySelector("#md-walk").onclick = () => {
-        if (watch != null) { stopWatch(); upd(); return; }
-        if (!navigator.geolocation) return App.toast("GPS indisponível neste aparelho", "error");
-        watch = navigator.geolocation.watchPosition((pos) => {
-          if (!document.body.contains(wrap)) { stopWatch(); return; }
-          const p = [pos.coords.latitude, pos.coords.longitude]; me = p;
-          const last = pts[pts.length - 1]; if (!last || distM(last, p) >= 8) { pts.push(p); upd(); }
-          map.setView(p[0], p[1], Math.max(map.z, 16));
-        }, (err) => { App.toast(gpsErr(err), "error"); stopWatch(); upd(); }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
-        upd();
-      };
-      bar.querySelector("#md-ok").onclick = () => { stopWatch(); if (areaHa(pts) < 0.5) return App.toast("Área muito pequena para o satélite (mínimo ~0,5 ha)", "error"); form(); };
-    }
-    function form() {
-      if (area) { App.busy(bar.querySelector("#md-ok"), async () => { await App.put(`/api/sat/${area.id}`, { geometry: pts }); App.toast("Contorno atualizado", "ok"); App.go(`#/satelite/${area.id}`, { replace: true }); }); return; }
-      App.modal({
-        title: "Salvar lavoura",
-        body: html`<form class="form">${App.field("client_id", "Cliente", { type: "select", required: true, empty: "Escolha o cliente…", options: cl.map((c) => [c.id, nmc(c.name)]), value: q.client || "" })}
-          ${App.field("name", "Nome da lavoura", { required: true, placeholder: "Ex.: Pivô 2, Talhão da baixada" })}
-          <div class="f2">${App.field("crop", "Cultura", { placeholder: "Ex.: Soja" })}${App.field("planting_date", "Plantio", { type: "date" })}</div>
-          <div class="tiny muted">${nf(areaHa(pts), 1)} ha pelo desenho.</div></form>`.s,
-        actions: [{ label: "Salvar e buscar imagens", cls: "primary", onClick: async (close, m) => {
-          const r = await App.post("/api/sat", { ...App.readForm(m), geometry: pts }); close(1); App.go(`#/satelite/${r.id}`, { replace: true });
-        } }],
-      });
-    }
-    view.querySelector("#mp-layer").onclick = () => { map.setLayer(map.layer === "sat" ? "map" : "sat"); };
-    view.querySelector("#mp-me").onclick = () => {
-      if (!navigator.geolocation) return App.toast("GPS indisponível neste aparelho", "error");
-      navigator.geolocation.getCurrentPosition((pos) => { me = [pos.coords.latitude, pos.coords.longitude]; map.setView(me[0], me[1], Math.max(map.z, 15)); }, (err) => App.toast(gpsErr(err), "error"), { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
-    };
-    upd();
-  }
-  route("/satelite/nova", async (view, p, q) => drawPage(view, null, q), { tab: "mais" });
-  route("/satelite/:id/contorno", async (view, { id }, q) => drawPage(view, await App.get(`/api/sat/${id}`), q), { tab: "mais" });
-
-  /* ---------- detalhe ---------- */
-  route("/satelite/:id", async (view, { id }, q) => {
-    let a = await App.get(`/api/sat/${id}`);
-    const draw = () => {
-      const good = a.readings.filter((r) => r.ok && r.mean != null);
-      const last = good[0] || null; const [vl, vc] = VIG(last ? last.mean : null);
-      const ctr = pts2c(a.geometry);
-      view.innerHTML = html`
-        ${App.backLink("#/satelite", "Lavouras")}
-        <div class="card">
-          <div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><div class="eyebrow">${nmc(a.client_name)}</div>
-            <h1 style="margin:2px 0">${a.name}</h1><div class="small muted">${nf(a.area_ha, 1)} ha${a.crop ? " · " + a.crop : ""}${a.planting_date ? " · plantio " + App.date(a.planting_date) : ""}</div></div>
-            <span class="chip ${vc}">${vl}</span></div>
-          ${a.alert ? html`<div class="errbox" style="margin-top:8px"><b>Atenção:</b> ${a.drop >= 0.08 ? `o vigor caiu ${nf(a.drop * 100, 0)} pontos entre ${App.date(a.prev.date)} e ${App.date(a.last.date)}.` : `${nf(a.low_pct, 0)}% da área está bem abaixo da média da lavoura (manchas).`} Vale uma visita.</div>` : ""}
-          <div class="sat-img" id="sat-img">${last ? html`<div class="small muted"><span class="spinner"></span> Carregando imagem de ${App.date(last.date)}…</div>` : html`<div class="small muted" id="sat-wait">${!a.checked_at ? html`<span class="spinner"></span> Buscando as imagens dos últimos 4 meses…` : "Ainda sem imagem limpa (sem nuvem) desta lavoura. O satélite passa a cada ~5 dias."}</div>`}</div>
-          ${last ? html`<div class="sat-legend"><span>baixo</span><i></i><span>alto</span></div>
-            <div class="grid g3f" style="margin-top:8px">
-              <div class="kpi"><div class="label">NDVI médio</div><div class="value">${nf(last.mean)}</div><div class="sub">${App.date(last.date)}</div></div>
-              <div class="kpi"><div class="label">Variação</div><div class="value">${last.p10 != null && last.p90 != null ? nf(last.p90 - last.p10) : "—"}</div><div class="sub">entre manchas e o melhor</div></div>
-              <div class="kpi"><div class="label">Abaixo da média</div><div class="value">${last.low_pct != null ? nf(last.low_pct, 0) + "%" : "—"}</div><div class="sub">da área</div></div></div>` : ""}
-        </div>
-        ${good.length >= 2 ? html`<div class="card"><h3>Evolução do vigor</h3>${raw(sparkline(a.readings))}<div class="tiny muted">Faixa verde: vigor alto · faixa laranja: vigor baixo.</div></div>` : ""}
-        <div class="grid g2">
-          <button type="button" class="btn primary" id="sat-check">${I("history", "sm")} Buscar imagem nova</button>
-          <button type="button" class="btn accent" id="sat-visit">${I("camera", "sm")} Visita técnica</button></div>
-        <div class="btn-bar" style="margin-top:8px">
-          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ctr[0]},${ctr[1]}">${I("pin", "sm")} Como chegar</a>
-          <button type="button" class="btn" id="sat-quote">${I("file", "sm")} Cotação</button>
-          <a class="btn" href="#/satelite/${a.id}/contorno">Redesenhar</a>
-          <button type="button" class="btn" id="sat-edit">${I("edit", "sm")} Editar</button>
-          <button type="button" class="btn ghost danger" id="sat-del">${I("trash", "sm")}</button></div>
-        ${a.readings.length ? html`<details class="card"><summary>Imagens lidas (${a.readings.length})</summary><table class="t small">${a.readings.map((r) => html`<tr><td>${App.date(r.date)}</td>
-          <td>${r.ok ? html`NDVI <b>${nf(r.mean)}</b>` : html`<span class="muted">nuvem${r.cloud_pct != null ? " " + nf(r.cloud_pct, 0) + "%" : ""}</span>`}</td><td class="num">${r.ok && r.low_pct != null ? nf(r.low_pct, 0) + "% baixo" : ""}</td></tr>`)}</table></details>` : ""}
-        <p class="tiny muted">NDVI é um índice de verde da planta (0 = solo, 1 = muito vigor), do satélite Sentinel-2 (10 m por pixel). Mostra onde olhar; o diagnóstico é no campo.</p>`.s;
-      const $ = (s) => view.querySelector(s);
-      $("#sat-check").onclick = (e) => App.busy(e.currentTarget, async () => { await runCheck(); }, "Buscando…");
-      $("#sat-visit").onclick = async () => { const r = await App.post("/api/tec-visits", { client_id: a.client_id, crop: a.crop || "", place: a.name }); App.go(`#/visita-tecnica/${r.id}`); };
-      $("#sat-quote").onclick = () => { App.state.quoteDraft = { H: { client_id: a.client_id, area_ha: App.decInput(String(a.area_ha)) }, items: [] }; App.go("#/cotacoes/nova"); };
-      $("#sat-edit").onclick = () => App.modal({
-        title: "Editar lavoura",
-        body: html`<form class="form">${App.field("name", "Nome", { value: a.name, required: true })}<div class="f2">${App.field("crop", "Cultura", { value: a.crop || "" })}${App.field("planting_date", "Plantio", { type: "date", value: a.planting_date || "" })}</div></form>`.s,
-        actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => { await App.put(`/api/sat/${a.id}`, App.readForm(m)); close(1); a = await App.get(`/api/sat/${a.id}`); draw(); } }],
-      });
-      $("#sat-del").onclick = async () => { if (!(await App.confirm("Excluir lavoura", `Parar de monitorar "${a.name}"?`, "Excluir"))) return; await App.del(`/api/sat/${a.id}`); App.go("#/satelite", { replace: true }); };
-      if (last) App.satImage(a, last).then((img) => {
-        const box = view.querySelector("#sat-img"); if (!box) return;
-        if (!img) { box.innerHTML = `<div class="small muted">Não foi possível carregar a imagem agora (os números acima continuam valendo).</div>`; return; }
-        const [x0, y0, x1, y1] = img.bbox; const X = (lo) => ((lo - x0) / (x1 - x0)) * img.W, Y = (la) => ((y1 - la) / (y1 - y0)) * img.H;
-        box.innerHTML = `<div class="sat-frame" style="aspect-ratio:${img.W}/${img.H}"><img src="${img.url}" alt="Mapa de vigor da lavoura"><svg viewBox="0 0 ${img.W} ${img.H}" preserveAspectRatio="none"><polygon points="${a.geometry.map(([la, lo]) => X(lo).toFixed(1) + "," + Y(la).toFixed(1)).join(" ")}" fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div><div class="tiny muted" style="margin-top:4px">Imagem de ${App.date(last.date)} · vermelho = menos vigor, verde = mais vigor</div>`;
-      });
-    };
-    async function runCheck(first) {
-      try {
-        const r = await App.satCheck(a, first ? 120 : 60);
-        a = await App.get(`/api/sat/${a.id}`); draw();
-        if (!first) App.toast(r.read ? `${r.read} imagem(ns) nova(s)` : "Nenhuma imagem nova ainda (o satélite passa a cada ~5 dias)", "ok");
-      } catch (e) {
-        draw(); const w = view.querySelector("#sat-img");
-        if (w) w.innerHTML = html`<div class="errbox small">${e.message || e}</div>`.s;
-      }
-    }
-    draw();
-    if (!a.checked_at) runCheck(true);
-  }, { tab: "mais" });
-  const pts2c = (pts) => { let la = 0, lo = 0; pts.forEach(([x, y]) => { la += x; lo += y; }); return [(la / pts.length).toFixed(6), (lo / pts.length).toFixed(6)]; };
 })();
 
 /* ---- solo.js ---- */
