@@ -3834,7 +3834,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const B = window.Backend;
   const { ApiError, route } = B;
   const now = () => B.nowIso();
-  Object.assign(B.DEFAULT_SETTINGS, { ai_key: "", ai_model: "" });
+  Object.assign(B.DEFAULT_SETTINGS, { ai_key: "", ai_model: "", ai_tier: "" });
 
   /* ================= Visita técnica ================= */
   const recClean = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((x) => ({
@@ -7908,7 +7908,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const nm = (s) => String(s || "").replace("[DEMO] ", "");
   const CROPS = ["Soja", "Milho", "Milho safrinha", "Sorgo", "Feijão", "Algodão", "Cana-de-açúcar", "Café", "Tomate", "Trigo", "Pastagem", "Outra"];
   const DOSE_U = ["L/ha", "mL/ha", "kg/ha", "g/ha", "t/ha", "sc/ha", "un/ha", "L/100 L", "mL/100 L", "% v/v"];
-  const MODELS = ["claude-sonnet-5-5", "claude-opus-5-5", "claude-sonnet-4-5"];
+  // "max": modelo mais preciso (Fable 5.2, com Opus 5.5 de reserva); "eco": mais barato (Sonnet 5.5)
+  const TIERS = { max: ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"], eco: ["claude-sonnet-5-5", "claude-opus-5-5"] };
   const TIPO = { praga: "Praga", doenca: "Doença", deficiencia: "Deficiência nutricional", planta_daninha: "Planta daninha", fitotoxidez: "Fitotoxidez", estresse: "Estresse (clima/manejo)", outro: "Outro" };
   const PROB = { alta: ["alta", "red"], media: ["média", "yellow"], baixa: ["baixa", "gray"] };
 
@@ -7963,30 +7964,34 @@ Regras:
     return list.map((p) => `- ${p.name} | ${p.category}${p.active_ingredient ? " | " + p.active_ingredient : ""}`).join("\n");
   }
   App.aiReady = () => !!(App.state.settings && App.state.settings.ai_key);
-  App.aiDiagnose = async (dataUrl, ctx) => {
+  App.aiDiagnose = async (dataUrl, ctx, extras = []) => {
     const st = App.state.settings || {}; const key = (st.ai_key || "").trim();
     if (!key) throw new Error("Configure a chave da IA primeiro");
     const m = /^data:(image\/[a-z]+);base64,(.*)$/.exec(dataUrl || ""); if (!m) throw new Error("Foto inválida");
     const prods = (await App.get("/api/products")).items;
-    const text = [`Cultura: ${ctx.crop || "não informada"}`, `Estádio: ${ctx.stage || "não informado"}`, `Data: ${App.date(ctx.date || App.todayISO())} (região de Morrinhos/Piracanjuba/Caldas Novas – GO)`,
-      ctx.caption ? `Legenda da foto: ${ctx.caption}` : "", ctx.observations ? `Anotações do consultor: ${ctx.observations}` : "",
-      `\nCatálogo de produtos do consultor (nome | categoria | princípio ativo):\n${catalogText(prods) || "(vazio)"}`].filter(Boolean).join("\n");
-    const models = [st.ai_model, ...MODELS].filter((x, i, a) => x && a.indexOf(x) === i);
+    const imgOf = (u) => { const x = /^data:(image\/[a-z]+);base64,(.*)$/.exec(u || ""); return x ? { type: "image", source: { type: "base64", media_type: x[1], data: x[2] } } : null; };
+    const others = extras.map((e) => ({ ...e, img: imgOf(e.data) })).filter((e) => e.img).slice(0, 3);
+    const text = [others.length ? `A PRIMEIRA foto é a que deve ser diagnosticada. ${others.length === 1 ? "A outra foto é" : `As outras ${others.length} fotos são`} da mesma visita, para contexto (visão geral, outras plantas, outro ângulo).` : "", `Cultura: ${ctx.crop || "não informada"}`, `Estádio: ${ctx.stage || "não informado"}`, `Data: ${App.date(ctx.date || App.todayISO())} (região de Morrinhos/Piracanjuba/Caldas Novas – GO)`,
+      ctx.caption ? `Legenda da foto principal: ${ctx.caption}` : "", ...others.map((e, i) => (e.caption ? `Legenda da foto ${i + 2}: ${e.caption}` : "")),
+      ctx.observations ? `Anotações do consultor: ${ctx.observations}` : ""].filter(Boolean).join("\n");
+    const catalog = `Catálogo de produtos do consultor (nome | categoria | princípio ativo):\n${catalogText(prods) || "(vazio)"}`;
+    const models = TIERS[st.ai_tier === "eco" ? "eco" : "max"];
     let lastErr = null;
     for (const model of models) {
       let r;
       try {
         r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
           headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
-          body: JSON.stringify({ model, max_tokens: 2000, system: SYSTEM, tools: [TOOL], tool_choice: { type: "tool", name: TOOL.name },
-            messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } }, { type: "text", text }] }] }) });
+          body: JSON.stringify({ model, max_tokens: 2000, tools: [TOOL], tool_choice: { type: "tool", name: TOOL.name },
+            // instruções + catálogo ficam em cache na Anthropic: da 2ª foto em diante custam bem menos
+            system: [{ type: "text", text: SYSTEM }, { type: "text", text: catalog, cache_control: { type: "ephemeral" } }],
+            messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } }, ...others.map((e) => e.img), { type: "text", text }] }] }) });
       } catch (e) { throw new Error(navigator.onLine ? "Não consegui falar com a IA agora. Tente de novo." : "Sem internet. A foto fica salva; diagnostique quando tiver sinal."); }
       let body = null; try { body = await r.json(); } catch (e) { /* ignora */ }
       const msg = (body && body.error && body.error.message) || "";
       if (r.ok) {
         const tu = (body.content || []).find((c) => c.type === "tool_use");
         if (!tu) throw new Error("A IA não devolveu o diagnóstico. Tente de novo.");
-        if (model !== st.ai_model) App.put("/api/settings", { ai_model: model }).then((s) => (App.state.settings = s)).catch(() => {});
         return { ...tu.input, model, at: new Date().toISOString() };
       }
       if (r.status === 401 || r.status === 403) throw new Error("Chave da IA recusada. Confira a chave em Mais → Visita técnica → IA.");
@@ -8001,17 +8006,19 @@ Regras:
 
   App.aiSetup = () => App.modal({
     title: "IA do diagnóstico por foto",
-    body: html`<div class="small" style="margin-bottom:10px">O diagnóstico usa o <b>Claude</b>, com a <b>sua</b> chave da Anthropic. Custa poucos centavos por foto, cobrado no cartão da sua conta. As fotos não são usadas para treinar a IA.</div>
+    body: html`<div class="small" style="margin-bottom:10px">O diagnóstico usa o <b>Claude</b>, com a <b>sua</b> chave da Anthropic. Cobrado por foto no cartão da sua conta. As fotos não são usadas para treinar a IA.</div>
       <ol class="small" style="padding-left:18px;margin:0 0 10px">
         <li>Entre em <b>console.anthropic.com</b> e crie a conta (pode usar o login do Google).</li>
         <li>Em <b>Billing</b>, adicione um cartão e um crédito (ex.: US$ 5 dão para centenas de fotos).</li>
         <li>Em <b>API Keys</b>, toque em <b>Create Key</b>, copie a chave (começa com <code>sk-ant-</code>) e cole abaixo.</li></ol>
-      <form class="form">${App.field("ai_key", "Chave da Anthropic", { value: (App.state.settings || {}).ai_key || "", placeholder: "sk-ant-...", attrs: 'autocomplete="off" autocapitalize="off" spellcheck="false"' })}</form>
+      <form class="form">${App.field("ai_tier", "Qual IA usar", { type: "select", value: (App.state.settings || {}).ai_tier === "eco" ? "eco" : "max",
+        options: [["max", "Mais precisa: Claude Fable 5.2 (cerca de R$ 0,50 por foto)"], ["eco", "Mais barata: Claude Sonnet 5.5 (centavos por foto)"]] })}
+        ${App.field("ai_key", "Chave da Anthropic", { value: (App.state.settings || {}).ai_key || "", placeholder: "sk-ant-...", attrs: 'autocomplete="off" autocapitalize="off" spellcheck="false"' })}</form>
       <div class="tiny muted">A chave fica guardada na sua conta do app (vale no Mac, iPhone e iPad) e não vai junto no backup. Para desligar a IA, apague a chave e salve.</div>`.s,
     actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => {
       const k = (App.readForm(m).ai_key || "").trim();
       if (k && !/^sk-ant-/.test(k)) throw new Error("A chave da Anthropic começa com sk-ant-");
-      App.state.settings = await App.put("/api/settings", { ai_key: k }); close(1); App.toast(k ? "Chave da IA salva" : "IA desligada", "ok"); App.render();
+      App.state.settings = await App.put("/api/settings", { ai_key: k, ai_tier: App.readForm(m).ai_tier }); close(1); App.toast(k ? "Chave da IA salva" : "IA desligada", "ok"); App.render();
     } }],
   });
 
@@ -8029,7 +8036,7 @@ Regras:
       ${(ai.manejo || []).length ? html`<div class="tiny bold">Manejo</div><ul class="ai-ul">${ai.manejo.map((x) => html`<li>${x}</li>`)}</ul>` : ""}
       ${(ai.produtos_catalogo || []).filter((x) => byName.has(x.produto)).length ? html`<div class="tiny bold">Do seu catálogo</div>${ai.produtos_catalogo.filter((x) => byName.has(x.produto)).map((x) => html`
         <div class="ai-prod"><div class="grow small"><b>${x.produto}</b><div class="tiny muted">${x.motivo}</div></div><button type="button" class="btn sm" data-addrec="${x.produto}">${I("plus", "sm")} Recomendar</button></div>`)}` : ""}
-      <div class="tiny muted" style="margin-top:6px">Sugestão para apoiar a sua avaliação. Confirme em campo; a recomendação final segue o receituário agronômico e a bula.</div></div>`;
+      <div class="tiny muted" style="margin-top:6px">${ai.model ? (ai.model.includes("fable") ? "Claude Fable 5.2 · " : ai.model.includes("opus") ? "Claude Opus 5.5 · " : "Claude Sonnet · ") : ""}Sugestão para apoiar a sua avaliação. Confirme em campo; a recomendação final segue o receituário agronômico e a bula.</div></div>`;
   }
 
   /* ================= Lista ================= */
@@ -8132,7 +8139,9 @@ Regras:
         try {
           const data = (await App.get(`/api/photos/${ph.id}`)).data;
           const vals = App.readForm(view.querySelector(".card.form"));
-          const res = await App.aiDiagnose(data, { crop: vals.crop, stage: vals.stage, date: vals.date, observations: vals.observations, caption: ph.caption });
+          const extras = [];
+          for (const o of v.photos.filter((x) => x.id !== ph.id).slice(0, 3)) { const d2 = (await App.get(`/api/photos/${o.id}`)).data; if (d2) extras.push({ data: d2, caption: o.caption }); }
+          const res = await App.aiDiagnose(data, { crop: vals.crop, stage: vals.stage, date: vals.date, observations: vals.observations, caption: ph.caption }, extras);
           res.use = !!(res.hipoteses && res.hipoteses.length && res.foto_adequada !== false);
           await App.put(`/api/photos/${ph.id}`, { ai: res }); ph.ai = res; draw();
         } catch (err) { box.innerHTML = html`<div class="errbox small" style="margin-top:6px">${err.message || err}</div>`.s; b.disabled = false; }
