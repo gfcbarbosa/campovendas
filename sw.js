@@ -1,5 +1,5 @@
 /* CampoVendas — funciona sem internet: guarda o app no aparelho */
-const CACHE = "campovendas-a54178ed0d";
+const CACHE = "campovendas-ffb2c98f63";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("campovendas-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

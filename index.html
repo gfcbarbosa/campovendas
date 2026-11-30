@@ -531,11 +531,6 @@ html.d-compact h1{font-size:1.38rem}
 .mm-tiles img{border:0!important;outline:0;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0;padding:0;transition:opacity .25s}
 .mm-tiles img.ld{opacity:0}
 
-/* radar de preços */
-.rd-box{background:var(--surface-2,#f6f8f5);border:1px solid var(--line);border-radius:12px;padding:10px;margin:4px 0}
-.rd-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.rd-cmp>div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.rd-cmp b{font-size:1rem}
 .list>button.item{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:0;margin:0;box-shadow:none;background:transparent;border:0;border-bottom:1px solid var(--line)}
 .list>button.item:last-child{border-bottom:0}
 .bad{color:var(--bad)} .ok{color:var(--ok)} .value.bad{color:var(--bad)}
@@ -1383,7 +1378,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const CHUNK = 100;
   const TABLES = ["clients", "farms", "fields", "crop_cycles", "products", "needs", "quotes", "quote_items", "sales", "sale_items",
     "sale_returns", "sale_return_items", "receipts", "deliveries", "delivery_items", "plan_templates", "plan_steps", "visits",
-    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas", "competitor_prices", "sat_areas", "sat_readings"];
+    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas", "sat_areas", "sat_readings"];
   const S = (B.store = { t: {}, maxId: {}, dirty: new Set(), dirtyRows: new Map(), journal: null, db: null, base: null, media: null, pendingWrites: 0, mem: false, lastError: null });
   TABLES.forEach((t) => { S.t[t] = new Map(); S.maxId[t] = 0; });
   const ck = (table, id) => `${table}~${Math.floor(id / CHUNK)}`;
@@ -3869,7 +3864,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 })();
 
 /* ---- b8_campo.js ---- */
-/* Campo: radar de preços da concorrência, visita técnica (fotos, diagnóstico por IA, recomendações)
+/* Campo: visita técnica (fotos, diagnóstico por IA, recomendações)
    e lavouras monitoradas por satélite (área desenhada + leituras de NDVI). */
 (function () {
   "use strict";
@@ -3877,74 +3872,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const { ApiError, route } = B;
   const now = () => B.nowIso();
   Object.assign(B.DEFAULT_SETTINGS, { ai_key: "", ai_model: "" });
-
-  /* ================= Radar de preços ================= */
-  const COND = ["avista", "prazo"], OUT = { perdi: "Perdi a venda", ganhei: "Ganhei mesmo assim", info: "Só informação" };
-  B.RADAR_OUTCOMES = OUT;
-  function radarValues(d) {
-    const date = B.dateIso(d.date, "Data", true) || B.todayIso();
-    const clientId = B.intOrNone(d.client_id); if (clientId) B.owned("clients", clientId, "Cliente");
-    const productId = B.intOrNone(d.product_id); const p = productId ? B.owned("products", productId, "Produto") : null;
-    const name = String(d.product_name || (p && p.name) || "").trim();
-    if (!name) throw new ApiError(400, "Informe o produto");
-    const price = B.money(d, "price_cents", "Preço do concorrente");
-    if (!price || price <= 0) throw new ApiError(400, "Informe o preço do concorrente");
-    const cond = COND.includes(d.cond) ? d.cond : "avista";
-    const pay = cond === "prazo" ? B.dateIso(d.pay_date, "Data de pagamento", true) : null;
-    if (cond === "prazo" && !pay) throw new ApiError(400, "Informe a data de pagamento do preço a prazo");
-    const competitor = String(d.competitor || "").trim().slice(0, 120);
-    if (!competitor) throw new ApiError(400, "Informe o concorrente");
-    return { date, client_id: clientId, product_id: p ? p.id : null, product_name: name.slice(0, 200), competitor, price_cents: price, unit: String(d.unit || (p && p.unit) || "").slice(0, 10),
-      cond, pay_date: pay, outcome: OUT[d.outcome] ? d.outcome : "info", quote_id: B.intOrNone(d.quote_id), notes: B.s(d, "notes", 1000) };
-  }
-  // nosso preço na mesma condição do concorrente (regra GFB: à vista até o limite; depois juros compostos)
-  function ours(r) {
-    const p = r.product_id ? B.get("products", r.product_id) : B.find("products", (x) => B.norm(x.name) === B.norm(r.product_name));
-    if (!p || p.ref_price_cents == null) return { product: p || null };
-    const st = B.settings();
-    const h = { issue_date: r.date, pay_date: r.cond === "prazo" ? r.pay_date : r.date, rate_pct: st.gfb_rate, cash_limit_days: st.gfb_cash_limit };
-    const c = B.gfbCalc(h, [{ product_name: p.name, quantity: 1, table_price: p.ref_price_cents / 100, discount_input: 0 }]);
-    const full = c.items[0].G;                       // preço cheio na mesma condição (centavos)
-    const maxD = B.gnum(p.max_discount_pct);
-    const cm = maxD ? B.gfbCalc(h, [{ product_name: p.name, quantity: 1, table_price: p.ref_price_cents / 100, discount_input: maxD }]).items[0].G : null;
-    const need = full ? (1 - r.price_cents / full) * 100 : null;   // desconto que eu precisaria dar para empatar
-    return { product: p, full_cents: full, min_cents: cm, max_disc: maxD, need_disc: need, gap_pct: full ? (r.price_cents / full - 1) * 100 : null, factor: c.items[0].U === "A PRAZO" ? full / Math.max(c.items[0].R, 1) : 1 };
-  }
-  function radarRow(r) {
-    const o = ours(r); const c = r.client_id ? B.get("clients", r.client_id) : null;
-    return { ...r, client_name: c ? c.name : null, outcome_label: OUT[r.outcome], our_full_cents: o.full_cents ?? null, our_min_cents: o.min_cents ?? null, max_disc: o.max_disc ?? null,
-      need_disc: o.need_disc ?? null, gap_pct: o.gap_pct ?? null, above_max: o.need_disc != null && o.max_disc != null ? o.need_disc > o.max_disc + 1e-9 : null,
-      cash_equiv_cents: o.factor ? Math.round(r.price_cents / o.factor) : r.price_cents, unit: r.unit || (o.product && o.product.unit) || "" };
-  }
-  route("GET", "/api/radar", (req) => {
-    const days = Math.min(Math.max(parseInt(req.query.days || "90", 10) || 90, 1), 3650);
-    const from = B.addDays(B.todayIso(), -days);
-    let rows = B.filter("competitor_prices", (r) => r.date >= from);
-    if (req.query.product) rows = rows.filter((r) => B.norm(r.product_name) === B.norm(req.query.product));
-    if (req.query.client_id) rows = rows.filter((r) => r.client_id === Number(req.query.client_id));
-    const items = rows.map(radarRow).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-    const group = (key) => {
-      const m = new Map();
-      items.forEach((x) => { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); });
-      return [...m.entries()].map(([k, arr]) => {
-        const g = arr.filter((x) => x.gap_pct != null);
-        const nd = arr.filter((x) => x.need_disc != null);
-        return { key: k, n: arr.length, lost: arr.filter((x) => x.outcome === "perdi").length, won: arr.filter((x) => x.outcome === "ganhei").length,
-          avg_gap: g.length ? g.reduce((s, x) => s + x.gap_pct, 0) / g.length : null, avg_need: nd.length ? nd.reduce((s, x) => s + x.need_disc, 0) / nd.length : null,
-          above_max: arr.filter((x) => x.above_max).length, last: arr[0], min_cents: Math.min(...arr.map((x) => x.cash_equiv_cents)), unit: arr[0].unit,
-          competitors: [...new Set(arr.map((x) => x.competitor))], products: [...new Set(arr.map((x) => x.product_name))] };
-      }).sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
-    };
-    const byProduct = group((x) => x.product_name), byCompetitor = group((x) => x.competitor);
-    const competitors = [...new Set(B.all("competitor_prices").map((r) => r.competitor))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-    return { days, items, by_product: byProduct, by_competitor: byCompetitor, competitors,
-      summary: { n: items.length, lost: items.filter((x) => x.outcome === "perdi").length, above_max: items.filter((x) => x.above_max).length,
-        below: items.filter((x) => x.gap_pct != null && x.gap_pct < 0).length, compared: items.filter((x) => x.gap_pct != null).length } };
-  });
-  route("POST", "/api/radar/preview", (req) => { try { return radarRow({ ...radarValues(req.body), id: 0 }); } catch (e) { return { error: e.message }; } });
-  route("POST", "/api/radar", (req) => { const v = radarValues(req.body); const r = B.insert("competitor_prices", { ...v, created_at: now(), updated_at: now() }); return radarRow(r); });
-  route("PUT", "/api/radar/{id}", (req) => { const r = B.owned("competitor_prices", B.param(req, "id"), "Registro"); B.update("competitor_prices", r.id, { ...radarValues(req.body), updated_at: now() }); return { ok: true }; });
-  route("DELETE", "/api/radar/{id}", (req) => { const r = B.owned("competitor_prices", B.param(req, "id"), "Registro"); B.remove("competitor_prices", r.id); return { ok: true }; });
 
   /* ================= Visita técnica ================= */
   const recClean = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((x) => ({
@@ -4901,7 +4828,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <button class="btn sm" id="note">${App.icon("plus","sm")} Observação</button><button class="btn sm" id="need">${App.icon("plus","sm")} Necessidade</button>
         <a class="btn sm" href="#/visita-tecnica?client=${c.id}">${App.icon("camera","sm")} Visita técnica</a>
         <a class="btn sm" href="#/satelite?client=${c.id}">${App.icon("map","sm")} Satélite</a>
-        <button class="btn sm" id="radar">${App.icon("tag","sm")} Preço concorrente</button>
         <button class="btn sm" id="edit">Editar</button>
         <button class="btn sm" data-pdf="client:${c.id}">PDF resumo</button>
       </div>
@@ -4933,7 +4859,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         ${e.type === "foto" ? html`<img data-photo="${e.id}" data-zoom="1" alt="" style="max-width:140px;border-radius:8px;margin-top:4px">` : ""}</div>`; })}</div></div>`
         : html`<p class="muted small">Sem histórico ainda.</p>`}
       <div class="btn-bar"><button class="btn danger sm" id="del">Excluir cliente</button></div>`.s;
-    if (view.querySelector("#radar")) view.querySelector("#radar").onclick = () => App.radarForm({ client_id: c.id });
 
     view.querySelector("#edit").onclick = () => editClient(c);
     view.querySelector("#visit").onclick = () => App.visitForm({ client_id: c.id });
@@ -6185,7 +6110,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="card tight"><div class="row between"><div><b>Modo simples</b><div class="tiny muted">Só cotação, vendas/entregas e painel.</div></div><button class="btn sm primary" id="tosimple">Voltar ao simples</button></div></div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Vale só para este aparelho. "Compacto" mostra mais informação sem rolar.</div></div>${App.densityControl()}</div></div><div class="list menu-list">${L("#/agenda", "calendar", "Agenda", "visitas e tarefas")}</div>
-      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, IA e relatório")}${L("#/satelite", "map", "Lavouras por satélite")}${L("#/radar", "tag", "Radar de preços")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
+      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, IA e relatório")}${L("#/satelite", "map", "Lavouras por satélite")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
         ${L("#/calculadoras", "calc", "Calculadoras", "dose × área, sementes, sacas de soja")}</div>
       <div class="list menu-list">${L("#/metas", "target", "Metas")}
         ${L("#/planejamentos", "sprout", "Planejamentos de visitas", "dias após o plantio")}</div>
@@ -6478,9 +6403,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <a class="btn" href="#/margem">${I("percent")} Margem</a>
         <a class="btn" href="#/calculadora">${I("calc")} Juros</a>
         <a class="btn" href="#/solo">${I("sprout")} Solo</a></div>
-      <div class="grid g3f home-tools home-tools2"><a class="btn" href="#/visita-tecnica">${I("camera")} Visita</a>
-        <a class="btn" href="#/satelite">${I("map")} Satélite${satAl.items.length ? html` <span class="chip red">${satAl.items.length}</span>` : ""}</a>
-        <a class="btn" href="#/radar">${I("tag")} Radar</a></div>
+      <div class="grid g2 home-tools home-tools2"><a class="btn" href="#/visita-tecnica">${I("camera")} Visita</a>
+        <a class="btn" href="#/satelite">${I("map")} Satélite${satAl.items.length ? html` <span class="chip red">${satAl.items.length}</span>` : ""}</a></div>
       ${satAl.items.length ? html`<div class="list" style="margin-bottom:10px">${satAl.items.slice(0, 3).map((a) => html`<a class="item prio-alta" href="#/satelite/${a.id}"><div class="grow">
           <div class="title">${a.name} · ${nm(a.client_name)}</div><div class="meta bad">Satélite: ${a.drop >= 0.08 ? "queda de vigor" : "manchas de vigor baixo"} · imagem de ${App.date(a.last.date)}</div></div><span class="chev">${I("right", "sm")}</span></a>`)}</div>` : ""}
       <div class="grid g2" style="margin-bottom:6px">
@@ -6619,7 +6543,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const L = (h, i, t, s) => html`<a class="item" href="${h}">${I(i)}<div class="grow"><div class="title">${t}</div>${s ? html`<div class="meta">${s}</div>` : ""}</div><span class="chev">${I("right", "sm")}</span></a>`;
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
-      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, diagnóstico com IA, recomendações e relatório")}${L("#/satelite", "map", "Lavouras por satélite", "vigor (NDVI) e alerta de queda")}${L("#/radar", "tag", "Radar de preços", "preços da concorrência por produto")}
+      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, diagnóstico com IA, recomendações e relatório")}${L("#/satelite", "map", "Lavouras por satélite", "vigor (NDVI) e alerta de queda")}
         ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
@@ -6955,8 +6879,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (q.editable) add(more, "Editar", "edit", "", () => App.go(`#/cotacoes/${q.id}/editar`));
     if (q.can_revise && !q.editable) add(more, "Alterar preços (nova versão)", "edit", "", async (b) => { const r = await App.busy(b, () => App.post(`/api/quotes/${q.id}/revise`)); App.go(`#/cotacoes/${r.id}/editar`); });
     add(more, "Duplicar", "copy", "", async (b) => { const r = await App.busy(b, () => App.post(`/api/quotes/${q.id}/duplicate`, {})); App.toast(`Nova cotação ${r.number}`, "ok"); App.go(`#/cotacoes/${r.id}`); });
-    add(more, "Preço da concorrência", "tag", "", () => App.radarForm({ client_id: q.client_id || (q.client && q.client.id), quote_id: q.id, date: App.todayISO(),
-      product_name: q.items.length === 1 ? q.items[0].product_name : "", outcome: q.status === "perdida" ? "perdi" : "info", competitor: q.competitor || "" }));
     add(more, "Barter", "coins", "", () => App.go(`#/cotacoes/${q.id}/barter`));
     add(more, "Receita agronômica", "sprout", "", (b) => App.agroAbrirReceita(q, b));
     if (open && !App.simple()) add(more, "Registrar contato", "", "", () => A.contact(q));
@@ -8088,108 +8010,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   }, { tab: "painel" });
 })();
 
-/* ---- radar.js ---- */
-/* Radar de preços da concorrência: registro rápido e painel por produto e por concorrente.
-   Compara o preço do concorrente com o SEU preço cheio na mesma condição (à vista ou a prazo, regra GFB)
-   e mostra o desconto que seria preciso para empatar, contra o seu desconto máximo do produto. */
-(function () {
-  "use strict";
-  const { html, route, brl } = App;
-  const I = App.icon;
-  const nf = (v, d = 1) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
-  const OUTC = { perdi: ["Perdi", "red"], ganhei: ["Ganhei", "green"], info: ["Informação", "gray"] };
-  const nm = (s) => String(s || "").replace("[DEMO] ", "");
-  const gapTxt = (g) => (g == null ? "" : g < 0 ? `${nf(-g)}% abaixo` : g > 0 ? `${nf(g)}% acima` : "igual");
-  const gapCls = (g) => (g == null ? "gray" : g < -0.05 ? "red" : g > 0.05 ? "green" : "gray");
-
-  function compareBox(r) {
-    if (!r || r.error) return html`<div class="small muted">${r && r.error ? r.error : "Preencha produto, concorrente e preço para comparar."}</div>`;
-    if (r.our_full_cents == null) return html`<div class="small muted">Produto sem preço no seu catálogo: o registro fica salvo, mas sem comparação.</div>`;
-    return html`<div class="rd-cmp">
-      <div><span class="muted tiny">Seu preço cheio ${r.cond === "prazo" ? "a prazo" : "à vista"}</span><b>${brl(r.our_full_cents)}</b></div>
-      <div><span class="muted tiny">Concorrente</span><b class="${r.gap_pct < 0 ? "bad" : "ok"}">${gapTxt(r.gap_pct)}</b></div>
-      <div><span class="muted tiny">Desconto p/ empatar</span><b>${r.need_disc > 0 ? nf(r.need_disc) + "%" : "nenhum"}</b>${r.max_disc != null ? html`<span class="tiny ${r.above_max ? "bad" : "muted"}">seu máx. ${nf(r.max_disc)}%${r.above_max ? " · acima do máximo" : ""}</span>` : ""}</div></div>`;
-  }
-
-  /* formulário (também aberto pela cotação e pela visita) */
-  App.radarForm = async (pre = {}, onDone) => {
-    const [prods, clients, radar] = await Promise.all([App.get("/api/products"), App.get("/api/sat"), App.get("/api/radar?days=3650")]);
-    const items = prods.items; const byName = {}; items.forEach((p) => (byName[p.name.trim().toLowerCase()] = p));
-    const cl = clients.clients.map((c) => [c.id, nm(c.name)]);
-    const edit = pre.id ? pre : null;
-    let cond = pre.cond || "avista", outcome = pre.outcome || "perdi";
-    App.modal({
-      title: edit ? "Editar preço da concorrência" : "Preço da concorrência",
-      body: html`<form class="form" autocomplete="off">
-        <label class="field"><span>Produto <span class="req">*</span></span><input name="product_name" list="rd-prods" value="${pre.product_name || ""}" placeholder="Digite ou escolha do catálogo"></label>
-        <datalist id="rd-prods">${items.map((p) => html`<option value="${p.name}">${p.unit}</option>`)}</datalist>
-        <div class="f2"><label class="field"><span>Concorrente <span class="req">*</span></span><input name="competitor" list="rd-comp" value="${pre.competitor || ""}" placeholder="Empresa ou vendedor"></label>
-          <datalist id="rd-comp">${radar.competitors.map((c) => html`<option value="${c}"></option>`)}</datalist>
-          ${App.money("price", "Preço dele por unidade (R$)", pre.price_cents, { required: true })}</div>
-        <div class="seg sm" id="rd-cond" style="margin:2px 0 8px"><button type="button" data-c="avista" class="${cond === "avista" ? "on" : ""}">À vista</button><button type="button" data-c="prazo" class="${cond === "prazo" ? "on" : ""}">A prazo</button></div>
-        <div class="f2" id="rd-pay" ${cond === "prazo" ? "" : "hidden"}>${App.field("pay_date", "Pagamento em", { type: "date", value: pre.pay_date || "" })}<div></div></div>
-        <div class="rd-box" id="rd-box"></div>
-        <div class="seg sm" id="rd-out" style="margin:10px 0 8px">${Object.entries(OUTC).map(([k, [l]]) => html`<button type="button" data-o="${k}" class="${outcome === k ? "on" : ""}">${l}</button>`)}</div>
-        <div class="f2">${App.field("client_id", "Cliente (opcional)", { type: "select", empty: "—", options: cl, value: pre.client_id || "" })}${App.field("date", "Data", { type: "date", value: pre.date || App.todayISO() })}</div>
-        ${App.field("notes", "Observação (opcional)", { value: pre.notes || "", placeholder: "Ex.: prazo safra, frete incluso, ouvi do produtor" })}</form>`.s,
-      onOpen: (m) => {
-        const body = () => { const v = App.readForm(m); const p = byName[(v.product_name || "").trim().toLowerCase()]; return { ...v, product_id: p ? p.id : null, cond, outcome, quote_id: pre.quote_id || null }; };
-        const upd = App.debounce(async () => { const r = await App.post("/api/radar/preview", body()).catch((e) => ({ error: e.message })); const box = m.querySelector("#rd-box"); if (box) box.innerHTML = compareBox(r).s; }, 250);
-        m.addEventListener("input", upd);
-        App.on(m, "[data-c]", "click", (e, b) => { cond = b.dataset.c; m.querySelectorAll("[data-c]").forEach((x) => x.classList.toggle("on", x === b)); m.querySelector("#rd-pay").hidden = cond !== "prazo"; upd(); });
-        App.on(m, "[data-o]", "click", (e, b) => { outcome = b.dataset.o; m.querySelectorAll("[data-o]").forEach((x) => x.classList.toggle("on", x === b)); });
-        m._body = body; upd();
-      },
-      actions: [
-        ...(edit ? [{ label: "Excluir", cls: "danger", onClick: async (close) => { if (!(await App.confirm("Excluir registro", "Excluir este preço da concorrência?", "Excluir"))) return; await App.del(`/api/radar/${edit.id}`); close(1); App.toast("Excluído"); onDone ? onDone() : App.render(); } }] : []),
-        { label: "Salvar", cls: "primary", onClick: async (close, m) => {
-          const b = m._body();
-          if (edit) await App.put(`/api/radar/${edit.id}`, b); else await App.post("/api/radar", b);
-          close(1); App.toast("Preço da concorrência salvo", "ok"); onDone ? onDone() : App.render();
-        } }],
-    });
-  };
-
-  const P = [["30", "30 dias"], ["90", "90 dias"], ["365", "1 ano"]];
-  route("/radar", async (view, p, q) => {
-    const days = P.some(([k]) => k === q.d) ? q.d : "90", tab = q.t || "produtos";
-    const d = await App.get(`/api/radar?days=${days}`);
-    const s = d.summary;
-    const go = (o) => App.go("#/radar?" + new URLSearchParams({ d: days, t: tab, ...o }), { replace: true });
-    const groupList = (arr, kind) => arr.length ? html`<div class="list">${arr.map((g) => html`<button type="button" class="item rd-g" data-${kind}="${g.key}">
-        <div class="grow"><div class="title">${nm(g.key)}</div>
-          <div class="meta">${g.n} registro(s)${g.lost ? ` · ${g.lost} perdida(s)` : ""} · ${kind === "p" ? g.competitors.slice(0, 3).join(", ") + (g.competitors.length > 3 ? "…" : "") : g.products.length + " produto(s)"}</div>
-          ${g.avg_need != null && g.avg_need > 0 ? html`<div class="meta">Desconto médio p/ empatar <b>${nf(g.avg_need)}%</b>${g.above_max ? html` · <span class="bad">${g.above_max}× acima do seu máximo</span>` : ""}</div>` : ""}</div>
-        <div class="right">${g.avg_gap != null ? html`<span class="chip ${gapCls(g.avg_gap)}">${gapTxt(g.avg_gap)}</span>` : html`<span class="chip gray">sem comparação</span>`}
-          ${kind === "p" ? html`<div class="tiny muted" style="margin-top:3px">menor ${brl(g.min_cents)}${g.unit ? "/" + g.unit : ""} à vista</div>` : ""}</div></button>`)}</div>`
-      : html`<div class="card empty">Nenhum preço registrado neste período.</div>`;
-    const entries = (arr) => arr.length ? html`<div class="list">${arr.map((x) => html`<button type="button" class="item rd-g" data-e="${x.id}"><div class="grow">
-        <div class="title">${nm(x.product_name)} · ${x.competitor}</div>
-        <div class="meta">${App.date(x.date)}${x.client_name ? " · " + nm(x.client_name) : ""} · ${x.cond === "prazo" ? "a prazo até " + App.date(x.pay_date) : "à vista"}</div>
-        ${x.our_full_cents != null ? html`<div class="meta">Seu cheio ${brl(x.our_full_cents)} · ${x.need_disc > 0 ? `p/ empatar ${nf(x.need_disc)}%` : "você já está abaixo"}${x.above_max ? html` · <span class="bad">acima do máx.</span>` : ""}</div>` : ""}</div>
-        <div class="right"><div class="amount">${brl(x.price_cents)}${x.unit ? html`<span class="tiny muted">/${x.unit}</span>` : ""}</div>${App.chip(x.outcome, OUTC)}</div></button>`)}</div>`
-      : html`<div class="card empty">Nenhum registro.</div>`;
-    view.innerHTML = html`
-      <div class="page-head"><h1>Radar de preços</h1><button class="btn accent sm" id="rd-new">${I("plus", "sm")} Registrar</button></div>
-      <p class="small muted" style="margin:-4px 0 10px">Anote cada preço de concorrente que você ouvir ou perder. O app compara com o seu preço cheio na mesma condição.</p>
-      <div class="seg" style="margin-bottom:10px">${P.map(([k, l]) => html`<button data-d="${k}" class="${days === k ? "on" : ""}">${l}</button>`)}</div>
-      <div class="grid g3f" style="margin-bottom:10px">
-        <div class="kpi"><div class="label">Registros</div><div class="value">${s.n}</div><div class="sub">${s.lost} venda(s) perdida(s)</div></div>
-        <div class="kpi"><div class="label">Concorrente mais barato</div><div class="value">${s.below}</div><div class="sub">de ${s.compared} comparado(s)</div></div>
-        <div class="kpi"><div class="label">Acima do seu máximo</div><div class="value ${s.above_max ? "bad" : ""}">${s.above_max}</div><div class="sub">desconto p/ empatar</div></div></div>
-      <div class="seg" style="margin-bottom:8px">${[["produtos", "Por produto"], ["concorrentes", "Por concorrente"], ["registros", "Registros"]].map(([k, l]) => html`<button data-t="${k}" class="${tab === k ? "on" : ""}">${l}</button>`)}</div>
-      ${tab === "produtos" ? groupList(d.by_product, "p") : tab === "concorrentes" ? groupList(d.by_competitor, "c") : entries(d.items)}`.s;
-    view.querySelector("#rd-new").onclick = () => App.radarForm({});
-    App.on(view, "[data-d]", "click", (e, b) => go({ d: b.dataset.d }));
-    App.on(view, "[data-t]", "click", (e, b) => go({ t: b.dataset.t }));
-    App.on(view, "[data-e]", "click", (e, b) => App.radarForm(d.items.find((x) => x.id === Number(b.dataset.e))));
-    const detail = (title, arr) => App.modal({ title, wide: true, body: entries(arr).s, onOpen: (m) => App.on(m, "[data-e]", "click", (e, b) => { m.closest(".overlay").remove(); document.body.style.overflow = ""; App.radarForm(d.items.find((x) => x.id === Number(b.dataset.e))); }),
-      actions: [{ label: "Registrar outro", cls: "primary", onClick: async (close) => { close(1); const x = arr[0]; App.radarForm(title.startsWith("Produto") ? { product_name: x.product_name } : { competitor: x.competitor }); } }] });
-    App.on(view, "[data-p]", "click", (e, b) => detail("Produto · " + nm(b.dataset.p), d.items.filter((x) => x.product_name === b.dataset.p)));
-    App.on(view, "[data-c]", "click", (e, b) => detail("Concorrente · " + b.dataset.c, d.items.filter((x) => x.competitor === b.dataset.c)));
-  }, { tab: "mais" });
-})();
-
 /* ---- visita_tec.js ---- */
 /* Visita técnica: fotos do campo, anotações, diagnóstico por foto com IA (Claude, chave própria do usuário),
    recomendações de produtos, relatório em PDF com a logo para mandar ao produtor e cotação das recomendações. */
@@ -8389,7 +8209,6 @@ Regras:
           <button type="button" class="btn wa" id="vt-wa">${I("wa", "sm")} WhatsApp</button></div>
         <div class="btn-bar" style="margin-top:8px">
           ${v.recs.length ? html`<button type="button" class="btn accent" id="vt-quote">${I("file", "sm")} Cotação das recomendações</button>` : ""}
-          <button type="button" class="btn" id="vt-radar">${I("tag", "sm")} Preço da concorrência</button>
           <button type="button" class="btn ghost danger" id="vt-del">${I("trash", "sm")} Excluir visita</button></div>`.s;
       wire();
     };
@@ -8453,7 +8272,6 @@ Regras:
         }) };
         App.go("#/cotacoes/nova");
       };
-      $("#vt-radar").onclick = () => App.radarForm({ client_id: v.client_id, date: App.todayISO() });
       $("#vt-del").onclick = async () => { if (!(await App.confirm("Excluir visita", "Excluir esta visita técnica, com fotos e recomendações?", "Excluir"))) return; await App.del(`/api/tec-visits/${v.id}`); App.toast("Visita excluída"); App.go("#/visita-tecnica", { replace: true }); };
     }
     function recForm(idx, r) {
