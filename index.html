@@ -509,12 +509,6 @@ html.d-compact h1{font-size:1.38rem}
 .vt-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .vt-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--surface-2);display:block}
 .vt-cap{width:100%;margin-top:6px;font-size:.88rem}
-.ai-card{margin-top:8px;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;padding:10px;background:var(--surface-2,#f6f8f5)}
-.ai-h{display:block;padding:6px 0;border-top:1px solid var(--line)}
-.ai-ht{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ai-h.ai-top b{color:var(--primary-ink,var(--primary))}
-.ai-ul{margin:2px 0 6px;padding-left:18px;font-size:.84rem}
-.ai-prod{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .home-tools2{margin:-6px 0 12px;display:flex;justify-content:center;gap:6px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
@@ -3132,7 +3126,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   /* ---------------- backup e restauração ---------------- */
   B.backupData = async (withPhotos = true) => {
     const tables = {}; Object.keys(B.store.t).forEach((t) => (tables[t] = B.all(t)));
-    tables.settings = tables.settings.map((r) => ({ ...r, values: { ...(r.values || {}), ai_key: "" } }));   // a chave da IA não vai no backup
     const media = {};
     if (withPhotos) { for (const p of B.all("photos")) { const d = await B.getMedia("photo-" + p.id); if (d) media["photo-" + p.id] = d; } const lg = B.settings().logo_file ? await B.getMedia("logo") : null; if (lg) media.logo = lg; }
     return { format: "campovendas-backup", version: 1, created_at: now(), tables, media };
@@ -3140,14 +3133,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("POST", "/api/backup/restore", async (req) => {
     const data = req.body;
     if (!data || data.format !== "campovendas-backup" || !data.tables) throw new ApiError(400, "Arquivo de backup inválido");
-    const S = B.store; const keepKey = B.settings().ai_key || "";
+    const S = B.store;
     Object.keys(S.t).forEach((t) => {
       for (const id of S.t[t].keys()) B.markDirty(t, id);
       S.t[t] = new Map(); S.maxId[t] = 0;
       (data.tables[t] || []).forEach((r) => { if (r && typeof r.id === "number") { S.t[t].set(r.id, r); B.markDirty(t, r.id); if (r.id > S.maxId[t]) S.maxId[t] = r.id; } });
     });
     for (const [k, v] of Object.entries(data.media || {})) await B.putMedia(k, v);
-    if (keepKey && !B.settings().ai_key) B.setSettings({ ai_key: keepKey });
     B.audit("backup", null, "backup restaurado", { de: data.created_at });
     return { ok: true };
   });
@@ -3828,13 +3820,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 })();
 
 /* ---- b8_campo.js ---- */
-/* Campo: visita técnica (fotos, diagnóstico por IA, recomendações). */
+/* Campo: visita técnica (fotos, anotações, recomendações). */
 (function () {
   "use strict";
   const B = window.Backend;
   const { ApiError, route } = B;
   const now = () => B.nowIso();
-  Object.assign(B.DEFAULT_SETTINGS, { ai_key: "", ai_model: "", ai_tier: "" });
 
   /* ================= Visita técnica ================= */
   const recClean = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((x) => ({
@@ -3843,7 +3834,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   function tecRow(v) {
     const c = B.get("clients", v.client_id) || {};
     const photos = B.filter("photos", (p) => p.visit_id === v.id).sort((a, b) => a.id - b.id)
-      .map((p) => ({ id: p.id, caption: p.caption, created_at: p.created_at, ai: p.ai || null }));
+      .map((p) => ({ id: p.id, caption: p.caption, created_at: p.created_at }));
     return { id: v.id, client_id: v.client_id, client_name: c.name || "", client_phone: c.phone || "", client_city: c.city || "", status: v.status, kind: v.kind || null,
       date: v.done_date || v.planned_date, crop: v.tec_crop || "", stage: v.observed_stage || "", place: v.tec_place || "", area_ha: v.tec_area || "",
       observations: v.observations || "", conclusion: v.conclusion || "", next_followup_date: v.next_followup_date || "", recs: v.recs || [], photos };
@@ -3886,7 +3877,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("PUT", "/api/photos/{id}", (req) => {
     const p = B.owned("photos", B.param(req, "id"), "Foto"); const d = req.body || {}; const ch = {};
     if (d.caption !== undefined) ch.caption = B.s(d, "caption", 300);
-    if (d.ai !== undefined) ch.ai = d.ai && typeof d.ai === "object" ? JSON.parse(JSON.stringify(d.ai).slice(0, 20000)) : null;
     B.update("photos", p.id, ch); return { ok: true };
   });
 
@@ -6001,7 +5991,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="card tight"><div class="row between"><div><b>Modo simples</b><div class="tiny muted">Só cotação, vendas/entregas e painel.</div></div><button class="btn sm primary" id="tosimple">Voltar ao simples</button></div></div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Vale só para este aparelho. "Compacto" mostra mais informação sem rolar.</div></div>${App.densityControl()}</div></div><div class="list menu-list">${L("#/agenda", "calendar", "Agenda", "visitas e tarefas")}</div>
-      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, IA e relatório")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
+      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
         ${L("#/calculadoras", "calc", "Calculadoras", "dose × área, sementes, sacas de soja")}</div>
       <div class="list menu-list">${L("#/metas", "target", "Metas")}
         ${L("#/planejamentos", "sprout", "Planejamentos de visitas", "dias após o plantio")}</div>
@@ -6431,7 +6421,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const L = (h, i, t, s) => html`<a class="item" href="${h}">${I(i)}<div class="grow"><div class="title">${t}</div>${s ? html`<div class="meta">${s}</div>` : ""}</div><span class="chev">${I("right", "sm")}</span></a>`;
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
-      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, diagnóstico com IA, recomendações e relatório")}
+      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
@@ -7899,8 +7889,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 })();
 
 /* ---- visita_tec.js ---- */
-/* Visita técnica: fotos do campo, anotações, diagnóstico por foto com IA (Claude, chave própria do usuário),
-   recomendações de produtos, relatório em PDF com a logo para mandar ao produtor e cotação das recomendações. */
+/* Visita técnica: fotos do campo, anotações, recomendações de produtos, relatório em PDF com a logo
+   para mandar ao produtor e cotação das recomendações. */
 (function () {
   "use strict";
   const { html, route, brl, raw } = App;
@@ -7908,10 +7898,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const nm = (s) => String(s || "").replace("[DEMO] ", "");
   const CROPS = ["Soja", "Milho", "Milho safrinha", "Sorgo", "Feijão", "Algodão", "Cana-de-açúcar", "Café", "Tomate", "Trigo", "Pastagem", "Outra"];
   const DOSE_U = ["L/ha", "mL/ha", "kg/ha", "g/ha", "t/ha", "sc/ha", "un/ha", "L/100 L", "mL/100 L", "% v/v"];
-  // "max": modelo mais preciso (Fable 5.2, com Opus 5.5 de reserva); "eco": mais barato (Sonnet 5.5)
-  const TIERS = { max: ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"], eco: ["claude-sonnet-5-5", "claude-opus-5-5"] };
-  const TIPO = { praga: "Praga", doenca: "Doença", deficiencia: "Deficiência nutricional", planta_daninha: "Planta daninha", fitotoxidez: "Fitotoxidez", estresse: "Estresse (clima/manejo)", outro: "Outro" };
-  const PROB = { alta: ["alta", "red"], media: ["média", "yellow"], baixa: ["baixa", "gray"] };
 
   /* ---------- reduzir foto (JPEG ~1280 px, até ~175 KB) ---------- */
   App.resizeImage = async function (file, max = 1280) {
@@ -7929,129 +7915,18 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     finally { URL.revokeObjectURL(url); }
   };
 
-  /* ================= IA (Claude) ================= */
-  const TOOL = {
-    name: "registrar_diagnostico",
-    description: "Registra a avaliação agronômica da foto.",
-    input_schema: {
-      type: "object",
-      properties: {
-        foto_adequada: { type: "boolean", description: "false se a foto não permite avaliar (desfocada, longe, escura, sem planta)" },
-        resumo: { type: "string", description: "1 a 2 frases, em português, para o consultor" },
-        hipoteses: { type: "array", maxItems: 3, items: { type: "object", properties: {
-          nome: { type: "string" }, tipo: { type: "string", enum: Object.keys(TIPO) }, probabilidade: { type: "string", enum: ["alta", "media", "baixa"] },
-          sinais: { type: "string", description: "o que na foto sustenta esta hipótese" } }, required: ["nome", "tipo", "probabilidade", "sinais"] } },
-        confirmar_em_campo: { type: "array", items: { type: "string" }, description: "o que olhar/medir no campo para confirmar" },
-        manejo: { type: "array", items: { type: "string" }, description: "medidas de manejo, com grupo químico ou princípio ativo quando couber" },
-        produtos_catalogo: { type: "array", items: { type: "object", properties: { produto: { type: "string", description: "nome EXATO como aparece no catálogo" }, motivo: { type: "string" } }, required: ["produto", "motivo"] } },
-        foto_melhor: { type: "string", description: "como tirar uma foto melhor, se precisar" },
-      },
-      required: ["foto_adequada", "resumo", "hipoteses", "confirmar_em_campo", "manejo", "produtos_catalogo"],
-    },
-  };
-  const SYSTEM = `Você é um engenheiro agrônomo experiente no Cerrado (Goiás), apoiando um consultor técnico de vendas de insumos (fertilizantes, defensivos, sementes, foliares e biológicos).
-Analise a foto da lavoura e responda SEMPRE chamando a ferramenta registrar_diagnostico, em português do Brasil, linguagem de campo, direta.
-Regras:
-- Dê no máximo 3 hipóteses, da mais provável para a menos provável. Seja honesto: se a foto não permitir concluir, diga isso, marque probabilidade baixa e explique o que fotografar.
-- Considere a cultura, o estádio, a época do ano e o que o consultor anotou.
-- Em "manejo", cite grupos químicos/princípios ativos e boas práticas (monitoramento, nível de controle, rotação de modos de ação). Não invente doses.
-- Em "produtos_catalogo", liste só produtos que existem no catálogo enviado e que fazem sentido para o alvo e a cultura; use o nome exatamente como está. Se nenhum servir, devolva lista vazia.
-- Lembre que a decisão final é do agrônomo responsável, com receituário agronômico e bula.`;
-
-  function catalogText(prods) {
-    const rel = ["Fungicidas", "Inseticidas", "Herbicidas", "Nutrição foliar", "Biológicos", "Adjuvantes", "Fertilizantes", "Sementes"];
-    const list = prods.slice().sort((a, b) => (rel.indexOf(a.category) + 99) % 99 - (rel.indexOf(b.category) + 99) % 99).slice(0, 300);
-    return list.map((p) => `- ${p.name} | ${p.category}${p.active_ingredient ? " | " + p.active_ingredient : ""}`).join("\n");
-  }
-  App.aiReady = () => !!(App.state.settings && App.state.settings.ai_key);
-  App.aiDiagnose = async (dataUrl, ctx, extras = []) => {
-    const st = App.state.settings || {}; const key = (st.ai_key || "").trim();
-    if (!key) throw new Error("Configure a chave da IA primeiro");
-    const m = /^data:(image\/[a-z]+);base64,(.*)$/.exec(dataUrl || ""); if (!m) throw new Error("Foto inválida");
-    const prods = (await App.get("/api/products")).items;
-    const imgOf = (u) => { const x = /^data:(image\/[a-z]+);base64,(.*)$/.exec(u || ""); return x ? { type: "image", source: { type: "base64", media_type: x[1], data: x[2] } } : null; };
-    const others = extras.map((e) => ({ ...e, img: imgOf(e.data) })).filter((e) => e.img).slice(0, 3);
-    const text = [others.length ? `A PRIMEIRA foto é a que deve ser diagnosticada. ${others.length === 1 ? "A outra foto é" : `As outras ${others.length} fotos são`} da mesma visita, para contexto (visão geral, outras plantas, outro ângulo).` : "", `Cultura: ${ctx.crop || "não informada"}`, `Estádio: ${ctx.stage || "não informado"}`, `Data: ${App.date(ctx.date || App.todayISO())} (região de Morrinhos/Piracanjuba/Caldas Novas – GO)`,
-      ctx.caption ? `Legenda da foto principal: ${ctx.caption}` : "", ...others.map((e, i) => (e.caption ? `Legenda da foto ${i + 2}: ${e.caption}` : "")),
-      ctx.observations ? `Anotações do consultor: ${ctx.observations}` : ""].filter(Boolean).join("\n");
-    const catalog = `Catálogo de produtos do consultor (nome | categoria | princípio ativo):\n${catalogText(prods) || "(vazio)"}`;
-    const models = TIERS[st.ai_tier === "eco" ? "eco" : "max"];
-    let lastErr = null;
-    for (const model of models) {
-      let r;
-      try {
-        r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
-          headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
-          body: JSON.stringify({ model, max_tokens: 2000, tools: [TOOL], tool_choice: { type: "tool", name: TOOL.name },
-            // instruções + catálogo ficam em cache na Anthropic: da 2ª foto em diante custam bem menos
-            system: [{ type: "text", text: SYSTEM }, { type: "text", text: catalog, cache_control: { type: "ephemeral" } }],
-            messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } }, ...others.map((e) => e.img), { type: "text", text }] }] }) });
-      } catch (e) { throw new Error(navigator.onLine ? "Não consegui falar com a IA agora. Tente de novo." : "Sem internet. A foto fica salva; diagnostique quando tiver sinal."); }
-      let body = null; try { body = await r.json(); } catch (e) { /* ignora */ }
-      const msg = (body && body.error && body.error.message) || "";
-      if (r.ok) {
-        const tu = (body.content || []).find((c) => c.type === "tool_use");
-        if (!tu) throw new Error("A IA não devolveu o diagnóstico. Tente de novo.");
-        return { ...tu.input, model, at: new Date().toISOString() };
-      }
-      if (r.status === 401 || r.status === 403) throw new Error("Chave da IA recusada. Confira a chave em Mais → Visita técnica → IA.");
-      if (r.status === 404 || /model/i.test(msg) && r.status === 400 && /not.*found|invalid model|does not exist/i.test(msg)) { lastErr = new Error("Modelo indisponível"); continue; }
-      if (/credit|balance|billing/i.test(msg)) throw new Error("Sua conta da Anthropic está sem crédito. Adicione crédito em console.anthropic.com (Billing).");
-      if (r.status === 429) throw new Error("Muitos pedidos seguidos. Espere 1 minuto e tente de novo.");
-      if (r.status >= 500) throw new Error("A IA está sobrecarregada agora. Tente de novo em instantes.");
-      throw new Error("A IA recusou o pedido: " + (msg || r.status));
-    }
-    throw lastErr || new Error("Nenhum modelo de IA disponível na sua conta.");
-  };
-
-  App.aiSetup = () => App.modal({
-    title: "IA do diagnóstico por foto",
-    body: html`<div class="small" style="margin-bottom:10px">O diagnóstico usa o <b>Claude</b>, com a <b>sua</b> chave da Anthropic. Cobrado por foto no cartão da sua conta. As fotos não são usadas para treinar a IA.</div>
-      <ol class="small" style="padding-left:18px;margin:0 0 10px">
-        <li>Entre em <b>console.anthropic.com</b> e crie a conta (pode usar o login do Google).</li>
-        <li>Em <b>Billing</b>, adicione um cartão e um crédito (ex.: US$ 5 dão para centenas de fotos).</li>
-        <li>Em <b>API Keys</b>, toque em <b>Create Key</b>, copie a chave (começa com <code>sk-ant-</code>) e cole abaixo.</li></ol>
-      <form class="form">${App.field("ai_tier", "Qual IA usar", { type: "select", value: (App.state.settings || {}).ai_tier === "eco" ? "eco" : "max",
-        options: [["max", "Mais precisa: Claude Fable 5.2 (cerca de R$ 0,50 por foto)"], ["eco", "Mais barata: Claude Sonnet 5.5 (centavos por foto)"]] })}
-        ${App.field("ai_key", "Chave da Anthropic", { value: (App.state.settings || {}).ai_key || "", placeholder: "sk-ant-...", attrs: 'autocomplete="off" autocapitalize="off" spellcheck="false"' })}</form>
-      <div class="tiny muted">A chave fica guardada na sua conta do app (vale no Mac, iPhone e iPad) e não vai junto no backup. Para desligar a IA, apague a chave e salve.</div>`.s,
-    actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => {
-      const k = (App.readForm(m).ai_key || "").trim();
-      if (k && !/^sk-ant-/.test(k)) throw new Error("A chave da Anthropic começa com sk-ant-");
-      App.state.settings = await App.put("/api/settings", { ai_key: k, ai_tier: App.readForm(m).ai_tier }); close(1); App.toast(k ? "Chave da IA salva" : "IA desligada", "ok"); App.render();
-    } }],
-  });
-
-  function aiCard(ai, photoId, prods) {
-    if (!ai) return "";
-    const byName = new Set(prods.map((p) => p.name));
-    return html`<div class="ai-card">
-      <div class="row between" style="gap:6px"><b class="small">${I("sprout", "sm")} Diagnóstico sugerido pela IA</b>
-        <label class="check tiny"><input type="checkbox" data-aiuse="${photoId}" ${ai.use ? raw("checked") : ""}> no relatório</label></div>
-      ${ai.foto_adequada === false ? html`<div class="warnbox small" style="margin:6px 0">A foto não permite avaliar bem.${ai.foto_melhor ? " " + ai.foto_melhor : ""}</div>` : ""}
-      <p class="small" style="margin:6px 0">${ai.resumo}</p>
-      ${(ai.hipoteses || []).map((h, i) => html`<div class="ai-h ${i ? "" : "ai-top"}"><div class="ai-ht"><span><b>${h.nome}</b> <span class="tiny muted">${TIPO[h.tipo] || h.tipo}</span></span>
-        <span class="chip ${(PROB[h.probabilidade] || PROB.baixa)[1]}">${(PROB[h.probabilidade] || PROB.baixa)[0]}</span></div><p class="tiny muted" style="margin:2px 0 0">${h.sinais}</p></div>`)}
-      ${(ai.confirmar_em_campo || []).length ? html`<div class="tiny bold" style="margin-top:6px">Confirmar no campo</div><ul class="ai-ul">${ai.confirmar_em_campo.map((x) => html`<li>${x}</li>`)}</ul>` : ""}
-      ${(ai.manejo || []).length ? html`<div class="tiny bold">Manejo</div><ul class="ai-ul">${ai.manejo.map((x) => html`<li>${x}</li>`)}</ul>` : ""}
-      ${(ai.produtos_catalogo || []).filter((x) => byName.has(x.produto)).length ? html`<div class="tiny bold">Do seu catálogo</div>${ai.produtos_catalogo.filter((x) => byName.has(x.produto)).map((x) => html`
-        <div class="ai-prod"><div class="grow small"><b>${x.produto}</b><div class="tiny muted">${x.motivo}</div></div><button type="button" class="btn sm" data-addrec="${x.produto}">${I("plus", "sm")} Recomendar</button></div>`)}` : ""}
-      <div class="tiny muted" style="margin-top:6px">${ai.model ? (ai.model.includes("fable") ? "Claude Fable 5.2 · " : ai.model.includes("opus") ? "Claude Opus 5.5 · " : "Claude Sonnet · ") : ""}Sugestão para apoiar a sua avaliação. Confirme em campo; a recomendação final segue o receituário agronômico e a bula.</div></div>`;
-  }
-
   /* ================= Lista ================= */
   route("/visita-tecnica", async (view, p, q) => {
     const d = await App.get("/api/tec-visits" + (q.client ? "?client_id=" + q.client : ""));
     view.innerHTML = html`
       <div class="page-head"><h1>Visitas técnicas</h1><button class="btn accent sm" id="vt-new">${I("plus", "sm")} Nova</button></div>
-      <p class="small muted" style="margin:-4px 0 10px">Fotos, anotações e recomendações viram um relatório com a sua logo para mandar ao produtor na hora.${App.aiReady() ? "" : html` <a href="javascript:void 0" id="vt-ai">Ligar diagnóstico por foto com IA</a>`}</p>
+      <p class="small muted" style="margin:-4px 0 10px">Fotos, anotações e recomendações viram um relatório com a sua logo para mandar ao produtor na hora.</p>
       ${d.items.length ? html`<div class="list">${d.items.map((v) => html`<a class="item" href="#/visita-tecnica/${v.id}"><div class="grow">
           <div class="title">${nm(v.client_name)}</div><div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}${v.place ? " · " + v.place : ""}</div>
-          <div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}${v.photos.some((x) => x.ai) ? " · com diagnóstico" : ""}</div></div>
+          <div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}</div></div>
           <span class="chev">${I("right", "sm")}</span></a>`)}</div>`
         : html`<div class="card empty">Nenhuma visita técnica ainda. Toque em <b>Nova</b> quando estiver no campo.</div>`}`.s;
     view.querySelector("#vt-new").onclick = () => App.newTecVisit(q.client ? Number(q.client) : null);
-    const ai = view.querySelector("#vt-ai"); if (ai) ai.onclick = App.aiSetup;
   }, { tab: "mais" });
 
   App.newTecVisit = async (clientId) => {
@@ -8082,15 +7957,12 @@ Regras:
           ${App.field("place", "Local / talhão", { value: v.place, placeholder: "opcional" })}
           ${App.field("observations", "O que você viu no campo", { type: "textarea", value: v.observations, placeholder: "Ex.: mancha em reboleira na baixada, desfolha 10%, presença de percevejo marrom 2/pano" })}</div>
         <div class="section-title"><h2>${I("camera", "")}Fotos</h2><label class="btn sm primary">${I("camera", "sm")} Tirar / escolher<input type="file" accept="image/*" capture="environment" id="vt-photo" multiple hidden></label></div>
-        ${!App.aiReady() ? html`<div class="infobox small" style="margin-bottom:8px">Quer que a IA sugira a praga, doença ou deficiência pela foto? <a href="javascript:void 0" id="vt-ai">Ligar diagnóstico com IA</a></div>` : ""}
         <div id="vt-upl" class="small muted"></div>
         ${v.photos.length ? html`<div class="vt-photos">${v.photos.map((ph) => html`<div class="vt-ph card tight">
             <img data-photo="${ph.id}" alt="${ph.caption || "foto"}" data-zoom="1">
             <input class="vt-cap" data-cap="${ph.id}" value="${ph.caption || ""}" placeholder="Legenda (ex.: folha do baixeiro, talhão 3)">
-            <div class="row" style="gap:6px;margin-top:6px">
-              <button type="button" class="btn sm ${ph.ai ? "" : "accent"}" data-ai="${ph.id}">${I("sprout", "sm")} ${ph.ai ? "Diagnosticar de novo" : "Diagnosticar com IA"}</button>
-              <button type="button" class="btn sm ghost" data-delph="${ph.id}" aria-label="Excluir foto">${I("trash", "sm")}</button></div>
-            <div data-aibox="${ph.id}">${aiCard(ph.ai, ph.id, P)}</div></div>`)}</div>`
+            <div class="row" style="gap:6px;margin-top:6px;justify-content:flex-end">
+              <button type="button" class="btn sm ghost" data-delph="${ph.id}">${I("trash", "sm")} Excluir foto</button></div></div>`)}</div>`
           : html`<div class="card tight small muted">Nenhuma foto. As fotos ficam salvas mesmo sem internet e sobem depois.</div>`}
         <div class="section-title"><h2>${I("file", "")}Recomendações</h2><button type="button" class="btn sm" id="vt-addrec">${I("plus", "sm")} Produto</button></div>
         ${v.recs.length ? html`<div class="list">${v.recs.map((r, i) => html`<button type="button" class="item" data-rec="${i}"><div class="grow"><div class="title">${r.product_name}</div>
@@ -8116,7 +7988,6 @@ Regras:
         else { el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(push, 800); }); el.addEventListener("blur", push); }
       });
       App.on(view, "[data-cap]", "change", async (e, el) => { await App.put(`/api/photos/${el.dataset.cap}`, { caption: el.value }); const ph = v.photos.find((x) => x.id === Number(el.dataset.cap)); if (ph) ph.caption = el.value; flash(); });
-      const ai = $("#vt-ai"); if (ai) ai.onclick = App.aiSetup;
       $("#vt-photo").onchange = async (e) => {
         const files = [...e.target.files]; const out = $("#vt-upl");
         for (let i = 0; i < files.length; i++) {
@@ -8131,23 +8002,6 @@ Regras:
         if (!(await App.confirm("Excluir foto", "Excluir esta foto da visita?", "Excluir"))) return;
         await App.del(`/api/photos/${b.dataset.delph}`); v.photos = v.photos.filter((x) => x.id !== Number(b.dataset.delph)); draw();
       });
-      App.on(view, "[data-ai]", "click", async (e, b) => {
-        if (!App.aiReady()) return App.aiSetup();
-        const ph = v.photos.find((x) => x.id === Number(b.dataset.ai));
-        const box = view.querySelector(`[data-aibox="${ph.id}"]`);
-        b.disabled = true; box.innerHTML = `<div class="small muted" style="margin-top:6px"><span class="spinner"></span> A IA está olhando a foto…</div>`;
-        try {
-          const data = (await App.get(`/api/photos/${ph.id}`)).data;
-          const vals = App.readForm(view.querySelector(".card.form"));
-          const extras = [];
-          for (const o of v.photos.filter((x) => x.id !== ph.id).slice(0, 3)) { const d2 = (await App.get(`/api/photos/${o.id}`)).data; if (d2) extras.push({ data: d2, caption: o.caption }); }
-          const res = await App.aiDiagnose(data, { crop: vals.crop, stage: vals.stage, date: vals.date, observations: vals.observations, caption: ph.caption }, extras);
-          res.use = !!(res.hipoteses && res.hipoteses.length && res.foto_adequada !== false);
-          await App.put(`/api/photos/${ph.id}`, { ai: res }); ph.ai = res; draw();
-        } catch (err) { box.innerHTML = html`<div class="errbox small" style="margin-top:6px">${err.message || err}</div>`.s; b.disabled = false; }
-      });
-      App.on(view, "[data-aiuse]", "change", async (e, el) => { const ph = v.photos.find((x) => x.id === Number(el.dataset.aiuse)); ph.ai = { ...ph.ai, use: el.checked }; await App.put(`/api/photos/${ph.id}`, { ai: ph.ai }); flash(); });
-      App.on(view, "[data-addrec]", "click", (e, b) => recForm(null, { product_name: b.dataset.addrec, target: (() => { const ph = v.photos.find((x) => x.ai && (x.ai.produtos_catalogo || []).some((y) => y.produto === b.dataset.addrec)); return ph && ph.ai.hipoteses && ph.ai.hipoteses[0] ? ph.ai.hipoteses[0].nome : ""; })() }));
       $("#vt-addrec").onclick = () => recForm(null, {});
       App.on(view, "[data-rec]", "click", (e, b) => recForm(Number(b.dataset.rec), v.recs[Number(b.dataset.rec)]));
       $("#vt-pdf").onclick = (e) => App.busy(e.currentTarget, async () => { const f = await tecPdf(v.id); await App.save(f.filename, f.data); }, "Gerando…");
@@ -8219,7 +8073,7 @@ Regras:
             const bytes = Uint8Array.from(atob(data.split(",")[1]), (ch) => ch.charCodeAt(0));
             const img = data.startsWith("data:image/png") ? await d.doc.embedPng(bytes) : await d.doc.embedJpg(bytes);
             const s = Math.min(colW / img.width, maxH / img.height);
-            const ai = ph.ai && ph.ai.use && ph.ai.hipoteses && ph.ai.hipoteses[0] ? `Avaliação: ${ph.ai.hipoteses[0].nome}` : "";
+            const ai = "";
             const lines = [...(ph.caption ? d.wrap(ph.caption, d.f, 8.5, colW) : []), ...(ai ? d.wrap(ai, d.fb, 8.5, colW) : [])];
             pair.push({ img, w: img.width * s, h: img.height * s, lines, aiN: ai ? d.wrap(ai, d.fb, 8.5, colW).length : 0 });
           } catch (e) { /* formato não suportado */ }
