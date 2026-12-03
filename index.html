@@ -610,6 +610,69 @@ i.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#2E
 .hm-row .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root[data-theme="dark"] .hm-act.wa{background:#173222;color:#7FD3A4}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hm-act.wa{background:#173222;color:#7FD3A4}}
+/* ===== visita técnica v2 ===== */
+.vt-stats{gap:8px;margin-bottom:10px} .vt-stats .kpi{padding:10px 12px} .vt-stats .value{font-size:1.25rem}
+.vt-start{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:#fff;background:#01522C;border:0;border-radius:22px;padding:14px 16px;margin-bottom:10px;cursor:pointer;box-shadow:0 12px 28px rgba(1,82,44,.28)}
+.vt-start b{display:block;font-size:1.02rem} .vt-start .tiny{display:block;opacity:.85;margin-top:2px} .vt-start>span:nth-child(2){flex:1}
+.vt-start-ic{width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.vt-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.vt-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:22px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink)}
+.vt-card .grow{flex:1;min-width:0} .vt-card .meta{font-size:.82rem;color:var(--muted);margin-top:2px}
+.vt-thumb{position:relative;width:64px;height:64px;border-radius:16px;overflow:hidden;flex:none;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.vt-thumb img{width:100%;height:100%;object-fit:cover}
+.vt-n{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:.66rem;font-weight:700;border-radius:8px;padding:1px 5px}
+.vt-ttl{display:flex;align-items:center;gap:6px} .vt-ttl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.vt-dot.green{background:#1E9E5A} .vt-dot.yellow{background:#D9A21B} .vt-dot.red{background:#D23B2E}
+.vt-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.vt-tags span{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
+.vt-tags.on-dark span{background:rgba(255,255,255,.16);color:#fff}
+.vt-hero{background:#01522C;color:#fff;border-radius:26px;padding:16px 18px;margin:6px 0 14px;box-shadow:0 16px 36px rgba(1,82,44,.28)}
+.vt-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;opacity:.88}
+.vt-client{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.15}
+.vt-saved{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 9px;opacity:0;transition:opacity .25s}
+.vt-saved.on{opacity:1}
+.vt-sec{margin-bottom:14px}
+.card.vt-sec{padding:14px}
+.vt-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem;margin-bottom:10px}
+.vt-h .n{width:24px;height:24px;border-radius:8px;background:#01522C;color:#fff;font-size:.78rem;display:grid;place-items:center;flex:none}
+.vt-sit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vt-sit button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:var(--ink);padding:12px;border-radius:18px;background:var(--glass);border:2px solid var(--glass-line);cursor:pointer;min-height:92px;backdrop-filter:blur(18px)}
+.vt-sit button i{width:14px;height:14px;border-radius:50%}
+.vt-sit button .tiny{color:var(--muted);line-height:1.2}
+.vt-sit .green i{background:#1E9E5A} .vt-sit .yellow i{background:#D9A21B} .vt-sit .red i{background:#D23B2E}
+.vt-sit .green.on{border-color:#1E9E5A;background:rgba(30,158,90,.12)} .vt-sit .yellow.on{border-color:#D9A21B;background:rgba(217,162,27,.14)} .vt-sit .red.on{border-color:#D23B2E;background:rgba(210,59,46,.12)}
+.vt-data summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.vt-data summary::-webkit-details-marker{display:none}
+.vt-data[open] summary svg{transform:rotate(90deg)}
+.vt-pills{display:flex;flex-wrap:wrap;gap:6px}
+.vt-pills button{font:inherit;font-size:.84rem;font-weight:600;padding:8px 12px;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.vt-pills button.on{background:#01522C;border-color:#01522C;color:#fff}
+.vt-pills.sm button{font-size:.8rem;padding:6px 11px;min-height:34px}
+.vt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.vt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vt-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1;border-radius:20px;border:2px dashed color-mix(in srgb,#01522C 40%,transparent);color:var(--primary);background:var(--primary-soft);cursor:pointer;text-align:center;padding:8px}
+.vt-add svg{width:30px;height:30px} .vt-add .tiny{color:var(--muted)}
+.vt-ph{position:relative;border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--glass-line)}
+.vt-ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--surface-2)}
+.vt-ph .vt-cap{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;font-size:.8rem;padding:8px 10px;background:var(--surface);margin:0}
+.vt-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vt-recs{display:flex;flex-direction:column;gap:8px}
+.vt-rec{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);padding:12px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);cursor:pointer;backdrop-filter:blur(18px)}
+.vt-rec .grow{flex:1;min-width:0} .vt-rec b{display:block} .vt-rec .tiny{display:block;margin-top:2px}
+.vt-rec-ic{width:38px;height:38px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex:none}
+.vt-dose{display:flex;flex-direction:column;align-items:flex-end;font-weight:800;font-size:1.05rem;line-height:1.1} .vt-dose small{font-size:.68rem;font-weight:600;color:var(--muted)}
+.vt-empty{width:100%;font:inherit;font-weight:600;color:var(--primary);background:var(--primary-soft);border:2px dashed color-mix(in srgb,#01522C 35%,transparent);border-radius:18px;padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.vt-bar{position:sticky;bottom:calc(94px + var(--sab));z-index:15;display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px;padding:8px;border-radius:22px;background:var(--glass-tab);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.vt-bar .btn{min-height:48px}
+@media(min-width:900px){.vt-bar{bottom:12px}}
+.hm-hero{cursor:pointer}
+.hm-gsel{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.14);gap:2px}
+.hm-gsel button{font:inherit;font-size:.74rem;font-weight:700;color:rgba(255,255,255,.85);background:transparent;border:0;border-radius:999px;padding:5px 11px;min-height:30px;cursor:pointer}
+.hm-gsel button.on{background:#fff;color:#01522C}
+.hm-gname{font-size:.78rem;font-weight:600;opacity:.85;margin-top:8px}
+.hm-hero .hm-gname+.big{margin-top:2px}
+.hm-setgoal{font:inherit;font-size:.82rem;font-weight:700;color:#01522C;background:#fff;border:0;border-radius:999px;padding:7px 12px;margin-top:4px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller){window.CV_UPDATE=true;try{App.toast("Nova versão disponível: feche e abra o app para atualizar")}catch(e){}}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -1624,6 +1687,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   /* ================= Comuns ================= */
   B.DEFAULT_SETTINGS = {
+    home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
     color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", quote_validity_days: "7", followup_days: "5",
@@ -2836,8 +2900,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const [ms, me] = monthRange(t);
     let goal = B.filter("goals", (g) => g.start_date <= t && g.end_date >= t).sort((a, b) => B.daysBetween(a.start_date, a.end_date) - B.daysBetween(b.start_date, b.end_date))[0] || null;
     if (goal) goal = { ...goal, achieved_cents: total(goal.start_date, goal.end_date, "fechamento") };
+    const active = B.filter("goals", (g) => g.start_date <= t && g.end_date >= t).map((g) => ({ ...g, achieved_cents: total(g.start_date, g.end_date, "fechamento"), span: B.daysBetween(g.start_date, g.end_date) }));
+    const goalMonth = active.filter((g) => g.start_date >= ms && g.end_date <= me).sort((a, b) => a.span - b.span)[0] || null;
+    const goalGeneral = active.filter((g) => g !== goalMonth).sort((a, b) => b.span - a.span)[0] || null;
     const openQ = B.filter("quotes", (q) => q.is_current && B.OPEN.includes(q.status));
-    return { date: t, sections, visits_by_city: byCity, summary: { month_sales_cents: total(ms, me, "fechamento"), month: ms.slice(0, 7), goal, open_quotes: openQ.length,
+    return { date: t, sections, visits_by_city: byCity, summary: { month_sales_cents: total(ms, me, "fechamento"), month: ms.slice(0, 7), month_end: me, goal, goal_month: goalMonth, goal_general: goalGeneral, open_quotes: openQ.length,
       open_quotes_cents: openQ.reduce((a, q) => a + q.total_cents, 0) },
       notes: "Prioridades automáticas mostram o motivo; você pode alterar a prioridade, adiar ou ocultar cada item. Agrupamento por município — não há otimização de rota." };
   };
@@ -3937,7 +4004,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       .map((p) => ({ id: p.id, caption: p.caption, created_at: p.created_at }));
     return { id: v.id, client_id: v.client_id, client_name: c.name || "", client_phone: c.phone || "", client_city: c.city || "", status: v.status, kind: v.kind || null,
       date: v.done_date || v.planned_date, crop: v.tec_crop || "", stage: v.observed_stage || "", place: v.tec_place || "", area_ha: v.tec_area || "",
-      observations: v.observations || "", conclusion: v.conclusion || "", next_followup_date: v.next_followup_date || "", recs: v.recs || [], photos };
+      observations: v.observations || "", conclusion: v.conclusion || "", next_followup_date: v.next_followup_date || "", recs: v.recs || [], photos,
+      situacao: v.tec_status || "", tags: Array.isArray(v.tec_tags) ? v.tec_tags : [] };
   }
   route("GET", "/api/tec-visits", (req) => {
     let vs = B.filter("visits", (v) => v.kind === "tecnica" || (v.status === "realizada" && B.find("photos", (p) => p.visit_id === v.id)));
@@ -3967,6 +4035,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (d.conclusion !== undefined) ch.conclusion = B.s(d, "conclusion", 8000);
     if (d.next_followup_date !== undefined) ch.next_followup_date = B.dateIso(d.next_followup_date, "Próximo retorno", true);
     if (d.recs !== undefined) ch.recs = recClean(d.recs);
+    if (d.situacao !== undefined) ch.tec_status = ["boa", "atencao", "critica"].includes(d.situacao) ? d.situacao : "";
+    if (d.tags !== undefined) ch.tec_tags = (Array.isArray(d.tags) ? d.tags : []).map((x) => String(x).trim().slice(0, 40)).filter(Boolean).slice(0, 30);
     B.update("visits", v.id, ch); return tecRow(B.get("visits", v.id));
   });
   route("DELETE", "/api/tec-visits/{id}", async (req) => {
@@ -6418,7 +6488,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   /* ================= Início ================= */
   route("/", async (view) => {
     const [d, sales] = await Promise.all([App.get("/api/today"), App.get("/api/sales?status=ativa")])
-    const s = d.summary, g = s.goal;
+    const s = d.summary;
+    const gv = App.state.settings.home_goal === "mes" ? "mes" : "geral";
+    const g = gv === "mes" ? s.goal_month : s.goal_general || s.goal_month;
     const follow = ["contatos", "vencendo", "sem_acompanhamento"].flatMap((k) => (d.sections[k] || []).filter((x) => x.ref.startsWith("quote")))
       .filter((x, i, a) => a.findIndex((y) => y.link === x.link) === i).slice(0, 6);
     const toDeliver = sales.items.filter((x) => x.delivery_status !== "entregue").slice(0, 5);
@@ -6434,7 +6506,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const money = brl(g ? g.achieved_cents : s.month_sales_cents); const ci = money.lastIndexOf(",");
     const C = 2 * Math.PI * 35, dash = (C * pct) / 100;
     const ring = html`<svg class="hm-ring" role="img" aria-label="${Math.round(pct)}% da meta" viewBox="0 0 86 86"><circle cx="43" cy="43" r="35" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="10"/>
-      <circle cx="43" cy="43" r="35" fill="none" stroke="#FFB25B" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 43 43)"/>
+      ${dash >= 0.5 ? html`<circle cx="43" cy="43" r="35" fill="none" stroke="#FFB25B" stroke-width="10" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 43 43)"/>` : ""}
       <text x="43" y="49" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${Math.round(pct)}%</text></svg>`;
     const wa = (phone) => { const dg = String(phone || "").replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, ""); return dg.length >= 10 ? dg : ""; };
     const rows = [
@@ -6449,16 +6521,17 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`
       <div class="hm-greet"><div class="small muted">${today.charAt(0).toUpperCase() + today.slice(1)}</div>
         <h1>${hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite"}${first2 ? `, ${first2}` : ""}</h1></div>
-      <a class="hero hm-hero" href="#/painel">
+      <div class="hero hm-hero" id="hm-hero" role="link" tabindex="0" aria-label="Abrir painel">
         <svg class="hm-pattern" aria-hidden="true" viewBox="0 0 390 220"><g fill="none" stroke="#fff" stroke-width="2"><path d="M0 200 Q195 60 390 200"/><path d="M20 210 Q195 85 370 210"/><path d="M40 220 Q195 110 350 220"/><path d="M60 230 Q195 135 330 230"/><path d="M80 240 Q195 160 310 240"/></g></svg>
         <div class="hm-top"><div class="grow">
-          <span class="hm-pill">${g ? (g.label || "Sua meta") : `Vendido em ${mes}`}</span>
+          <div class="hm-gsel" role="group" aria-label="Meta mostrada"><button type="button" data-gv="mes" class="${gv === "mes" ? "on" : ""}">Mensal</button><button type="button" data-gv="geral" class="${gv === "geral" ? "on" : ""}">Geral</button></div>
+          <div class="hm-gname">${g ? (gv === "mes" ? `Meta de ${mes}` : g.label || "Meta geral") : `Vendido em ${mes}`}</div>
           <div class="big">${ci > 0 ? money.slice(0, ci) : money}${ci > 0 ? html`<span class="cents">${money.slice(ci)}</span>` : ""}</div>
-          <div class="lbl">${g ? `vendido de ${brl(g.target_cents)}` : "Toque para definir sua meta do mês"}</div></div>
+          <div class="lbl">${g ? `vendido de ${brl(g.target_cents)}` : html`<button type="button" class="hm-setgoal" id="hm-setgoal">${I("plus", "sm")} Definir meta ${gv === "mes" ? "do mês" : ""}</button>`}</div></div>
           ${g ? ring : ""}</div>
         ${g ? html`<div class="hm-stats"><div><span>Faltam</span><b>${brl(Math.max(0, g.target_cents - g.achieved_cents))}</b></div>
           <div><span>Tempo restante</span><b>${daysLeft === 0 ? "último dia" : daysLeft === 1 ? "1 dia" : daysLeft + " dias"}</b></div></div>` : ""}
-      </a>
+      </div>
       <div class="hm-tiles">
         <a class="hm-tile pri" href="#/cotacoes/nova">${I("plus")}Cotação</a>
         <a class="hm-tile vis" href="#/visita-tecnica">${I("camera")}Visita técnica</a>
@@ -6475,6 +6548,22 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="section-title row between"><h2>Para hoje</h2><a class="small bold" href="#/cotacoes">Ver tudo</a></div>
       ${rows.length ? html`<div class="list hm-list">${rows}</div>` : html`<div class="card tight small muted">Nada pendente para hoje. Tudo em dia.</div>`}`.s;
     view.querySelector("#hm-rep").onclick = () => App.repeatQuote();
+    const hero = view.querySelector("#hm-hero");
+    hero.addEventListener("click", (e) => { if (!e.target.closest("button")) App.go("#/painel"); });
+    hero.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === hero) App.go("#/painel"); });
+    App.on(view, "[data-gv]", "click", async (e, b) => { if (b.dataset.gv === gv) return; App.state.settings = await App.put("/api/settings", { home_goal: b.dataset.gv }); App.render(); });
+    const sg = view.querySelector("#hm-setgoal");
+    if (sg) sg.onclick = () => {
+      const ms = s.month + "-01", me = s.month_end;
+      App.modal({
+        title: "Meta do mês",
+        body: html`<form class="form">${App.money("target", `Quanto você quer vender em ${mes}? (R$)`, null, { required: true })}</form>`.s,
+        actions: [{ label: "Salvar", cls: "primary", onClick: async (close, mm) => {
+          await App.post("/api/goals", { label: `Meta de ${mes}`, start_date: ms, end_date: me, target: App.readForm(mm).target });
+          if (gv !== "mes") App.state.settings = await App.put("/api/settings", { home_goal: "mes" });
+          close(1); App.render(); } }],
+      });
+    };
   }, { tab: "inicio", when });
 
   /* ================= Lista de cotações ================= */
@@ -8091,18 +8180,39 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     finally { URL.revokeObjectURL(url); }
   };
 
+  const SIT = { boa: ["Boa", "green", "Lavoura em boas condições"], atencao: ["Atenção", "yellow", "Pede acompanhamento"], critica: ["Crítica", "red", "Precisa de ação imediata"] };
+  const TAGS = ["Ferrugem", "Mancha-alvo", "Antracnose", "Mofo-branco", "Percevejo", "Lagarta", "Mosca-branca", "Cigarrinha", "Nematoide",
+    "Plantas daninhas", "Deficiência de N", "Deficiência de K", "Estresse hídrico", "Fitotoxidez", "Bom desenvolvimento"];
+  const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
   /* ================= Lista ================= */
   route("/visita-tecnica", async (view, p, q) => {
     const d = await App.get("/api/tec-visits" + (q.client ? "?client_id=" + q.client : ""));
+    const month = App.todayISO().slice(0, 7);
+    const nMonth = d.items.filter((v) => (v.date || "").startsWith(month)).length;
+    const nPhotos = d.items.reduce((a, v) => a + v.photos.length, 0);
+    const nAlert = d.items.filter((v) => v.situacao === "critica" || v.situacao === "atencao").length;
+    const card = (v) => html`<a class="vt-card" href="#/visita-tecnica/${v.id}" data-search="${(nm(v.client_name) + " " + v.crop + " " + v.place + " " + v.tags.join(" ")).toLowerCase()}">
+        <div class="vt-thumb">${v.photos[0] ? html`<img data-photo="${v.photos[0].id}" alt="">` : I("camera")}${v.photos.length > 1 ? html`<span class="vt-n">+${v.photos.length - 1}</span>` : ""}</div>
+        <div class="grow">
+          <div class="vt-ttl">${v.situacao ? html`<i class="vt-dot ${SIT[v.situacao][1]}" title="${SIT[v.situacao][0]}"></i>` : ""}<b>${nm(v.client_name)}</b></div>
+          <div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}</div>
+          ${v.tags.length ? html`<div class="vt-tags sm">${v.tags.slice(0, 2).map((t) => html`<span>${t}</span>`)}${v.tags.length > 2 ? html`<span>+${v.tags.length - 2}</span>` : ""}</div>`
+            : html`<div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}</div>`}
+        </div><span class="chev">${I("right", "sm")}</span></a>`;
     view.innerHTML = html`
       <div class="page-head"><h1>Visitas técnicas</h1><button class="btn accent sm" id="vt-new">${I("plus", "sm")} Nova</button></div>
-      <p class="small muted" style="margin:-4px 0 10px">Fotos, anotações e recomendações viram um relatório com a sua logo para mandar ao produtor na hora.</p>
-      ${d.items.length ? html`<div class="list">${d.items.map((v) => html`<a class="item" href="#/visita-tecnica/${v.id}"><div class="grow">
-          <div class="title">${nm(v.client_name)}</div><div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}${v.place ? " · " + v.place : ""}</div>
-          <div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}</div></div>
-          <span class="chev">${I("right", "sm")}</span></a>`)}</div>`
-        : html`<div class="card empty">Nenhuma visita técnica ainda. Toque em <b>Nova</b> quando estiver no campo.</div>`}`.s;
-    view.querySelector("#vt-new").onclick = () => App.newTecVisit(q.client ? Number(q.client) : null);
+      <div class="grid g3f vt-stats">
+        <div class="kpi"><div class="label">Neste mês</div><div class="value">${nMonth}</div></div>
+        <div class="kpi"><div class="label">Fotos</div><div class="value">${nPhotos}</div></div>
+        <div class="kpi"><div class="label">Com alerta</div><div class="value ${nAlert ? "bad" : ""}">${nAlert}</div></div></div>
+      <button type="button" class="vt-start" id="vt-new2"><span class="vt-start-ic">${I("camera")}</span><span><b>Começar visita agora</b><span class="tiny">Fotos, o que viu, recomendações e relatório com a sua logo</span></span>${I("right")}</button>
+      ${d.items.length ? html`<input type="search" id="vt-q" placeholder="Buscar cliente, cultura ou ocorrência" aria-label="Buscar visita" style="margin:4px 0 10px">
+        <div class="vt-cards" id="vt-cards">${d.items.map(card)}</div>`
+        : html`<div class="card empty">Nenhuma visita técnica ainda.</div>`}`.s;
+    view.querySelector("#vt-new").onclick = view.querySelector("#vt-new2").onclick = () => App.newTecVisit(q.client ? Number(q.client) : null);
+    const qs = view.querySelector("#vt-q");
+    if (qs) qs.addEventListener("input", () => { const t = qs.value.trim().toLowerCase(); view.querySelectorAll("[data-search]").forEach((el) => (el.hidden = t && !el.dataset.search.includes(t))); });
   }, { tab: "mais" });
 
   App.newTecVisit = async (clientId) => {
@@ -8110,8 +8220,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.modal({
       title: "Nova visita técnica",
       body: html`<form class="form">${App.field("client_id", "Cliente", { type: "select", required: true, empty: "Escolha o cliente…", options: cl.map((c) => [c.id, nm(c.name)]), value: clientId || "" })}
-        <div class="f2">${App.field("crop", "Cultura", { type: "select", empty: "—", options: CROPS })}${App.field("stage", "Estádio", { placeholder: "Ex.: V6, R3" })}</div>
-        ${App.field("place", "Local / talhão (opcional)", { placeholder: "Ex.: Faz. Boa Vista · pivô 2" })}</form>`.s,
+        <label class="field"><span>Cultura</span></label><div class="vt-pills" data-pick="crop">${CROPS.slice(0, 8).map((c) => html`<button type="button" data-v="${c}">${c}</button>`)}</div>
+        <input type="hidden" name="crop" value="">
+        <div class="f2">${App.field("stage", "Estádio", { placeholder: "Ex.: V6, R3" })}${App.field("place", "Local / talhão", { placeholder: "opcional" })}</div></form>`.s,
+      onOpen: (m) => App.on(m, "[data-pick=crop] button", "click", (e, b) => {
+        const inp = m.querySelector("[name=crop]"); const on = !b.classList.contains("on");
+        m.querySelectorAll("[data-pick=crop] button").forEach((x) => x.classList.remove("on")); if (on) b.classList.add("on"); inp.value = on ? b.dataset.v : "";
+      }),
       actions: [{ label: "Começar", cls: "primary", onClick: async (close, m) => { const r = await App.post("/api/tec-visits", App.readForm(m)); close(1); App.go(`#/visita-tecnica/${r.id}`); } }],
     });
   };
@@ -8121,48 +8236,72 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const [v, prods, cl] = await Promise.all([App.get(`/api/tec-visits/${id}`), App.get("/api/products"), App.get("/api/client-names")]);
     const P = prods.items; const byName = {}; P.forEach((p) => (byName[p.name.trim().toLowerCase()] = p));
     const save = async (patch) => { try { Object.assign(v, await App.put(`/api/tec-visits/${v.id}`, patch)); flash(); } catch (e) { App.error(e); } };
-    const flash = () => { const s = view.querySelector("#vt-saved"); if (s) { s.textContent = "salvo"; clearTimeout(s._t); s._t = setTimeout(() => (s.textContent = ""), 1500); } };
+    const flash = () => { const s = view.querySelector("#vt-saved"); if (s) { s.classList.add("on"); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove("on"), 1600); } };
+    const fresh = !v.observations && !v.photos.length && !v.recs.length;
     const draw = () => {
+      const chips = [v.crop, v.stage, v.area_ha ? `${v.area_ha} ha` : "", v.place].filter(Boolean);
       view.innerHTML = html`
         ${App.backLink("#/visita-tecnica", "Visitas técnicas")}
-        <div class="row between" style="flex-wrap:nowrap"><h1 style="margin:0">Visita técnica</h1><span class="tiny muted" id="vt-saved"></span></div>
-        <div class="card form" style="margin-top:8px">
-          ${App.field("client_id", "Cliente", { type: "select", options: cl.clients.map((c) => [c.id, nm(c.name)]), value: v.client_id })}
-          <div class="f2">${App.field("date", "Data", { type: "date", value: v.date })}${App.field("crop", "Cultura", { type: "select", empty: "—", options: CROPS, value: v.crop })}</div>
-          <div class="f2">${App.field("stage", "Estádio observado", { value: v.stage, placeholder: "Ex.: V6, R3" })}${App.field("area_ha", "Área (ha)", { value: v.area_ha, inputmode: "decimal", placeholder: "opcional" })}</div>
-          ${App.field("place", "Local / talhão", { value: v.place, placeholder: "opcional" })}
-          ${App.field("observations", "O que você viu no campo", { type: "textarea", value: v.observations, placeholder: "Ex.: mancha em reboleira na baixada, desfolha 10%, presença de percevejo marrom 2/pano" })}</div>
-        <div class="section-title"><h2>${I("camera", "")}Fotos</h2><label class="btn sm primary">${I("camera", "sm")} Tirar / escolher<input type="file" accept="image/*" capture="environment" id="vt-photo" multiple hidden></label></div>
-        <div id="vt-upl" class="small muted"></div>
-        ${v.photos.length ? html`<div class="vt-photos">${v.photos.map((ph) => html`<div class="vt-ph card tight">
-            <img data-photo="${ph.id}" alt="${ph.caption || "foto"}" data-zoom="1">
-            <input class="vt-cap" data-cap="${ph.id}" value="${ph.caption || ""}" placeholder="Legenda (ex.: folha do baixeiro, talhão 3)">
-            <div class="row" style="gap:6px;margin-top:6px;justify-content:flex-end">
-              <button type="button" class="btn sm ghost" data-delph="${ph.id}">${I("trash", "sm")} Excluir foto</button></div></div>`)}</div>`
-          : html`<div class="card tight small muted">Nenhuma foto. As fotos ficam salvas mesmo sem internet e sobem depois.</div>`}
-        <div class="section-title"><h2>${I("file", "")}Recomendações</h2><button type="button" class="btn sm" id="vt-addrec">${I("plus", "sm")} Produto</button></div>
-        ${v.recs.length ? html`<div class="list">${v.recs.map((r, i) => html`<button type="button" class="item" data-rec="${i}"><div class="grow"><div class="title">${r.product_name}</div>
-            <div class="meta">${[r.dose ? `${r.dose} ${r.dose_unit}` : "", r.target, r.notes].filter(Boolean).join(" · ") || "toque para completar dose e alvo"}</div></div><span class="chev">${I("right", "sm")}</span></button>`)}</div>`
-          : html`<div class="card tight small muted">Nenhum produto recomendado ainda.</div>`}
-        <div class="card form" style="margin-top:12px">
-          ${App.field("conclusion", "Conclusão e orientações ao produtor", { type: "textarea", value: v.conclusion, placeholder: "Ex.: aplicar fungicida em até 3 dias; reavaliar em 10 dias" })}
-          ${App.field("next_followup_date", "Próximo retorno", { type: "date", value: v.next_followup_date })}</div>
-        <div class="grid g2" style="margin-top:4px">
-          <button type="button" class="btn primary" id="vt-pdf">${I("download", "sm")} Relatório PDF</button>
-          <button type="button" class="btn wa" id="vt-wa">${I("wa", "sm")} WhatsApp</button></div>
-        <div class="btn-bar" style="margin-top:8px">
-          ${v.recs.length ? html`<button type="button" class="btn accent" id="vt-quote">${I("file", "sm")} Cotação das recomendações</button>` : ""}
-          <button type="button" class="btn ghost danger" id="vt-del">${I("trash", "sm")} Excluir visita</button></div>`.s;
+        <div class="vt-hero">
+          <div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><span class="vt-eyebrow">${I("camera", "sm")} Visita técnica · ${App.date(v.date)}</span><span class="vt-saved" id="vt-saved">${I("check", "sm")} salvo</span></div>
+          <div class="vt-client">${nm(v.client_name)}</div>
+          ${chips.length ? html`<div class="vt-tags on-dark">${chips.map((c) => html`<span>${c}</span>`)}</div>` : html`<div class="tiny" style="opacity:.8">Toque em “Dados da visita” para informar cultura e estádio</div>`}
+        </div>
+
+        <div class="vt-sec"><div class="vt-h"><span class="n">1</span>Situação da lavoura</div>
+          <div class="vt-sit">${Object.entries(SIT).map(([k, [l, c, sub]]) => html`<button type="button" class="${c} ${v.situacao === k ? "on" : ""}" data-sit="${k}"><i></i><b>${l}</b><span class="tiny">${sub}</span></button>`)}</div></div>
+
+        <details class="card vt-data" ${fresh && !v.crop ? raw("open") : ""}><summary><span class="vt-h" style="margin:0"><span class="n">2</span>Dados da visita</span>${I("right", "sm")}</summary>
+          <div class="form" style="margin-top:10px">
+            ${App.field("client_id", "Cliente", { type: "select", options: cl.clients.map((c) => [c.id, nm(c.name)]), value: v.client_id })}
+            <div class="f2">${App.field("date", "Data", { type: "date", value: v.date })}${App.field("crop", "Cultura", { type: "select", empty: "—", options: CROPS, value: v.crop })}</div>
+            <div class="f2">${App.field("stage", "Estádio observado", { value: v.stage, placeholder: "Ex.: V6, R3" })}${App.field("area_ha", "Área (ha)", { value: v.area_ha, inputmode: "decimal", placeholder: "opcional" })}</div>
+            ${App.field("place", "Local / talhão", { value: v.place, placeholder: "opcional" })}</div></details>
+
+        <div class="card vt-sec"><div class="vt-h"><span class="n">3</span>O que você viu</div>
+          <div class="vt-pills">${TAGS.map((t) => html`<button type="button" data-tag="${t}" class="${v.tags.includes(t) ? "on" : ""}">${t}</button>`)}</div>
+          <div class="form" style="margin-top:10px">${App.field("observations", "Anotações", { type: "textarea", value: v.observations, placeholder: "Ex.: mancha em reboleira na baixada, desfolha 10%, percevejo marrom 2/pano" })}</div></div>
+
+        <div class="vt-sec"><div class="vt-h"><span class="n">4</span>Fotos <span class="tiny muted" style="font-weight:500">${v.photos.length ? `· ${v.photos.length}` : ""}</span></div>
+          <div id="vt-upl" class="small muted"></div>
+          <div class="vt-grid">
+            <label class="vt-add">${I("camera")}<b>Tirar foto</b><span class="tiny">ou escolher da galeria</span><input type="file" accept="image/*" capture="environment" id="vt-photo" multiple hidden></label>
+            ${v.photos.map((ph) => html`<div class="vt-ph"><img data-photo="${ph.id}" alt="${ph.caption || "foto"}" data-zoom="1">
+              <button type="button" class="vt-x" data-delph="${ph.id}" aria-label="Excluir foto">${I("x", "sm")}</button>
+              <input class="vt-cap" data-cap="${ph.id}" value="${ph.caption || ""}" placeholder="Legenda"></div>`)}
+          </div></div>
+
+        <div class="vt-sec"><div class="row between"><div class="vt-h"><span class="n">5</span>Recomendações</div><button type="button" class="btn sm" id="vt-addrec">${I("plus", "sm")} Produto</button></div>
+          ${v.recs.length ? html`<div class="vt-recs">${v.recs.map((r, i) => html`<button type="button" class="vt-rec" data-rec="${i}"><span class="vt-rec-ic">${I("sprout", "sm")}</span>
+              <span class="grow"><b>${r.product_name}</b><span class="tiny muted">${[r.target, r.notes].filter(Boolean).join(" · ") || "toque para completar"}</span></span>
+              ${r.dose ? html`<span class="vt-dose">${r.dose}<small>${r.dose_unit}</small></span>` : ""}</button>`)}</div>`
+            : html`<button type="button" class="vt-empty" id="vt-addrec2">${I("plus", "sm")} Recomendar o primeiro produto</button>`}</div>
+
+        <div class="card vt-sec"><div class="vt-h"><span class="n">6</span>Conclusão e retorno</div>
+          <div class="form">${App.field("conclusion", "Orientações ao produtor", { type: "textarea", value: v.conclusion, placeholder: "Ex.: aplicar fungicida em até 3 dias; reavaliar em 10 dias" })}
+            ${App.field("next_followup_date", "Próximo retorno", { type: "date", value: v.next_followup_date })}</div>
+          <div class="vt-pills sm" style="margin-top:6px">${[[7, "Em 7 dias"], [15, "Em 15 dias"], [30, "Em 30 dias"]].map(([n, l]) => html`<button type="button" data-ret="${n}">${l}</button>`)}</div></div>
+
+        ${v.recs.length ? html`<button type="button" class="btn accent" id="vt-quote" style="width:100%;margin-bottom:8px">${I("file", "sm")} Transformar recomendações em cotação</button>` : ""}
+        <button type="button" class="btn ghost danger" id="vt-del" style="width:100%">${I("trash", "sm")} Excluir visita</button>
+        <div class="vt-bar"><button type="button" class="btn" id="vt-pdf">${I("download", "sm")} PDF</button>
+          <button type="button" class="btn wa" id="vt-wa">${I("wa", "sm")} Enviar relatório</button></div>`.s;
       wire();
     };
     function wire() {
       const $ = (s) => view.querySelector(s);
-      view.querySelectorAll(".card.form [name]").forEach((el) => {
+      view.querySelectorAll(".form [name]").forEach((el) => {
         let t = null, last = el.value;
-        const push = () => { clearTimeout(t); t = null; if (el.value === last) return; last = el.value; save({ [el.name]: el.value }); };
+        const push = () => { clearTimeout(t); t = null; if (el.value === last) return; last = el.value; save({ [el.name]: el.value }).then(() => { if (["client_id", "crop", "stage", "area_ha", "place", "date"].includes(el.name)) refreshHero(); }); };
         if (el.tagName === "SELECT" || el.type === "date") el.addEventListener("change", push);
         else { el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(push, 800); }); el.addEventListener("blur", push); }
       });
+      const refreshHero = () => { const open = view.querySelector(".vt-data") && view.querySelector(".vt-data").open; const y = window.scrollY; draw(); if (open) view.querySelector(".vt-data").open = true; window.scrollTo(0, y); };
+      App.on(view, "[data-sit]", "click", async (e, b) => { const k = v.situacao === b.dataset.sit ? "" : b.dataset.sit; await save({ situacao: k });
+        view.querySelectorAll("[data-sit]").forEach((x) => x.classList.toggle("on", x.dataset.sit === k)); });
+      App.on(view, "[data-tag]", "click", async (e, b) => { const t = b.dataset.tag; const tags = v.tags.includes(t) ? v.tags.filter((x) => x !== t) : [...v.tags, t];
+        b.classList.toggle("on"); await save({ tags }); });
+      App.on(view, "[data-ret]", "click", async (e, b) => { const dt = addDays(App.todayISO(), Number(b.dataset.ret)); const inp = view.querySelector("[name=next_followup_date]"); inp.value = dt; await save({ next_followup_date: dt }); App.toast(`Retorno marcado para ${App.date(dt)}`, "ok"); });
       App.on(view, "[data-cap]", "change", async (e, el) => { await App.put(`/api/photos/${el.dataset.cap}`, { caption: el.value }); const ph = v.photos.find((x) => x.id === Number(el.dataset.cap)); if (ph) ph.caption = el.value; flash(); });
       $("#vt-photo").onchange = async (e) => {
         const files = [...e.target.files]; const out = $("#vt-upl");
@@ -8175,10 +8314,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         App.toast(files.length > 1 ? "Fotos salvas" : "Foto salva", "ok");
       };
       App.on(view, "[data-delph]", "click", async (e, b) => {
+        e.preventDefault(); e.stopPropagation();
         if (!(await App.confirm("Excluir foto", "Excluir esta foto da visita?", "Excluir"))) return;
         await App.del(`/api/photos/${b.dataset.delph}`); v.photos = v.photos.filter((x) => x.id !== Number(b.dataset.delph)); draw();
       });
       $("#vt-addrec").onclick = () => recForm(null, {});
+      const a2 = $("#vt-addrec2"); if (a2) a2.onclick = () => recForm(null, {});
       App.on(view, "[data-rec]", "click", (e, b) => recForm(Number(b.dataset.rec), v.recs[Number(b.dataset.rec)]));
       $("#vt-pdf").onclick = (e) => App.busy(e.currentTarget, async () => { const f = await tecPdf(v.id); await App.save(f.filename, f.data); }, "Gerando…");
       $("#vt-wa").onclick = (e) => App.busy(e.currentTarget, async () => {
@@ -8236,8 +8377,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const d = await new D.Pdf().init("Relatório de visita técnica", { brand: true });
     const c = B.get("clients", v.client_id) || {};
     d.kv([["Produtor", nm(v.client_name)], ["Propriedade / local", [c.property_name, v.place].filter(Boolean).join(" · ") || null], ["Município", c.city], ["Data da visita", B.br(v.date)],
-      ["Cultura", v.crop || null], ["Estádio observado", v.stage || null], ["Área", v.area_ha ? `${v.area_ha} ha` : null], ["Consultor", [d.st.seller_name, d.st.seller_phone].filter(Boolean).join(" · ") || null]]);
-    if (v.observations) { d.h2("O que foi observado no campo"); d.para(v.observations); }
+      ["Cultura", v.crop || null], ["Estádio observado", v.stage || null], ["Área", v.area_ha ? `${v.area_ha} ha` : null],
+      ["Situação da lavoura", v.situacao ? `${SIT[v.situacao][0]} — ${SIT[v.situacao][2]}` : null], ["Consultor", [d.st.seller_name, d.st.seller_phone].filter(Boolean).join(" · ") || null]]);
+    if (v.observations || v.tags.length) { d.h2("O que foi observado no campo"); if (v.tags.length) d.para("Ocorrências: " + v.tags.join(", "), { bold: true }); if (v.observations) d.para(v.observations); }
     if (v.photos.length) {
       d.h2("Registro fotográfico");
       const colW = (d.CW - 12) / 2, maxH = 200;
