@@ -727,6 +727,43 @@ tr.pk-sel td{background:var(--primary-soft)}
 .upd-banner{position:fixed;left:14px;right:14px;top:calc(10px + var(--sat));z-index:200;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:20px;background:#01522C;color:#fff;font-weight:600;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .upd-banner span{flex:1} .upd-banner button{font:inherit;font-weight:800;border:0;border-radius:14px;background:#fff;color:#01522C;padding:10px 14px;cursor:pointer}
 
+/* mapa de talhões */
+.mp-top{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.mp-top select{flex:1;min-width:0}
+.mp-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1f2a24}
+#mp-map{position:absolute;inset:0}
+.mm{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#24302a}
+.mm:active{cursor:grabbing}
+.mm-tiles{position:absolute;inset:0;pointer-events:none}
+.mm-tiles img{position:absolute;max-width:none;image-rendering:auto}
+.mm-svg{position:absolute;left:0;top:0;overflow:visible}
+.mm-svg polygon,.mm-svg circle[data-fid]{cursor:pointer}
+.mm-attr{position:absolute;right:6px;bottom:4px;font-size:9px;color:#fff;text-shadow:0 0 3px #000;pointer-events:none;opacity:.85}
+.mp-lbl{font:700 13px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:3px;pointer-events:none}
+.mp-lbl.sm{font-size:11px;font-weight:600}
+.mp-fabs{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mp-fab{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.95);color:#14231b;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
+.mp-add{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:3;border:0;border-radius:999px;padding:12px 18px;font-weight:800;color:#fff;background:var(--grad-accent,#e8730c);box-shadow:0 6px 18px rgba(232,115,12,.45);display:flex;gap:6px;align-items:center;cursor:pointer}
+.mp-add[hidden],.mp-drawbar[hidden],.mp-card[hidden]{display:none}
+.mp-drawbar,.mp-card{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:var(--surface,#fff);color:var(--ink);border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.mp-drawbar{top:auto}
+.mp-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mp-listbox{margin-top:10px}
+.mp-li{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer;align-items:center}
+.mm-tiles img{border:0!important;outline:0;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0;padding:0;transition:opacity .25s}
+.mm-tiles img.ld{opacity:0}
+
+
+/* local do talhão (visita técnica) */
+.vt-map{position:relative;height:190px;border-radius:14px;overflow:hidden;margin-top:8px;background:#24302a}
+.vt-loc{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:.88rem}
+.vt-loc span{display:flex;align-items:center;gap:5px}
+.vt-locbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.vt-locbtns .btn{justify-content:center}
+.vt-pin svg{width:13px;height:13px;vertical-align:-2px;color:var(--accent,#C2560C)}
+.seg.sm button{padding:6px 10px;font-size:.82rem}
+.mp-drawbar .small{line-height:1.35}
+
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
@@ -4047,6 +4084,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const { ApiError, route } = B;
   const now = () => B.nowIso();
 
+  B.geoAreaHa = (pts) => {
+    if (!Array.isArray(pts) || pts.length < 3) return 0;
+    const R = 6378137, rad = Math.PI / 180; let a = 0;
+    for (let i = 0; i < pts.length; i++) { const [la1, lo1] = pts[i], [la2, lo2] = pts[(i + 1) % pts.length]; a += (lo2 - lo1) * rad * (2 + Math.sin(la1 * rad) + Math.sin(la2 * rad)); }
+    return Math.abs((a * R * R) / 2) / 10000;
+  };
   /* ================= Visita técnica ================= */
   const recClean = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((x) => ({
     product_id: B.intOrNone(x.product_id), product_name: String(x.product_name || "").trim().slice(0, 200), dose: String(x.dose == null ? "" : x.dose).trim().slice(0, 30),
@@ -4058,7 +4101,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return { id: v.id, client_id: v.client_id, client_name: c.name || "", client_phone: c.phone || "", client_city: c.city || "", status: v.status, kind: v.kind || null,
       date: v.done_date || v.planned_date, crop: v.tec_crop || "", stage: v.observed_stage || "", place: v.tec_place || "", area_ha: v.tec_area || "",
       observations: v.observations || "", conclusion: v.conclusion || "", next_followup_date: v.next_followup_date || "", recs: v.recs || [], photos,
-      situacao: v.tec_status || "", tags: Array.isArray(v.tec_tags) ? v.tec_tags : [] };
+      situacao: v.tec_status || "", tags: Array.isArray(v.tec_tags) ? v.tec_tags : [],
+      loc: v.tec_loc || null, geom: Array.isArray(v.tec_geom) ? v.tec_geom : null, geom_ha: Array.isArray(v.tec_geom) ? Math.round(B.geoAreaHa(v.tec_geom) * 100) / 100 : null };
   }
   route("GET", "/api/tec-visits", (req) => {
     let vs = B.filter("visits", (v) => v.kind === "tecnica" || (v.status === "realizada" && B.find("photos", (p) => p.visit_id === v.id)));
@@ -4074,7 +4118,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       next_followup_date: null, conflict_note: null, tec_crop: B.s(d, "crop", 80), tec_place: B.s(d, "place", 200), tec_area: null, recs: [], created_at: now(), updated_at: now() });
     B.audit("visit", r.id, "visita técnica criada"); return { id: r.id };
   });
-  route("GET", "/api/tec-visits/{id}", (req) => tecRow(B.owned("visits", B.param(req, "id"), "Visita")));
+  route("GET", "/api/tec-visits/{id}", (req) => {
+    const v = B.owned("visits", B.param(req, "id"), "Visita");
+    const prev = B.filter("visits", (x) => x.id !== v.id && x.client_id === v.client_id && x.tec_loc).sort((a, b) => (b.done_date || "").localeCompare(a.done_date || "") || b.id - a.id)[0];
+    return { ...tecRow(v), prev_loc: prev ? { loc: prev.tec_loc, geom: prev.tec_geom || null, place: prev.tec_place || "", date: prev.done_date || prev.planned_date } : null };
+  });
   route("PUT", "/api/tec-visits/{id}", (req) => {
     const v = B.owned("visits", B.param(req, "id"), "Visita"); const d = req.body || {}; const ch = { updated_at: now() };
     if (d.client_id !== undefined) { const cid = B.intOrNone(d.client_id); if (!cid) throw new ApiError(400, "Escolha o cliente"); B.owned("clients", cid, "Cliente"); ch.client_id = cid;
@@ -4088,6 +4136,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (d.conclusion !== undefined) ch.conclusion = B.s(d, "conclusion", 8000);
     if (d.next_followup_date !== undefined) ch.next_followup_date = B.dateIso(d.next_followup_date, "Próximo retorno", true);
     if (d.recs !== undefined) ch.recs = recClean(d.recs);
+    if (d.loc !== undefined) {
+      const la = d.loc && Number(d.loc.lat), lo = d.loc && Number(d.loc.lng);
+      ch.tec_loc = d.loc && isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180 ? { lat: Math.round(la * 1e6) / 1e6, lng: Math.round(lo * 1e6) / 1e6, acc: d.loc.acc != null ? Math.round(Number(d.loc.acc)) : null } : null;
+    }
+    if (d.geom !== undefined) {
+      const g = Array.isArray(d.geom) ? d.geom.slice(0, 1500).map((q) => [Math.round(Number(q[0]) * 1e6) / 1e6, Math.round(Number(q[1]) * 1e6) / 1e6]).filter((q) => isFinite(q[0]) && isFinite(q[1]) && Math.abs(q[0]) <= 90 && Math.abs(q[1]) <= 180) : [];
+      ch.tec_geom = g.length >= 3 ? g : null;
+    }
     if (d.situacao !== undefined) ch.tec_status = ["boa", "atencao", "critica"].includes(d.situacao) ? d.situacao : "";
     if (d.tags !== undefined) ch.tec_tags = (Array.isArray(d.tags) ? d.tags : []).map((x) => String(x).trim().slice(0, 40)).filter(Boolean).slice(0, 30);
     B.update("visits", v.id, ch); return tecRow(B.get("visits", v.id));
@@ -8408,7 +8464,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="vt-thumb">${v.photos[0] ? html`<img data-photo="${v.photos[0].id}" alt="">` : I("camera")}${v.photos.length > 1 ? html`<span class="vt-n">+${v.photos.length - 1}</span>` : ""}</div>
         <div class="grow">
           <div class="vt-ttl">${v.situacao ? html`<i class="vt-dot ${SIT[v.situacao][1]}" title="${SIT[v.situacao][0]}"></i>` : ""}<b>${nm(v.client_name)}</b></div>
-          <div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}</div>
+          <div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}${v.loc ? html` · <span class="vt-pin">${I("pin", "sm")}</span>` : ""}</div>
           ${v.tags.length ? html`<div class="vt-tags sm">${v.tags.slice(0, 2).map((t) => html`<span>${t}</span>`)}${v.tags.length > 2 ? html`<span>+${v.tags.length - 2}</span>` : ""}</div>`
             : html`<div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}</div>`}
         </div><span class="chev">${I("right", "sm")}</span></a>`;
@@ -8470,11 +8526,20 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
             <div class="f2">${App.field("stage", "Estádio observado", { value: v.stage, placeholder: "Ex.: V6, R3" })}${App.field("area_ha", "Área (ha)", { value: v.area_ha, inputmode: "decimal", placeholder: "opcional" })}</div>
             ${App.field("place", "Local / talhão", { value: v.place, placeholder: "opcional" })}</div></details>
 
-        <div class="card vt-sec"><div class="vt-h"><span class="n">3</span>O que você viu</div>
+        <div class="card vt-sec"><div class="row between"><div class="vt-h"><span class="n">3</span>Local do talhão</div>${v.loc ? html`<a class="btn sm" href="#/visita-tecnica/${v.id}/local">${I("edit", "sm")} Alterar</a>` : ""}</div>
+          ${v.loc ? html`<div class="vt-map" id="vt-map"></div>
+            <div class="vt-loc"><span>${I("pin", "sm")} ${App.fmtLatLng(v.loc)}${v.geom_ha ? html` · <b>${String(v.geom_ha).replace(".", ",")} ha</b>` : ""}</span>
+              <a class="btn sm" href="${App.mapsLink(v.loc)}" target="_blank" rel="noopener">${I("map", "sm")} Abrir no mapa</a></div>`
+            : html`<div class="vt-locbtns"><button type="button" class="btn primary" id="vt-gps">${I("pin", "sm")} Estou no talhão (GPS)</button>
+              <a class="btn" href="#/visita-tecnica/${v.id}/local">${I("map", "sm")} Marcar no mapa</a></div>
+              ${v.prev_loc ? html`<button type="button" class="btn ghost sm" id="vt-prevloc" style="margin-top:6px">Usar o local da visita de ${App.date(v.prev_loc.date)}${v.prev_loc.place ? " · " + v.prev_loc.place : ""}</button>` : ""}
+              <p class="tiny muted" style="margin:6px 0 0">O local vai no relatório com a imagem de satélite e o link do mapa.</p>`}</div>
+
+        <div class="card vt-sec"><div class="vt-h"><span class="n">4</span>O que você viu</div>
           <div class="vt-pills">${TAGS.map((t) => html`<button type="button" data-tag="${t}" class="${v.tags.includes(t) ? "on" : ""}">${t}</button>`)}</div>
           <div class="form" style="margin-top:10px">${App.field("observations", "Anotações", { type: "textarea", value: v.observations, placeholder: "Ex.: mancha em reboleira na baixada, desfolha 10%, percevejo marrom 2/pano" })}</div></div>
 
-        <div class="vt-sec"><div class="vt-h"><span class="n">4</span>Fotos <span class="tiny muted" style="font-weight:500">${v.photos.length ? `· ${v.photos.length}` : ""}</span></div>
+        <div class="vt-sec"><div class="vt-h"><span class="n">5</span>Fotos <span class="tiny muted" style="font-weight:500">${v.photos.length ? `· ${v.photos.length}` : ""}</span></div>
           <div id="vt-upl" class="small muted"></div>
           <div class="vt-grid">
             <div class="vt-add2">
@@ -8485,13 +8550,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
               <input class="vt-cap" data-cap="${ph.id}" value="${ph.caption || ""}" placeholder="Legenda"></div>`)}
           </div></div>
 
-        <div class="vt-sec"><div class="row between"><div class="vt-h"><span class="n">5</span>Recomendações</div><button type="button" class="btn sm" id="vt-addrec">${I("plus", "sm")} Produto</button></div>
+        <div class="vt-sec"><div class="row between"><div class="vt-h"><span class="n">6</span>Recomendações</div><button type="button" class="btn sm" id="vt-addrec">${I("plus", "sm")} Produto</button></div>
           ${v.recs.length ? html`<div class="vt-recs">${v.recs.map((r, i) => html`<button type="button" class="vt-rec" data-rec="${i}"><span class="vt-rec-ic">${I("sprout", "sm")}</span>
               <span class="grow"><b>${r.product_name}</b><span class="tiny muted">${[r.target, r.notes].filter(Boolean).join(" · ") || "toque para completar"}</span></span>
               ${r.dose ? html`<span class="vt-dose">${r.dose}<small>${r.dose_unit}</small></span>` : ""}</button>`)}</div>`
             : html`<button type="button" class="vt-empty" id="vt-addrec2">${I("plus", "sm")} Recomendar o primeiro produto</button>`}</div>
 
-        <div class="card vt-sec"><div class="vt-h"><span class="n">6</span>Conclusão e retorno</div>
+        <div class="card vt-sec"><div class="vt-h"><span class="n">7</span>Conclusão e retorno</div>
           <div class="form">${App.field("conclusion", "Orientações ao produtor", { type: "textarea", value: v.conclusion, placeholder: "Ex.: aplicar fungicida em até 3 dias; reavaliar em 10 dias" })}
             ${App.field("next_followup_date", "Próximo retorno", { type: "date", value: v.next_followup_date })}</div>
           <div class="vt-pills sm" style="margin-top:6px">${[[7, "Em 7 dias"], [15, "Em 15 dias"], [30, "Em 30 dias"]].map(([n, l]) => html`<button type="button" data-ret="${n}">${l}</button>`)}</div></div>
@@ -8533,6 +8598,18 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         if (!(await App.confirm("Excluir foto", "Excluir esta foto da visita?", "Excluir"))) return;
         await App.del(`/api/photos/${b.dataset.delph}`); v.photos = v.photos.filter((x) => x.id !== Number(b.dataset.delph)); draw();
       });
+      if (v.loc && App.locPreview) App.locPreview($("#vt-map"), v.loc, v.geom);
+      const gps = $("#vt-gps");
+      if (gps) gps.onclick = () => {
+        if (!navigator.geolocation) return App.toast("GPS indisponível neste aparelho", "error");
+        gps.disabled = true; gps.innerHTML = '<span class="spinner"></span> Buscando GPS…';
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+          await save({ loc: { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy } });
+          App.toast(pos.coords.accuracy ? `Local salvo (±${Math.round(pos.coords.accuracy)} m)` : "Local salvo", "ok"); refreshHero();
+        }, (err) => { gps.disabled = false; gps.textContent = "Estou no talhão (GPS)"; App.toast(err && err.code === 1 ? "Permita o acesso à localização para usar o GPS" : "Não foi possível pegar a localização agora", "error"); },
+        { enableHighAccuracy: true, timeout: 20000, maximumAge: 5000 });
+      };
+      const pv = $("#vt-prevloc"); if (pv) pv.onclick = async () => { await save({ loc: v.prev_loc.loc, geom: v.prev_loc.geom }); refreshHero(); };
       $("#vt-addrec").onclick = () => recForm(null, {});
       const a2 = $("#vt-addrec2"); if (a2) a2.onclick = () => recForm(null, {});
       App.on(view, "[data-rec]", "click", (e, b) => recForm(Number(b.dataset.rec), v.recs[Number(b.dataset.rec)]));
@@ -8595,6 +8672,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       ["Cultura", v.crop || null], ["Estádio observado", v.stage || null], ["Área", v.area_ha ? `${v.area_ha} ha` : null],
       ["Situação da lavoura", v.situacao ? `${SIT[v.situacao][0]} — ${SIT[v.situacao][2]}` : null], ["Consultor", [d.st.seller_name, d.st.seller_phone].filter(Boolean).join(" · ") || null]]);
     if (v.observations || v.tags.length) { d.h2("O que foi observado no campo"); if (v.tags.length) d.para("Ocorrências: " + v.tags.join(", "), { bold: true }); if (v.observations) d.para(v.observations); }
+    if (v.loc) {
+      d.h2("Local do talhão");
+      let img = null;
+      try { const u = App.staticMap ? await App.staticMap(v.loc, v.geom, 900, 420) : null; if (u) img = await d.doc.embedJpg(Uint8Array.from(atob(u.split(",")[1]), (ch) => ch.charCodeAt(0))); } catch (e) { img = null; }
+      if (img) { const w = d.CW, h = (w * img.height) / img.width; d.ensure(h + 8); d.page.drawImage(img, { x: d.M, y: d.y - h, width: w, height: h }); d.y -= h + 16; }
+      d.para(`Coordenadas: ${App.fmtLatLng(v.loc)}${v.geom_ha ? ` · área contornada: ${String(v.geom_ha).replace(".", ",")} ha` : ""}`, { size: 9.5 });
+      d.para(`Ver no mapa: ${App.mapsLink(v.loc)}`, { size: 8.5, color: d.gray });
+    }
     if (v.photos.length) {
       d.h2("Registro fotográfico");
       const colW = (d.CW - 12) / 2, maxH = 200;
@@ -8633,6 +8718,274 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return { filename: `visita-${safe}-${v.date}.pdf`, data: await d.bytes() };
   }
   App.tecPdf = tecPdf;
+})();
+
+/* ---- vt_mapa.js ---- */
+/* Localização do talhão na visita técnica: mapa de satélite (Esri) para marcar o ponto (GPS ou toque)
+   e, se quiser, contornar o talhão. Também gera a imagem do mapa que vai no relatório em PDF. */
+(function () {
+  "use strict";
+  const { html, route } = App;
+  const I = App.icon;
+  const nf = (v, d = 1) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  const TS = 256, RAD = Math.PI / 180;
+  const LAYERS = {
+    sat: { base: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
+      over: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${z}/${y}/${x}`,
+      max: 19, attr: "Imagens © Esri, Maxar, Earthstar Geographics" },
+    map: { base: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, over: null, max: 19, attr: "© colaboradores do OpenStreetMap" },
+  };
+
+  /* ---------- projeção (Web Mercator) ---------- */
+  const project = (lat, lng, z) => {
+    const s = TS * Math.pow(2, z), sin = Math.min(Math.max(Math.sin(lat * RAD), -0.9999), 0.9999);
+    return { x: ((lng + 180) / 360) * s, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * s };
+  };
+  const unproject = (x, y, z) => {
+    const s = TS * Math.pow(2, z), n = Math.PI - (2 * Math.PI * y) / s;
+    return { lat: (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))), lng: (x / s) * 360 - 180 };
+  };
+  const distM = (a, b) => {
+    const R = 6371000, dLa = (b[0] - a[0]) * RAD, dLo = (b[1] - a[1]) * RAD;
+    const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * RAD) * Math.cos(b[0] * RAD) * Math.sin(dLo / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const areaHa = (pts) => window.Backend.geoAreaHa(pts);
+
+  /* ---------- mini mapa ---------- */
+  function MiniMap(el, o) {
+    const self = this;
+    this.el = el; this.lat = o.lat; this.lng = o.lng; this.z = o.zoom; this.layer = o.layer || "sat";
+    this.minZ = 3; this.onTap = o.onTap || (() => {}); this.onView = o.onView || (() => {}); this.draw = o.draw || (() => "");
+    el.classList.add("mm");
+    el.innerHTML = `<div class="mm-tiles"></div><div class="mm-tiles mm-over"></div><svg class="mm-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="mm-attr"></div>`;
+    this.tilesEl = el.children[0]; this.overEl = el.children[1]; this.svg = el.children[2]; this.attrEl = el.children[3];
+    this.imgs = new Map(); this.overImgs = new Map();
+    const ptrs = new Map(); let start = null, moved = false, downTarget = null, lastTap = 0;
+    const pos = (e) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".mm-ui")) return;
+      try { el.setPointerCapture(e.pointerId); } catch (er) { /* ok */ } ptrs.set(e.pointerId, pos(e));
+      downTarget = e.target; moved = false;
+      start = { ptrs: new Map([...ptrs].map(([k, v]) => [k, { ...v }])), lat: self.lat, lng: self.lng, z: self.z };
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; start.mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; start.d = Math.hypot(a.x - b.x, a.y - b.y) || 1; start.ll = self.toLatLng(start.mid.x, start.mid.y); }
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!ptrs.has(e.pointerId) || !start) return;
+      ptrs.set(e.pointerId, pos(e));
+      if (ptrs.size === 1) {
+        const p = ptrs.get(e.pointerId), p0 = start.ptrs.get(e.pointerId); if (!p0) return;
+        const dx = p.x - p0.x, dy = p.y - p0.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+        if (!moved) return;
+        const c = project(start.lat, start.lng, self.z), ll = unproject(c.x - dx, c.y - dy, self.z);
+        self.lat = ll.lat; self.lng = ll.lng; self.render();
+      } else if (ptrs.size === 2 && start.d) {
+        moved = true;
+        const [a, b] = [...ptrs.values()]; const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        self.zoomAround(start.ll, mid, start.z + Math.log2(d / start.d));
+      }
+    });
+    const up = (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
+      if (ptrs.size === 1) { const [k, v] = [...ptrs][0]; start = { ptrs: new Map([[k, { ...v }]]), lat: self.lat, lng: self.lng, z: self.z }; return; }
+      if (ptrs.size === 0) {
+        if (!moved && e.type === "pointerup") {
+          const t = Date.now();
+          if (t - lastTap < 280 && !o.drawing()) { self.zoomAround(self.toLatLng(p.x, p.y), p, Math.round(self.z) + 1); lastTap = 0; }
+          else { lastTap = t; const ll = self.toLatLng(p.x, p.y); self.onTap(ll, downTarget); }
+        }
+        start = null; self.onView();
+      }
+    };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", (e) => { e.preventDefault(); const p = pos(e); self.zoomAround(self.toLatLng(p.x, p.y), p, self.z - e.deltaY * 0.0025); clearTimeout(self._wt); self._wt = setTimeout(() => self.onView(), 200); }, { passive: false });
+    this.ro = new ResizeObserver(() => this.render()); this.ro.observe(el);
+    this.render();
+  }
+  MiniMap.prototype.size = function () { return { W: this.el.clientWidth, H: this.el.clientHeight }; };
+  MiniMap.prototype.maxZ = function () { return LAYERS[this.layer].max; };
+  MiniMap.prototype.toScreen = function (lat, lng) { const { W, H } = this.size(), c = project(this.lat, this.lng, this.z), p = project(lat, lng, this.z); return { x: p.x - c.x + W / 2, y: p.y - c.y + H / 2 }; };
+  MiniMap.prototype.toLatLng = function (x, y) { const { W, H } = this.size(), c = project(this.lat, this.lng, this.z); const ll = unproject(c.x + x - W / 2, c.y + y - H / 2, this.z); return [ll.lat, ll.lng]; };
+  MiniMap.prototype.zoomAround = function (ll, scr, z) {
+    z = Math.min(Math.max(z, this.minZ), this.maxZ());
+    const { W, H } = this.size(), p = project(ll[0], ll[1], z), c = unproject(p.x - (scr.x - W / 2), p.y - (scr.y - H / 2), z);
+    this.z = z; this.lat = c.lat; this.lng = c.lng; this.render();
+  };
+  MiniMap.prototype.setView = function (lat, lng, z) { this.lat = lat; this.lng = lng; if (z != null) this.z = Math.min(Math.max(z, this.minZ), this.maxZ()); this.render(); this.onView(); };
+  MiniMap.prototype.fit = function (pts, pad = 40, maxZ = 17) {
+    if (!pts.length) return;
+    let a = 90, b = -90, c = 180, d = -180; pts.forEach(([la, lo]) => { a = Math.min(a, la); b = Math.max(b, la); c = Math.min(c, lo); d = Math.max(d, lo); });
+    const { W, H } = this.size(); let z = maxZ;
+    for (; z > this.minZ; z--) { const p1 = project(b, c, z), p2 = project(a, d, z); if (p2.x - p1.x <= W - 2 * pad && p2.y - p1.y <= H - 2 * pad) break; }
+    this.setView((a + b) / 2, (c + d) / 2, z);
+  };
+  MiniMap.prototype.setLayer = function (k) { this.layer = k; this.tilesEl.innerHTML = ""; this.overEl.innerHTML = ""; this.imgs.clear(); this.overImgs.clear(); this.z = Math.min(this.z, this.maxZ()); this.render(); };
+  MiniMap.prototype.render = function () {
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(() => { this._raf = null; this._render(); });
+  };
+  MiniMap.prototype._render = function () {
+    const { W, H } = this.size(); if (!W || !H) return;
+    const L = LAYERS[this.layer], tz = Math.min(Math.max(Math.round(this.z), this.minZ), L.max), sc = Math.pow(2, this.z - tz), ts = TS * sc;
+    const ct = project(this.lat, this.lng, tz), n = Math.pow(2, tz);
+    const x0 = Math.floor((ct.x - W / 2 / sc) / TS), x1 = Math.floor((ct.x + W / 2 / sc) / TS), y0 = Math.max(0, Math.floor((ct.y - H / 2 / sc) / TS)), y1 = Math.min(n - 1, Math.floor((ct.y + H / 2 / sc) / TS));
+    const place = (store, parent, urlf) => {
+      const used = new Set();
+      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+        const wx = ((x % n) + n) % n, key = `${tz}/${wx}/${y}/${x}`; used.add(key);
+        let img = store.get(key);
+        if (!img) { img = new Image(); img.alt = ""; img.draggable = false; img.decoding = "async"; img.className = "ld"; img.onload = () => img.classList.remove("ld"); img.onerror = () => img.classList.add("ld"); img.src = urlf(tz, wx, y); parent.appendChild(img); store.set(key, img); }
+        img.style.cssText = `left:${Math.round((x * TS - ct.x) * sc + W / 2)}px;top:${Math.round((y * TS - ct.y) * sc + H / 2)}px;width:${Math.ceil(ts) + 1}px;height:${Math.ceil(ts) + 1}px`;
+      }
+      store.forEach((img, k) => { if (!used.has(k)) { img.remove(); store.delete(k); } });
+    };
+    place(this.imgs, this.tilesEl, L.base);
+    if (L.over) place(this.overImgs, this.overEl, L.over); else if (this.overImgs.size) { this.overEl.innerHTML = ""; this.overImgs.clear(); }
+    this.attrEl.textContent = L.attr;
+    this.svg.setAttribute("viewBox", `0 0 ${W} ${H}`); this.svg.setAttribute("width", W); this.svg.setAttribute("height", H);
+    this.svg.innerHTML = this.draw(this);
+  };
+  App.MiniMap = MiniMap;
+
+  App.MiniMap = MiniMap;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const fmtLL = (l) => `${l.lat.toFixed(6).replace(".", ",")}, ${l.lng.toFixed(6).replace(".", ",")}`;
+  App.fmtLatLng = fmtLL;
+  App.mapsLink = (l) => `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;
+
+  /* desenho do pino e do contorno (usado no mapa e na prévia) */
+  const pinSvg = (p) => `<g transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><path d="M0 0C-3-8-14-15-14-25a14 14 0 1 1 28 0c0 10-11 17-14 25z" fill="#C2560C" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="-25" r="5.5" fill="#fff"/></g>`;
+  const shapeSvg = (m, loc, geom, opts = {}) => {
+    let s = "";
+    if (geom && geom.length) {
+      const P = geom.map(([a, b]) => m.toScreen(a, b)); const ps = P.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+      s += P.length >= 3 ? `<polygon points="${ps}" fill="#f2b705" fill-opacity="0.22" stroke="#f2b705" stroke-width="3"/>` : `<polyline points="${ps}" fill="none" stroke="#f2b705" stroke-width="3"/>`;
+      if (opts.handles) P.forEach((p, i) => { s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === P.length - 1 ? 7 : 5}" fill="#fff" stroke="#f2b705" stroke-width="3"/>`; });
+    }
+    if (opts.me) { const p = m.toScreen(opts.me[0], opts.me[1]); s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="11" fill="#1a73e8" fill-opacity=".2"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6" fill="#1a73e8" stroke="#fff" stroke-width="2.5"/>`; }
+    if (loc) s += pinSvg(m.toScreen(loc.lat, loc.lng));
+    return s;
+  };
+
+  /* prévia pequena e parada, dentro da visita */
+  App.locPreview = (el, loc, geom) => {
+    if (!el) return null;
+    const m = new MiniMap(el, { lat: loc ? loc.lat : geom[0][0], lng: loc ? loc.lng : geom[0][1], zoom: 16, layer: "sat", draw: (mm) => shapeSvg(mm, loc, geom), drawing: () => false });
+    el.style.pointerEvents = "none";
+    if (geom && geom.length >= 3) setTimeout(() => m.fit(geom.concat(loc ? [[loc.lat, loc.lng]] : []), 24, 17), 30);
+    return m;
+  };
+
+  /* imagem do mapa para o PDF (blocos de satélite montados num canvas) */
+  App.staticMap = (loc, geom, W = 640, H = 360) => new Promise((resolve) => {
+    const pts = (geom && geom.length >= 3 ? geom : []).concat(loc ? [[loc.lat, loc.lng]] : []);
+    if (!pts.length) return resolve(null);
+    let z = 17;
+    const fits = (zz) => { const P = pts.map(([a, b]) => project(a, b, zz)); const xs = P.map((p) => p.x), ys = P.map((p) => p.y);
+      return Math.max(...xs) - Math.min(...xs) < W - 80 && Math.max(...ys) - Math.min(...ys) < H - 80; };
+    while (z > 5 && !fits(z)) z--;
+    if (pts.length === 1) z = 16;
+    const P = pts.map(([a, b]) => project(a, b, z)); const cx = (Math.min(...P.map((p) => p.x)) + Math.max(...P.map((p) => p.x))) / 2, cy = (Math.min(...P.map((p) => p.y)) + Math.max(...P.map((p) => p.y))) / 2;
+    const x0 = cx - W / 2, y0 = cy - H / 2;
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+    g.fillStyle = "#24302a"; g.fillRect(0, 0, W, H);
+    const tiles = [];
+    for (let tx = Math.floor(x0 / TS); tx <= Math.floor((x0 + W) / TS); tx++) for (let ty = Math.floor(y0 / TS); ty <= Math.floor((y0 + H) / TS); ty++) tiles.push([tx, ty]);
+    let left = tiles.length, ok = true;
+    const done = () => {
+      if (--left > 0) return;
+      const toXY = (a, b) => { const p = project(a, b, z); return [p.x - x0, p.y - y0]; };
+      if (geom && geom.length >= 3) { g.beginPath(); geom.forEach(([a, b], i) => { const [x, y] = toXY(a, b); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
+        g.fillStyle = "rgba(242,183,5,.22)"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#f2b705"; g.stroke(); }
+      if (loc) { const [x, y] = toXY(loc.lat, loc.lng); g.save(); g.translate(x, y); g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-3, -8, -14, -15, -14, -25); g.arc(0, -25, 14, Math.PI, 0); g.bezierCurveTo(14, -15, 3, -8, 0, 0);
+        g.fillStyle = "#C2560C"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#fff"; g.stroke(); g.beginPath(); g.arc(0, -25, 5.5, 0, 2 * Math.PI); g.fillStyle = "#fff"; g.fill(); g.restore(); }
+      g.font = "10px sans-serif"; g.fillStyle = "rgba(255,255,255,.85)"; g.fillText("Imagens © Esri, Maxar, Earthstar Geographics", 6, H - 6);
+      try { resolve(ok ? c.toDataURL("image/jpeg", 0.85) : null); } catch (e) { resolve(null); }
+    };
+    tiles.forEach(([tx, ty]) => {
+      const n = Math.pow(2, z); const img = new Image(); img.crossOrigin = "anonymous";
+      img.onload = () => { g.drawImage(img, tx * TS - x0, ty * TS - y0, TS, TS); done(); };
+      img.onerror = () => { ok = false; done(); };
+      img.src = LAYERS.sat.base(z, ((tx % n) + n) % n, ty);
+    });
+    setTimeout(() => { if (left > 0) { ok = false; left = 1; done(); } }, 12000);
+  });
+
+  /* ---------- tela: marcar o local do talhão ---------- */
+  route("/visita-tecnica/:id/local", async (view, { id }) => {
+    const v = await App.get(`/api/tec-visits/${id}`);
+    let loc = v.loc ? { ...v.loc } : null, geom = v.geom ? v.geom.slice() : [], me = null, watch = null;
+    let mode = geom.length ? "contorno" : "ponto";
+    let saved = {}; try { saved = JSON.parse(App.ls("cv_mapa") || "{}"); } catch (e) { /* ok */ }
+    const start = loc ? [loc.lat, loc.lng, 17] : v.prev_loc ? [v.prev_loc.loc.lat, v.prev_loc.loc.lng, 16] : saved.v || [-17.731, -49.101, 12];
+    view.innerHTML = html`
+      ${App.backLink(`#/visita-tecnica/${v.id}`, "Voltar para a visita")}
+      <div class="row between" style="margin:2px 0 8px;gap:8px;flex-wrap:nowrap"><h1 style="margin:0;font-size:1.25rem">Local do talhão</h1>
+        <div class="seg sm" id="lc-mode"><button type="button" data-m="ponto" class="${mode === "ponto" ? "on" : ""}">Ponto</button><button type="button" data-m="contorno" class="${mode === "contorno" ? "on" : ""}">Contornar</button></div></div>
+      <div class="mp-wrap" id="mp-wrap"><div id="mp-map"></div>
+        <div class="mm-ui mp-fabs"><button type="button" class="mp-fab" id="mp-layer" aria-label="Satélite ou mapa">${I("map")}</button>
+          <button type="button" class="mp-fab" id="mp-me" aria-label="Minha localização">${I("pin")}</button></div>
+        <div class="mm-ui mp-drawbar" id="mp-bar"></div></div>`.s;
+    const wrap = view.querySelector("#mp-wrap");
+    const fitH = () => { const tab = document.querySelector(".tabbar"); const r = wrap.getBoundingClientRect(); const bottom = tab && getComputedStyle(tab).display !== "none" ? tab.getBoundingClientRect().top : window.innerHeight; wrap.style.height = Math.max(340, Math.floor(bottom - r.top - 10)) + "px"; };
+    const onRs = () => { if (!document.body.contains(wrap)) { window.removeEventListener("resize", onRs); return; } fitH(); };
+    fitH(); window.addEventListener("resize", onRs); setTimeout(onRs, 300);
+    const map = new MiniMap(view.querySelector("#mp-map"), { lat: start[0], lng: start[1], zoom: start[2], layer: saved.layer || "sat",
+      draw: (m) => shapeSvg(m, loc, geom, { handles: mode === "contorno", me }), drawing: () => true,
+      onView: () => App.ls("cv_mapa", JSON.stringify({ v: [map.lat, map.lng, map.z], layer: map.layer })),
+      onTap: (ll) => { if (mode === "ponto") loc = { lat: ll[0], lng: ll[1], acc: null }; else geom.push(ll); upd(); map.render(); } });
+    if (geom.length >= 3) setTimeout(() => map.fit(geom.concat(loc ? [[loc.lat, loc.lng]] : []), 50, 18), 40);
+    const gpsErr = (e) => (e && e.code === 1 ? "Permita o acesso à localização para usar o GPS" : "Não foi possível pegar a localização agora");
+    const stopWatch = () => { if (watch != null) { navigator.geolocation.clearWatch(watch); watch = null; } };
+    const getGps = (cb) => { if (!navigator.geolocation) return App.toast("GPS indisponível neste aparelho", "error");
+      navigator.geolocation.getCurrentPosition((p) => cb(p), (e) => App.toast(gpsErr(e), "error"), { enableHighAccuracy: true, timeout: 20000, maximumAge: 5000 }); };
+    const bar = view.querySelector("#mp-bar");
+    function upd() {
+      const n = geom.length, ha = n >= 3 ? areaHa(geom) : 0;
+      bar.innerHTML = html`<div class="small">${mode === "ponto"
+          ? html`<b>${loc ? "Ponto marcado" : "Marque o talhão"}</b> · ${loc ? fmtLL(loc) : "toque no mapa ou use o GPS"}${loc && loc.acc ? html` <span class="tiny muted">(±${loc.acc} m)</span>` : ""}`
+          : html`<b>Contorno</b> · ${n ? `${n} ponto(s)` : "toque nos cantos do talhão"}${n >= 3 ? html` · <b>${nf(ha)} ha</b>` : ""}`}</div>
+        <div class="mp-actions">
+          ${mode === "ponto" ? html`<button type="button" class="btn sm" id="lc-gps">${I("pin", "sm")} Estou no talhão (GPS)</button>`
+            : html`<button type="button" class="btn sm ${watch != null ? "primary" : ""}" id="lc-walk">${watch != null ? "Parar GPS" : "Contornar andando"}</button>
+              <button type="button" class="btn sm" id="lc-undo" ${n ? "" : "disabled"}>Desfazer</button>`}
+          ${v.prev_loc && !loc && !n ? html`<button type="button" class="btn sm" id="lc-prev">Usar local da visita de ${App.date(v.prev_loc.date)}</button>` : ""}
+          <button type="button" class="btn sm ghost" id="lc-clear" ${(mode === "ponto" ? loc : n) ? "" : "disabled"}>Limpar</button>
+          <button type="button" class="btn sm primary" id="lc-ok">Salvar local</button></div>`.s;
+      const $ = (s) => bar.querySelector(s);
+      if ($("#lc-gps")) $("#lc-gps").onclick = (e) => { e.currentTarget.disabled = true; getGps((p) => { loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; me = [loc.lat, loc.lng]; map.setView(loc.lat, loc.lng, Math.max(map.z, 17)); upd(); }); setTimeout(upd, 20000); };
+      if ($("#lc-undo")) $("#lc-undo").onclick = () => { geom.pop(); upd(); map.render(); };
+      if ($("#lc-walk")) $("#lc-walk").onclick = () => {
+        if (watch != null) { stopWatch(); upd(); return; }
+        if (!navigator.geolocation) return App.toast("GPS indisponível neste aparelho", "error");
+        watch = navigator.geolocation.watchPosition((p) => {
+          if (!document.body.contains(wrap)) { stopWatch(); return; }
+          const q = [p.coords.latitude, p.coords.longitude]; me = q;
+          const last = geom[geom.length - 1]; if (!last || distM(last, q) >= 8) { geom.push(q); upd(); }
+          map.setView(q[0], q[1], Math.max(map.z, 17));
+        }, (e) => { App.toast(gpsErr(e), "error"); stopWatch(); upd(); }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+        upd();
+      };
+      if ($("#lc-prev")) $("#lc-prev").onclick = () => { loc = { ...v.prev_loc.loc }; if (v.prev_loc.geom) geom = v.prev_loc.geom.slice(); map.setView(loc.lat, loc.lng, 17); upd(); };
+      $("#lc-clear").onclick = () => { if (mode === "ponto") loc = null; else geom = []; upd(); map.render(); };
+      $("#lc-ok").onclick = (e) => App.busy(e.currentTarget, async () => {
+        stopWatch();
+        if (geom.length && geom.length < 3) throw new Error("O contorno precisa de pelo menos 3 pontos");
+        let L = loc;
+        if (!L && geom.length >= 3) { const c = geom.reduce((a, q) => [a[0] + q[0] / geom.length, a[1] + q[1] / geom.length], [0, 0]); L = { lat: c[0], lng: c[1], acc: null }; }
+        const patch = { loc: L, geom: geom.length >= 3 ? geom : null };
+        if (geom.length >= 3 && !v.area_ha) patch.area_ha = nf(areaHa(geom), 1);
+        await App.put(`/api/tec-visits/${v.id}`, patch);
+        App.toast("Local do talhão salvo", "ok"); App.go(`#/visita-tecnica/${v.id}`, { replace: true });
+      });
+    }
+    App.on(view, "[data-m]", "click", (e, b) => { mode = b.dataset.m; stopWatch(); view.querySelectorAll("[data-m]").forEach((x) => x.classList.toggle("on", x === b)); upd(); map.render(); });
+    view.querySelector("#mp-layer").onclick = () => map.setLayer(map.layer === "sat" ? "map" : "sat");
+    view.querySelector("#mp-me").onclick = () => getGps((p) => { me = [p.coords.latitude, p.coords.longitude]; map.setView(me[0], me[1], Math.max(map.z, 16)); });
+    upd();
+  }, { tab: "mais" });
 })();
 
 /* ---- solo.js ---- */
