@@ -9666,194 +9666,172 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     };
     const paras = (text, f, maxW) => { g.font = f; return String(text || "").split(/\n/).flatMap((p) => wrap(g, p, maxW)); };
 
-    /* ================= página 1: resumo ================= */
+    /* ============ relatório direto: no máximo 2 páginas ============ */
+    const clip1 = (s, f, maxW) => { g.font = f; const l = wrap(g, s, maxW); return l[0] + (l.length > 1 ? "…" : ""); };
+    const head = (t, right, color = C.green2) => {
+      g.fillStyle = color; rr(g, P, y + 6, 8, 34, 4); g.fill();
+      T(t, P + 24, y + 34, font(800, 34), C.ink);
+      if (right) { g.font = font(800, 24); const w = g.measureText(right).width + 40; g.fillStyle = C.green; rr(g, PW - P - w, y, w, 46, 23); g.fill(); T(right, PW - P - w / 2, y + 31, font(800, 24), C.white, "center"); }
+      y += 64;
+    };
     newPage();
+
+    /* cabeçalho */
     const chips = [v.crop, v.stage && `Estádio ${v.stage}`, v.place, v.area_ha && `${v.area_ha} ha`].filter(Boolean);
-    let hb = 70;
-    if (logo) hb += 130; hb += 40 + 2 * 78 + 50 + (chips.length ? 80 : 0);
-    g.font = font(800, 70); const cname = wrap(g, nm(v.client_name) || "-", CW).slice(0, 2);
-    const bandH = hb - (cname.length === 1 ? 78 : 0) + 90;
+    let bandH = (logo ? 124 : 40) + 300;
     const grd = g.createLinearGradient(0, 0, PW, bandH); grd.addColorStop(0, C.green); grd.addColorStop(1, "#0B6B3D");
     g.fillStyle = grd; g.fillRect(0, 0, PW, bandH);
-    g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.arc(PW - 120, 80, 300, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(PW - 40, bandH - 30, 150, 0, Math.PI * 2); g.fill();
-    y = 64;
-    if (logo && !brand.box) { const lh = 112, lw = Math.min(440, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height); g.drawImage(logo, P, y + (lh - dh) / 2, lw, dh); y += 140; }
-    else if (logo) { const lh = 92, lw = Math.min(380, (logo.width / logo.height) * lh), bw = lw + 44, bh = lh + 30; g.fillStyle = C.white; rr(g, P, y, bw, bh, 22); g.fill();
-      const dh = Math.min(lh, (lw / logo.width) * logo.height); g.drawImage(logo, P + 22, y + 15 + (lh - dh) / 2, lw, dh);
-      if (brand.company) T(brand.company.toUpperCase(), P + bw + 26, y + bh / 2 + 11, font(700, 30), "rgba(255,255,255,.92)"); y += 140; }
-    // data à direita
+    g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.arc(PW - 110, 60, 260, 0, Math.PI * 2); g.fill();
+    y = 48;
+    if (logo && !brand.box) { const lh = 90, lw = Math.min(380, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height); g.drawImage(logo, P, y + (lh - dh) / 2, lw, dh); y += 124; }
+    else if (logo) { const lh = 72, lw = Math.min(320, (logo.width / logo.height) * lh), bw = lw + 36, bh = lh + 24; g.fillStyle = C.white; rr(g, P, y, bw, bh, 18); g.fill();
+      const dh = Math.min(lh, (lw / logo.width) * logo.height); g.drawImage(logo, P + 18, y + 12 + (lh - dh) / 2, lw, dh);
+      if (brand.company) T(brand.company.toUpperCase(), P + bw + 24, y + bh / 2 + 10, font(700, 28), "rgba(255,255,255,.92)"); y += 124; }
+    else y = 40;
     g.font = font(700, 26); const dt = br(v.date), dw = g.measureText(dt).width + 44;
-    g.fillStyle = "rgba(255,255,255,.16)"; rr(g, PW - P - dw, 64, dw, 54, 27); g.fill(); T(dt, PW - P - dw / 2, 100, font(700, 26), C.white, "center");
-    T("RELATÓRIO DE VISITA TÉCNICA", P, y + 30, font(800, 24), "rgba(255,255,255,.8)"); y += 40;
-    cname.forEach((l, i) => T(l, P, y + 68 + i * 78, font(800, 70), C.white)); y += 68 + (cname.length - 1) * 78;
+    g.fillStyle = "rgba(255,255,255,.16)"; rr(g, PW - P - dw, 48, dw, 52, 26); g.fill(); T(dt, PW - P - dw / 2, 83, font(700, 26), C.white, "center");
+    T("RELATÓRIO DE VISITA TÉCNICA", P, y + 34, font(800, 23), "rgba(255,255,255,.8)");
+    let ns = 62; g.font = font(800, ns); const cn = nm(v.client_name) || "-"; while (g.measureText(cn).width > CW && ns > 40) { ns -= 2; g.font = font(800, ns); }
+    T(clip1(cn, font(800, ns), CW), P, y + 34 + 14 + ns, font(800, ns), C.white); y += 48 + ns;
     const subl = [cl.property_name, cl.city].filter(Boolean).join(" · ");
-    if (subl) { y += 50; T(subl, P, y, font(500, 30), "rgba(255,255,255,.85)"); }
-    if (chips.length) { y += 34; let cx = P; chips.forEach((c) => { g.font = font(700, 26); const w = g.measureText(c).width + 44; if (cx + w > PW - P) return; g.fillStyle = "rgba(255,255,255,.16)"; rr(g, cx, y, w, 54, 27); g.fill(); T(c, cx + 22, y + 36, font(700, 26), C.white); cx += w + 12; }); y += 54; }
-    y = bandH - 70;
+    y += 26; let cx = P;
+    if (subl) { T(subl, P, y + 30, font(500, 28), "rgba(255,255,255,.88)"); g.font = font(500, 28); cx = P + g.measureText(subl).width + 24; }
+    chips.forEach((c) => { g.font = font(700, 24); const w = g.measureText(c).width + 36; if (cx + w > PW - P) return; g.fillStyle = "rgba(255,255,255,.16)"; rr(g, cx, y, w, 46, 23); g.fill(); T(c, cx + 18, y + 31, font(700, 24), C.white); cx += w + 10; });
+    y = bandH - 64;
 
-    /* cartão da nota */
+    /* cartão: situação */
+    const rated = VT.CRIT.filter(([k]) => v.scores[k]);
     if (nota !== null || sit) {
-      const rows = Math.ceil(VT.CRIT.filter(([k]) => v.scores[k]).length / 2);
-      const h = 312 + (rows ? 36 + rows * 84 : 0);
-      shadowCard(P, y, CW, h, 34);
-      const cx = P + 50 + 120, cy = y + 50 + 120, R = 110;
-      g.lineWidth = 24; g.lineCap = "round"; g.strokeStyle = "#E3EAE5"; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
-      if (nota !== null) { g.strokeStyle = sitCol; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.max(0.02, nota / 100) * Math.PI * 2); g.stroke(); }
-      T(nota === null ? "—" : String(nota), cx, cy + 22, font(800, 76), C.ink, "center"); T(nota === null ? "" : "de 100", cx, cy + 62, font(600, 24), C.gray, "center");
-      const tx = P + 340;
-      T("SITUAÇÃO DA LAVOURA", tx, y + 92, font(800, 22), C.green2);
-      T(sit ? VT.SIT[sit][0] : "—", tx, y + 166, font(800, 72), sitCol);
-      if (sit) T(VT.SIT[sit][2], tx, y + 212, font(500, 28), C.gray);
+      const h = 236 + (rated.length ? 104 : 0);
+      shadowCard(P, y, CW, h, 30);
+      const cx2 = P + 40 + 92, cy = y + 30 + 92, R = 84;
+      g.lineWidth = 20; g.lineCap = "round"; g.strokeStyle = "#E3EAE5"; g.beginPath(); g.arc(cx2, cy, R, 0, Math.PI * 2); g.stroke();
+      if (nota !== null) { g.strokeStyle = sitCol; g.beginPath(); g.arc(cx2, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.max(0.02, nota / 100) * Math.PI * 2); g.stroke(); }
+      T(nota === null ? "—" : String(nota), cx2, cy + 18, font(800, 60), C.ink, "center"); if (nota !== null) T("de 100", cx2, cy + 50, font(600, 20), C.gray, "center");
+      const tx = P + 270;
+      T("SITUAÇÃO DA LAVOURA", tx, y + 64, font(800, 21), C.green2);
+      T(sit ? VT.SIT[sit][0] : "—", tx, y + 128, font(800, 62), sitCol);
+      if (sit) { g.font = font(800, 62); const sw = g.measureText(VT.SIT[sit][0]).width; T(VT.SIT[sit][2], tx + sw + 24, y + 124, font(500, 26), C.gray); }
       const pe = v.prev_eval;
       if (pe && pe.nota !== null && nota !== null) {
         const dn = nota - pe.nota, txt = dn === 0 ? `= Mesma nota da visita de ${br(pe.date)}` : `${dn > 0 ? "▲" : "▼"} ${Math.abs(dn)} pts ${dn > 0 ? "acima" : "abaixo"} da visita de ${br(pe.date)}`;
-        const col = dn > 0 ? "#2E7D32" : dn < 0 ? "#C62828" : C.gray; g.font = font(700, 24); const w = g.measureText(txt).width + 36;
-        g.fillStyle = dn > 0 ? "#E5F3E6" : dn < 0 ? "#FBE6E6" : C.soft; rr(g, tx, y + 238, w, 48, 24); g.fill(); T(txt, tx + 18, y + 270, font(700, 24), col);
+        const col = dn > 0 ? "#2E7D32" : dn < 0 ? "#C62828" : C.gray; g.font = font(700, 23); const w = g.measureText(txt).width + 34;
+        g.fillStyle = dn > 0 ? "#E5F3E6" : dn < 0 ? "#FBE6E6" : C.soft; rr(g, tx, y + 156, w, 46, 23); g.fill(); T(txt, tx + 17, y + 187, font(700, 23), col);
       }
-      if (rows) {
-        let ry = y + 312; g.fillStyle = C.line; g.fillRect(P + 40, ry, CW - 80, 2); ry += 36;
-        const colW = (CW - 80 - 50) / 2;
-        VT.CRIT.filter(([k]) => v.scores[k]).forEach(([k, l], i) => {
-          const val = Number(v.scores[k]), x = P + 40 + (i % 2) * (colW + 50), yy = ry + Math.floor(i / 2) * 84;
-          T(l, x, yy + 28, font(700, 27), C.ink); T(VT.LV[val], x + colW, yy + 28, font(800, 25), VT.LVC[val], "right");
-          const sw = (colW - 4 * 8) / 5; for (let s = 1; s <= 5; s++) { g.fillStyle = s <= val ? VT.LVC[val] : "#E3EAE5"; rr(g, x + (s - 1) * (sw + 8), yy + 46, sw, 14, 7); g.fill(); }
-        });
+      if (rated.length) {
+        const ry = y + 236; g.fillStyle = C.line; g.fillRect(P + 36, ry - 6, CW - 72, 2);
+        const iw = (CW - 72 - (rated.length - 1) * 22) / rated.length;
+        rated.forEach(([k, l], i) => { const val = Number(v.scores[k]), x = P + 36 + i * (iw + 22);
+          const SH = { daninhas: "Daninhas", desenvolvimento: "Desenvolvimento", agua: "Água/clima" }; const lb = SH[k] || l; g.font = font(700, 21); T(clip1(g.measureText(lb).width > iw && k === "desenvolvimento" ? "Desenvolv." : lb, font(700, 21), iw), x, ry + 36, font(700, 21), C.ink);
+          const sw = (iw - 4 * 5) / 5; for (let s = 1; s <= 5; s++) { g.fillStyle = s <= val ? VT.LVC[val] : "#E3EAE5"; rr(g, x + (s - 1) * (sw + 5), ry + 52, sw, 12, 6); g.fill(); }
+          T(VT.LV[val], x, ry + 90, font(800, 20), VT.LVC[val]); });
       }
-      y += h + 34;
-    } else y += 110;
+      y += h + 40;
+    } else y += 100;
 
-    /* números da visita */
-    const altos = probs.filter((o) => o.nivel === "alto").length;
-    const tiles = [["Ocorrências", String(probs.length), altos ? `${altos} em nível alto` : probs.length ? "nenhuma em nível alto" : "nenhuma registrada", altos ? "#C62828" : C.green],
-      ["Pontos positivos", String(pos.length), pos.length ? wrapOne(pos.map((o) => o.nome).join(", ")) : "—", "#2E7D32"],
-      ["Recomendações", String(v.recs.length), v.recs.length ? (v.recs.length === 1 ? "produto indicado" : "produtos indicados") : "nenhuma", C.accent],
-      ["Próximo retorno", v.next_followup_date ? br(v.next_followup_date).slice(0, 5) : "—", v.next_followup_date ? br(v.next_followup_date).slice(6) : "a combinar", C.green2]];
-    function wrapOne(s) { g.font = font(500, 22); return wrap(g, s, (CW - 3 * 20) / 4 - 40)[0] + (wrap(g, s, (CW - 3 * 20) / 4 - 40).length > 1 ? "…" : ""); }
-    const tw = (CW - 3 * 20) / 4;
-    tiles.forEach(([l, n, sub, col], i) => {
-      const x = P + i * (tw + 20); g.fillStyle = C.soft; rr(g, x, y, tw, 150, 24); g.fill();
-      g.fillStyle = col; rr(g, x + 22, y + 22, 36, 8, 4); g.fill();
-      T(l.toUpperCase(), x + 22, y + 58, font(800, 19), C.gray); T(n, x + 22, y + 108, font(800, 50), col); g.font = font(500, 22); T(wrap(g, sub, tw - 40)[0], x + 22, y + 136, font(500, 22), C.gray);
-    });
-    y += 150 + 32;
+    /* blocos da 1ª página, com o espaço contado */
+    const LIM = PH - FOOT - 24;
+    const recs = v.recs || [];
+    const concl = v.conclusion ? paras(v.conclusion, font(600, 27), CW - 80) : [];
+    const recH = (n) => n * 84;
+    const conclH = (n) => (n ? 30 + n * 40 + 10 : 0);
+    const actNeed = (recs.length || concl.length || v.next_followup_date) ? 64 + recH(Math.min(recs.length, 4)) + (concl.length ? 12 + conclH(Math.min(concl.length, 4)) : 0) + 20 : 0;
+    const posH = pos.length ? 62 : 0;
+    const findRoom = LIM - y - actNeed - (probs.length || pos.length ? 64 : 0) - posH;
+    let showN = Math.max(0, Math.min(probs.length, Math.floor(findRoom / 82)));
+    if (probs.length && !showN) showN = 1;
 
-    /* principais ocorrências */
-    const top = probs.slice(0, 4);
-    if (top.length) {
-      T("PRINCIPAIS OCORRÊNCIAS", P, y + 24, font(800, 22), C.green2); y += 46;
-      const room = Math.floor((PH - FOOT - 46 - y) / 96);
-      top.slice(0, Math.max(1, room)).forEach((o) => {
+    if (probs.length || pos.length) {
+      head("O que encontramos", probs.length ? `${probs.length} ${probs.length === 1 ? "ocorrência" : "ocorrências"}` : "", C.green2);
+      probs.slice(0, showN).forEach((o) => {
         const t = VT.TIPO[o.tipo] || VT.TIPO.doenca, nv = VT.NIV[o.nivel], col = nv ? nv[1] : C.faint;
-        g.fillStyle = C.soft; rr(g, P, y, CW, 84, 18); g.fill(); g.fillStyle = col; rr(g, P, y, 10, 84, 5); g.fill();
-        T(t[2].toUpperCase(), P + 34, y + 32, font(800, 18), t[3]);
-        g.font = font(700, 30); const nmW = Math.min(g.measureText(o.nome).width, 520); T(wrap(g, o.nome, 520)[0], P + 34, y + 66, font(700, 30), C.ink);
-        let mx = P + 34 + nmW + 30;
-        if (nv) { mx += lvlMeter(mx, y + 66, nv); T(nv[0], mx, y + 64, font(800, 24), col); g.font = font(800, 24); mx += g.measureText(nv[0]).width + 24; }
-        const extra = [o.incid, o.onde].filter(Boolean).join(" · "); if (extra) { g.font = font(500, 24); T(wrap(g, extra, PW - P - 30 - mx)[0], mx, y + 64, font(500, 24), C.gray); }
-        y += 96;
+        g.fillStyle = C.soft; rr(g, P, y, CW, 72, 16); g.fill(); g.fillStyle = col; rr(g, P, y, 9, 72, 4); g.fill();
+        let mx = P + 30;
+        if (nv) { mx += lvlMeter(mx, y + 47, nv); }
+        g.font = font(800, 29); const nmT = clip1(o.nome, font(800, 29), 430); T(nmT, mx, y + 46, font(800, 29), C.ink); mx += g.measureText(nmT).width + 16;
+        T((nv ? nv[0] + " · " : "") + t[2], mx, y + 45, font(700, 22), nv ? col : t[3]);
+        const ex = [o.incid, o.onde].filter(Boolean).join(" · ");
+        if (ex) { g.font = font(700, 22); const used = g.measureText((nv ? nv[0] + " · " : "") + t[2]).width; T(clip1(ex, font(500, 23), PW - P - 24 - (mx + used + 30)), PW - P - 24, y + 45, font(500, 23), C.gray, "right"); }
+        y += 82;
       });
-      if (probs.length > top.length || top.length > room) { T(`+ detalhes de todas as ocorrências nas próximas páginas`, P, y + 20, font(600, 22), C.faint); y += 30; }
-    } else if (pos.length) {
-      T("PONTOS POSITIVOS", P, y + 24, font(800, 22), C.green2); y += 46; let cx = P;
-      pos.forEach((o) => { g.font = font(700, 26); const w = g.measureText(o.nome).width + 70; if (cx + w > PW - P) { cx = P; y += 64; } if (y > PH - FOOT - 120) return; g.fillStyle = "#E5F3E6"; rr(g, cx, y, w, 52, 26); g.fill(); T("✓", cx + 22, y + 35, font(800, 26), "#2E7D32"); T(o.nome, cx + 50, y + 35, font(700, 26), "#1E5E22"); cx += w + 10; });
-      y += 70;
-    }
-    /* chamada para o retorno / foto destaque se sobrar espaço */
-    const spare = PH - FOOT - 30 - y;
-    if (photos.length && spare > 260) { const h = Math.min(spare - 20, 520); cover(photos[0].im, P, y + 10, CW, h, 26);
-      if (photos[0].caption) { g.fillStyle = "rgba(0,0,0,.45)"; rr(g, P + 20, y + 10 + h - 70, Math.min(CW - 40, 60 + (g.font = font(600, 26), g.measureText(photos[0].caption).width)), 52, 26); g.fill(); T(photos[0].caption, P + 46, y + 10 + h - 35, font(600, 26), C.white); } }
-
-    /* ================= detalhes ================= */
-    const detail = probs.length || pos.length || Object.keys(v.meas || {}).length || v.observations || photos.length || v.loc || v.recs.length || v.conclusion;
-    if (detail) newPage();
-    if (probs.length || pos.length || Object.keys(v.meas || {}).length || v.observations) {
-      section("Diagnóstico", "O que encontramos na lavoura", C.green2, probs.length ? 240 : 120);
-      probs.forEach((o) => {
-        const t = VT.TIPO[o.tipo] || VT.TIPO.doenca, nv = VT.NIV[o.nivel], col = nv ? nv[1] : C.faint, ph = o.photo && phById[o.photo];
-        const tw2 = CW - 64 - (ph ? 260 : 0);
-        const nl = paras(o.nota, font(500, 26), tw2);
-        const h = Math.max(ph ? 220 : 0, 150 + (nl.length ? 12 + nl.length * 36 : 0));
-        ensure(h + 20);
-        g.fillStyle = C.soft; rr(g, P, y, CW, h, 22); g.fill(); g.fillStyle = col; rr(g, P, y, 10, h, 5); g.fill();
-        T(t[2].toUpperCase(), P + 36, y + 42, font(800, 19), t[3]);
-        g.font = font(800, 36); T(wrap(g, o.nome, tw2)[0], P + 36, y + 88, font(800, 36), C.ink);
-        let mx = P + 36;
-        if (nv) { mx += lvlMeter(mx, y + 128, nv); T("Nível " + nv[0].toLowerCase(), mx, y + 126, font(800, 25), col); g.font = font(800, 25); mx += g.measureText("Nível " + nv[0].toLowerCase()).width + 26; }
-        [o.incid && `Incidência: ${o.incid}`, o.onde && `Local: ${o.onde}`].filter(Boolean).forEach((s2) => { g.font = font(500, 25); const w = g.measureText(s2).width; if (mx + w < P + 36 + tw2) { T(s2, mx, y + 126, font(500, 25), C.gray); mx += w + 26; } });
-        nl.forEach((l, i) => T(l, P + 36, y + 178 + i * 36, font(500, 26), C.ink));
-        if (ph) cover(ph.im, PW - P - 24 - 230, y + 20, 230, h - 40 > 180 ? 180 : h - 40, 16);
-        y += h + 18;
-      });
+      if (probs.length > showN) { T(`+ ${probs.length - showN} ${probs.length - showN === 1 ? "ocorrência" : "ocorrências"} de menor nível`, P + 4, y + 14, font(600, 21), C.faint); y += 30; }
       if (pos.length) {
-        ensure(130); T("PONTOS POSITIVOS", P, y + 34, font(800, 22), "#2E7D32"); y += 56; let cx = P;
-        pos.forEach((o) => { g.font = font(700, 26); const w = g.measureText(o.nome).width + 70; if (cx + w > PW - P) { cx = P; y += 64; ensure(64); } g.fillStyle = "#E5F3E6"; rr(g, cx, y, w, 52, 26); g.fill(); T("✓", cx + 22, y + 35, font(800, 26), "#2E7D32"); T(o.nome, cx + 50, y + 35, font(700, 26), "#1E5E22"); cx += w + 10; });
-        y += 80;
+        let px = P; y += 6; T("✓ Pontos positivos:", px, y + 33, font(800, 23), "#2E7D32"); g.font = font(800, 23); px += g.measureText("✓ Pontos positivos:").width + 14;
+        pos.forEach((o) => { g.font = font(700, 22); const w = g.measureText(o.nome).width + 32; if (px + w > PW - P) return; g.fillStyle = "#E5F3E6"; rr(g, px, y + 4, w, 44, 22); g.fill(); T(o.nome, px + 16, y + 33, font(700, 22), "#1E5E22"); px += w + 8; });
+        y += 62;
       }
-      const ms = [["Estande", v.meas.estande, "plantas/m"], ["Altura", v.meas.altura, "cm"], ["Desfolha", v.meas.desfolha, "%"], [v.meas.extra_nome || "", v.meas.extra_valor, ""]].filter((x) => x[0] && x[1]);
-      if (ms.length) {
-        ensure(190); T("MEDIÇÕES", P, y + 34, font(800, 22), C.green2); y += 56;
-        const w = (CW - (ms.length - 1) * 18) / ms.length;
-        ms.forEach(([l, val, u], i) => { const x = P + i * (w + 18); g.fillStyle = C.mint; rr(g, x, y, w, 120, 22); g.fill(); g.font = font(700, 22); T(wrap(g, l.toUpperCase(), w - 40)[0], x + 22, y + 40, font(700, 22), C.green2); g.font = font(800, 44); const vw = g.measureText(val).width; T(val, x + 22, y + 96, font(800, 44), C.green); if (u) T(u, x + 30 + vw, y + 96, font(600, 24), C.green2); });
-        y += 150;
-      }
-      if (v.observations) {
-        const ls = paras(v.observations, font(500, 28), CW - 90);
-        ensure(Math.min(ls.length, 6) * 40 + 110);
-        T("OBSERVAÇÕES DO CONSULTOR", P, y + 34, font(800, 22), C.green2); y += 56;
-        let i = 0; while (i < ls.length) { const chunk = []; while (i < ls.length && y + 60 + (chunk.length + 1) * 40 < PH - FOOT - 20) chunk.push(ls[i++]);
-          if (!chunk.length) { newPage(); continue; }
-          const h = 40 + chunk.length * 40; g.fillStyle = C.soft; rr(g, P, y, CW, h, 20); g.fill(); g.fillStyle = C.green2; rr(g, P, y, 8, h, 4); g.fill();
-          chunk.forEach((l, k) => T(l, P + 40, y + 50 + k * 40, font(500, 28), C.ink)); y += h + 18; if (i < ls.length) newPage(); }
-      }
+      y += 16;
     }
-    if (photos.length) {
-      section("Registro fotográfico", photos.length === 1 ? "Foto da lavoura" : `${photos.length} fotos da lavoura`, C.green2, 500);
-      const w = (CW - 30) / 2, h = 420;
-      for (let i = 0; i < photos.length; i += 2) {
-        const pair = photos.slice(i, i + 2);
-        const caps = pair.map((p) => { const lk = occ.find((o) => o.photo === p.id); return paras(p.caption || (lk ? lk.nome : ""), font(600, 24), w - 10).slice(0, 2); });
-        const rowH = h + 20 + Math.max(...caps.map((c) => c.length)) * 32 + 20;
-        ensure(rowH);
-        pair.forEach((p, j) => { const x = P + j * (w + 30); cover(p.im, x, y, w, h, 22); caps[j].forEach((l, k) => T(l, x + 4, y + h + 40 + k * 32, font(600, 24), C.ink)); });
-        y += rowH;
-      }
-    }
-    if (v.loc) {
-      let mapImg = null; try { const u = App.staticMap ? await App.staticMap(v.loc, v.geom, 1100, 520) : null; mapImg = await loadImg(u); } catch (e) { mapImg = null; }
-      const h = mapImg ? Math.round((CW * mapImg.height) / mapImg.width) : 0;
-      section("Localização", "Local do talhão", C.green2, h + 110);
-      if (mapImg) { cover(mapImg, P, y, CW, h, 24); y += h + 24; }
-      T(`Coordenadas: ${App.fmtLatLng(v.loc)}${v.geom_ha ? `  ·  área contornada: ${String(v.geom_ha).replace(".", ",")} ha` : ""}`, P, y + 30, font(600, 26), C.ink);
-      g.font = font(500, 22); T(wrap(g, App.mapsLink(v.loc), CW)[0], P, y + 66, font(500, 22), C.green2); y += 96;
-    }
-    if (v.recs.length) {
-      section("Recomendação técnica", "O que recomendamos", C.accent, 150);
-      v.recs.forEach((r, i) => {
-        const sub = [r.target && `Alvo: ${r.target}`, r.notes].filter(Boolean).join("  ·  ");
-        const sl = paras(sub, font(500, 25), CW - 330);
-        const h = 110 + (sl.length ? sl.length * 34 : 0);
-        ensure(h + 16);
-        g.fillStyle = "#FDF3EC"; rr(g, P, y, CW, h, 22); g.fill();
-        g.fillStyle = C.accent; g.beginPath(); g.arc(P + 52, y + 56, 26, 0, Math.PI * 2); g.fill(); T(String(i + 1), P + 52, y + 66, font(800, 26), C.white, "center");
-        g.font = font(800, 32); T(wrap(g, r.product_name, CW - 360)[0], P + 100, y + 66, font(800, 32), C.ink);
-        if (r.dose) { const t2 = `${r.dose} ${r.dose_unit || ""}`.trim(); g.font = font(800, 28); const w = g.measureText(t2).width + 44; g.fillStyle = C.accent; rr(g, PW - P - 24 - w, y + 30, w, 52, 26); g.fill(); T(t2, PW - P - 24 - w / 2, y + 66, font(800, 28), C.white, "center"); }
-        sl.forEach((l, k) => T(l, P + 100, y + 106 + k * 34, font(500, 25), C.gray));
-        y += h + 16;
+
+    if (actNeed) {
+      head("O que fazer agora", v.next_followup_date ? `Retorno ${br(v.next_followup_date).slice(0, 5)}` : "", C.accent);
+      const room = Math.floor((LIM - y - (concl.length ? conclH(Math.min(concl.length, 2)) + 12 : 0)) / 84);
+      const nr = Math.max(0, Math.min(recs.length, room));
+      recs.slice(0, nr).forEach((r, i) => {
+        g.fillStyle = "#FDF3EC"; rr(g, P, y, CW, 74, 16); g.fill();
+        g.fillStyle = C.accent; g.beginPath(); g.arc(P + 40, y + 37, 20, 0, Math.PI * 2); g.fill(); T(String(i + 1), P + 40, y + 45, font(800, 22), C.white, "center");
+        let dw2 = 0; if (r.dose) { const t2 = `${r.dose} ${r.dose_unit || ""}`.trim(); g.font = font(800, 25); dw2 = g.measureText(t2).width + 40; g.fillStyle = C.accent; rr(g, PW - P - 18 - dw2, y + 14, dw2, 46, 23); g.fill(); T(t2, PW - P - 18 - dw2 / 2, y + 46, font(800, 25), C.white, "center"); }
+        const avail = CW - 110 - dw2 - 40;
+        g.font = font(800, 28); const pn = clip1(r.product_name, font(800, 28), avail * 0.62); T(pn, P + 76, y + 47, font(800, 28), C.ink);
+        const pw = g.measureText(pn).width; const sub = [r.target && "para " + r.target, r.notes].filter(Boolean).join(" · "); if (sub) T(clip1(sub, font(500, 23), avail - pw - 16), P + 76 + pw + 16, y + 46, font(500, 23), C.gray);
+        y += 84;
       });
+      if (recs.length > nr) { T(`+ ${recs.length - nr} produto(s) na página 2`, P + 4, y + 10, font(600, 21), C.faint); y += 28; }
+      if (concl.length) {
+        const nl = Math.max(1, Math.min(concl.length, Math.floor((LIM - y - 52) / 40)));
+        const ls = concl.slice(0, nl); if (concl.length > nl) ls[nl - 1] = ls[nl - 1].replace(/\s*\S*$/, "") + "…";
+        y += 4; const h = conclH(ls.length); g.fillStyle = C.mint; rr(g, P, y, CW, h, 18); g.fill(); g.fillStyle = C.green; rr(g, P, y, 9, h, 4); g.fill();
+        ls.forEach((l, i) => T(l, P + 40, y + 52 + i * 40, font(600, 27), C.ink)); y += h + 10;
+      }
     }
-    if (v.conclusion || v.next_followup_date) {
-      const ls = paras(v.conclusion, font(600, 30), CW - 90).slice(0, 26);
-      const h = (ls.length ? 50 + ls.length * 44 : 0) + (v.next_followup_date ? 90 : 0) + 20;
-      section("Próximos passos", "Orientações ao produtor", C.green2, Math.min(h, PH - FOOT - 400));
-      g.fillStyle = C.mint; rr(g, P, y, CW, h, 24); g.fill(); g.fillStyle = C.green; rr(g, P, y, 10, h, 5); g.fill();
-      let yy = y + 20; ls.forEach((l) => { yy += 44; T(l, P + 44, yy, font(600, 30), C.ink); });
-      if (v.next_followup_date) { yy += ls.length ? 30 : 10; const t2 = `Próximo retorno: ${br(v.next_followup_date)}`; g.font = font(800, 28); const w = g.measureText(t2).width + 50; g.fillStyle = C.green; rr(g, P + 40, yy, w, 56, 28); g.fill(); T(t2, P + 65, yy + 38, font(800, 28), C.white); }
-      y += h + 24;
-    }
-    if (detail) {
-      ensure(150); y += 20;
-      if (consultor) { T("Atenciosamente,", P, y + 30, font(500, 26), C.gray); T(consultor, P, y + 74, font(800, 34), C.ink); if (phone) T(phone, P, y + 112, font(500, 26), C.gray); }
-      T("Obrigado pela confiança!", PW - P, y + 74, font(800, 32), C.green2, "right");
+
+    /* ---------- página 2: fotos e local (só se houver) ---------- */
+    const restOcc = probs.slice(showN);
+    const ms = [["Estande", v.meas.estande, "pl/m"], ["Altura", v.meas.altura, "cm"], ["Desfolha", v.meas.desfolha, "%"], [v.meas.extra_nome || "", v.meas.extra_valor, ""]].filter((x) => x[0] && x[1]);
+    let mapImg = null;
+    if (v.loc) { try { const u = App.staticMap ? await App.staticMap(v.loc, v.geom, 1100, 460) : null; mapImg = await loadImg(u); } catch (e) { mapImg = null; } }
+    if (photos.length || v.loc || restOcc.length || ms.length || v.observations) {
+      newPage(); const L2 = PH - FOOT - 24;
+      if (photos.length) {
+        head("Fotos da lavoura", "");
+        const ph4 = photos.slice(0, 4), n = ph4.length;
+        const cells = n === 1 ? [[P, y, CW, 640]] : n === 2 ? [[P, y, (CW - 20) / 2, 470], [P + (CW + 20) / 2, y, (CW - 20) / 2, 470]]
+          : n === 3 ? [[P, y, CW, 400], [P, y + 418, (CW - 20) / 2, 300], [P + (CW + 20) / 2, y + 418, (CW - 20) / 2, 300]]
+          : [0, 1, 2, 3].map((i) => [P + (i % 2) * ((CW + 20) / 2), y + Math.floor(i / 2) * 330, (CW - 20) / 2, 312]);
+        ph4.forEach((p, i) => {
+          const [x, yy, w, h] = cells[i]; cover(p.im, x, yy, w, h, 20);
+          const lk = occ.find((o) => o.photo === p.id); const cap = p.caption || (lk ? lk.nome : "");
+          if (cap) { g.save(); rr(g, x, yy, w, h, 20); g.clip(); const gr = g.createLinearGradient(0, yy + h - 110, 0, yy + h); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,.65)"); g.fillStyle = gr; g.fillRect(x, yy + h - 110, w, 110); g.restore();
+            T(clip1(cap, font(700, 25), w - 40), x + 20, yy + h - 22, font(700, 25), C.white); }
+        });
+        y = Math.max(...cells.map((c) => c[1] + c[3])) + 34;
+        if (photos.length > 4) { T(`+ ${photos.length - 4} foto(s) com o consultor`, P, y - 6, font(600, 21), C.faint); y += 20; }
+      }
+      if (v.loc && y + 200 < L2) {
+        head("Local do talhão", "");
+        const extraH = (ms.length ? 124 : 0) + (v.observations ? 80 + Math.min(4, paras(v.observations, font(500, 25), CW - 80).length) * 36 : 0) + (restOcc.length ? 64 + restOcc.length * 40 : 0);
+        const mh = mapImg ? Math.min(Math.round((CW * mapImg.height) / mapImg.width), L2 - y - 70 - extraH, 460) : 0;
+        if (mapImg && mh > 120) { cover(mapImg, P, y, CW, mh, 20); y += mh + 12; }
+        T(`${App.fmtLatLng(v.loc)}${v.geom_ha ? `  ·  ${String(v.geom_ha).replace(".", ",")} ha` : ""}`, P, y + 28, font(600, 24), C.ink);
+        T("Abrir no mapa: " + App.mapsLink(v.loc).replace("https://", ""), PW - P, y + 28, font(500, 19), C.green2, "right"); y += 56;
+      }
+      if (restOcc.length && y + 120 < L2) {
+        head("Outras ocorrências", "");
+        restOcc.forEach((o) => { if (y + 50 > L2) return; const nv = VT.NIV[o.nivel]; T(`• ${o.nome}${nv ? " — nível " + nv[0].toLowerCase() : ""}${[o.incid, o.onde].filter(Boolean).length ? " (" + [o.incid, o.onde].filter(Boolean).join(", ") + ")" : ""}`, P + 8, y + 26, font(600, 24), C.ink); y += 40; });
+        y += 14;
+      }
+      if (ms.length && y + 150 < L2) {
+        const w = (CW - (ms.length - 1) * 16) / ms.length;
+        ms.forEach(([l, val, u], i) => { const x = P + i * (w + 16); g.fillStyle = C.mint; rr(g, x, y, w, 100, 18); g.fill(); T(clip1(l.toUpperCase(), font(700, 19), w - 36), x + 18, y + 34, font(700, 19), C.green2); g.font = font(800, 38); const vw = g.measureText(val).width; T(val, x + 18, y + 80, font(800, 38), C.green); if (u) T(u, x + 26 + vw, y + 80, font(600, 21), C.green2); });
+        y += 124;
+      }
+      if (v.observations && y + 120 < L2) {
+        const ls0 = paras(v.observations, font(500, 25), CW - 80); const nl = Math.max(1, Math.min(ls0.length, Math.floor((L2 - y - 80) / 36)));
+        const ls = ls0.slice(0, nl); if (ls0.length > nl) ls[nl - 1] = ls[nl - 1].replace(/\s*\S*$/, "") + "…";
+        T("OBSERVAÇÕES DO CONSULTOR", P, y + 26, font(800, 20), C.green2); y += 40;
+        const h = 28 + ls.length * 36; g.fillStyle = C.soft; rr(g, P, y, CW, h, 16); g.fill();
+        ls.forEach((l, i) => T(l, P + 30, y + 44 + i * 36, font(500, 25), C.ink)); y += h + 10;
+      }
     }
 
     /* rodapé de todas as páginas */
