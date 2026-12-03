@@ -770,6 +770,10 @@ tr.pk-sel td{background:var(--primary-soft)}
 .ci-brand{margin-top:10px}
 .ci-brand summary{cursor:pointer;font-weight:650;display:flex;align-items:center;gap:6px;list-style:none;color:var(--primary)}
 .ci-brand summary::-webkit-details-marker{display:none}
+.lg-seg{display:flex;width:100%}
+.lg-seg button{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-up{margin-top:8px}
+.lg-up[hidden]{display:none}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -1787,7 +1791,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -3233,6 +3237,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const n = B.gnum(d[k]); if (n === null || n < mn || n > mx) throw new ApiError(400, `${l}: valor inválido`);
       d[k] = String(n);
     });
+    if (d.doc_logo !== undefined && !["", "gfb", "empresa", "none"].includes(d.doc_logo)) d.doc_logo = "";
     if (d.gfb_proposal_mode !== undefined && !["unitario", "total"].includes(d.gfb_proposal_mode)) d.gfb_proposal_mode = "unitario";
     delete d.logo_file; delete d.logo_ratio; delete d.img_logo; delete d.img_logo_ratio;
     B.setSettings(d); B.audit("settings", null, "configurações alteradas", Object.keys(d));
@@ -3553,7 +3558,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       this.gray = PDFLib.rgb(0.4, 0.4, 0.4); this.black = PDFLib.rgb(0.1, 0.12, 0.11); this.line = PDFLib.rgb(0.86, 0.88, 0.87);
       this.W = 595.28; this.H = 841.89; this.M = 42; this.CW = this.W - 2 * this.M;
       this.logo = null;
-      if (o.brand && window.CV_BRAND) { try { const d = window.CV_BRAND.green; this.logo = await this.doc.embedPng(Uint8Array.from(atob(d.split(",")[1]), (c) => c.charCodeAt(0))); } catch (e) { this.logo = null; } }
+      if (o.logo === "none") this.logo = null;
+      else if (o.logo === "gfb" || o.logo === "empresa") { const d = await Docs.logoData(o.logo, false); if (d) { try { const bytes = Uint8Array.from(atob(d.split(",")[1]), (c) => c.charCodeAt(0)); this.logo = d.startsWith("data:image/png") ? await this.doc.embedPng(bytes) : await this.doc.embedJpg(bytes); } catch (e) { this.logo = null; } } }
+      else if (o.brand && window.CV_BRAND) { try { const d = window.CV_BRAND.green; this.logo = await this.doc.embedPng(Uint8Array.from(atob(d.split(",")[1]), (c) => c.charCodeAt(0))); } catch (e) { this.logo = null; } }
       else if (this.st.logo_file) { const d = await B.getMedia("logo"); if (d) { try { const bytes = Uint8Array.from(atob(d.split(",")[1]), (c) => c.charCodeAt(0)); this.logo = d.startsWith("data:image/png") ? await this.doc.embedPng(bytes) : await this.doc.embedJpg(bytes); } catch (e) { this.logo = null; } } }
       this.newPage(); this.header(title);
       return this;
@@ -3721,23 +3728,33 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const pagItem = (it) => (it.U === AV ? "À vista" : br(it.S));
     let pag, subPag;
     if (g.variasDatas) { pag = "Datas por item"; subPag = `${g.datasProposta.length} vencimentos · ver tabela`; }
-    else { const u = itens[0]; const aVista = u ? u.U === AV : g.condPadrao === AV; pag = aVista ? "À vista" : br(u ? u.S : q.pay_date); subPag = aVista ? "até " + br(g.validade) : "vencimento único"; }
+    else { const u = itens[0]; const aVista = u ? u.U === AV : g.condPadrao === AV; pag = aVista ? "À vista" : br(u ? u.S : q.pay_date); subPag = aVista ? "no fechamento do pedido" : "vencimento único"; }
     const colData = g.variasDatas;
 
     newPage();
     rect(0, 0, W, 36, verde);
-    text("PROPOSTA COMERCIAL", M, 18, { size: 20, bold: true, color: branco });
-    text(`${empresa}${slogan ? " · " + slogan : ""}`, M, 26, { size: 10, color: branco });
+    const lk = o.logo || Docs.defaultLogo();
+    let lgImg = null; const lgData = lk !== "none" ? await Docs.logoData(lk, true) : null;
+    if (lgData) { try { const bytes = Uint8Array.from(atob(lgData.split(",")[1]), (c) => c.charCodeAt(0)); lgImg = lgData.startsWith("data:image/png") ? await doc.embedPng(bytes) : await doc.embedJpg(bytes); } catch (e) { lgImg = null; } }
+    let tx = M;
+    if (lgImg) {
+      const box = lk === "empresa", lh = box ? 17 : 22, lw = Math.min(48, (lgImg.width / lgImg.height) * lh), dh = Math.min(lh, (lw / lgImg.width) * lgImg.height);
+      if (box) roundRect(M, 7, lw + 6, 22, 2.5, branco);
+      page.drawImage(lgImg, { x: (M + (box ? 3 : 0)) * k, y: (HH - 18 - dh / 2) * k, width: lw * k, height: dh * k });
+      tx = M + lw + (box ? 6 : 0) + 6;
+    }
+    const sub = lk === "empresa" ? (st.img_company || "") : `${empresa}${slogan ? " · " + slogan : ""}`;
+    text("PROPOSTA COMERCIAL", tx, 18, { size: lgImg ? 17 : 20, bold: true, color: branco });
+    if (sub) text(sub, tx, 26, { size: 10, color: branco });
     text(`Nº ${q.number}`, W - M, 18, { size: 12, bold: true, color: branco, align: "right" });
     text(`Emitida em ${br(q.issue_date)}`, W - M, 26, { size: 9.5, color: branco, align: "right" });
     let y = 48;
-    lbl("Preparada para", M, y); lbl("Válida até", 128, y);
+    lbl("Preparada para", M, y); lbl("Condição", 128, y);
     const nomeL = wrap(q.client.name.replace("[DEMO] ", "") || "-", 13, true, 105);
     nomeL.forEach((l, i) => text(l, M, y + 7 + i * 5.3, { size: 13, bold: true }));
-    text(br(g.validade), 128, y + 7, { size: 13, bold: true });
+    const condT = String(g.condicao || "").toLowerCase(); text(condT.charAt(0).toUpperCase() + condT.slice(1), 128, y + 7, { size: 13, bold: true });
     const ex = (nomeL.length - 1) * 5.3;
     text(`Consultor: ${consultor}`, M, y + 13 + ex, { size: 9.5, color: cinza });
-    text(`Condição: ${g.condicao.toLowerCase()}`, 128, y + 13, { size: 9.5, color: cinza });
     y += 21 + ex;
     roundRect(M, y, W - 2 * M, 24, 2, mint);
     const bloco = (x, t, v, s2, fs = 15) => { lbl(t, x, y + 7); text(v, x, y + 15, { size: fs, bold: true, color: verde }); if (s2) text(s2, x, y + 20.5, { size: 8.5, color: cinza }); };
@@ -3796,7 +3813,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const pages = doc.getPages();
     pages.forEach((pg, i) => {
       page = pg;
-      text(`${empresa} · Proposta Nº ${q.number} · válida até ${br(g.validade)}`, M, 290, { size: 7.5, color: cinza });
+      text(`${lk === "empresa" && st.img_company ? st.img_company : empresa} · Proposta Nº ${q.number}`, M, 290, { size: 7.5, color: cinza });
       text(`${i + 1}/${pages.length}`, W - M, 290, { size: 7.5, color: cinza, align: "right" });
     });
     doc.setTitle(clean(`Proposta ${q.number}`));
@@ -3807,10 +3824,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   Docs.quotePdf = async (id, o) => {
     const q = B.loadQuote(id);
     if (q.pricing === "gfb") return Docs.gfbPdf(q, o || {});
-    const d = await new Pdf().init(`Cotação ${q.number} — versão ${q.version}`);
+    const d = await new Pdf().init(`Cotação ${q.number} — versão ${q.version}`, { logo: o.logo });
     const c = q.client, cy = q.cycle || {};
     d.kv([["Cliente", c.name], ["Propriedade", (q.farm && q.farm.name) || c.property_name], ["Município", c.city], ["CPF/CNPJ", o.show_document ? c.document : null],
-      ["Emissão", brd(q.issue_date)], ["Validade", brd(q.valid_until)], ["Safra / cultura", [q.season, q.crop].filter(Boolean).join(" · ")], ["Talhão", cy.field_name],
+      ["Emissão", brd(q.issue_date)], ["Safra / cultura", [q.season, q.crop].filter(Boolean).join(" · ")], ["Talhão", cy.field_name],
       ["Área considerada", q.area_ha ? `${num(q.area_ha)} ha` : null]]);
     d.h2("Produtos");
     const head = ["Produto", "Quantidade", "Preço unit."].concat(o.show_discount ? ["Desconto"] : [], ["Total"]);
@@ -3833,7 +3850,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (o.show_cost_ha && q.totals.cost_per_ha_cents) tl.push([`Custo por hectare (${num(q.area_ha)} ha)`, brl(q.totals.cost_per_ha_cents) + "/ha"]);
     d.totals(tl);
     d.h2("Condições");
-    d.kv([["Condição de pagamento", q.payment_terms], ["Vencimentos", q.due_dates], ["Validade da proposta", brd(q.valid_until)]], 1);
+    d.kv([["Condição de pagamento", q.payment_terms], ["Vencimentos", q.due_dates]], 1);
     if (o.show_notes && q.notes) { d.h2("Observações"); d.para(q.notes); }
     d.y -= 8; d.para("Quantidades comerciais arredondadas para embalagens inteiras. Preços e disponibilidade sujeitos à confirmação no fechamento.", { size: 9, color: d.gray });
     return { filename: `${q.number}-v${q.version}.pdf`, data: await d.bytes() };
@@ -3867,6 +3884,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   };
 
   Docs.Pdf = Pdf; Docs.clean = clean;
+  /* logo escolhida para PDF/imagem: "gfb" (logo do app), "empresa" (enviada pelo usuário, ex.: Coopercitrus) ou "none" */
+  Docs.defaultLogo = () => { const st = B.settings(); return ["gfb", "empresa", "none"].includes(st.doc_logo) ? st.doc_logo : (st.img_logo ? "empresa" : "none"); };
+  Docs.logoData = async (kind, onDark) => {
+    if (kind === "gfb") return window.CV_BRAND ? (onDark ? window.CV_BRAND.white : window.CV_BRAND.green) : null;
+    if (kind === "empresa") return B.settings().img_logo ? await B.getMedia("img-logo") : null;
+    return null;
+  };
   Docs.visitPdf = async (id) => {
     const v = await B.handle("GET", `/api/visits/${id}`);
     const d = await new Pdf().init("Relatório de visita técnica");
@@ -5641,7 +5665,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (showHa && q.totals.cost_per_ha_cents) L.push(`Custo por hectare: ${brl(q.totals.cost_per_ha_cents)}/ha (${App.num(q.area_ha)} ha)`);
     if (q.payment_terms) L.push(`Pagamento: ${q.payment_terms}`);
     if (q.due_dates) L.push(`Vencimentos: ${q.due_dates}`);
-    if (q.valid_until) L.push(`Validade da proposta: ${App.date(q.valid_until)}`);
     L.push("", "Preços e disponibilidade sujeitos à confirmação no fechamento.");
     const sig = [st.seller_name, st.seller_phone].filter(Boolean).join(" · ");
     if (sig) L.push(sig);
@@ -5658,12 +5681,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         ${field("show_technical", "Mostrar dose, área e necessidade técnica", { type: "checkbox", value: s.doc_show_technical === "1" })}
         ${field("show_notes", "Mostrar observações", { type: "checkbox", value: s.doc_show_notes === "1" })}
         ${field("show_document", "Mostrar CPF/CNPJ do cliente", { type: "checkbox", value: s.doc_show_document === "1" })}
+        ${raw(App.logoField())}
         <p class="hint">O PDF é salvo no aparelho. No iPhone, escolha Salvar em Arquivos ou WhatsApp na tela de compartilhamento. Nada é enviado automaticamente. A imagem segue as mesmas opções de observações.</p></form>`.s,
       actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, v); } },
         { label: "Gerar PDF", cls: "primary", onClick: async (close, m) => {
         const v = App.readForm(m); close(1);
         await App.pdf(null, "quote", q.id, v);
       } }],
+      onOpen: (m) => App.bindLogoField(m),
     });
   }
 
@@ -6883,7 +6908,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     else {
       const u = itens[0]; const aVista = u ? u.U === AV : g.condPadrao === AV;
       pag = aVista ? "À vista" : App.date(u ? u.S : q.pay_date);
-      subPag = aVista ? "até " + App.date(g.validade) : "vencimento único";
+      subPag = aVista ? "no fechamento do pedido" : "vencimento único";
     }
     const condTxt = g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo";
     return { g, mode, total: mode === "total", itens, pagItem, pag, subPag, colData: g.variasDatas, condTxt };
@@ -6894,7 +6919,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const st = App.state.settings, P = proposta(q, modeIn), g = P.g;
     const emp = st.gfb_company || "GFB AGRO", consultor = q.consultant || st.seller_name || "";
     const L = [`*PROPOSTA COMERCIAL — Nº ${q.number}*`, `${emp}${st.gfb_slogan ? " · " + st.gfb_slogan : ""}`, "",
-      `Preparada para: *${nm(q.client.name)}*`, `Emitida em ${App.date(q.issue_date)} · válida até ${App.date(g.validade)}`,
+      `Preparada para: *${nm(q.client.name)}*`, `Emitida em ${App.date(q.issue_date)}`,
       `Condição: ${g.condicao.toLowerCase()}`, `Pagamento: ${P.pag}${P.subPag && !P.colData ? ` (${P.subPag})` : ""}`, "", "*Itens da proposta*"];
     P.itens.forEach((it, i) => L.push(`${String(i + 1).padStart(2, "0")}. ${it.nome}${it.qt === null || it.qt === undefined || it.qt === "" ? "" : ` — ${fmtQ(it.qt)}${it.unid ? " " + it.unid : ""}`} — ${brl(it.G)}${it.unid ? "/" + it.unid : ""}`
       + (P.colData ? ` — ${P.pagItem(it)}` : "") + (P.total ? ` — total ${brl(it.H)}` : "")));
@@ -6912,9 +6937,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.modal({
       title: "Proposta para o cliente",
       body: html`<form class="form">${field("mode", "Exibir na proposta", { type: "select", value: q.proposal_mode || "unitario", options: [["unitario", "Somente unitário"], ["total", "Unitário e total"]] })}
+        ${raw(App.logoField())}
         <p class="hint">Escolha o formato: <b>imagem</b> abre direto no WhatsApp do cliente, como foto; o <b>PDF</b> fica como documento. Só entram itens com produto, quantidade e preço.</p></form>`.s,
-      actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, { mode: v.mode }, after); } },
-        { label: "Baixar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.pdf(null, "quote", q.id, { mode: v.mode }); if (after) await after(); } }],
+      actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, { mode: v.mode, logo: v.logo }, after); } },
+        { label: "Baixar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.pdf(null, "quote", q.id, { mode: v.mode, logo: v.logo }); if (after) await after(); } }],
+      onOpen: (m) => App.bindLogoField(m),
     });
   }
   // WhatsApp e PDF seguem a proposta da calculadora quando a cotação é do padrão GFB
@@ -7075,7 +7102,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="ln"><span>Prazo padrão</span><b>${c.prazo} dias · ${fmtN(c.prazoMeses, 2)} meses</b></div>
         <div class="ln"><span>Fator de juros padrão</span><b>${fmtN(c.fator, 4)}</b></div>
         <div class="ln"><span>Juros no período padrão</span><b>${fmtN(c.jurosPeriodo * 100, 2)}%</b></div>
-        <div class="ln"><span>Cotação válida até</span><b>${App.date(c.validade)}</b></div>
         <div class="ln"><span>Itens com data própria</span><b>${c.itensDataPropria}</b></div>`.s;
       view.querySelector("#legend").innerHTML = html`<span><i class="sw pc"></i>Desconto % <b>ou</b> preço do pedido: preencha um, o outro é calculado. Sem preço de tabela, use só o preço do pedido</span>
         <span><i class="sw own"></i>Data pagto. em branco = usa a data padrão; preenchida = vale só para aquele produto</span>
@@ -7089,7 +7115,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="tile hero"><span class="k">${rot.tot}</span><span class="v">${brl(c.total_cents)}</span><span class="s">penhor ${fmtN(c.penhor_pct, 0)}%: ${brl(c.penhor_cents)}</span></div>
         <div class="tile"><span class="k">Sacas de ${c.bag_crop}</span><span class="v">${c.sacas === null ? "–" : fmtN(c.sacas, 2)}</span>
           <span class="s">${c.bag_price_cents ? `a ${brl(c.bag_price_cents)}/sc` : "informe o preço da saca"}</span></div>`.s;
-      view.querySelector("#qsum").innerHTML = html`${condChip(c.condicao)}<span>${c.prazo} dias</span>${c.condPadrao !== AV ? html`<span>${fmtN(c.taxaPct, 2)}% a.m.</span>` : ""}<span>válida até ${App.date(c.validade)}</span>`.s;
+      view.querySelector("#qsum").innerHTML = html`${condChip(c.condicao)}<span>${c.prazo} dias</span>${c.condPadrao !== AV ? html`<span>${fmtN(c.taxaPct, 2)}% a.m.</span>` : ""}`.s;
       view.querySelector("#totl").textContent = rot.tot;
       view.querySelector("#tot").textContent = brl(c.total_cents);
     }
@@ -7142,7 +7168,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       ${App.backLink("#/cotacoes", "Cotações")}
       <div class="card">
         <div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><div class="eyebrow">${q.number}${q.version > 1 ? ` · versão ${q.version}` : ""}</div>
-          <h1 style="margin:2px 0">${nm(q.client.name)}</h1><div class="small muted">Emitida em ${App.date(q.issue_date)} · válida até ${App.date(q.valid_until)}</div></div>
+          <h1 style="margin:2px 0">${nm(q.client.name)}</h1><div class="small muted">Emitida em ${App.date(q.issue_date)}</div></div>
           ${App.chip(q.status, SIMPLE_Q)}</div>
         ${q.items.some((it) => (it.quantity === null || it.quantity === undefined || it.quantity === "")) && !q.total_cents ? html`<div class="sum-total" style="font-size:1.4rem">Só preço unitário</div>` : html`<div class="sum-total" data-count="${q.total_cents}">${brl(q.total_cents)}</div>`}
         ${g ? html`<div class="row" style="gap:6px;align-items:center;margin-top:2px">${condChip(g.condicao)}<span class="small muted">Pagamento: ${P.pag}${P.colData ? "" : ` · ${P.subPag}`}</span></div>
@@ -9016,7 +9042,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
    no topo vai o nome e a logomarca da empresa que o usuário escolher (ex.: Coopercitrus). */
 (function () {
   "use strict";
-  const { html } = App;
+  const { html, raw } = App;
   const I = App.icon;
   const B = () => window.Backend;
 
@@ -9042,19 +9068,19 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const itens = q.items.map((it) => ({ nome: nm(it.product_name), qt: it.quantity, unid: it.unit || "", G: it.final_unit_cents, H: it.net_total_cents, U: it.pay_cond, S: it.eff_pay_date }));
       let pag, subPag;
       if (g.variasDatas) { pag = "Datas por item"; subPag = `${g.datasProposta.length} vencimentos`; }
-      else { const u = itens[0]; const av = u ? u.U === AV : g.condPadrao === AV; pag = av ? "À vista" : br(u ? u.S : q.pay_date); subPag = av ? "pagamento até " + br(g.validade) : "vencimento único"; }
+      else { const u = itens[0]; const av = u ? u.U === AV : g.condPadrao === AV; pag = av ? "À vista" : br(u ? u.S : q.pay_date); subPag = av ? "no fechamento do pedido" : "vencimento único"; }
       const hero = total
         ? { label: "Investimento total", value: money(q.total_cents), sub: `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}`,
             cols: [["Pagamento", pag, subPag], ...(g.sacas !== null && g.sacas !== undefined ? [[`Em sacas de ${g.bag_crop}`, nf(2).format(g.sacas), g.bag_price_cents ? `${g.bag_crop} a ${money(g.bag_price_cents)}` : ""]] : [])] }
         : { label: "Data de pagamento", value: pag, sub: subPag, cols: [] };
       return {
         title: "Proposta comercial", number: q.number, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
-        lines: [consultor ? `Consultor: ${consultor}` : ""], chips: [["Válida até", br(g.validade)], ["Condição", String(g.condicao || "").toLowerCase()]],
+        lines: [consultor ? `Consultor: ${consultor}` : ""], chips: [["Condição", String(g.condicao || "").toLowerCase()]],
         hero, itemsTitle: "Itens da proposta",
         items: itens.map((it) => ({ name: it.nome, meta: [empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim(), g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : ""].filter(Boolean).join(" · "),
           price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "" })),
         total: total ? money(q.total_cents) : "", notes: o.notes === false ? "" : q.notes || "", consultor, phone: st.seller_phone || "",
-        foot: `Proposta Nº ${q.number} · válida até ${br(g.validade)}. Valores sujeitos à confirmação no fechamento.`,
+        foot: `Proposta Nº ${q.number}. Valores sujeitos à confirmação no fechamento.`,
         filename: `Proposta_${q.number}_${slug(q.client.name)}.png`,
       };
     }
@@ -9064,12 +9090,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return {
       title: "Cotação", number: `${q.number}`, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
       lines: [[(q.farm && q.farm.name) || q.client.property_name, q.client.city].filter(Boolean).join(" · "), consultor ? `Consultor: ${consultor}` : ""],
-      chips: [["Válida até", br(q.valid_until)], ...(q.area_ha ? [["Área", `${nf(1).format(q.area_ha)} ha`]] : [])],
+      chips: [...(q.payment_terms ? [["Pagamento", q.payment_terms]] : []), ...(q.area_ha ? [["Área", `${nf(1).format(q.area_ha)} ha`]] : [])],
       hero: { label: "Investimento total", value: money(q.total_cents), sub: [q.payment_terms, q.due_dates].filter(Boolean).join(" · "), cols: [] },
       itemsTitle: "Produtos",
       items: q.items.map((it) => ({ name: nm(it.product_name), meta: `${fmtQ(it.quantity)} ${it.unit}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
       subtotals: tot.length > 1 ? tot : [], total: money(q.total_cents), notes: o.show_notes && q.notes ? q.notes : "", consultor, phone: st.seller_phone || "",
-      foot: `Cotação ${q.number} · válida até ${br(q.valid_until)}. Preços e disponibilidade sujeitos à confirmação no fechamento.`,
+      foot: `Cotação ${q.number}. Preços e disponibilidade sujeitos à confirmação no fechamento.`,
       filename: `Cotacao_${q.number}_${slug(q.client.name)}.png`,
     };
   }
@@ -9124,7 +9150,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     g.fillStyle = grd; g.fillRect(0, 0, W, bandH);
     g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.arc(W - 90, 60, 230, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.arc(W - 30, bandH - 10, 120, 0, Math.PI * 2); g.fill();
-    if (logo) {
+    if (logo && !brand.box) {
+      const lh = 112, lw = Math.min(420, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height);
+      g.drawImage(logo, P, y + (lh - dh) / 2, lw, dh); y += 140;
+    } else if (logo) {
       const lh = 96, lw = Math.min(380, (logo.width / logo.height) * lh), bw = lw + 48, bh = lh + 32;
       g.fillStyle = C.white; rr(g, P, y, bw, bh, 22); g.fill();
       const dh = Math.min(lh, (lw / logo.width) * logo.height);
@@ -9249,12 +9278,55 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return await new Promise((res) => out.toBlob(res, "image/png"));
   }
 
-  const brand = async () => {
+  const brand = async (kind) => {
     const st = App.state.settings || B().settings();
-    let logo = null; if (st.img_logo) { try { logo = (await App.get("/api/settings/img-logo")).data; } catch (e) { logo = null; } }
-    return { company: st.img_company || "", logo };
+    kind = kind || window.Docs.defaultLogo();
+    if (kind === "gfb") return { logo: await window.Docs.logoData("gfb", true), box: false, company: "" };
+    if (kind === "empresa") return { logo: await window.Docs.logoData("empresa"), box: true, company: st.img_company || "" };
+    return { logo: null, company: "" };
   };
-  App.docImageBlob = async (kind, id, o = {}) => { const spec = kind === "sale" ? saleSpec(id) : quoteSpec(id, o); return { filename: spec.filename, blob: await render(spec, await brand()) }; };
+  App.docImageBlob = async (kind, id, o = {}) => { const spec = kind === "sale" ? saleSpec(id) : quoteSpec(id, o); return { filename: spec.filename, blob: await render(spec, await brand(o.logo)) }; };
+
+  /* escolha da logo (PDF e imagem) — fica salva como padrão */
+  App.logoField = () => {
+    const st = App.state.settings || {}, cur = window.Docs.defaultLogo();
+    const emp = st.img_company || "Empresa";
+    return html`<div class="field"><label>Logo no topo</label>
+      <div class="seg lg-seg">${[["empresa", emp], ["gfb", "GFB AGRO"], ["none", "Sem logo"]].map(([k, l]) => html`<button type="button" data-lg="${k}" class="${cur === k ? "on" : ""}">${l}</button>`)}</div>
+      <div class="lg-up" ${cur === "empresa" ? "" : "hidden"}>
+        ${App.field("img_company", "Nome da empresa", { value: st.img_company || "", placeholder: "Ex.: Coopercitrus" })}
+        <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">
+          ${st.img_logo ? html`<span class="small">${I("check", "sm")} Logomarca salva</span>` : ""}
+          <label class="btn sm">${I("image", "sm")} ${st.img_logo ? "Trocar logomarca" : "Adicionar logomarca"}<input type="file" accept="image/png,image/jpeg" class="lg-file" hidden></label>
+          ${st.img_logo ? html`<button type="button" class="btn sm ghost lg-del">Remover</button>` : ""}</div></div>
+      <input type="hidden" name="logo" value="${cur}"></div>`.s;
+  };
+  App.bindLogoField = (m, onChange = () => {}) => {
+    const hid = m.querySelector("input[name=logo]"), up = m.querySelector(".lg-up");
+    const refreshBox = () => { const box = m.querySelector(".lg-field-host") || hid.closest(".field"); const k = hid.value; box.outerHTML = App.logoField(); App.bindLogoField(m, onChange); void k; };
+    m.querySelectorAll("[data-lg]").forEach((b) => b.onclick = async () => {
+      hid.value = b.dataset.lg; m.querySelectorAll("[data-lg]").forEach((x) => x.classList.toggle("on", x === b)); up.hidden = b.dataset.lg !== "empresa";
+      App.state.settings = await App.put("/api/settings", { doc_logo: b.dataset.lg }); onChange();
+    });
+    const inp = m.querySelector("[name=img_company]"); let t = null;
+    if (inp) inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(async () => {
+      App.state.settings = await App.put("/api/settings", { img_company: inp.value.trim().slice(0, 60) });
+      const eb = m.querySelector('[data-lg="empresa"]'); if (eb) eb.textContent = inp.value.trim() || "Empresa"; onChange(); }, 700); });
+    const fl = m.querySelector(".lg-file");
+    if (fl) fl.onchange = async () => {
+      const f = fl.files && fl.files[0]; if (!f) return;
+      try {
+        const im = await loadImg(URL.createObjectURL(f)); if (!im) throw new Error("Imagem inválida");
+        const s = Math.min(1, 600 / im.width, 300 / im.height); const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+        await App.api("POST", `/api/settings/img-logo?ratio=${(im.width / im.height).toFixed(4)}`, undefined, { raw: blob, contentType: "image/png" });
+        App.state.settings = await App.put("/api/settings", { doc_logo: "empresa" }); App.toast("Logomarca salva", "ok"); refreshBox(); onChange();
+      } catch (e) { App.toast(e.message || "Não foi possível usar essa imagem", "error"); }
+    };
+    const dl = m.querySelector(".lg-del");
+    if (dl) dl.onclick = async () => { await App.del("/api/settings/img-logo"); App.state.settings = await App.get("/api/settings"); refreshBox(); onChange(); };
+  };
 
   /* ---------- envio ---------- */
   const share = async (file) => {
@@ -9275,14 +9347,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.modal({
       title: kind === "sale" ? "Imagem do pedido" : "Imagem da cotação",
       body: html`<div class="ci-prev"><img id="ci-img" alt="Prévia da imagem" src="${url}"></div>
-        <details class="ci-brand"><summary>${I("image", "sm")} Empresa no topo da imagem</summary>
-          <div class="form" style="margin-top:8px">
-            ${App.field("img_company", "Nome da empresa", { value: st.img_company || "", placeholder: "Ex.: Coopercitrus" })}
-            <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
-              <label class="btn sm">${I("image", "sm")} ${st.img_logo ? "Trocar logomarca" : "Adicionar logomarca"}<input type="file" accept="image/png,image/jpeg" id="ci-logo" hidden></label>
-              ${st.img_logo ? html`<button type="button" class="btn sm ghost" id="ci-dellogo">Remover logomarca</button>` : ""}
-            </div>
-            <p class="hint">Aparece só na imagem enviada ao cliente. A logo do app não entra.</p></div></details>`.s,
+        <div class="form ci-brand">${raw(App.logoField())}<p class="hint" style="margin:0">A escolha fica salva para as próximas cotações.</p></div>`.s,
       actions: [{ label: "Enviar imagem", cls: "primary", onClick: async (close) => {
         const ok = await share(new File([cur.blob], cur.filename, { type: "image/png" }));
         if (ok) { close(1); if (after) await after(); }
@@ -9295,23 +9360,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           catch (e) { App.toast("Erro ao gerar a imagem", "error"); }
           img.style.opacity = "";
         };
-        const inp = m.querySelector("[name=img_company]"); let t = null;
-        inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(async () => {
-          App.state.settings = await App.put("/api/settings", { img_company: inp.value.trim().slice(0, 60) }); redo(); }, 700); });
-        const fl = m.querySelector("#ci-logo");
-        fl.onchange = async () => {
-          const f = fl.files && fl.files[0]; if (!f) return;
-          try {
-            const im = await loadImg(URL.createObjectURL(f)); if (!im) throw new Error("Imagem inválida");
-            const s = Math.min(1, 600 / im.width, 300 / im.height); const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
-            cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
-            const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
-            await App.api("POST", `/api/settings/img-logo?ratio=${(im.width / im.height).toFixed(4)}`, undefined, { raw: blob, contentType: "image/png" });
-            App.state.settings = await App.get("/api/settings"); App.toast("Logomarca salva", "ok"); redo();
-          } catch (e) { App.toast(e.message || "Não foi possível usar essa imagem", "error"); }
-        };
-        const dl = m.querySelector("#ci-dellogo");
-        if (dl) dl.onclick = async () => { await App.del("/api/settings/img-logo"); App.state.settings = await App.get("/api/settings"); dl.remove(); redo(); };
+        App.bindLogoField(m, () => { o = { ...o, logo: undefined }; redo(); });
       },
     });
   };
