@@ -764,6 +764,13 @@ tr.pk-sel td{background:var(--primary-soft)}
 .seg.sm button{padding:6px 10px;font-size:.82rem}
 .mp-drawbar .small{line-height:1.35}
 
+/* imagem da cotação */
+.ci-prev{max-height:56vh;overflow:auto;border-radius:14px;background:var(--surface-2,#eef3ef);border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.ci-prev img{display:block;width:100%;height:auto;transition:opacity .2s}
+.ci-brand{margin-top:10px}
+.ci-brand summary{cursor:pointer;font-weight:650;display:flex;align-items:center;gap:6px;list-style:none;color:var(--primary)}
+.ci-brand summary::-webkit-details-marker{display:none}
+
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
@@ -1780,7 +1787,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -3227,7 +3234,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       d[k] = String(n);
     });
     if (d.gfb_proposal_mode !== undefined && !["unitario", "total"].includes(d.gfb_proposal_mode)) d.gfb_proposal_mode = "unitario";
-    delete d.logo_file; delete d.logo_ratio;
+    delete d.logo_file; delete d.logo_ratio; delete d.img_logo; delete d.img_logo_ratio;
     B.setSettings(d); B.audit("settings", null, "configurações alteradas", Object.keys(d));
     return B.settings();
   });
@@ -3239,6 +3246,17 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     B.setSettings({ logo_file: "logo-" + Date.now(), logo_ratio: req.query.ratio || "" }); B.audit("settings", null, "logomarca enviada");
     return { ok: true };
   });
+  /* logomarca só da imagem da cotação (ex.: empresa onde trabalha) — separada da logo do app */
+  route("POST", "/api/settings/img-logo", async (req) => {
+    const data = await blobToDataUrl(req.raw);
+    if (!/^data:image\/(png|jpeg)/.test(data)) throw new ApiError(400, "Envie a logomarca em PNG ou JPG");
+    if (data.length > 400000) throw new ApiError(413, "Logomarca muito grande");
+    await B.putMedia("img-logo", data);
+    B.setSettings({ img_logo: "img-logo-" + Date.now(), img_logo_ratio: req.query.ratio || "" }); B.audit("settings", null, "logomarca da imagem enviada");
+    return { ok: true };
+  });
+  route("DELETE", "/api/settings/img-logo", () => { B.setSettings({ img_logo: "", img_logo_ratio: "" }); return { ok: true }; });
+  route("GET", "/api/settings/img-logo", async () => ({ data: B.settings().img_logo ? await B.getMedia("img-logo") : null }));
   route("DELETE", "/api/settings/logo", () => { B.setSettings({ logo_file: "", logo_ratio: "" }); return { ok: true }; });
   route("GET", "/api/settings/logo", async () => ({ data: B.settings().logo_file ? await B.getMedia("logo") : null }));
 
@@ -3384,7 +3402,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   B.backupData = async (withPhotos = true) => {
     const tables = {}; Object.keys(B.store.t).forEach((t) => (tables[t] = B.all(t)));
     const media = {};
-    if (withPhotos) { for (const p of B.all("photos")) { const d = await B.getMedia("photo-" + p.id); if (d) media["photo-" + p.id] = d; } const lg = B.settings().logo_file ? await B.getMedia("logo") : null; if (lg) media.logo = lg; }
+    if (withPhotos) { for (const p of B.all("photos")) { const d = await B.getMedia("photo-" + p.id); if (d) media["photo-" + p.id] = d; } const lg = B.settings().logo_file ? await B.getMedia("logo") : null; if (lg) media.logo = lg; const il = B.settings().img_logo ? await B.getMedia("img-logo") : null; if (il) media["img-logo"] = il; }
     return { format: "campovendas-backup", version: 1, created_at: now(), tables, media };
   };
   route("POST", "/api/backup/restore", async (req) => {
@@ -5589,7 +5607,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const r = await App.busy(b, () => App.post(`/api/quotes/${q.id}/revise`)); App.toast("Revisão criada", "ok"); App.go(`#/cotacoes/${r.id}/editar`);
     });
     btn("Duplicar", "", async (b) => { const r = await App.busy(b, () => App.post(`/api/quotes/${q.id}/duplicate`, {})); App.toast(`Nova cotação ${r.number}`, "ok"); App.go(`#/cotacoes/${r.id}`); });
-    btn("PDF", "accent", () => pdfOptions(q));
+    btn("PDF / Imagem", "accent", () => pdfOptions(q));
     btn("WhatsApp", "wa", () => App.waShare(q.client.phone, quoteText(q), `Cotação ${q.number}`));
     if (q.can_decide) btn("Cancelar cotação", "ghost", async (b) => {
       if (!(await App.confirm("Cancelar cotação", "Cotação cancelada sai da negociação e não entra na taxa de conversão."))) return;
@@ -5633,15 +5651,16 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   function pdfOptions(q) {
     const s = App.state.settings;
     App.modal({
-      title: "PDF da cotação",
+      title: "Cotação para o cliente",
       body: html`<form class="form"><p class="small muted">Escolha o que aparece para o cliente. Custo e margem nunca aparecem no PDF.</p>
         ${field("show_discount", "Mostrar coluna de desconto", { type: "checkbox", value: s.doc_show_discount === "1" })}
         ${field("show_cost_ha", "Mostrar custo por hectare", { type: "checkbox", value: s.doc_show_cost_ha === "1" })}
         ${field("show_technical", "Mostrar dose, área e necessidade técnica", { type: "checkbox", value: s.doc_show_technical === "1" })}
         ${field("show_notes", "Mostrar observações", { type: "checkbox", value: s.doc_show_notes === "1" })}
         ${field("show_document", "Mostrar CPF/CNPJ do cliente", { type: "checkbox", value: s.doc_show_document === "1" })}
-        <p class="hint">O PDF é salvo no aparelho. No iPhone, escolha Salvar em Arquivos ou WhatsApp na tela de compartilhamento. Nada é enviado automaticamente.</p></form>`.s,
-      actions: [{ label: "Gerar PDF", cls: "primary", onClick: async (close, m) => {
+        <p class="hint">O PDF é salvo no aparelho. No iPhone, escolha Salvar em Arquivos ou WhatsApp na tela de compartilhamento. Nada é enviado automaticamente. A imagem segue as mesmas opções de observações.</p></form>`.s,
+      actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, v); } },
+        { label: "Gerar PDF", cls: "primary", onClick: async (close, m) => {
         const v = App.readForm(m); close(1);
         await App.pdf(null, "quote", q.id, v);
       } }],
@@ -5837,6 +5856,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       add("Devolução", "", () => returnForm(s));
     }
     add("PDF cliente", "accent", (b) => App.pdf(b, "sale", s.id, { internal: false }));
+    add("Imagem p/ cliente", "", () => App.docImage("sale", s.id));
     add("PDF interno", "", (b) => App.pdf(b, "sale", s.id, { internal: true }));
     if (!canceled) add("Cancelar venda", "danger", () => cancelForm(s));
     App.on(view, "[data-done]", "click", (e, b) => App.modal({
@@ -6765,6 +6785,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const add = (box, label, icon, cls, fn) => { const b = document.createElement("button"); b.className = "btn " + cls; b.innerHTML = (icon ? I(icon, "sm").s + " " : "") + App.esc(label); b.onclick = () => fn(b); box.appendChild(b); };
     if (ok) { add(main, "Entrega", "truck", "primary", () => A.delivery(s)); add(main, "Recebimento", "coins", "", () => A.receipt(s)); }
     add(main, "PDF", "download", "accent", (b) => App.pdf(b, "sale", s.id, { internal: false }));
+    add(main, "Imagem", "image", "", () => App.docImage("sale", s.id));
     if (ok) { add(more, "Faturamento", "", "", () => A.billing(s)); add(more, "Pós-venda", "", "", () => A.post(s)); add(more, "Devolução", "", "", () => A.ret(s)); add(more, "Cancelar venda", "", "danger", () => A.cancel(s)); }
     add(more, "Abrir cotação", "", "ghost", () => App.go(`#/cotacoes/${s.quote.id}`));
     App.on(view, "[data-done]", "click", (e, b) => App.modal({
@@ -6889,10 +6910,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   function gfbPdfModal(q, after) {
     App.modal({
-      title: "Proposta comercial (PDF)",
+      title: "Proposta para o cliente",
       body: html`<form class="form">${field("mode", "Exibir na proposta", { type: "select", value: q.proposal_mode || "unitario", options: [["unitario", "Somente unitário"], ["total", "Unitário e total"]] })}
-        <p class="hint">Só entram itens com produto, quantidade e preço. O PDF é salvo no aparelho; no iPhone, escolha Salvar em Arquivos ou WhatsApp.</p></form>`.s,
-      actions: [{ label: "Baixar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.pdf(null, "quote", q.id, { mode: v.mode }); if (after) await after(); } }],
+        <p class="hint">Escolha o formato: <b>imagem</b> abre direto no WhatsApp do cliente, como foto; o <b>PDF</b> fica como documento. Só entram itens com produto, quantidade e preço.</p></form>`.s,
+      actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, { mode: v.mode }, after); } },
+        { label: "Baixar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.pdf(null, "quote", q.id, { mode: v.mode }); if (after) await after(); } }],
     });
   }
   // WhatsApp e PDF seguem a proposta da calculadora quando a cotação é do padrão GFB
@@ -7149,7 +7171,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const add = (box, label, icon, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls; b.innerHTML = (icon ? I(icon, "sm").s + " " : "") + App.esc(label); b.onclick = () => fn(b); box.appendChild(b); };
     if (q.is_current && q.status !== "cancelada") {
       add(main, "WhatsApp", "wa", "wa", async () => { App.waShare(q.client.phone, A.text(q), `Proposta ${q.number}`); await markSent(); });
-      add(main, "PDF", "download", "accent", async () => { if (q.pricing === "gfb") A.pdf(q, markSent); else { A.pdf(q); await markSent(); } });
+      add(main, "PDF / Imagem", "download", "accent", async () => { if (q.pricing === "gfb") A.pdf(q, markSent); else { A.pdf(q); await markSent(); } });
     }
     if (open) { add(main, "Ganhou", "check", "primary", () => A.win(q)); add(main, "Perdeu", "x", "danger", () => A.lose(q)); }
     if (q.editable) add(more, "Editar", "edit", "", () => App.go(`#/cotacoes/${q.id}/editar`));
@@ -8986,6 +9008,313 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.querySelector("#mp-me").onclick = () => getGps((p) => { me = [p.coords.latitude, p.coords.longitude]; map.setView(me[0], me[1], Math.max(map.z, 16)); });
     upd();
   }, { tab: "mais" });
+})();
+
+/* ---- doc_img.js ---- */
+/* Imagem da cotação / pedido para mandar ao cliente (WhatsApp).
+   Desenhada num canvas em formato de celular (1080 px de largura), sem a logo do app:
+   no topo vai o nome e a logomarca da empresa que o usuário escolher (ex.: Coopercitrus). */
+(function () {
+  "use strict";
+  const { html } = App;
+  const I = App.icon;
+  const B = () => window.Backend;
+
+  const W = 1080, P = 48;
+  const C = { green: "#01522C", green2: "#2D6A4F", mint: "#E6F2EA", bg: "#EEF3EF", ink: "#14231B", gray: "#5A6A61", line: "#E3E9E4", white: "#FFFFFF", accent: "#C2560C" };
+  const FF = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  const font = (w, s) => `${w} ${s}px ${FF}`;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const nf = (d) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtQ = (v) => { const n = Number(v); return nf(Number.isInteger(n) ? 0 : 2).format(n); };
+  const money = (c) => B().fmtBrl(c);
+  const br = (s) => (s ? B().br(s) : "-");
+  const empty = (v) => v === null || v === undefined || v === "";
+
+  /* ---------- dados ---------- */
+  function quoteSpec(id, o = {}) {
+    const q = B().loadQuote(id), st = B().settings();
+    const consultor = q.consultant || st.seller_name || "";
+    if (q.pricing === "gfb") {
+      const g = q.gfb, AV = B().GFB.AV;
+      const semQtd = (q.items || []).some((it) => empty(it.quantity));
+      const total = !semQtd && (o.mode || q.proposal_mode) === "total";
+      const itens = q.items.map((it) => ({ nome: nm(it.product_name), qt: it.quantity, unid: it.unit || "", G: it.final_unit_cents, H: it.net_total_cents, U: it.pay_cond, S: it.eff_pay_date }));
+      let pag, subPag;
+      if (g.variasDatas) { pag = "Datas por item"; subPag = `${g.datasProposta.length} vencimentos`; }
+      else { const u = itens[0]; const av = u ? u.U === AV : g.condPadrao === AV; pag = av ? "À vista" : br(u ? u.S : q.pay_date); subPag = av ? "pagamento até " + br(g.validade) : "vencimento único"; }
+      const hero = total
+        ? { label: "Investimento total", value: money(q.total_cents), sub: `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}`,
+            cols: [["Pagamento", pag, subPag], ...(g.sacas !== null && g.sacas !== undefined ? [[`Em sacas de ${g.bag_crop}`, nf(2).format(g.sacas), g.bag_price_cents ? `${g.bag_crop} a ${money(g.bag_price_cents)}` : ""]] : [])] }
+        : { label: "Data de pagamento", value: pag, sub: subPag, cols: [] };
+      return {
+        title: "Proposta comercial", number: q.number, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
+        lines: [consultor ? `Consultor: ${consultor}` : ""], chips: [["Válida até", br(g.validade)], ["Condição", String(g.condicao || "").toLowerCase()]],
+        hero, itemsTitle: "Itens da proposta",
+        items: itens.map((it) => ({ name: it.nome, meta: [empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim(), g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : ""].filter(Boolean).join(" · "),
+          price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "" })),
+        total: total ? money(q.total_cents) : "", notes: o.notes === false ? "" : q.notes || "", consultor, phone: st.seller_phone || "",
+        foot: `Proposta Nº ${q.number} · válida até ${br(g.validade)}. Valores sujeitos à confirmação no fechamento.`,
+        filename: `Proposta_${q.number}_${slug(q.client.name)}.png`,
+      };
+    }
+    const tot = [["Subtotal", money(q.items_total_cents)]];
+    if (q.freight_cents) tot.push(["Frete", money(q.freight_cents)]);
+    if (q.other_cents) tot.push([q.other_desc || "Outros valores", money(q.other_cents)]);
+    return {
+      title: "Cotação", number: `${q.number}`, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
+      lines: [[(q.farm && q.farm.name) || q.client.property_name, q.client.city].filter(Boolean).join(" · "), consultor ? `Consultor: ${consultor}` : ""],
+      chips: [["Válida até", br(q.valid_until)], ...(q.area_ha ? [["Área", `${nf(1).format(q.area_ha)} ha`]] : [])],
+      hero: { label: "Investimento total", value: money(q.total_cents), sub: [q.payment_terms, q.due_dates].filter(Boolean).join(" · "), cols: [] },
+      itemsTitle: "Produtos",
+      items: q.items.map((it) => ({ name: nm(it.product_name), meta: `${fmtQ(it.quantity)} ${it.unit}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
+      subtotals: tot.length > 1 ? tot : [], total: money(q.total_cents), notes: o.show_notes && q.notes ? q.notes : "", consultor, phone: st.seller_phone || "",
+      foot: `Cotação ${q.number} · válida até ${br(q.valid_until)}. Preços e disponibilidade sujeitos à confirmação no fechamento.`,
+      filename: `Cotacao_${q.number}_${slug(q.client.name)}.png`,
+    };
+  }
+  function saleSpec(id) {
+    const s = B().loadSale(id), st = B().settings();
+    const consultor = st.seller_name || "";
+    return {
+      title: "Resumo do pedido", number: s.number, issued: s.closed_date, issuedLabel: "fechado em", clientLabel: "Cliente", client: nm(s.client.name),
+      lines: [s.client.city || "", consultor ? `Consultor: ${consultor}` : ""],
+      chips: [...(s.payment_terms ? [["Pagamento", s.payment_terms]] : []), ...(s.due_dates ? [["Vencimento", s.due_dates]] : [])],
+      hero: { label: "Valor do pedido", value: money(s.net_cents), sub: `${s.items.length} ${s.items.length === 1 ? "item" : "itens"}${s.returned_cents ? " · já descontadas as devoluções" : ""}`, cols: [] },
+      itemsTitle: "Itens do pedido",
+      items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), meta: `${fmtQ(b.net_quantity)} ${it.unit}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
+      total: money(s.net_cents), notes: "", consultor, phone: st.seller_phone || "",
+      foot: `Pedido ${s.number}. Documento de acompanhamento, não substitui a nota fiscal.`,
+      filename: `Pedido_${s.number}_${slug(s.client.name)}.png`,
+    };
+  }
+  const slug = (s) => nm(s || "cliente").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "cliente";
+
+  /* ---------- desenho ---------- */
+  function wrap(g, text, maxW) {
+    const out = []; let line = "";
+    String(text || "").split(/\s+/).filter(Boolean).forEach((w) => {
+      const t = line ? line + " " + w : w;
+      if (g.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; }
+      while (g.measureText(line).width > maxW && line.length > 1) { let n = line.length; while (n > 1 && g.measureText(line.slice(0, n)).width > maxW) n--; out.push(line.slice(0, n)); line = line.slice(n); }
+    });
+    if (line) out.push(line);
+    return out.length ? out : [""];
+  }
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  const loadImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+
+  async function render(spec, brand) {
+    try { await Promise.all(["400", "600", "700", "800"].map((w) => document.fonts.load(font(w, 30), "Ág1"))); } catch (e) { /* usa a fonte do sistema */ }
+    const logo = await loadImg(brand.logo);
+    const maxH = 1800 + spec.items.length * 250 + (spec.notes ? 700 : 0) + (spec.subtotals ? spec.subtotals.length * 50 : 0);
+    const c = document.createElement("canvas"); c.width = W; c.height = Math.min(maxH, 15000);
+    const g = c.getContext("2d"); g.textBaseline = "alphabetic";
+    g.fillStyle = C.bg; g.fillRect(0, 0, W, c.height);
+    const T = (t, x, y, f, color, align = "left") => { g.font = f; g.fillStyle = color; g.textAlign = align; g.fillText(t, x, y); g.textAlign = "left"; };
+
+    /* cabeçalho */
+    let y = 56;
+    const company = String(brand.company || "").trim();
+    let hb = 0;
+    if (logo) hb += 140; else if (company) hb += 56;
+    hb += 150;
+    const bandH = y + hb + 70;
+    const grd = g.createLinearGradient(0, 0, W, bandH); grd.addColorStop(0, C.green); grd.addColorStop(1, "#0B6B3D");
+    g.fillStyle = grd; g.fillRect(0, 0, W, bandH);
+    g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.arc(W - 90, 60, 230, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(W - 30, bandH - 10, 120, 0, Math.PI * 2); g.fill();
+    if (logo) {
+      const lh = 96, lw = Math.min(380, (logo.width / logo.height) * lh), bw = lw + 48, bh = lh + 32;
+      g.fillStyle = C.white; rr(g, P, y, bw, bh, 22); g.fill();
+      const dh = Math.min(lh, (lw / logo.width) * logo.height);
+      g.drawImage(logo, P + 24, y + 16 + (lh - dh) / 2, lw, dh);
+      if (company) { g.font = font(700, 30); const cw = W - P - (P + bw + 28); if (cw > 160) T(wrap(g, company.toUpperCase(), cw)[0], P + bw + 28, y + bh / 2 + 11, font(700, 30), "rgba(255,255,255,.92)"); }
+      y += 140;
+    } else if (company) { T(company.toUpperCase(), P, y + 30, font(800, 30), "rgba(255,255,255,.9)"); y += 56; }
+    T(spec.title, P, y + 64, font(800, 64), C.white);
+    T(`Nº ${spec.number} · ${spec.issuedLabel || "emitida em"} ${br(spec.issued)}`, P, y + 118, font(500, 30), "rgba(255,255,255,.85)");
+    y = bandH - 34;
+
+    /* bloco: cliente */
+    const card = (h, fill = C.white) => { g.save(); g.shadowColor = "rgba(1,40,20,.10)"; g.shadowBlur = 30; g.shadowOffsetY = 8; g.fillStyle = fill; rr(g, P, y, W - 2 * P, h, 32); g.fill(); g.restore(); };
+    const IW = W - 2 * P - 2 * 44, X = P + 44;
+    const clientBlock = (draw) => {
+      let yy = y + 64;
+      if (draw) T(spec.clientLabel.toUpperCase(), X, yy, font(700, 24), C.green2);
+      g.font = font(800, 46); const nl = wrap(g, spec.client || "-", IW);
+      nl.forEach((l, i) => { if (draw) T(l, X, yy + 60 + i * 56, font(800, 46), C.ink); });
+      yy += 60 + (nl.length - 1) * 56;
+      spec.lines.filter(Boolean).forEach((l) => { yy += 44; if (draw) T(l, X, yy, font(500, 29), C.gray); });
+      yy += 34;
+      let cx = X; const chH = 58;
+      spec.chips.filter((ch) => ch[1]).forEach(([k, v]) => {
+        g.font = font(600, 26); const kw = g.measureText(k + "  ").width; g.font = font(800, 26); const w = kw + g.measureText(v).width + 44;
+        if (cx + w > X + IW) { cx = X; yy += chH + 12; }
+        if (draw) { g.fillStyle = C.mint; rr(g, cx, yy, w, chH, 29); g.fill(); T(k, cx + 22, yy + 38, font(600, 26), C.green2); T(v, cx + 22 + kw, yy + 38, font(800, 26), C.green); }
+        cx += w + 12;
+      });
+      if (spec.chips.some((ch) => ch[1])) yy += chH;
+      return yy + 40 - y;
+    };
+    let h = clientBlock(false); card(h); clientBlock(true); y += h + 28;
+
+    /* bloco: destaque */
+    const hero = spec.hero;
+    const heroBlock = (draw) => {
+      let yy = y + 60;
+      if (draw) T(hero.label.toUpperCase(), X, yy, font(700, 24), "rgba(255,255,255,.8)");
+      g.font = font(800, 76); let vs = 76; while (g.measureText(hero.value).width > IW && vs > 40) { vs -= 4; g.font = font(800, vs); }
+      if (draw) T(hero.value, X, yy + 84, font(800, vs), C.white);
+      yy += 84;
+      if (hero.sub) { yy += 46; if (draw) T(hero.sub, X, yy, font(500, 28), "rgba(255,255,255,.85)"); }
+      if (hero.cols.length) {
+        yy += 34; if (draw) { g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(X, yy, IW, 2); }
+        const cw = IW / hero.cols.length;
+        hero.cols.forEach(([k, v, s2], i) => { const x = X + i * cw; if (draw) { T(k.toUpperCase(), x, yy + 50, font(700, 22), "rgba(255,255,255,.75)"); T(v, x, yy + 100, font(800, 42), C.white); if (s2) T(s2, x, yy + 140, font(500, 24), "rgba(255,255,255,.8)"); } });
+        yy += hero.cols.some((cc) => cc[2]) ? 140 : 104;
+      }
+      return yy + 48 - y;
+    };
+    h = heroBlock(false);
+    g.save(); g.shadowColor = "rgba(194,86,12,.25)"; g.shadowBlur = 30; g.shadowOffsetY = 10;
+    const hg = g.createLinearGradient(P, y, W - P, y + h); hg.addColorStop(0, "#D9650F"); hg.addColorStop(1, C.accent);
+    g.fillStyle = hg; rr(g, P, y, W - 2 * P, h, 32); g.fill(); g.restore();
+    heroBlock(true); y += h + 28;
+
+    /* bloco: itens */
+    const itemsBlock = (draw) => {
+      let yy = y + 66;
+      if (draw) { T(spec.itemsTitle, X, yy, font(800, 34), C.ink); T(`${spec.items.length} ${spec.items.length === 1 ? "item" : "itens"}`, X + IW, yy, font(600, 26), C.gray, "right"); }
+      yy += 30;
+      spec.items.forEach((it, i) => {
+        const top = yy; const NX = X + 76, NW = IW - 76;
+        g.font = font(700, 33); const nl = wrap(g, it.name, NW);
+        let iy = top + 28 + 33;
+        if (draw) {
+          g.fillStyle = C.mint; g.beginPath(); g.arc(X + 28, top + 28 + 22, 28, 0, Math.PI * 2); g.fill();
+          T(String(i + 1).padStart(2, "0"), X + 28, top + 28 + 32, font(800, 24), C.green, "center");
+          nl.forEach((l, k) => T(l, NX, iy + k * 41, font(700, 33), C.ink));
+        }
+        iy += (nl.length - 1) * 41 + 54;
+        if (draw) {
+          g.font = font(500, 27); const meta = wrap(g, it.meta || "", NW * 0.48)[0];
+          T(meta, NX, iy, font(500, 27), C.gray);
+          g.font = font(600, 24); const pw = g.measureText(it.per).width;
+          T(it.per, X + IW, iy, font(600, 24), C.gray, "right");
+          T(it.price, X + IW - pw - 4, iy, font(800, 38), C.green, "right");
+        }
+        if (it.total) { iy += 40; if (draw) T(`Total ${it.total}`, X + IW, iy, font(600, 26), C.ink, "right"); }
+        yy = iy + 30;
+        if (draw && i < spec.items.length - 1) { g.fillStyle = C.line; g.fillRect(NX, yy - 2, NW, 2); }
+      });
+      if (spec.subtotals && spec.subtotals.length) {
+        yy += 10; spec.subtotals.forEach(([k, v]) => { yy += 44; if (draw) { T(k, X, yy, font(500, 27), C.gray); T(v, X + IW, yy, font(700, 27), C.ink, "right"); } }); yy += 20;
+      }
+      if (spec.total) {
+        yy += 8;
+        if (draw) { g.fillStyle = C.green; rr(g, X - 16, yy, IW + 32, 96, 22); g.fill(); T("TOTAL", X + 12, yy + 60, font(800, 30), "rgba(255,255,255,.9)"); T(spec.total, X + IW - 12, yy + 64, font(800, 46), C.white, "right"); }
+        yy += 96 + 12;
+      }
+      return yy + 26 - y;
+    };
+    h = itemsBlock(false); card(h); itemsBlock(true); y += h + 28;
+
+    /* observações */
+    if (spec.notes) {
+      const nb = (draw) => {
+        let yy = y + 60; if (draw) T("OBSERVAÇÕES", X, yy, font(700, 24), C.green2);
+        g.font = font(500, 28); const ls = String(spec.notes).split(/\n/).flatMap((p) => wrap(g, p, IW)).slice(0, 14);
+        ls.forEach((l) => { yy += 40; if (draw) T(l, X, yy, font(500, 28), C.ink); });
+        return yy + 40 - y;
+      };
+      h = nb(false); card(h); nb(true); y += h + 28;
+    }
+
+    /* assinatura */
+    y += 30;
+    if (spec.consultor) {
+      T("Atenciosamente,", P + 8, y, font(500, 28), C.gray);
+      T(spec.consultor, P + 8, y + 48, font(800, 36), C.ink);
+      if (spec.phone) T(spec.phone, P + 8, y + 90, font(500, 28), C.gray);
+    }
+    T("Obrigado pela", W - P - 8, y + 4, font(800, 34), C.green2, "right");
+    T("confiança!", W - P - 8, y + 48, font(800, 34), C.green2, "right");
+    y += spec.consultor && spec.phone ? 140 : 96;
+    g.font = font(500, 22); wrap(g, spec.foot, W - 2 * P - 16).forEach((l) => { y += 32; T(l, P + 8, y, font(500, 22), C.gray); });
+    y += 52;
+
+    const out = document.createElement("canvas"); out.width = W; out.height = Math.min(y, c.height);
+    out.getContext("2d").drawImage(c, 0, 0);
+    return await new Promise((res) => out.toBlob(res, "image/png"));
+  }
+
+  const brand = async () => {
+    const st = App.state.settings || B().settings();
+    let logo = null; if (st.img_logo) { try { logo = (await App.get("/api/settings/img-logo")).data; } catch (e) { logo = null; } }
+    return { company: st.img_company || "", logo };
+  };
+  App.docImageBlob = async (kind, id, o = {}) => { const spec = kind === "sale" ? saleSpec(id) : quoteSpec(id, o); return { filename: spec.filename, blob: await render(spec, await brand()) }; };
+
+  /* ---------- envio ---------- */
+  const share = async (file) => {
+    if (navigator.canShare && navigator.share) {
+      try { if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return true; } }
+      catch (e) { if (e && e.name === "AbortError") return false; }
+    }
+    return App.save(file.name, file);
+  };
+
+  /* prévia com Enviar; deixa trocar o nome/logomarca da empresa no topo */
+  App.docImage = async (kind, id, o = {}, after) => {
+    App.toast("Gerando imagem…");
+    let cur;
+    try { cur = await App.docImageBlob(kind, id, o); } catch (e) { console.error(e); App.toast("Erro ao gerar a imagem: " + (e.message || e), "error"); return; }
+    let url = URL.createObjectURL(cur.blob);
+    const st = App.state.settings || {};
+    App.modal({
+      title: kind === "sale" ? "Imagem do pedido" : "Imagem da cotação",
+      body: html`<div class="ci-prev"><img id="ci-img" alt="Prévia da imagem" src="${url}"></div>
+        <details class="ci-brand"><summary>${I("image", "sm")} Empresa no topo da imagem</summary>
+          <div class="form" style="margin-top:8px">
+            ${App.field("img_company", "Nome da empresa", { value: st.img_company || "", placeholder: "Ex.: Coopercitrus" })}
+            <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+              <label class="btn sm">${I("image", "sm")} ${st.img_logo ? "Trocar logomarca" : "Adicionar logomarca"}<input type="file" accept="image/png,image/jpeg" id="ci-logo" hidden></label>
+              ${st.img_logo ? html`<button type="button" class="btn sm ghost" id="ci-dellogo">Remover logomarca</button>` : ""}
+            </div>
+            <p class="hint">Aparece só na imagem enviada ao cliente. A logo do app não entra.</p></div></details>`.s,
+      actions: [{ label: "Enviar imagem", cls: "primary", onClick: async (close) => {
+        const ok = await share(new File([cur.blob], cur.filename, { type: "image/png" }));
+        if (ok) { close(1); if (after) await after(); }
+      } }],
+      onOpen: (m) => {
+        const img = m.querySelector("#ci-img");
+        const redo = async () => {
+          img.style.opacity = ".45";
+          try { cur = await App.docImageBlob(kind, id, o); URL.revokeObjectURL(url); url = URL.createObjectURL(cur.blob); img.src = url; }
+          catch (e) { App.toast("Erro ao gerar a imagem", "error"); }
+          img.style.opacity = "";
+        };
+        const inp = m.querySelector("[name=img_company]"); let t = null;
+        inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(async () => {
+          App.state.settings = await App.put("/api/settings", { img_company: inp.value.trim().slice(0, 60) }); redo(); }, 700); });
+        const fl = m.querySelector("#ci-logo");
+        fl.onchange = async () => {
+          const f = fl.files && fl.files[0]; if (!f) return;
+          try {
+            const im = await loadImg(URL.createObjectURL(f)); if (!im) throw new Error("Imagem inválida");
+            const s = Math.min(1, 600 / im.width, 300 / im.height); const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+            cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+            const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+            await App.api("POST", `/api/settings/img-logo?ratio=${(im.width / im.height).toFixed(4)}`, undefined, { raw: blob, contentType: "image/png" });
+            App.state.settings = await App.get("/api/settings"); App.toast("Logomarca salva", "ok"); redo();
+          } catch (e) { App.toast(e.message || "Não foi possível usar essa imagem", "error"); }
+        };
+        const dl = m.querySelector("#ci-dellogo");
+        if (dl) dl.onclick = async () => { await App.del("/api/settings/img-logo"); App.state.settings = await App.get("/api/settings"); dl.remove(); redo(); };
+      },
+    });
+  };
 })();
 
 /* ---- solo.js ---- */
