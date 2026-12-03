@@ -862,6 +862,17 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .tr-fmt button small{font-size:.66rem;font-weight:500;opacity:.8}
 .tr-fmt button[hidden]{display:none}
 .vt-nota{margin-left:6px;font-size:.72rem;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:1px 7px;vertical-align:1px}
+.ev-sits.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ev-sits.big button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border-radius:16px;padding:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.ev-sits.big button i{width:12px;height:12px;border-radius:50%;background:var(--c);margin-bottom:4px}
+.ev-sits.big button b{font-size:1rem;color:var(--c)}
+.ev-sits.big button span{font-size:.7rem;font-weight:500;color:var(--muted);line-height:1.25}
+.ev-sits.big button.on{background:var(--c);border-color:var(--c)}
+.ev-sits.big button.on b,.ev-sits.big button.on span{color:#fff}
+.ev-sits.big button.on i{background:#fff}
+.ev-line{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.ev-line:empty{display:none}
+.ev-line .neg{color:#C2560C}.ev-line .pos{color:#2E7D32}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -8649,26 +8660,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   /* ---------- seção 1: situação ---------- */
   function sitHtml(v) {
-    const n = scoreOf(v.scores), sit = v.situacao, col = sit ? SIT[sit][1] : sitColor(n);
-    const pe = v.prev_eval; const dn = pe && pe.nota !== null && n !== null ? n - pe.nota : null;
-    const rated = CRIT.filter(([k]) => v.scores[k]).length;
-    return html`<div class="vt-h" style="justify-content:space-between;display:flex;width:100%"><span style="display:flex;align-items:center;gap:8px"><span class="n">1</span>Situação da lavoura</span>
-        <span class="ev-mode">${v.sit_manual ? html`<button type="button" class="ev-auto" data-evauto="1">manual · voltar ao automático</button>` : rated ? "nota automática" : ""}</span></div>
-      <div class="ev-top" style="--sc:${col}">
-        <div class="ev-ringbox">${ring(n, col)}<div class="ev-num"><b>${n === null ? "—" : n}</b><span>${n === null ? "sem nota" : "de 100"}</span></div></div>
-        <div class="ev-sum">
-          <div class="ev-sit" style="color:${col}">${sit ? SIT[sit][0] : "Avalie a lavoura"}</div>
-          <div class="small muted">${sit ? SIT[sit][2] : "Dê uma nota em cada item abaixo. A situação é calculada sozinha."}</div>
-          ${pe ? html`<div class="ev-trend ${dn > 0 ? "up" : dn < 0 ? "down" : ""}">${dn === null ? html`Última visita (${App.date(pe.date)}): <b>${pe.situacao ? SIT[pe.situacao][0] : "—"}</b>`
-            : html`${dn > 0 ? "▲" : dn < 0 ? "▼" : "="} ${dn === 0 ? "igual à" : Math.abs(dn) + " pts " + (dn > 0 ? "melhor que" : "pior que")} a visita de ${App.date(pe.date)}`}</div>` : ""}
-          <div class="ev-sits">${Object.entries(SIT).map(([k, [l, c]]) => html`<button type="button" data-sit="${k}" class="${sit === k ? "on" : ""}" style="--c:${c}">${l}</button>`)}</div>
-        </div></div>
-      <div class="ev-crit">${CRIT.map(([k, l, sub]) => {
-        const val = Number(v.scores[k]) || 0, pv = pe && pe.scores ? Number(pe.scores[k]) || 0 : 0;
-        return html`<div class="ev-row"><div class="ev-lbl"><b>${l}</b>${pv && val && pv !== val ? html`<i class="${val > pv ? "up" : "down"}">${val > pv ? "▲" : "▼"}</i>` : ""}<span class="tiny muted">${val ? "" : sub}</span>
-            <span class="ev-val" style="color:${LVC[val]}">${LV[val] || ""}</span></div>
-          <div class="ev-bars" role="group" aria-label="${l}">${[1, 2, 3, 4, 5].map((i) => html`<button type="button" data-crit="${k}" data-val="${i}" aria-label="${l}: ${LV[i]}" class="${i <= val ? "on" : ""}" style="--c:${LVC[val || i]}"></button>`)}</div></div>`;
-      })}</div>`;
+    const sit = v.situacao, occ = v.occ || [], neg = occ.filter((o) => o.tipo !== "positivo"), pos = occ.length - neg.length, pe = v.prev_eval;
+    return html`<div class="vt-h"><span class="n">1</span>Situação da lavoura</div>
+      <div class="ev-sits big">${Object.entries(SIT).map(([k, [l, c, sub]]) => html`<button type="button" data-sit="${k}" class="${sit === k ? "on" : ""}" style="--c:${c}"><i></i><b>${l}</b><span>${sub}</span></button>`)}</div>
+      <div class="ev-line">${neg.length ? html`<span class="neg"><b>${neg.length}</b> ${neg.length === 1 ? "ponto de atenção" : "pontos de atenção"}</span>` : ""}${pos ? html`<span class="pos"><b>${pos}</b> ${pos === 1 ? "ponto positivo" : "pontos positivos"}</span>` : ""}
+        ${pe && pe.situacao ? html`<span>Visita de ${App.date(pe.date)}: <b style="color:${SIT[pe.situacao][1]}">${SIT[pe.situacao][0]}</b></span>` : ""}</div>`;
   }
 
   /* ---------- seção 4: o que você viu ---------- */
@@ -8689,7 +8685,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         ${ph ? html`<img class="oc-ph" data-photo="${ph.id}" alt="">` : html`<span class="oc-go">${I("edit", "sm")}</span>`}</button>`;
     };
     return html`<div class="vt-h"><span class="n">4</span>O que você viu</div>
-      ${occ.length ? html`<div class="oc-sumrow"><span><b>${probs.length}</b> ${probs.length === 1 ? "ocorrência" : "ocorrências"}</span>${altos ? html`<span class="red"><b>${altos}</b> em nível alto</span>` : ""}${pos.length ? html`<span class="green"><b>${pos.length}</b> ${pos.length === 1 ? "ponto positivo" : "pontos positivos"}</span>` : ""}</div>` : ""}
+      ${occ.length ? html`<div class="oc-sumrow"><span><b>${probs.length}</b> ${probs.length === 1 ? "ponto de atenção" : "pontos de atenção"}</span>${altos ? html`<span class="red"><b>${altos}</b> em nível alto</span>` : ""}${pos.length ? html`<span class="green"><b>${pos.length}</b> ${pos.length === 1 ? "ponto positivo" : "pontos positivos"}</span>` : ""}</div>` : ""}
       ${probs.length ? html`<div class="oc-list">${probs.sort((a, b) => ((NIV[b.nivel] || [0, 0, 0])[2] - (NIV[a.nivel] || [0, 0, 0])[2])).map(card)}</div>` : ""}
       ${pos.length ? html`<div class="oc-list">${pos.map(card)}</div>` : ""}
       <div class="oc-add">
@@ -8747,17 +8743,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   App.VT.mount = (view, v, save) => {
     const box1 = view.querySelector("#ev-box"), box4 = view.querySelector("#seen-box");
     const r1 = () => { box1.innerHTML = sitHtml(v).s; bind1(); };
-    const r4 = () => { const y = window.scrollY; box4.innerHTML = seenHtml(v).s; bind4(); window.scrollTo(0, y);
+    const r4 = () => { const y = window.scrollY; box4.innerHTML = seenHtml(v).s; bind4(); r1(); window.scrollTo(0, y);
       const tb = box4.querySelector(".oc-tabs"), on = tb && tb.querySelector(".on"); if (on) tb.scrollLeft = Math.max(0, on.offsetLeft - tb.offsetLeft - 8); };
     function bind1() {
-      box1.querySelectorAll("[data-crit]").forEach((b) => (b.onclick = async () => {
-        const k = b.dataset.crit, n = Number(b.dataset.val); const sc = { ...v.scores }; if (Number(sc[k]) === n) delete sc[k]; else sc[k] = n;
-        v.scores = sc; r1(); await save({ scores: sc }); r1();
-      }));
       box1.querySelectorAll("[data-sit]").forEach((b) => (b.onclick = async () => {
         const k = v.situacao === b.dataset.sit ? "" : b.dataset.sit; await save({ situacao: k, sit_manual: true }); r1();
       }));
-      const au = box1.querySelector("[data-evauto]"); if (au) au.onclick = async () => { await save({ sit_manual: false }); r1(); };
     }
     function bind4() {
       box4.querySelectorAll("[data-otipo]").forEach((b) => (b.onclick = () => { curTipo = b.dataset.otipo; r4(); }));
@@ -8819,7 +8810,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const card = (v) => html`<a class="vt-card" href="#/visita-tecnica/${v.id}" data-search="${(nm(v.client_name) + " " + v.crop + " " + v.place + " " + v.tags.join(" ")).toLowerCase()}">
         <div class="vt-thumb">${v.photos[0] ? html`<img data-photo="${v.photos[0].id}" alt="">` : I("camera")}${v.photos.length > 1 ? html`<span class="vt-n">+${v.photos.length - 1}</span>` : ""}</div>
         <div class="grow">
-          <div class="vt-ttl">${v.situacao ? html`<i class="vt-dot ${SIT[v.situacao][1]}" title="${SIT[v.situacao][0]}"></i>` : ""}<b>${nm(v.client_name)}</b>${v.nota !== null && v.nota !== undefined ? html`<span class="vt-nota" style="--c:${App.VT.sitColor(v.nota)}">${v.nota}</span>` : ""}</div>
+          <div class="vt-ttl">${v.situacao ? html`<i class="vt-dot ${SIT[v.situacao][1]}" title="${SIT[v.situacao][0]}"></i>` : ""}<b>${nm(v.client_name)}</b></div>
           <div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}${v.loc ? html` · <span class="vt-pin">${I("pin", "sm")}</span>` : ""}</div>
           ${v.tags.length ? html`<div class="vt-tags sm">${v.tags.slice(0, 2).map((t) => html`<span>${t}</span>`)}${v.tags.length > 2 ? html`<span>+${v.tags.length - 2}</span>` : ""}</div>`
             : html`<div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}</div>`}
@@ -8861,7 +8852,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const P = prods.items; const byName = {}; P.forEach((p) => (byName[p.name.trim().toLowerCase()] = p));
     const save = async (patch) => { try { Object.assign(v, await App.put(`/api/tec-visits/${v.id}`, patch)); flash(); } catch (e) { App.error(e); } };
     const flash = () => { const s = view.querySelector("#vt-saved"); if (s) { s.classList.add("on"); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove("on"), 1600); } };
-    const fresh = !v.observations && !v.photos.length && !v.recs.length && !(v.occ || []).length && v.nota === null;
+    const fresh = !v.observations && !v.photos.length && !v.recs.length && !(v.occ || []).length;
     const draw = () => {
       const chips = [v.crop, v.stage, v.area_ha ? `${v.area_ha} ha` : "", v.place].filter(Boolean);
       view.innerHTML = html`
@@ -9699,35 +9690,20 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     chips.forEach((c) => { g.font = font(700, 24); const w = g.measureText(c).width + 36; if (cx + w > PW - P) return; g.fillStyle = "rgba(255,255,255,.16)"; rr(g, cx, y, w, 46, 23); g.fill(); T(c, cx + 18, y + 31, font(700, 24), C.white); cx += w + 10; });
     y = bandH - 64;
 
-    /* cartão: situação */
-    const rated = VT.CRIT.filter(([k]) => v.scores[k]);
-    if (nota !== null || sit) {
-      const h = 236 + (rated.length ? 104 : 0);
-      shadowCard(P, y, CW, h, 30);
-      const cx2 = P + 40 + 92, cy = y + 30 + 92, R = 84;
-      g.lineWidth = 20; g.lineCap = "round"; g.strokeStyle = "#E3EAE5"; g.beginPath(); g.arc(cx2, cy, R, 0, Math.PI * 2); g.stroke();
-      if (nota !== null) { g.strokeStyle = sitCol; g.beginPath(); g.arc(cx2, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.max(0.02, nota / 100) * Math.PI * 2); g.stroke(); }
-      T(nota === null ? "—" : String(nota), cx2, cy + 18, font(800, 60), C.ink, "center"); if (nota !== null) T("de 100", cx2, cy + 50, font(600, 20), C.gray, "center");
-      const tx = P + 270;
-      T("SITUAÇÃO DA LAVOURA", tx, y + 64, font(800, 21), C.green2);
-      T(sit ? VT.SIT[sit][0] : "—", tx, y + 128, font(800, 62), sitCol);
-      if (sit) { g.font = font(800, 62); const sw = g.measureText(VT.SIT[sit][0]).width; T(VT.SIT[sit][2], tx + sw + 24, y + 124, font(500, 26), C.gray); }
+    /* cartão: situação (sem nota) */
+    {
+      const h = 150; shadowCard(P, y, CW, h, 28);
+      g.fillStyle = sit ? sitCol : C.line; rr(g, P, y, 14, h, 7); g.fill();
+      T("SITUAÇÃO DA LAVOURA", P + 44, y + 50, font(800, 21), C.green2);
+      if (sit) { T(VT.SIT[sit][0], P + 44, y + 112, font(800, 56), sitCol); g.font = font(800, 56); T(VT.SIT[sit][2], P + 44 + g.measureText(VT.SIT[sit][0]).width + 22, y + 108, font(500, 26), C.gray); }
+      else T("Acompanhamento de rotina", P + 44, y + 108, font(800, 40), C.ink);
       const pe = v.prev_eval;
-      if (pe && pe.nota !== null && nota !== null) {
-        const dn = nota - pe.nota, txt = dn === 0 ? `= Mesma nota da visita de ${br(pe.date)}` : `${dn > 0 ? "▲" : "▼"} ${Math.abs(dn)} pts ${dn > 0 ? "acima" : "abaixo"} da visita de ${br(pe.date)}`;
-        const col = dn > 0 ? "#2E7D32" : dn < 0 ? "#C62828" : C.gray; g.font = font(700, 23); const w = g.measureText(txt).width + 34;
-        g.fillStyle = dn > 0 ? "#E5F3E6" : dn < 0 ? "#FBE6E6" : C.soft; rr(g, tx, y + 156, w, 46, 23); g.fill(); T(txt, tx + 17, y + 187, font(700, 23), col);
-      }
-      if (rated.length) {
-        const ry = y + 236; g.fillStyle = C.line; g.fillRect(P + 36, ry - 6, CW - 72, 2);
-        const iw = (CW - 72 - (rated.length - 1) * 22) / rated.length;
-        rated.forEach(([k, l], i) => { const val = Number(v.scores[k]), x = P + 36 + i * (iw + 22);
-          const SH = { daninhas: "Daninhas", desenvolvimento: "Desenvolvimento", agua: "Água/clima" }; const lb = SH[k] || l; g.font = font(700, 21); T(clip1(g.measureText(lb).width > iw && k === "desenvolvimento" ? "Desenvolv." : lb, font(700, 21), iw), x, ry + 36, font(700, 21), C.ink);
-          const sw = (iw - 4 * 5) / 5; for (let s = 1; s <= 5; s++) { g.fillStyle = s <= val ? VT.LVC[val] : "#E3EAE5"; rr(g, x + (s - 1) * (sw + 5), ry + 52, sw, 12, 6); g.fill(); }
-          T(VT.LV[val], x, ry + 90, font(800, 20), VT.LVC[val]); });
-      }
+      const stats = [[probs.length, probs.length === 1 ? "ponto de atenção" : "pontos de atenção", C.accent], [pos.length, pos.length === 1 ? "ponto positivo" : "pontos positivos", "#2E7D32"]];
+      let rx = PW - P - 36;
+      stats.slice().reverse().forEach(([n, l, col]) => { g.font = font(600, 21); const w = Math.max(g.measureText(l).width, 60); T(l, rx, y + 112, font(600, 21), C.gray, "right"); T(String(n), rx, y + 82, font(800, 44), col, "right"); rx -= w + 40; });
+      if (pe && pe.situacao && !sit) { /* nada */ }
       y += h + 40;
-    } else y += 100;
+    }
 
     /* blocos da 1ª página, com o espaço contado */
     const LIM = PH - FOOT - 24;
@@ -9736,13 +9712,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const recH = (n) => n * 84;
     const conclH = (n) => (n ? 30 + n * 40 + 10 : 0);
     const actNeed = (recs.length || concl.length || v.next_followup_date) ? 64 + recH(Math.min(recs.length, 4)) + (concl.length ? 12 + conclH(Math.min(concl.length, 4)) : 0) + 20 : 0;
-    const posH = pos.length ? 62 : 0;
-    const findRoom = LIM - y - actNeed - (probs.length || pos.length ? 64 : 0) - posH;
+    let posH = 0;
+    if (pos.length) { g.font = font(700, 25); let px = P, rows = 1; pos.forEach((o) => { const w = g.measureText(o.nome).width + 76; if (px + w > PW - P) { px = P; rows++; } px += w + 10; }); posH = 64 + 10 + rows * 62; }
+    const findRoom = LIM - y - actNeed - (probs.length ? 64 : 0) - posH;
     let showN = Math.max(0, Math.min(probs.length, Math.floor(findRoom / 82)));
     if (probs.length && !showN) showN = 1;
 
     if (probs.length || pos.length) {
-      head("O que encontramos", probs.length ? `${probs.length} ${probs.length === 1 ? "ocorrência" : "ocorrências"}` : "", C.green2);
+      if (probs.length) head("Pontos de atenção", "", C.accent);
       probs.slice(0, showN).forEach((o) => {
         const t = VT.TIPO[o.tipo] || VT.TIPO.doenca, nv = VT.NIV[o.nivel], col = nv ? nv[1] : C.faint;
         g.fillStyle = C.soft; rr(g, P, y, CW, 72, 16); g.fill(); g.fillStyle = col; rr(g, P, y, 9, 72, 4); g.fill();
@@ -9754,11 +9731,15 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         if (ex) { g.font = font(700, 22); const used = g.measureText((nv ? nv[0] + " · " : "") + t[2]).width; T(clip1(ex, font(500, 23), PW - P - 24 - (mx + used + 30)), PW - P - 24, y + 45, font(500, 23), C.gray, "right"); }
         y += 82;
       });
-      if (probs.length > showN) { T(`+ ${probs.length - showN} ${probs.length - showN === 1 ? "ocorrência" : "ocorrências"} de menor nível`, P + 4, y + 14, font(600, 21), C.faint); y += 30; }
+      if (probs.length > showN) { T(`+ ${probs.length - showN} ${probs.length - showN === 1 ? "ocorrência" : "ocorrências"} de menor nível na página 2`, P + 4, y + 14, font(600, 21), C.faint); y += 30; }
       if (pos.length) {
-        let px = P; y += 6; T("✓ Pontos positivos:", px, y + 33, font(800, 23), "#2E7D32"); g.font = font(800, 23); px += g.measureText("✓ Pontos positivos:").width + 14;
-        pos.forEach((o) => { g.font = font(700, 22); const w = g.measureText(o.nome).width + 32; if (px + w > PW - P) return; g.fillStyle = "#E5F3E6"; rr(g, px, y + 4, w, 44, 22); g.fill(); T(o.nome, px + 16, y + 33, font(700, 22), "#1E5E22"); px += w + 8; });
-        y += 62;
+        if (probs.length) y += 10;
+        head("Pontos positivos", "", "#2E7D32");
+        let px = P;
+        pos.forEach((o) => { g.font = font(700, 25); const w = g.measureText(o.nome).width + 76; if (px + w > PW - P) { px = P; y += 62; } if (y + 56 > LIM) return;
+          g.fillStyle = "#E5F3E6"; rr(g, px, y, w, 52, 26); g.fill(); g.fillStyle = "#2E7D32"; g.beginPath(); g.arc(px + 28, y + 26, 14, 0, Math.PI * 2); g.fill();
+          T("✓", px + 28, y + 34, font(800, 20), C.white, "center"); T(o.nome, px + 52, y + 35, font(700, 25), "#1E5E22"); px += w + 10; });
+        y += 66;
       }
       y += 16;
     }
