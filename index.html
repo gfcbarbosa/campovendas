@@ -719,6 +719,11 @@ i.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#2E
 .vt-add2 .vt-add svg{width:24px;height:24px;flex:none}
 .vt-add2 .vt-add b{font-size:.86rem;line-height:1.1} .vt-add2 .vt-add .tiny{display:none}
 .vt-add.alt{background:var(--accent-soft);color:var(--accent-ink);border-color:color-mix(in srgb,#C2560C 40%,transparent)}
+.mg-tabs{display:flex;width:100%}
+.mg-tabs>*{flex:1;text-align:center;justify-content:center;display:flex;align-items:center}
+.seg-a{padding:7px 12px;border-radius:10px;font-weight:650;color:var(--muted);font-size:.86rem;text-decoration:none}
+.q-res.big{margin:0 0 12px;padding:16px 18px} .q-res.big .q-price{font-size:2.1rem}
+tr.pk-sel td{background:var(--primary-soft)}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller){window.CV_UPDATE=true;try{App.toast("Nova versão disponível: feche e abra o app para atualizar")}catch(e){}}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -4572,7 +4577,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="qs-grid">
           ${t("#", "repeat", "Repetir cotação", "Última do cliente, preço de hoje", "", "repeat")}
           ${t("#/preco", "tag", "Calcular preço", "Sem criar cotação")}
-          ${t("#/margem", "percent", "Margem", "Preço pela margem", "o")}
+          ${t("#/margem/custo", "percent", "Preço pelo custo", "Custo + margem = preço", "o")}
           ${t("#/calculadora", "calc", "Juros", "Calculadora financeira", "o")}
           ${t("#/visita-tecnica", "camera", "Visita técnica", "Fotos e relatório")}
           ${t("#/solo", "sprout", "Análise de solo", "Fertilidade do Cerrado")}
@@ -6753,7 +6758,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
-        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       <div class="card tight"><div class="row between"><div><b>Modo completo</b><div class="tiny muted">Mostra agenda de visitas, talhões, dose × área, margens e mais filtros.</div></div>
@@ -8008,6 +8013,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     let s = load();
     const draw = () => {
       view.innerHTML = html`
+        <div class="seg mg-tabs" style="margin-bottom:10px"><a class="seg-a" href="#/margem/custo">Tenho o custo</a><button type="button" class="on">Comparar com o sistema</button></div>
         <div class="page-head"><h1>Calculadora de margem</h1></div>
         <div class="seg" id="mg-base" style="margin-bottom:8px">
           <button type="button" data-b="venda" class="${s.base === "venda" ? "on" : ""}">Margem sobre a venda</button>
@@ -8039,6 +8045,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     };
 
     function update() {
+      if (!view.querySelector("#mg")) return;   // a tela já mudou
       App.ls(LS, JSON.stringify(s));
       const box = view.querySelector("#mg-custo"), out = view.querySelector("#mg-out"), sim = view.querySelector("#mg-sim");
       const tab = num(s.tabela);
@@ -8100,6 +8107,132 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     }
     view.addEventListener("input", (e) => { const n = e.target.name; if (n && n in s) { s[n] = e.target.value; update(); } });
     draw();
+  }, { tab: "mais" });
+})();
+
+/* ---- precocusto.js ---- */
+/* Preço pelo custo: o fornecedor manda o custo, o consultor escolhe a margem e o vencimento.
+   Preço à vista = custo ÷ (1 − margem)  [margem sobre a venda]  ou  custo × (1 + margem)  [markup].
+   Depois aplica a mesma regra GFB da cotação: até o limite de dias é à vista; acima, à vista × (1 + juros)^(dias ÷ 30). */
+(function () {
+  "use strict";
+  const { html, route, brl } = App;
+  const I = App.icon;
+  const B = window.Backend;
+  const LS = "cv_precocusto";
+  const nf = (v, d = 2) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+  const num = (s) => {
+    let t = String(s == null ? "" : s).trim().replace(/\s|R\$|%/g, "");
+    if (t === "") return null;
+    if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+    const n = Number(t); return isFinite(n) ? n : null;
+  };
+  const r2 = (x) => Math.round(Number((x * 100).toPrecision(15))) / 100;
+
+  function fresh() {
+    const st = App.state.settings || {}, today = App.todayISO();
+    return { produto: "", unidade: "", custo: "", margem: "", base: "venda", issue_date: today, pay_date: today,
+      rate_pct: App.decInput(st.gfb_rate || "1.49"), cash_limit_days: App.decInput(st.gfb_cash_limit || "10"), alvos: "8; 10; 12; 15; 20" };
+  }
+  function load() { try { const s = JSON.parse(App.ls(LS) || "null"); if (s && s.base) return { ...fresh(), ...s }; } catch (e) {} return fresh(); }
+
+  const avistaDe = (custo, m, base) => (base === "venda" ? (m >= 100 ? null : custo / (1 - m / 100)) : custo * (1 + m / 100));
+  function calc(s, m) {
+    const custo = num(s.custo); if (custo == null || custo <= 0 || m == null) return null;
+    const av = avistaDe(custo, m, s.base); if (av == null) return { erro: "A margem sobre a venda precisa ser menor que 100%" };
+    const avista = r2(av);
+    const c = B.gfbCalc({ issue_date: s.issue_date, pay_date: s.pay_date, rate_pct: s.rate_pct, cash_limit_days: s.cash_limit_days },
+      [{ product_name: s.produto || "Produto", quantity: "1", unit: s.unidade, table_price: App.decInput(avista), discount_input: "0" }]);
+    const it = c.items[0];
+    return { avista_cents: Math.round(avista * 100), final_cents: it.G, prazo: it.U !== B.GFB.AV, dias: it.T, venc: it.S, lucro_cents: Math.round((avista - custo) * 100) };
+  }
+
+  route("/margem/custo", async (view) => {
+    let s = load();
+    let products = [];
+    try { products = (await App.get("/api/products")).items || []; } catch (e) { products = []; }
+    const byName = Object.fromEntries(products.map((p) => [p.name.toLowerCase(), p]));
+    const un = () => (s.unidade ? "/" + s.unidade : "");
+
+    view.innerHTML = html`
+      <div class="seg mg-tabs" style="margin-bottom:10px"><button type="button" class="on">Tenho o custo</button><a class="seg-a" href="#/margem">Comparar com o sistema</a></div>
+      <div class="page-head"><h1>Preço pelo custo</h1><span class="chip green">Regra GFB</span></div>
+      <p class="small muted" style="margin:-4px 0 10px">O fornecedor mandou o custo? Informe a margem que você quer e o vencimento: o app dá o preço final, já à vista ou a prazo.</p>
+      <form id="pk" class="card form q-step" autocomplete="off" onsubmit="return false">
+        <div class="q-h"><span class="n">1</span>Custo e margem</div>
+        <datalist id="pk-prods">${products.map((p) => html`<option value="${p.name}">${p.unit || ""}</option>`)}</datalist>
+        <div class="f2"><label class="field"><span>Produto (opcional)</span><input name="produto" list="pk-prods" value="${s.produto}" placeholder="Digite ou escolha"></label>
+          <label class="field"><span>Unidade</span><input name="unidade" list="units" value="${s.unidade}" placeholder="L, kg, sc…" maxlength="10"></label></div>
+        <datalist id="units">${(B.GFB_UNITS || ["L", "kg", "t", "sc", "un"]).map((u) => html`<option value="${u}"></option>`)}</datalist>
+        <div class="f2"><label class="field"><span>Custo do fornecedor (R$)</span><input name="custo" inputmode="decimal" placeholder="0,00" value="${s.custo}"></label>
+          <label class="field"><span>Margem que eu quero (%)</span><input name="margem" inputmode="decimal" placeholder="Ex.: 15" value="${s.margem}"></label></div>
+        <div class="seg sm" id="pk-base" style="margin-top:2px">
+          <button type="button" data-b="venda" class="${s.base === "venda" ? "on" : ""}">Margem sobre a venda</button>
+          <button type="button" data-b="custo" class="${s.base === "custo" ? "on" : ""}">Sobre o custo (markup)</button></div>
+        <p class="tiny muted" id="pk-basetxt" style="margin:6px 0 0"></p>
+      </form>
+      <div class="card form q-step" id="pk-h">
+        <div class="q-h"><span class="n">2</span>Quando o cliente paga?</div>
+        <div class="f2"><label class="field"><span>Data do preço</span><input name="issue_date" type="date" value="${s.issue_date}"></label>
+          <label class="field"><span>Data de pagamento</span><input name="pay_date" type="date" value="${s.pay_date}"></label></div>
+        ${App.payChipsHtml()}
+        <details class="q-more"><summary>${I("calc", "sm")} Juros e limite à vista</summary><div class="f2" style="margin-top:8px">
+          <label class="field"><span>Juros ao mês (%)</span><input name="rate_pct" inputmode="decimal" value="${s.rate_pct}"></label>
+          <label class="field"><span>À vista até (dias)</span><input name="cash_limit_days" inputmode="decimal" value="${s.cash_limit_days}"></label></div></details>
+      </div>
+      <div id="pk-out"></div>
+      <div class="card" id="pk-tab-card"><div class="q-h"><span class="n">3</span>Outras margens</div><div id="pk-tab"></div>
+        <label class="field" style="margin-top:8px"><span>Margens da tabela (separe com ponto e vírgula)</span><input id="pk-alvos" value="${s.alvos}"></label></div>
+      <div class="q-bar">
+        <button type="button" class="btn wa" id="pk-wa">${I("wa", "sm")} Mandar preço</button>
+        <button type="button" class="btn primary" id="pk-quote">${I("file", "sm")} Virar cotação</button></div>
+      <div class="row" style="gap:8px;justify-content:center;margin-top:6px"><button type="button" class="btn ghost sm" id="pk-clear">Limpar tudo</button></div>`.s;
+
+    const form = view.querySelector("#pk"), hdr = view.querySelector("#pk-h");
+    const update = () => {
+      App.ls(LS, JSON.stringify(s));
+      if (!view.querySelector("#pk-out")) return;   // a tela já mudou
+      view.querySelector("#pk-basetxt").textContent = s.base === "venda" ? "Preço à vista = custo ÷ (1 − margem). Ex.: custo 100 com 20% → 125,00." : "Preço à vista = custo × (1 + margem). Ex.: custo 100 com 20% → 120,00.";
+      const out = view.querySelector("#pk-out");
+      const m = num(s.margem), r = calc(s, m);
+      if (!r) out.innerHTML = html`<div class="card tight small muted">Informe o custo e a margem para ver o preço.</div>`.s;
+      else if (r.erro) out.innerHTML = html`<div class="errbox small">${r.erro}</div>`.s;
+      else out.innerHTML = html`<div class="q-res big ${r.prazo ? "ap" : "av"}"><div class="grow">
+          <span class="q-cond">${r.prazo ? `Preço a prazo · ${App.date(r.venc)} · ${r.dias} dias` : "Preço à vista"}</span>
+          <div class="q-price">${brl(r.final_cents)}<small>${un()}</small></div>
+          ${r.prazo ? html`<div class="tiny muted">à vista: ${brl(r.avista_cents)}${un()} · juros de ${brl(r.final_cents - r.avista_cents)}</div>` : ""}
+          <div class="tiny muted">margem de ${nf(m, 2)}% ${s.base === "venda" ? "sobre a venda" : "sobre o custo"} · lucro de ${brl(r.lucro_cents)}${un()} no preço à vista</div></div></div>`.s;
+      const alvos = String(s.alvos || "").split(/[;\s]+/).map(num).filter((x) => x != null && x > -100 && x < 1000).slice(0, 12);
+      const rows = alvos.map((a) => ({ a, r: calc(s, a) })).filter((x) => x.r && !x.r.erro);
+      const anyPrazo = rows.some((x) => x.r.prazo);
+      view.querySelector("#pk-tab").innerHTML = rows.length ? html`<table class="t mg-t"><thead><tr><th>Margem</th><th class="num">À vista</th>${anyPrazo ? html`<th class="num">A prazo</th>` : ""}</tr></thead>
+        <tbody>${rows.map((x) => html`<tr class="${m != null && Math.abs(x.a - m) < 1e-9 ? "pk-sel" : ""}"><td><b>${nf(x.a, x.a % 1 ? 2 : 0)}%</b></td><td class="num">${brl(x.r.avista_cents)}</td>${anyPrazo ? html`<td class="num"><b>${brl(x.r.final_cents)}</b></td>` : ""}</tr>`)}</tbody></table>`.s
+        : `<p class="small muted">Informe o custo para ver a tabela.</p>`;
+    };
+    const onInput = (e) => { const n = e.target.name; if (!n) return; s[n] = e.target.value;
+      if (n === "produto" && e.type === "change") { const p = byName[s.produto.trim().toLowerCase()]; if (p && !s.unidade && p.unit) { s.unidade = p.unit; form.querySelector("[name=unidade]").value = p.unit; }
+        if (p && !s.custo && p.cost_cents != null) { s.custo = App.centsInput(p.cost_cents); form.querySelector("[name=custo]").value = s.custo; } }
+      update(); };
+    [form, hdr].forEach((el) => { el.addEventListener("input", onInput); el.addEventListener("change", onInput); });
+    App.bindPayChips(hdr, hdr.querySelector("[name=issue_date]"), hdr.querySelector("[name=pay_date]"));
+    App.on(view, "[data-b]", "click", (e, b) => { s.base = b.dataset.b; view.querySelectorAll("[data-b]").forEach((x) => x.classList.toggle("on", x === b)); update(); });
+    view.querySelector("#pk-alvos").addEventListener("input", (e) => { s.alvos = e.target.value; update(); });
+    const texto = () => {
+      const r = calc(s, num(s.margem)); if (!r || r.erro) return null;
+      const st = App.state.settings || {};
+      return [`*${st.gfb_company || "GFB AGRO"} — preço*`, `${s.produto || "Produto"}: *${brl(r.final_cents)}${un()}*`,
+        r.prazo ? `Pagamento em ${App.date(r.venc)}` : "Pagamento à vista", st.seller_name || ""].filter(Boolean).join("\n");
+    };
+    view.querySelector("#pk-wa").onclick = () => { const t = texto(); if (!t) return App.toast("Informe o custo e a margem", "error"); App.waShare("", t, "Preço"); };
+    view.querySelector("#pk-quote").onclick = () => {
+      const r = calc(s, num(s.margem)); if (!r || r.erro) return App.toast("Informe o custo e a margem", "error");
+      const p = byName[(s.produto || "").trim().toLowerCase()];
+      App.state.quoteDraft = { H: { issue_date: s.issue_date, pay_date: s.pay_date, rate_pct: s.rate_pct, cash_limit_days: s.cash_limit_days },
+        items: [{ product_id: p ? p.id : null, name: (s.produto || "").trim() || "Produto", unit: s.unidade, quantity: "", price: App.centsInput(r.avista_cents), disc: "", cash: "", pay_date: "" }] };
+      App.go("#/cotacoes/nova");
+    };
+    view.querySelector("#pk-clear").onclick = () => { s = fresh(); App.ls(LS, JSON.stringify(s)); App.render(); };
+    update();
   }, { tab: "mais" });
 })();
 
