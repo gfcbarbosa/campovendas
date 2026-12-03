@@ -775,6 +775,94 @@ tr.pk-sel td{background:var(--primary-soft)}
 .lg-up{margin-top:8px}
 .lg-up[hidden]{display:none}
 
+/* ===== visita técnica v3: avaliação + ocorrências ===== */
+.ev .vt-h{margin-bottom:4px}
+.ev-mode{font-size:.72rem;font-weight:600;color:var(--faint);text-transform:none;letter-spacing:0}
+.ev-auto{background:none;border:0;color:var(--primary);font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
+.ev-top{display:flex;gap:16px;align-items:center;margin:10px 0 6px;padding:14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--sc) 12%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--sc) 22%,var(--line))}
+.ev-ringbox{position:relative;flex:0 0 116px;height:116px}
+.ev-ring circle{transition:stroke-dasharray .5s ease}
+.ev-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ev-num b{font-size:2.1rem;font-weight:800;letter-spacing:-.02em}
+.ev-num span{font-size:.7rem;color:var(--muted);margin-top:3px}
+.ev-sum{min-width:0;flex:1}
+.ev-sit{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.ev-trend{margin-top:6px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.ev-trend.up{color:#2E7D32}.ev-trend.down{color:#C62828}
+.ev-sits{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ev-sits button{border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:transparent;color:var(--c);border-radius:999px;padding:4px 11px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.ev-sits button.on{background:var(--c);color:#fff;border-color:var(--c)}
+.ev-crit{display:grid;gap:4px;margin-top:8px}
+.ev-row{padding:8px 2px;border-bottom:1px solid var(--line)}
+.ev-row:last-child{border-bottom:0}
+.ev-lbl{display:flex;align-items:baseline;gap:6px;margin-bottom:7px}
+.ev-lbl b{font-size:.92rem}
+.ev-lbl i{font-style:normal;font-size:.7rem}.ev-lbl i.up{color:#2E7D32}.ev-lbl i.down{color:#C62828}
+.ev-lbl .ev-val{margin-left:auto;font-weight:800;font-size:.82rem}
+.ev-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.ev-bars button{height:14px;border-radius:7px;border:0;background:var(--ev-track,#E3EAE5);cursor:pointer;padding:0;transition:background .2s,transform .1s}
+.ev-bars button.on{background:var(--c)}
+.ev-bars button:active{transform:scaleY(1.3)}
+[data-theme=dark] .ev,.dark .ev{--ev-track:#2a352d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ev{--ev-track:#2a352d}}
+
+.oc-sumrow{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:6px 0 8px}
+.oc-sumrow .red{color:#C62828}.oc-sumrow .green{color:#2E7D32}
+.oc-list{display:grid;gap:8px;margin-bottom:10px}
+.oc-card{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);border-left:5px solid var(--oc);background:var(--surface);border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+.oc-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.oc-type{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.oc-main b{font-size:.98rem}
+.oc-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);align-items:center}
+.oc-meta>span:not(.oc-lvl)::before{content:"·";margin-right:8px;color:var(--faint)}
+.oc-meta>span:first-child::before{content:none}
+.oc-lvl{display:inline-flex;align-items:center;gap:2px;font-weight:700;color:var(--c)}
+.oc-lvl i{width:5px;height:12px;border-radius:2px;background:var(--line);display:inline-block}
+.oc-lvl i:nth-child(1){height:7px}.oc-lvl i:nth-child(2){height:10px}
+.oc-lvl i.on{background:var(--c)}
+.oc-lvl i:last-of-type{margin-right:4px}
+.oc-note{font-size:.8rem;color:var(--ink);opacity:.85;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.oc-ph{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 52px;background:var(--surface-2)}
+.oc-go{color:var(--faint)}
+.oc-add{background:var(--surface-2);border-radius:16px;padding:10px}
+.oc-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.oc-tabs::-webkit-scrollbar{display:none}
+.oc-tabs button{flex:0 0 auto;border:0;background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.oc-tabs button.on{background:var(--c);color:#fff;box-shadow:none}
+.oc-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.oc-sug button{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;font:inherit;font-size:.82rem;color:var(--ink);cursor:pointer}
+.oc-sug button svg{width:13px;height:13px;color:var(--primary)}
+.oc-sug button.other{border-style:solid;color:var(--primary);font-weight:700}
+.oc-meas{margin-top:12px}
+.oc-sub{font-weight:700;font-size:.88rem;margin-bottom:6px}
+.oc-mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.oc-mgrid label{display:flex;flex-direction:column;gap:3px;font-size:.72rem;color:var(--muted);font-weight:600}
+.oc-mgrid input{width:100%;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.92rem;color:var(--ink)}
+.oc-mgrid .ex{grid-column:1/-1;flex-direction:row;gap:6px}
+.oc-mgrid .ex input:first-child{flex:2}.oc-mgrid .ex input:last-child{flex:1}
+.oc-niv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.oc-niv button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.oc-niv button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--c)}
+.oc-niv .oc-lvl i{width:7px}.oc-niv .oc-lvl i:nth-child(1){height:9px}.oc-niv .oc-lvl i:nth-child(2){height:13px}.oc-niv .oc-lvl i:nth-child(3){height:17px}
+.oc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.oc-chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 11px;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+.oc-chips button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.oc-phs{display:flex;gap:6px;overflow-x:auto}
+.oc-phs button{flex:0 0 64px;height:64px;border-radius:10px;overflow:hidden;border:3px solid transparent;padding:0;background:var(--surface-2);cursor:pointer}
+.oc-phs button.on{border-color:var(--accent)}
+.oc-phs img{width:100%;height:100%;object-fit:cover;display:block}
+div.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
+/* relatório da visita: prévia */
+.tr-pages{max-height:52vh;overflow:auto;display:grid;gap:10px;padding:8px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);-webkit-overflow-scrolling:touch;transition:opacity .2s}
+.tr-pages img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff;min-height:120px}
+.tr-pages.only1 img:not(:first-child){opacity:.35}
+.tr-fmt{display:flex;width:100%}
+.tr-fmt button{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.15;padding-top:7px;padding-bottom:7px}
+.tr-fmt button small{font-size:.66rem;font-weight:500;opacity:.8}
+.tr-fmt button[hidden]{display:none}
+.vt-nota{margin-left:6px;font-size:.72rem;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:1px 7px;vertical-align:1px}
+
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
@@ -4136,6 +4224,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const recClean = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((x) => ({
     product_id: B.intOrNone(x.product_id), product_name: String(x.product_name || "").trim().slice(0, 200), dose: String(x.dose == null ? "" : x.dose).trim().slice(0, 30),
     dose_unit: String(x.dose_unit || "").trim().slice(0, 20), target: String(x.target || "").trim().slice(0, 200), notes: String(x.notes || "").trim().slice(0, 400) })).filter((x) => x.product_name);
+  /* avaliação da lavoura: notas 1-5 por critério -> nota geral 0-100 */
+  const CRIT = ["sanidade", "pragas", "daninhas", "nutricao", "desenvolvimento", "agua"];
+  const OCC_T = ["praga", "doenca", "daninha", "nutricao", "ambiente", "positivo"];
+  const scoreOf = (sc) => { const vals = CRIT.map((k) => Number(sc && sc[k])).filter((x) => x >= 1 && x <= 5); return vals.length ? Math.round(((vals.reduce((a, b) => a + b, 0) / vals.length - 1) / 4) * 100) : null; };
+  const sitOf = (n) => (n === null ? "" : n >= 70 ? "boa" : n >= 45 ? "atencao" : "critica");
+  B.tecScoreOf = scoreOf; B.tecSitOf = sitOf;
+  const occOf = (v) => Array.isArray(v.tec_occ) ? v.tec_occ : (Array.isArray(v.tec_tags) ? v.tec_tags : []).map((t, i) => ({ id: "t" + i, tipo: /bom desenv/i.test(t) ? "positivo" : /daninha/i.test(t) ? "daninha" : /defici/i.test(t) ? "nutricao" : /estresse|fitotox/i.test(t) ? "ambiente" : /percevejo|lagarta|mosca|cigarrinha|nematoide/i.test(t) ? "praga" : "doenca", nome: t, nivel: "", incid: "", onde: "", nota: "", photo: null }));
   function tecRow(v) {
     const c = B.get("clients", v.client_id) || {};
     const photos = B.filter("photos", (p) => p.visit_id === v.id).sort((a, b) => a.id - b.id)
@@ -4144,6 +4239,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       date: v.done_date || v.planned_date, crop: v.tec_crop || "", stage: v.observed_stage || "", place: v.tec_place || "", area_ha: v.tec_area || "",
       observations: v.observations || "", conclusion: v.conclusion || "", next_followup_date: v.next_followup_date || "", recs: v.recs || [], photos,
       situacao: v.tec_status || "", tags: Array.isArray(v.tec_tags) ? v.tec_tags : [],
+      scores: v.tec_scores || {}, nota: scoreOf(v.tec_scores), sit_manual: !!v.tec_sit_manual, occ: occOf(v), meas: v.tec_meas || {},
       loc: v.tec_loc || null, geom: Array.isArray(v.tec_geom) ? v.tec_geom : null, geom_ha: Array.isArray(v.tec_geom) ? Math.round(B.geoAreaHa(v.tec_geom) * 100) / 100 : null };
   }
   route("GET", "/api/tec-visits", (req) => {
@@ -4163,7 +4259,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("GET", "/api/tec-visits/{id}", (req) => {
     const v = B.owned("visits", B.param(req, "id"), "Visita");
     const prev = B.filter("visits", (x) => x.id !== v.id && x.client_id === v.client_id && x.tec_loc).sort((a, b) => (b.done_date || "").localeCompare(a.done_date || "") || b.id - a.id)[0];
-    return { ...tecRow(v), prev_loc: prev ? { loc: prev.tec_loc, geom: prev.tec_geom || null, place: prev.tec_place || "", date: prev.done_date || prev.planned_date } : null };
+    const pe = B.filter("visits", (x) => x.id !== v.id && x.client_id === v.client_id && x.kind === "tecnica" && (x.tec_status || scoreOf(x.tec_scores) !== null) && (x.done_date || "") <= (v.done_date || "9999"))
+      .sort((a, b) => (b.done_date || "").localeCompare(a.done_date || "") || b.id - a.id)[0];
+    return { ...tecRow(v), prev_eval: pe ? { id: pe.id, date: pe.done_date, nota: scoreOf(pe.tec_scores), situacao: pe.tec_status || "", scores: pe.tec_scores || {} } : null, prev_loc: prev ? { loc: prev.tec_loc, geom: prev.tec_geom || null, place: prev.tec_place || "", date: prev.done_date || prev.planned_date } : null };
   });
   route("PUT", "/api/tec-visits/{id}", (req) => {
     const v = B.owned("visits", B.param(req, "id"), "Visita"); const d = req.body || {}; const ch = { updated_at: now() };
@@ -4186,6 +4284,19 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const g = Array.isArray(d.geom) ? d.geom.slice(0, 1500).map((q) => [Math.round(Number(q[0]) * 1e6) / 1e6, Math.round(Number(q[1]) * 1e6) / 1e6]).filter((q) => isFinite(q[0]) && isFinite(q[1]) && Math.abs(q[0]) <= 90 && Math.abs(q[1]) <= 180) : [];
       ch.tec_geom = g.length >= 3 ? g : null;
     }
+    if (d.scores !== undefined) {
+      const sc = {}; CRIT.forEach((k) => { const n = Number(d.scores && d.scores[k]); if (n >= 1 && n <= 5) sc[k] = Math.round(n); });
+      ch.tec_scores = sc;
+      if (!v.tec_sit_manual && d.situacao === undefined) ch.tec_status = sitOf(scoreOf(sc));
+    }
+    if (d.sit_manual !== undefined) { ch.tec_sit_manual = d.sit_manual ? 1 : 0; if (!d.sit_manual && d.situacao === undefined) ch.tec_status = sitOf(scoreOf(ch.tec_scores || v.tec_scores)); }
+    if (d.occ !== undefined) {
+      const S = (x, n) => String(x == null ? "" : x).trim().slice(0, n);
+      ch.tec_occ = (Array.isArray(d.occ) ? d.occ : []).slice(0, 40).map((o, i) => ({ id: S(o.id, 20) || "o" + Date.now().toString(36) + i, tipo: OCC_T.includes(o.tipo) ? o.tipo : "doenca", nome: S(o.nome, 60),
+        nivel: ["baixo", "medio", "alto"].includes(o.nivel) ? o.nivel : "", incid: S(o.incid, 20), onde: S(o.onde, 40), nota: S(o.nota, 300), photo: Number(o.photo) > 0 ? Number(o.photo) : null })).filter((o) => o.nome);
+      ch.tec_tags = ch.tec_occ.filter((o) => o.tipo !== "positivo").map((o) => o.nome).slice(0, 30);
+    }
+    if (d.meas !== undefined) { const m = {}; ["estande", "altura", "desfolha", "extra_nome", "extra_valor"].forEach((k) => { const x = String((d.meas || {})[k] == null ? "" : d.meas[k]).trim().slice(0, 30); if (x) m[k] = x; }); ch.tec_meas = m; }
     if (d.situacao !== undefined) ch.tec_status = ["boa", "atencao", "critica"].includes(d.situacao) ? d.situacao : "";
     if (d.tags !== undefined) ch.tec_tags = (Array.isArray(d.tags) ? d.tags : []).map((x) => String(x).trim().slice(0, 40)).filter(Boolean).slice(0, 30);
     B.update("visits", v.id, ch); return tecRow(B.get("visits", v.id));
@@ -8469,6 +8580,203 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   }, { tab: "painel" });
 })();
 
+/* ---- vt_eval.js ---- */
+/* Visita técnica — avaliação da lavoura (nota por critérios) e "O que você viu" (ocorrências estruturadas,
+   pontos positivos e medições). Usado pela tela da visita e pelo relatório (PDF / imagem). */
+(function () {
+  "use strict";
+  const { html, raw } = App;
+  const I = App.icon;
+
+  const CRIT = [
+    ["sanidade", "Doenças", "sanidade de folhas, haste e raiz"],
+    ["pragas", "Pragas", "insetos, ácaros, nematoides"],
+    ["daninhas", "Plantas daninhas", "infestação e competição"],
+    ["nutricao", "Nutrição", "cor, sintomas de deficiência"],
+    ["desenvolvimento", "Desenvolvimento", "estande, porte, uniformidade"],
+    ["agua", "Água e clima", "umidade, estresse, encharcamento"],
+  ];
+  const LV = ["", "Ruim", "Fraca", "Regular", "Boa", "Ótima"];
+  const LVC = ["#9AA59F", "#C62828", "#EF6C00", "#E0A800", "#7CB342", "#2E7D32"];
+  const SIT = { boa: ["Boa", "#2E7D32", "Lavoura em boas condições"], atencao: ["Atenção", "#E0A800", "Pede acompanhamento de perto"], critica: ["Crítica", "#C62828", "Precisa de ação imediata"] };
+  const TIPOS = [
+    ["praga", "Pragas", "Praga", "#C2560C"], ["doenca", "Doenças", "Doença", "#8E3FA8"], ["daninha", "Daninhas", "Daninha", "#7A6A1F"],
+    ["nutricao", "Nutrição", "Nutrição", "#1F6FB2"], ["ambiente", "Clima/manejo", "Clima/manejo", "#56636B"], ["positivo", "Pontos positivos", "Ponto positivo", "#2E7D32"],
+  ];
+  const TIPO = Object.fromEntries(TIPOS.map((t) => [t[0], t]));
+  const NIV = { baixo: ["Baixo", "#8BB33A", 1], medio: ["Médio", "#E0A800", 2], alto: ["Alto", "#C62828", 3] };
+  const ONDE = ["Geral", "Reboleiras", "Bordadura", "Baixada", "Pontual", "Terço inferior", "Ponteiro"];
+  const INC = ["5%", "10%", "20%", "30%", "50%+"];
+
+  const G = {
+    daninha: ["Buva", "Capim-amargo", "Pé-de-galinha", "Caruru", "Trapoeraba", "Corda-de-viola", "Leiteiro", "Capim-colchão", "Picão-preto", "Tiguera"],
+    nutricao: ["Deficiência de N", "Deficiência de P", "Deficiência de K", "Deficiência de S", "Deficiência de Mn", "Deficiência de Zn", "Deficiência de B", "Clorose", "Acidez / Al tóxico"],
+    ambiente: ["Estresse hídrico", "Encharcamento", "Fitotoxidez", "Granizo", "Compactação", "Falha de estande", "Acamamento", "Deriva"],
+    positivo: ["Bom estande", "Lavoura uniforme", "Boa sanidade", "Bom vigor", "Bom controle de daninhas", "Boa cobertura de solo", "Bom enraizamento"],
+  };
+  const CAT = {
+    soja: { praga: ["Percevejo-marrom", "Percevejo-barriga-verde", "Lagarta-falsa-medideira", "Helicoverpa", "Spodoptera", "Lagarta-da-soja", "Mosca-branca", "Ácaro", "Tamanduá-da-soja", "Vaquinha", "Nematoide"],
+      doenca: ["Ferrugem-asiática", "Mancha-alvo", "Antracnose", "Oídio", "Mofo-branco", "Crestamento foliar", "Mancha-parda", "Míldio", "Podridão de raiz"], pos: ["Boa nodulação", "Bom pegamento de vagens", "Fechamento das entrelinhas"] },
+    milho: { praga: ["Cigarrinha", "Lagarta-do-cartucho", "Percevejo-barriga-verde", "Lagarta-da-espiga", "Pulgão", "Corós", "Larva-alfinete", "Broca-da-cana"],
+      doenca: ["Enfezamento", "Mancha-branca", "Cercosporiose", "Ferrugem-polissora", "Ferrugem-comum", "Helmintosporiose", "Bipolaris", "Podridão do colmo", "Grãos ardidos"], pos: ["Espigas bem granadas", "Colmo firme"] },
+    feijao: { praga: ["Mosca-branca", "Vaquinha", "Lagarta", "Ácaro-branco", "Cigarrinha-verde", "Tripes"], doenca: ["Antracnose", "Mancha-angular", "Mofo-branco", "Ferrugem", "Crestamento bacteriano", "Mosaico-dourado", "Podridão radicular"], pos: ["Boa florada", "Bom pegamento de vagens"] },
+    algodao: { praga: ["Bicudo", "Lagarta-rosada", "Spodoptera", "Helicoverpa", "Pulgão", "Ácaro-rajado", "Mosca-branca", "Percevejo"], doenca: ["Ramulária", "Mancha-alvo", "Ramulose", "Alternária", "Doença-azul"], pos: ["Boa retenção de capulhos"] },
+    cafe: { praga: ["Bicho-mineiro", "Broca-do-café", "Ácaro-vermelho", "Cochonilha", "Cigarra"], doenca: ["Ferrugem", "Cercosporiose", "Phoma", "Mancha-aureolada", "Antracnose"], pos: ["Boa florada", "Boa carga pendente"] },
+    cana: { praga: ["Broca-da-cana", "Cigarrinha-das-raízes", "Sphenophorus", "Migdolus", "Cupim"], doenca: ["Ferrugem-alaranjada", "Ferrugem-marrom", "Carvão", "Escaldadura", "Mosaico"], pos: ["Boa brotação", "Bom perfilhamento"] },
+    trigo: { praga: ["Pulgão", "Lagarta", "Percevejo"], doenca: ["Brusone", "Ferrugem-da-folha", "Giberela", "Mancha-amarela", "Oídio"], pos: ["Bom perfilhamento"] },
+    tomate: { praga: ["Traça-do-tomateiro", "Mosca-branca", "Tripes", "Ácaro", "Broca-pequena"], doenca: ["Requeima", "Pinta-preta", "Septoriose", "Murcha-bacteriana", "Geminivírus"], pos: ["Boa frutificação"] },
+    pastagem: { praga: ["Cigarrinha-das-pastagens", "Lagarta", "Cupim"], doenca: ["Mela", "Ferrugem"], pos: ["Boa cobertura", "Boa rebrota"] },
+  };
+  const cropKey = (c) => { const s = String(c || "").toLowerCase(); return /soja/.test(s) ? "soja" : /milho|sorgo/.test(s) ? "milho" : /feij/.test(s) ? "feijao" : /algod/.test(s) ? "algodao" : /caf/.test(s) ? "cafe" : /cana/.test(s) ? "cana" : /trigo/.test(s) ? "trigo" : /tomate/.test(s) ? "tomate" : /pasta/.test(s) ? "pastagem" : ""; };
+  const catalog = (crop, tipo) => {
+    const k = cropKey(crop);
+    if (tipo === "praga" || tipo === "doenca") return k ? CAT[k][tipo] : [...new Set([...CAT.soja[tipo].slice(0, 6), ...CAT.milho[tipo].slice(0, 5)])];
+    if (tipo === "positivo") return [...G.positivo, ...(k ? CAT[k].pos : [])];
+    return G[tipo] || [];
+  };
+
+  const scoreOf = (sc) => { const vals = CRIT.map(([k]) => Number(sc && sc[k])).filter((x) => x >= 1 && x <= 5); return vals.length ? Math.round(((vals.reduce((a, b) => a + b, 0) / vals.length - 1) / 4) * 100) : null; };
+  const sitColor = (n) => (n === null ? "#9AA59F" : n >= 70 ? SIT.boa[1] : n >= 45 ? SIT.atencao[1] : SIT.critica[1]);
+  const uid = () => "o" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  App.VT = { CRIT, LV, LVC, SIT, TIPOS, TIPO, NIV, scoreOf, sitColor };
+
+  const ring = (n, color, size = 116) => {
+    const r = size / 2 - 9, c = 2 * Math.PI * r, f = n === null ? 0 : Math.max(0.001, n / 100);
+    return html`<svg class="ev-ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--ev-track,#E3EAE5)" stroke-width="11"/>
+      ${n === null ? "" : html`<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`}</svg>`;
+  };
+
+  /* ---------- seção 1: situação ---------- */
+  function sitHtml(v) {
+    const n = scoreOf(v.scores), sit = v.situacao, col = sit ? SIT[sit][1] : sitColor(n);
+    const pe = v.prev_eval; const dn = pe && pe.nota !== null && n !== null ? n - pe.nota : null;
+    const rated = CRIT.filter(([k]) => v.scores[k]).length;
+    return html`<div class="vt-h" style="justify-content:space-between;display:flex;width:100%"><span style="display:flex;align-items:center;gap:8px"><span class="n">1</span>Situação da lavoura</span>
+        <span class="ev-mode">${v.sit_manual ? html`<button type="button" class="ev-auto" data-evauto="1">manual · voltar ao automático</button>` : rated ? "nota automática" : ""}</span></div>
+      <div class="ev-top" style="--sc:${col}">
+        <div class="ev-ringbox">${ring(n, col)}<div class="ev-num"><b>${n === null ? "—" : n}</b><span>${n === null ? "sem nota" : "de 100"}</span></div></div>
+        <div class="ev-sum">
+          <div class="ev-sit" style="color:${col}">${sit ? SIT[sit][0] : "Avalie a lavoura"}</div>
+          <div class="small muted">${sit ? SIT[sit][2] : "Dê uma nota em cada item abaixo. A situação é calculada sozinha."}</div>
+          ${pe ? html`<div class="ev-trend ${dn > 0 ? "up" : dn < 0 ? "down" : ""}">${dn === null ? html`Última visita (${App.date(pe.date)}): <b>${pe.situacao ? SIT[pe.situacao][0] : "—"}</b>`
+            : html`${dn > 0 ? "▲" : dn < 0 ? "▼" : "="} ${dn === 0 ? "igual à" : Math.abs(dn) + " pts " + (dn > 0 ? "melhor que" : "pior que")} a visita de ${App.date(pe.date)}`}</div>` : ""}
+          <div class="ev-sits">${Object.entries(SIT).map(([k, [l, c]]) => html`<button type="button" data-sit="${k}" class="${sit === k ? "on" : ""}" style="--c:${c}">${l}</button>`)}</div>
+        </div></div>
+      <div class="ev-crit">${CRIT.map(([k, l, sub]) => {
+        const val = Number(v.scores[k]) || 0, pv = pe && pe.scores ? Number(pe.scores[k]) || 0 : 0;
+        return html`<div class="ev-row"><div class="ev-lbl"><b>${l}</b>${pv && val && pv !== val ? html`<i class="${val > pv ? "up" : "down"}">${val > pv ? "▲" : "▼"}</i>` : ""}<span class="tiny muted">${val ? "" : sub}</span>
+            <span class="ev-val" style="color:${LVC[val]}">${LV[val] || ""}</span></div>
+          <div class="ev-bars" role="group" aria-label="${l}">${[1, 2, 3, 4, 5].map((i) => html`<button type="button" data-crit="${k}" data-val="${i}" aria-label="${l}: ${LV[i]}" class="${i <= val ? "on" : ""}" style="--c:${LVC[val || i]}"></button>`)}</div></div>`;
+      })}</div>`;
+  }
+
+  /* ---------- seção 4: o que você viu ---------- */
+  let curTipo = "praga";
+  function seenHtml(v) {
+    const occ = v.occ || [], probs = occ.filter((o) => o.tipo !== "positivo"), pos = occ.filter((o) => o.tipo === "positivo");
+    const altos = probs.filter((o) => o.nivel === "alto").length;
+    const used = new Set(occ.map((o) => o.nome.toLowerCase()));
+    const sug = catalog(v.crop, curTipo).filter((s) => !used.has(s.toLowerCase()));
+    const m = v.meas || {};
+    const card = (o) => {
+      const t = TIPO[o.tipo] || TIPO.doenca, nv = NIV[o.nivel], col = o.tipo === "positivo" ? t[3] : nv ? nv[1] : "#9AA59F";
+      const ph = o.photo && v.photos.find((p) => p.id === o.photo);
+      return html`<button type="button" class="oc-card" data-occ="${o.id}" style="--oc:${col}">
+        <span class="oc-main"><span class="oc-type" style="color:${t[3]}">${t[2]}</span><b>${o.nome}</b>
+          <span class="oc-meta">${o.tipo !== "positivo" && nv ? html`<span class="oc-lvl" style="--c:${nv[1]}">${[1, 2, 3].map((i) => html`<i class="${i <= nv[2] ? "on" : ""}"></i>`)}${nv[0]}</span>` : ""}${o.incid ? html`<span>${o.incid}</span>` : ""}${o.onde ? html`<span>${o.onde}</span>` : ""}</span>
+          ${o.nota ? html`<span class="oc-note">${o.nota}</span>` : ""}</span>
+        ${ph ? html`<img class="oc-ph" data-photo="${ph.id}" alt="">` : html`<span class="oc-go">${I("edit", "sm")}</span>`}</button>`;
+    };
+    return html`<div class="vt-h"><span class="n">4</span>O que você viu</div>
+      ${occ.length ? html`<div class="oc-sumrow"><span><b>${probs.length}</b> ${probs.length === 1 ? "ocorrência" : "ocorrências"}</span>${altos ? html`<span class="red"><b>${altos}</b> em nível alto</span>` : ""}${pos.length ? html`<span class="green"><b>${pos.length}</b> ${pos.length === 1 ? "ponto positivo" : "pontos positivos"}</span>` : ""}</div>` : ""}
+      ${probs.length ? html`<div class="oc-list">${probs.sort((a, b) => ((NIV[b.nivel] || [0, 0, 0])[2] - (NIV[a.nivel] || [0, 0, 0])[2])).map(card)}</div>` : ""}
+      ${pos.length ? html`<div class="oc-list">${pos.map(card)}</div>` : ""}
+      <div class="oc-add">
+        <div class="oc-tabs">${TIPOS.map(([k, l, , c]) => html`<button type="button" data-otipo="${k}" class="${curTipo === k ? "on" : ""}" style="--c:${c}">${l}</button>`)}</div>
+        <div class="oc-sug">${sug.map((s) => html`<button type="button" data-osug="${s}">${I("plus", "sm")}${s}</button>`)}<button type="button" class="other" data-osug="">${I("plus", "sm")}Outra…</button></div>
+        <p class="tiny muted" style="margin:6px 2px 0">${v.crop ? `Sugestões para ${v.crop}.` : "Informe a cultura em “Dados da visita” para sugestões certas."} Toque para registrar o nível, a incidência e onde está.</p>
+      </div>
+      <div class="oc-meas"><div class="oc-sub">Medições <span class="tiny muted">opcional</span></div>
+        <div class="oc-mgrid">
+          <label><span>Estande</span><input data-meas="estande" value="${m.estande || ""}" inputmode="decimal" placeholder="pl/m"></label>
+          <label><span>Altura</span><input data-meas="altura" value="${m.altura || ""}" inputmode="decimal" placeholder="cm"></label>
+          <label><span>Desfolha</span><input data-meas="desfolha" value="${m.desfolha || ""}" inputmode="decimal" placeholder="%"></label>
+          <label class="ex"><input data-meas="extra_nome" value="${m.extra_nome || ""}" placeholder="Outra (ex.: vagens/pl)"><input data-meas="extra_valor" value="${m.extra_valor || ""}" placeholder="valor"></label>
+        </div></div>
+      <div class="form" style="margin-top:12px">${App.field("observations", "Observações gerais", { type: "textarea", value: v.observations, placeholder: "Conte como está a lavoura. Dica: toque no microfone do teclado para ditar." })}</div>`;
+  }
+
+  function occSheet(v, o, save, done) {
+    const isNew = !o.id, t = TIPO[o.tipo] || TIPO.doenca, pos = o.tipo === "positivo";
+    let st = { nivel: o.nivel || (pos || !isNew ? o.nivel || "" : "medio"), incid: o.incid || "", onde: o.onde || "", photo: o.photo || null };
+    App.modal({
+      title: isNew ? `${t[2]}: registrar` : t[2],
+      body: html`<div class="form oc-sheet">
+        ${App.field("nome", "Nome", { value: o.nome || "", placeholder: "Ex.: Ferrugem-asiática" })}
+        ${pos ? "" : html`<div class="field"><span class="fl">Nível</span><div class="oc-niv">${Object.entries(NIV).map(([k, [l, c, n]]) => html`<button type="button" data-niv="${k}" style="--c:${c}" class="${st.nivel === k ? "on" : ""}"><span class="oc-lvl" style="--c:${c}">${[1, 2, 3].map((i) => html`<i class="${i <= n ? "on" : ""}"></i>`)}</span>${l}</button>`)}</div></div>
+          <div class="field"><span class="fl">Incidência / severidade</span><div class="oc-chips" data-grp="incid">${INC.map((x) => html`<button type="button" data-v="${x}" class="${st.incid === x ? "on" : ""}">${x}</button>`)}</div>
+            <input name="incid" value="${st.incid}" placeholder="ou digite: 2 percevejos/pano, 15% desfolha…" style="margin-top:6px"></div>`}
+        <div class="field"><span class="fl">Onde</span><div class="oc-chips" data-grp="onde">${ONDE.map((x) => html`<button type="button" data-v="${x}" class="${st.onde === x ? "on" : ""}">${x}</button>`)}</div></div>
+        ${App.field("nota", "Observação", { type: "textarea", value: o.nota || "", placeholder: "opcional" })}
+        ${v.photos.length ? html`<div class="field"><span class="fl">Foto da ocorrência</span><div class="oc-phs">${v.photos.map((p) => html`<button type="button" data-ph="${p.id}" class="${st.photo === p.id ? "on" : ""}"><img data-photo="${p.id}" alt=""></button>`)}</div></div>` : ""}
+        ${isNew ? "" : html`<button type="button" class="btn ghost sm danger" data-odel="1" style="margin-top:6px">${I("trash", "sm")} Excluir</button>`}</div>`.s,
+      actions: [{ label: isNew ? "Adicionar" : "Salvar", cls: "primary", onClick: async (close, m) => {
+        const nome = m.querySelector("[name=nome]").value.trim(); if (!nome) throw new Error("Informe o nome");
+        const inc = m.querySelector("[name=incid]");
+        const rec = { id: o.id || uid(), tipo: o.tipo, nome, nivel: st.nivel, incid: inc ? inc.value.trim() : "", onde: st.onde, nota: m.querySelector("[name=nota]").value.trim(), photo: st.photo };
+        const list = (v.occ || []).filter((x) => x.id !== rec.id); const at = (v.occ || []).findIndex((x) => x.id === rec.id);
+        if (at >= 0) list.splice(at, 0, rec); else list.push(rec);
+        await save({ occ: list }); close(1); done();
+      } }],
+      onOpen: (m, close) => {
+        m.querySelectorAll("[data-niv]").forEach((b) => (b.onclick = () => { st.nivel = st.nivel === b.dataset.niv ? "" : b.dataset.niv; m.querySelectorAll("[data-niv]").forEach((x) => x.classList.toggle("on", x.dataset.niv === st.nivel)); }));
+        m.querySelectorAll(".oc-chips").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+          const k = g.dataset.grp; st[k] = st[k] === b.dataset.v ? "" : b.dataset.v; g.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.v === st[k]));
+          if (k === "incid") m.querySelector("[name=incid]").value = st.incid;
+        })));
+        const inc = m.querySelector("[name=incid]"); if (inc) inc.oninput = () => { st.incid = inc.value; m.querySelectorAll('[data-grp="incid"] button').forEach((x) => x.classList.toggle("on", x.dataset.v === inc.value.trim())); };
+        m.querySelectorAll("[data-ph]").forEach((b) => (b.onclick = () => { const id = Number(b.dataset.ph); st.photo = st.photo === id ? null : id; m.querySelectorAll("[data-ph]").forEach((x) => x.classList.toggle("on", Number(x.dataset.ph) === st.photo)); }));
+        const del = m.querySelector("[data-odel]");
+        if (del) del.onclick = async () => { await save({ occ: (v.occ || []).filter((x) => x.id !== o.id) }); close(1); done(); };
+      },
+    });
+  }
+
+  /* monta e liga as duas seções dentro da tela da visita */
+  App.VT.mount = (view, v, save) => {
+    const box1 = view.querySelector("#ev-box"), box4 = view.querySelector("#seen-box");
+    const r1 = () => { box1.innerHTML = sitHtml(v).s; bind1(); };
+    const r4 = () => { const y = window.scrollY; box4.innerHTML = seenHtml(v).s; bind4(); window.scrollTo(0, y);
+      const tb = box4.querySelector(".oc-tabs"), on = tb && tb.querySelector(".on"); if (on) tb.scrollLeft = Math.max(0, on.offsetLeft - tb.offsetLeft - 8); };
+    function bind1() {
+      box1.querySelectorAll("[data-crit]").forEach((b) => (b.onclick = async () => {
+        const k = b.dataset.crit, n = Number(b.dataset.val); const sc = { ...v.scores }; if (Number(sc[k]) === n) delete sc[k]; else sc[k] = n;
+        v.scores = sc; r1(); await save({ scores: sc }); r1();
+      }));
+      box1.querySelectorAll("[data-sit]").forEach((b) => (b.onclick = async () => {
+        const k = v.situacao === b.dataset.sit ? "" : b.dataset.sit; await save({ situacao: k, sit_manual: true }); r1();
+      }));
+      const au = box1.querySelector("[data-evauto]"); if (au) au.onclick = async () => { await save({ sit_manual: false }); r1(); };
+    }
+    function bind4() {
+      box4.querySelectorAll("[data-otipo]").forEach((b) => (b.onclick = () => { curTipo = b.dataset.otipo; r4(); }));
+      box4.querySelectorAll("[data-osug]").forEach((b) => (b.onclick = () => occSheet(v, { tipo: curTipo, nome: b.dataset.osug }, save, r4)));
+      box4.querySelectorAll("[data-occ]").forEach((b) => (b.onclick = () => { const o = v.occ.find((x) => x.id === b.dataset.occ); if (o) occSheet(v, o, save, r4); }));
+      let t = null;
+      box4.querySelectorAll("[data-meas]").forEach((inp) => {
+        const push = () => { clearTimeout(t); t = null; const m = {}; box4.querySelectorAll("[data-meas]").forEach((x) => { if (x.value.trim()) m[x.dataset.meas] = x.value.trim(); });
+          if (JSON.stringify(m) !== JSON.stringify(v.meas || {})) save({ meas: m }); };
+        inp.oninput = () => { clearTimeout(t); t = setTimeout(push, 800); }; inp.onblur = push;
+      });
+      const ob = box4.querySelector("[name=observations]");
+      if (ob) { let to = null, last = ob.value; const push = () => { clearTimeout(to); if (ob.value === last) return; last = ob.value; save({ observations: ob.value }); };
+        ob.oninput = () => { clearTimeout(to); to = setTimeout(push, 800); }; ob.onblur = push; }
+    }
+    r1(); r4();
+  };
+})();
+
 /* ---- visita_tec.js ---- */
 /* Visita técnica: fotos do campo, anotações, recomendações de produtos, relatório em PDF com a logo
    para mandar ao produtor e cotação das recomendações. */
@@ -8511,7 +8819,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const card = (v) => html`<a class="vt-card" href="#/visita-tecnica/${v.id}" data-search="${(nm(v.client_name) + " " + v.crop + " " + v.place + " " + v.tags.join(" ")).toLowerCase()}">
         <div class="vt-thumb">${v.photos[0] ? html`<img data-photo="${v.photos[0].id}" alt="">` : I("camera")}${v.photos.length > 1 ? html`<span class="vt-n">+${v.photos.length - 1}</span>` : ""}</div>
         <div class="grow">
-          <div class="vt-ttl">${v.situacao ? html`<i class="vt-dot ${SIT[v.situacao][1]}" title="${SIT[v.situacao][0]}"></i>` : ""}<b>${nm(v.client_name)}</b></div>
+          <div class="vt-ttl">${v.situacao ? html`<i class="vt-dot ${SIT[v.situacao][1]}" title="${SIT[v.situacao][0]}"></i>` : ""}<b>${nm(v.client_name)}</b>${v.nota !== null && v.nota !== undefined ? html`<span class="vt-nota" style="--c:${App.VT.sitColor(v.nota)}">${v.nota}</span>` : ""}</div>
           <div class="meta">${App.date(v.date)}${v.crop ? " · " + v.crop : ""}${v.stage ? " " + v.stage : ""}${v.loc ? html` · <span class="vt-pin">${I("pin", "sm")}</span>` : ""}</div>
           ${v.tags.length ? html`<div class="vt-tags sm">${v.tags.slice(0, 2).map((t) => html`<span>${t}</span>`)}${v.tags.length > 2 ? html`<span>+${v.tags.length - 2}</span>` : ""}</div>`
             : html`<div class="meta">${v.photos.length} foto(s)${v.recs.length ? ` · ${v.recs.length} recomendação(ões)` : ""}</div>`}
@@ -8553,7 +8861,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const P = prods.items; const byName = {}; P.forEach((p) => (byName[p.name.trim().toLowerCase()] = p));
     const save = async (patch) => { try { Object.assign(v, await App.put(`/api/tec-visits/${v.id}`, patch)); flash(); } catch (e) { App.error(e); } };
     const flash = () => { const s = view.querySelector("#vt-saved"); if (s) { s.classList.add("on"); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove("on"), 1600); } };
-    const fresh = !v.observations && !v.photos.length && !v.recs.length;
+    const fresh = !v.observations && !v.photos.length && !v.recs.length && !(v.occ || []).length && v.nota === null;
     const draw = () => {
       const chips = [v.crop, v.stage, v.area_ha ? `${v.area_ha} ha` : "", v.place].filter(Boolean);
       view.innerHTML = html`
@@ -8564,8 +8872,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           ${chips.length ? html`<div class="vt-tags on-dark">${chips.map((c) => html`<span>${c}</span>`)}</div>` : html`<div class="tiny" style="opacity:.8">Toque em “Dados da visita” para informar cultura e estádio</div>`}
         </div>
 
-        <div class="vt-sec"><div class="vt-h"><span class="n">1</span>Situação da lavoura</div>
-          <div class="vt-sit">${Object.entries(SIT).map(([k, [l, c, sub]]) => html`<button type="button" class="${c} ${v.situacao === k ? "on" : ""}" data-sit="${k}"><i></i><b>${l}</b><span class="tiny">${sub}</span></button>`)}</div></div>
+        <div class="card vt-sec ev" id="ev-box"></div>
 
         <details class="card vt-data" ${fresh && !v.crop ? raw("open") : ""}><summary><span class="vt-h" style="margin:0"><span class="n">2</span>Dados da visita</span>${I("right", "sm")}</summary>
           <div class="form" style="margin-top:10px">
@@ -8583,9 +8890,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
               ${v.prev_loc ? html`<button type="button" class="btn ghost sm" id="vt-prevloc" style="margin-top:6px">Usar o local da visita de ${App.date(v.prev_loc.date)}${v.prev_loc.place ? " · " + v.prev_loc.place : ""}</button>` : ""}
               <p class="tiny muted" style="margin:6px 0 0">O local vai no relatório com a imagem de satélite e o link do mapa.</p>`}</div>
 
-        <div class="card vt-sec"><div class="vt-h"><span class="n">4</span>O que você viu</div>
-          <div class="vt-pills">${TAGS.map((t) => html`<button type="button" data-tag="${t}" class="${v.tags.includes(t) ? "on" : ""}">${t}</button>`)}</div>
-          <div class="form" style="margin-top:10px">${App.field("observations", "Anotações", { type: "textarea", value: v.observations, placeholder: "Ex.: mancha em reboleira na baixada, desfolha 10%, percevejo marrom 2/pano" })}</div></div>
+        <div class="card vt-sec seen" id="seen-box"></div>
 
         <div class="vt-sec"><div class="vt-h"><span class="n">5</span>Fotos <span class="tiny muted" style="font-weight:500">${v.photos.length ? `· ${v.photos.length}` : ""}</span></div>
           <div id="vt-upl" class="small muted"></div>
@@ -8624,10 +8929,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         else { el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(push, 800); }); el.addEventListener("blur", push); }
       });
       const refreshHero = () => { const open = view.querySelector(".vt-data") && view.querySelector(".vt-data").open; const y = window.scrollY; draw(); if (open) view.querySelector(".vt-data").open = true; window.scrollTo(0, y); };
-      App.on(view, "[data-sit]", "click", async (e, b) => { const k = v.situacao === b.dataset.sit ? "" : b.dataset.sit; await save({ situacao: k });
-        view.querySelectorAll("[data-sit]").forEach((x) => x.classList.toggle("on", x.dataset.sit === k)); });
-      App.on(view, "[data-tag]", "click", async (e, b) => { const t = b.dataset.tag; const tags = v.tags.includes(t) ? v.tags.filter((x) => x !== t) : [...v.tags, t];
-        b.classList.toggle("on"); await save({ tags }); });
+      App.VT.mount(view, v, save);
       App.on(view, "[data-ret]", "click", async (e, b) => { const dt = addDays(App.todayISO(), Number(b.dataset.ret)); const inp = view.querySelector("[name=next_followup_date]"); inp.value = dt; await save({ next_followup_date: dt }); App.toast(`Retorno marcado para ${App.date(dt)}`, "ok"); });
       App.on(view, "[data-cap]", "change", async (e, el) => { await App.put(`/api/photos/${el.dataset.cap}`, { caption: el.value }); const ph = v.photos.find((x) => x.id === Number(el.dataset.cap)); if (ph) ph.caption = el.value; flash(); });
       const onFiles = async (e) => {
@@ -8661,14 +8963,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       $("#vt-addrec").onclick = () => recForm(null, {});
       const a2 = $("#vt-addrec2"); if (a2) a2.onclick = () => recForm(null, {});
       App.on(view, "[data-rec]", "click", (e, b) => recForm(Number(b.dataset.rec), v.recs[Number(b.dataset.rec)]));
-      $("#vt-pdf").onclick = (e) => App.busy(e.currentTarget, async () => { const f = await tecPdf(v.id); await App.save(f.filename, f.data); }, "Gerando…");
-      $("#vt-wa").onclick = (e) => App.busy(e.currentTarget, async () => {
-        const f = await tecPdf(v.id);
-        const file = new File([f.data], f.filename, { type: "application/pdf" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Relatório de visita técnica" }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
-        await App.save(f.filename, f.data);
-        App.waShare(v.client_phone, `Olá! Segue o relatório da visita técnica de ${App.date(v.date)}. Qualquer dúvida estou à disposição.`, "Relatório");
-      }, "Gerando…");
+      $("#vt-pdf").onclick = (e) => App.busy(e.currentTarget, async () => { const f = await App.tecPdf(v.id); await App.save(f.filename, f.data); }, "Gerando…");
+      $("#vt-wa").onclick = () => App.tecSend(v.id);
       const qb = $("#vt-quote"); if (qb) qb.onclick = () => {
         const area = Number(String(v.area_ha || "").replace(",", ".")) || 0;
         App.state.quoteDraft = { H: { client_id: v.client_id, area_ha: v.area_ha || "" }, items: v.recs.map((r) => {
@@ -8710,62 +9006,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     draw();
   }, { tab: "mais" });
 
-  /* ================= PDF do relatório ================= */
-  async function tecPdf(id) {
-    const B = window.Backend, D = window.Docs;
-    const v = await B.handle("GET", `/api/tec-visits/${id}`);
-    const d = await new D.Pdf().init("Relatório de visita técnica", { brand: true });
-    const c = B.get("clients", v.client_id) || {};
-    d.kv([["Produtor", nm(v.client_name)], ["Propriedade / local", [c.property_name, v.place].filter(Boolean).join(" · ") || null], ["Município", c.city], ["Data da visita", B.br(v.date)],
-      ["Cultura", v.crop || null], ["Estádio observado", v.stage || null], ["Área", v.area_ha ? `${v.area_ha} ha` : null],
-      ["Situação da lavoura", v.situacao ? `${SIT[v.situacao][0]} — ${SIT[v.situacao][2]}` : null], ["Consultor", [d.st.seller_name, d.st.seller_phone].filter(Boolean).join(" · ") || null]]);
-    if (v.observations || v.tags.length) { d.h2("O que foi observado no campo"); if (v.tags.length) d.para("Ocorrências: " + v.tags.join(", "), { bold: true }); if (v.observations) d.para(v.observations); }
-    if (v.loc) {
-      d.h2("Local do talhão");
-      let img = null;
-      try { const u = App.staticMap ? await App.staticMap(v.loc, v.geom, 900, 420) : null; if (u) img = await d.doc.embedJpg(Uint8Array.from(atob(u.split(",")[1]), (ch) => ch.charCodeAt(0))); } catch (e) { img = null; }
-      if (img) { const w = d.CW, h = (w * img.height) / img.width; d.ensure(h + 8); d.page.drawImage(img, { x: d.M, y: d.y - h, width: w, height: h }); d.y -= h + 16; }
-      d.para(`Coordenadas: ${App.fmtLatLng(v.loc)}${v.geom_ha ? ` · área contornada: ${String(v.geom_ha).replace(".", ",")} ha` : ""}`, { size: 9.5 });
-      d.para(`Ver no mapa: ${App.mapsLink(v.loc)}`, { size: 8.5, color: d.gray });
-    }
-    if (v.photos.length) {
-      d.h2("Registro fotográfico");
-      const colW = (d.CW - 12) / 2, maxH = 200;
-      for (let i = 0; i < v.photos.length; i += 2) {
-        const pair = [];
-        for (const ph of v.photos.slice(i, i + 2)) {
-          const data = await B.getMedia("photo-" + ph.id); if (!data) continue;
-          try {
-            const bytes = Uint8Array.from(atob(data.split(",")[1]), (ch) => ch.charCodeAt(0));
-            const img = data.startsWith("data:image/png") ? await d.doc.embedPng(bytes) : await d.doc.embedJpg(bytes);
-            const s = Math.min(colW / img.width, maxH / img.height);
-            const ai = "";
-            const lines = [...(ph.caption ? d.wrap(ph.caption, d.f, 8.5, colW) : []), ...(ai ? d.wrap(ai, d.fb, 8.5, colW) : [])];
-            pair.push({ img, w: img.width * s, h: img.height * s, lines, aiN: ai ? d.wrap(ai, d.fb, 8.5, colW).length : 0 });
-          } catch (e) { /* formato não suportado */ }
-        }
-        if (!pair.length) continue;
-        const h = Math.max(...pair.map((x) => x.h + 6 + x.lines.length * 11)) + 10;
-        d.ensure(h);
-        pair.forEach((x, j) => {
-          const x0 = d.M + j * (colW + 12);
-          d.page.drawImage(x.img, { x: x0, y: d.y - x.h, width: x.w, height: x.h });
-          x.lines.forEach((l, k) => d.text(l, x0, d.y - x.h - 12 - k * 11, { size: 8.5, bold: k >= x.lines.length - x.aiN, color: k >= x.lines.length - x.aiN ? d.primary : d.gray }));
-        });
-        d.y -= h;
-      }
-    }
-    if (v.recs.length) {
-      d.h2("Recomendações");
-      d.table(["Produto", "Dose", "Alvo / objetivo", "Observação"], v.recs.map((r) => [[{ t: r.product_name, bold: true }], r.dose ? `${r.dose} ${r.dose_unit}` : "—", r.target || "", r.notes || ""]), [44, 18, 38, 40], ["l", "l", "l", "l"]);
-    }
-    if (v.conclusion) { d.h2("Conclusão e orientações"); d.para(v.conclusion); }
-    if (v.next_followup_date) { d.h2("Próximo retorno"); d.para(B.br(v.next_followup_date)); }
-    d.y -= 8; d.para("Recomendações técnicas sujeitas a receituário agronômico. Siga sempre as orientações da bula e use EPI.", { size: 8.5, color: d.gray });
-    const safe = nm(v.client_name).normalize("NFD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").toLowerCase().slice(0, 40) || "cliente";
-    return { filename: `visita-${safe}-${v.date}.pdf`, data: await d.bytes() };
-  }
-  App.tecPdf = tecPdf;
 })();
 
 /* ---- vt_mapa.js ---- */
@@ -9285,13 +9525,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (kind === "empresa") return { logo: await window.Docs.logoData("empresa"), box: true, company: st.img_company || "" };
     return { logo: null, company: "" };
   };
+  App.cv = { wrap, rr, loadImg, brand, font, FF };
   App.docImageBlob = async (kind, id, o = {}) => { const spec = kind === "sale" ? saleSpec(id) : quoteSpec(id, o); return { filename: spec.filename, blob: await render(spec, await brand(o.logo)) }; };
 
   /* escolha da logo (PDF e imagem) — fica salva como padrão */
   App.logoField = () => {
     const st = App.state.settings || {}, cur = window.Docs.defaultLogo();
     const emp = st.img_company || "Empresa";
-    return html`<div class="field"><label>Logo no topo</label>
+    return html`<div class="field"><span class="fl">Logo no topo</span>
       <div class="seg lg-seg">${[["empresa", emp], ["gfb", "GFB AGRO"], ["none", "Sem logo"]].map(([k, l]) => html`<button type="button" data-lg="${k}" class="${cur === k ? "on" : ""}">${l}</button>`)}</div>
       <div class="lg-up" ${cur === "empresa" ? "" : "hidden"}>
         ${App.field("img_company", "Nome da empresa", { value: st.img_company || "", placeholder: "Ex.: Coopercitrus" })}
@@ -9361,6 +9602,329 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           img.style.opacity = "";
         };
         App.bindLogoField(m, () => { o = { ...o, logo: undefined }; redo(); });
+      },
+    });
+  };
+})();
+
+/* ---- vt_report.js ---- */
+/* Relatório da visita técnica para o cliente: páginas desenhadas em canvas (formato A4).
+   A 1ª página é um resumo visual (serve sozinha como imagem de WhatsApp); as seguintes trazem
+   ocorrências, fotos, mapa, recomendações e orientações. Sai em PDF ou em imagens. */
+(function () {
+  "use strict";
+  const { html, raw } = App;
+  const I = App.icon;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+
+  const PW = 1240, PH = 1754, P = 70, CW = PW - 2 * P, FOOT = 86;
+  const C = { green: "#01522C", green2: "#2D6A4F", mint: "#E8F3EC", ink: "#14231B", gray: "#5A6A61", faint: "#8A978E", line: "#E1E8E3", soft: "#F4F7F5", white: "#FFFFFF", accent: "#C2560C" };
+
+  async function build(id, logoKind) {
+    const B = window.Backend, VT = App.VT, cv = App.cv;
+    const { wrap, rr, loadImg, font } = cv;
+    const v = await B.handle("GET", `/api/tec-visits/${id}`);
+    const cl = B.get("clients", v.client_id) || {}, st = B.settings();
+    const brand = await cv.brand(logoKind);
+    try { await Promise.all(["400", "500", "600", "700", "800"].map((w) => document.fonts.load(font(w, 30), "Ág1"))); } catch (e) { /* fonte do sistema */ }
+    const logo = await loadImg(brand.logo);
+    const nota = VT.scoreOf(v.scores), sit = v.situacao, sitCol = sit ? VT.SIT[sit][1] : VT.sitColor(nota);
+    const occ = v.occ || [], probs = occ.filter((o) => o.tipo !== "positivo").sort((a, b) => ((VT.NIV[b.nivel] || [0, 0, 0])[2] - (VT.NIV[a.nivel] || [0, 0, 0])[2])), pos = occ.filter((o) => o.tipo === "positivo");
+    const photos = [];
+    for (const ph of v.photos) { const d = await B.getMedia("photo-" + ph.id); const im = await loadImg(d); if (im) photos.push({ ...ph, im }); }
+    const phById = Object.fromEntries(photos.map((p) => [p.id, p]));
+    const consultor = st.seller_name || "", phone = st.seller_phone || "";
+    const br = (s) => (s ? B.br(s) : "");
+
+    const pages = []; let g, y;
+    const T = (t, x, yy, f, color, align = "left") => { g.font = f; g.fillStyle = color; g.textAlign = align; g.fillText(t, x, yy); g.textAlign = "left"; };
+    const newPage = () => {
+      const c = document.createElement("canvas"); c.width = PW; c.height = PH; g = c.getContext("2d"); pages.push(c);
+      g.fillStyle = C.white; g.fillRect(0, 0, PW, PH);
+      if (pages.length > 1) { // faixa fina nas páginas internas
+        g.fillStyle = C.green; g.fillRect(0, 0, PW, 92);
+        T("RELATÓRIO DE VISITA TÉCNICA", P, 56, font(800, 22), "rgba(255,255,255,.85)");
+        g.font = font(700, 24); const right = `${nm(v.client_name)} · ${br(v.date)}`; T(wrap(g, right, 620)[0], PW - P, 57, font(700, 24), C.white, "right");
+        y = 150;
+      } else y = 0;
+    };
+    const ensure = (h) => { if (y + h > PH - FOOT - 20) newPage(); };
+    const cover = (im, x, yy, w, h, r) => {
+      const s = Math.max(w / im.width, h / im.height), sw = w / s, sh = h / s;
+      g.save(); rr(g, x, yy, w, h, r); g.clip(); g.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, yy, w, h); g.restore();
+    };
+    const shadowCard = (x, yy, w, h, r = 28, fill = C.white) => { g.save(); g.shadowColor = "rgba(1,40,20,.12)"; g.shadowBlur = 34; g.shadowOffsetY = 10; g.fillStyle = fill; rr(g, x, yy, w, h, r); g.fill(); g.restore(); };
+    const section = (eyebrow, title, color = C.green2, need = 0) => {
+      ensure(148 + need); y += 20;
+      g.fillStyle = color; rr(g, P, y, 56, 8, 4); g.fill();
+      T(eyebrow.toUpperCase(), P, y + 46, font(800, 22), color);
+      T(title, P, y + 96, font(800, 44), C.ink); y += 128;
+    };
+    const lvlMeter = (x, yy, nv, scale = 1) => { // 3 barrinhas
+      [1, 2, 3].forEach((i) => { g.fillStyle = i <= nv[2] ? nv[1] : C.line; rr(g, x + (i - 1) * 12 * scale, yy - (6 + i * 5) * scale, 8 * scale, (6 + i * 5) * scale, 3 * scale); g.fill(); });
+      return 36 * scale;
+    };
+    const paras = (text, f, maxW) => { g.font = f; return String(text || "").split(/\n/).flatMap((p) => wrap(g, p, maxW)); };
+
+    /* ================= página 1: resumo ================= */
+    newPage();
+    const chips = [v.crop, v.stage && `Estádio ${v.stage}`, v.place, v.area_ha && `${v.area_ha} ha`].filter(Boolean);
+    let hb = 70;
+    if (logo) hb += 130; hb += 40 + 2 * 78 + 50 + (chips.length ? 80 : 0);
+    g.font = font(800, 70); const cname = wrap(g, nm(v.client_name) || "-", CW).slice(0, 2);
+    const bandH = hb - (cname.length === 1 ? 78 : 0) + 90;
+    const grd = g.createLinearGradient(0, 0, PW, bandH); grd.addColorStop(0, C.green); grd.addColorStop(1, "#0B6B3D");
+    g.fillStyle = grd; g.fillRect(0, 0, PW, bandH);
+    g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.arc(PW - 120, 80, 300, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(PW - 40, bandH - 30, 150, 0, Math.PI * 2); g.fill();
+    y = 64;
+    if (logo && !brand.box) { const lh = 112, lw = Math.min(440, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height); g.drawImage(logo, P, y + (lh - dh) / 2, lw, dh); y += 140; }
+    else if (logo) { const lh = 92, lw = Math.min(380, (logo.width / logo.height) * lh), bw = lw + 44, bh = lh + 30; g.fillStyle = C.white; rr(g, P, y, bw, bh, 22); g.fill();
+      const dh = Math.min(lh, (lw / logo.width) * logo.height); g.drawImage(logo, P + 22, y + 15 + (lh - dh) / 2, lw, dh);
+      if (brand.company) T(brand.company.toUpperCase(), P + bw + 26, y + bh / 2 + 11, font(700, 30), "rgba(255,255,255,.92)"); y += 140; }
+    // data à direita
+    g.font = font(700, 26); const dt = br(v.date), dw = g.measureText(dt).width + 44;
+    g.fillStyle = "rgba(255,255,255,.16)"; rr(g, PW - P - dw, 64, dw, 54, 27); g.fill(); T(dt, PW - P - dw / 2, 100, font(700, 26), C.white, "center");
+    T("RELATÓRIO DE VISITA TÉCNICA", P, y + 30, font(800, 24), "rgba(255,255,255,.8)"); y += 40;
+    cname.forEach((l, i) => T(l, P, y + 68 + i * 78, font(800, 70), C.white)); y += 68 + (cname.length - 1) * 78;
+    const subl = [cl.property_name, cl.city].filter(Boolean).join(" · ");
+    if (subl) { y += 50; T(subl, P, y, font(500, 30), "rgba(255,255,255,.85)"); }
+    if (chips.length) { y += 34; let cx = P; chips.forEach((c) => { g.font = font(700, 26); const w = g.measureText(c).width + 44; if (cx + w > PW - P) return; g.fillStyle = "rgba(255,255,255,.16)"; rr(g, cx, y, w, 54, 27); g.fill(); T(c, cx + 22, y + 36, font(700, 26), C.white); cx += w + 12; }); y += 54; }
+    y = bandH - 70;
+
+    /* cartão da nota */
+    if (nota !== null || sit) {
+      const rows = Math.ceil(VT.CRIT.filter(([k]) => v.scores[k]).length / 2);
+      const h = 312 + (rows ? 36 + rows * 84 : 0);
+      shadowCard(P, y, CW, h, 34);
+      const cx = P + 50 + 120, cy = y + 50 + 120, R = 110;
+      g.lineWidth = 24; g.lineCap = "round"; g.strokeStyle = "#E3EAE5"; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+      if (nota !== null) { g.strokeStyle = sitCol; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.max(0.02, nota / 100) * Math.PI * 2); g.stroke(); }
+      T(nota === null ? "—" : String(nota), cx, cy + 22, font(800, 76), C.ink, "center"); T(nota === null ? "" : "de 100", cx, cy + 62, font(600, 24), C.gray, "center");
+      const tx = P + 340;
+      T("SITUAÇÃO DA LAVOURA", tx, y + 92, font(800, 22), C.green2);
+      T(sit ? VT.SIT[sit][0] : "—", tx, y + 166, font(800, 72), sitCol);
+      if (sit) T(VT.SIT[sit][2], tx, y + 212, font(500, 28), C.gray);
+      const pe = v.prev_eval;
+      if (pe && pe.nota !== null && nota !== null) {
+        const dn = nota - pe.nota, txt = dn === 0 ? `= Mesma nota da visita de ${br(pe.date)}` : `${dn > 0 ? "▲" : "▼"} ${Math.abs(dn)} pts ${dn > 0 ? "acima" : "abaixo"} da visita de ${br(pe.date)}`;
+        const col = dn > 0 ? "#2E7D32" : dn < 0 ? "#C62828" : C.gray; g.font = font(700, 24); const w = g.measureText(txt).width + 36;
+        g.fillStyle = dn > 0 ? "#E5F3E6" : dn < 0 ? "#FBE6E6" : C.soft; rr(g, tx, y + 238, w, 48, 24); g.fill(); T(txt, tx + 18, y + 270, font(700, 24), col);
+      }
+      if (rows) {
+        let ry = y + 312; g.fillStyle = C.line; g.fillRect(P + 40, ry, CW - 80, 2); ry += 36;
+        const colW = (CW - 80 - 50) / 2;
+        VT.CRIT.filter(([k]) => v.scores[k]).forEach(([k, l], i) => {
+          const val = Number(v.scores[k]), x = P + 40 + (i % 2) * (colW + 50), yy = ry + Math.floor(i / 2) * 84;
+          T(l, x, yy + 28, font(700, 27), C.ink); T(VT.LV[val], x + colW, yy + 28, font(800, 25), VT.LVC[val], "right");
+          const sw = (colW - 4 * 8) / 5; for (let s = 1; s <= 5; s++) { g.fillStyle = s <= val ? VT.LVC[val] : "#E3EAE5"; rr(g, x + (s - 1) * (sw + 8), yy + 46, sw, 14, 7); g.fill(); }
+        });
+      }
+      y += h + 34;
+    } else y += 110;
+
+    /* números da visita */
+    const altos = probs.filter((o) => o.nivel === "alto").length;
+    const tiles = [["Ocorrências", String(probs.length), altos ? `${altos} em nível alto` : probs.length ? "nenhuma em nível alto" : "nenhuma registrada", altos ? "#C62828" : C.green],
+      ["Pontos positivos", String(pos.length), pos.length ? wrapOne(pos.map((o) => o.nome).join(", ")) : "—", "#2E7D32"],
+      ["Recomendações", String(v.recs.length), v.recs.length ? (v.recs.length === 1 ? "produto indicado" : "produtos indicados") : "nenhuma", C.accent],
+      ["Próximo retorno", v.next_followup_date ? br(v.next_followup_date).slice(0, 5) : "—", v.next_followup_date ? br(v.next_followup_date).slice(6) : "a combinar", C.green2]];
+    function wrapOne(s) { g.font = font(500, 22); return wrap(g, s, (CW - 3 * 20) / 4 - 40)[0] + (wrap(g, s, (CW - 3 * 20) / 4 - 40).length > 1 ? "…" : ""); }
+    const tw = (CW - 3 * 20) / 4;
+    tiles.forEach(([l, n, sub, col], i) => {
+      const x = P + i * (tw + 20); g.fillStyle = C.soft; rr(g, x, y, tw, 150, 24); g.fill();
+      g.fillStyle = col; rr(g, x + 22, y + 22, 36, 8, 4); g.fill();
+      T(l.toUpperCase(), x + 22, y + 58, font(800, 19), C.gray); T(n, x + 22, y + 108, font(800, 50), col); g.font = font(500, 22); T(wrap(g, sub, tw - 40)[0], x + 22, y + 136, font(500, 22), C.gray);
+    });
+    y += 150 + 32;
+
+    /* principais ocorrências */
+    const top = probs.slice(0, 4);
+    if (top.length) {
+      T("PRINCIPAIS OCORRÊNCIAS", P, y + 24, font(800, 22), C.green2); y += 46;
+      const room = Math.floor((PH - FOOT - 46 - y) / 96);
+      top.slice(0, Math.max(1, room)).forEach((o) => {
+        const t = VT.TIPO[o.tipo] || VT.TIPO.doenca, nv = VT.NIV[o.nivel], col = nv ? nv[1] : C.faint;
+        g.fillStyle = C.soft; rr(g, P, y, CW, 84, 18); g.fill(); g.fillStyle = col; rr(g, P, y, 10, 84, 5); g.fill();
+        T(t[2].toUpperCase(), P + 34, y + 32, font(800, 18), t[3]);
+        g.font = font(700, 30); const nmW = Math.min(g.measureText(o.nome).width, 520); T(wrap(g, o.nome, 520)[0], P + 34, y + 66, font(700, 30), C.ink);
+        let mx = P + 34 + nmW + 30;
+        if (nv) { mx += lvlMeter(mx, y + 66, nv); T(nv[0], mx, y + 64, font(800, 24), col); g.font = font(800, 24); mx += g.measureText(nv[0]).width + 24; }
+        const extra = [o.incid, o.onde].filter(Boolean).join(" · "); if (extra) { g.font = font(500, 24); T(wrap(g, extra, PW - P - 30 - mx)[0], mx, y + 64, font(500, 24), C.gray); }
+        y += 96;
+      });
+      if (probs.length > top.length || top.length > room) { T(`+ detalhes de todas as ocorrências nas próximas páginas`, P, y + 20, font(600, 22), C.faint); y += 30; }
+    } else if (pos.length) {
+      T("PONTOS POSITIVOS", P, y + 24, font(800, 22), C.green2); y += 46; let cx = P;
+      pos.forEach((o) => { g.font = font(700, 26); const w = g.measureText(o.nome).width + 70; if (cx + w > PW - P) { cx = P; y += 64; } if (y > PH - FOOT - 120) return; g.fillStyle = "#E5F3E6"; rr(g, cx, y, w, 52, 26); g.fill(); T("✓", cx + 22, y + 35, font(800, 26), "#2E7D32"); T(o.nome, cx + 50, y + 35, font(700, 26), "#1E5E22"); cx += w + 10; });
+      y += 70;
+    }
+    /* chamada para o retorno / foto destaque se sobrar espaço */
+    const spare = PH - FOOT - 30 - y;
+    if (photos.length && spare > 260) { const h = Math.min(spare - 20, 520); cover(photos[0].im, P, y + 10, CW, h, 26);
+      if (photos[0].caption) { g.fillStyle = "rgba(0,0,0,.45)"; rr(g, P + 20, y + 10 + h - 70, Math.min(CW - 40, 60 + (g.font = font(600, 26), g.measureText(photos[0].caption).width)), 52, 26); g.fill(); T(photos[0].caption, P + 46, y + 10 + h - 35, font(600, 26), C.white); } }
+
+    /* ================= detalhes ================= */
+    const detail = probs.length || pos.length || Object.keys(v.meas || {}).length || v.observations || photos.length || v.loc || v.recs.length || v.conclusion;
+    if (detail) newPage();
+    if (probs.length || pos.length || Object.keys(v.meas || {}).length || v.observations) {
+      section("Diagnóstico", "O que encontramos na lavoura", C.green2, probs.length ? 240 : 120);
+      probs.forEach((o) => {
+        const t = VT.TIPO[o.tipo] || VT.TIPO.doenca, nv = VT.NIV[o.nivel], col = nv ? nv[1] : C.faint, ph = o.photo && phById[o.photo];
+        const tw2 = CW - 64 - (ph ? 260 : 0);
+        const nl = paras(o.nota, font(500, 26), tw2);
+        const h = Math.max(ph ? 220 : 0, 150 + (nl.length ? 12 + nl.length * 36 : 0));
+        ensure(h + 20);
+        g.fillStyle = C.soft; rr(g, P, y, CW, h, 22); g.fill(); g.fillStyle = col; rr(g, P, y, 10, h, 5); g.fill();
+        T(t[2].toUpperCase(), P + 36, y + 42, font(800, 19), t[3]);
+        g.font = font(800, 36); T(wrap(g, o.nome, tw2)[0], P + 36, y + 88, font(800, 36), C.ink);
+        let mx = P + 36;
+        if (nv) { mx += lvlMeter(mx, y + 128, nv); T("Nível " + nv[0].toLowerCase(), mx, y + 126, font(800, 25), col); g.font = font(800, 25); mx += g.measureText("Nível " + nv[0].toLowerCase()).width + 26; }
+        [o.incid && `Incidência: ${o.incid}`, o.onde && `Local: ${o.onde}`].filter(Boolean).forEach((s2) => { g.font = font(500, 25); const w = g.measureText(s2).width; if (mx + w < P + 36 + tw2) { T(s2, mx, y + 126, font(500, 25), C.gray); mx += w + 26; } });
+        nl.forEach((l, i) => T(l, P + 36, y + 178 + i * 36, font(500, 26), C.ink));
+        if (ph) cover(ph.im, PW - P - 24 - 230, y + 20, 230, h - 40 > 180 ? 180 : h - 40, 16);
+        y += h + 18;
+      });
+      if (pos.length) {
+        ensure(130); T("PONTOS POSITIVOS", P, y + 34, font(800, 22), "#2E7D32"); y += 56; let cx = P;
+        pos.forEach((o) => { g.font = font(700, 26); const w = g.measureText(o.nome).width + 70; if (cx + w > PW - P) { cx = P; y += 64; ensure(64); } g.fillStyle = "#E5F3E6"; rr(g, cx, y, w, 52, 26); g.fill(); T("✓", cx + 22, y + 35, font(800, 26), "#2E7D32"); T(o.nome, cx + 50, y + 35, font(700, 26), "#1E5E22"); cx += w + 10; });
+        y += 80;
+      }
+      const ms = [["Estande", v.meas.estande, "plantas/m"], ["Altura", v.meas.altura, "cm"], ["Desfolha", v.meas.desfolha, "%"], [v.meas.extra_nome || "", v.meas.extra_valor, ""]].filter((x) => x[0] && x[1]);
+      if (ms.length) {
+        ensure(190); T("MEDIÇÕES", P, y + 34, font(800, 22), C.green2); y += 56;
+        const w = (CW - (ms.length - 1) * 18) / ms.length;
+        ms.forEach(([l, val, u], i) => { const x = P + i * (w + 18); g.fillStyle = C.mint; rr(g, x, y, w, 120, 22); g.fill(); g.font = font(700, 22); T(wrap(g, l.toUpperCase(), w - 40)[0], x + 22, y + 40, font(700, 22), C.green2); g.font = font(800, 44); const vw = g.measureText(val).width; T(val, x + 22, y + 96, font(800, 44), C.green); if (u) T(u, x + 30 + vw, y + 96, font(600, 24), C.green2); });
+        y += 150;
+      }
+      if (v.observations) {
+        const ls = paras(v.observations, font(500, 28), CW - 90);
+        ensure(Math.min(ls.length, 6) * 40 + 110);
+        T("OBSERVAÇÕES DO CONSULTOR", P, y + 34, font(800, 22), C.green2); y += 56;
+        let i = 0; while (i < ls.length) { const chunk = []; while (i < ls.length && y + 60 + (chunk.length + 1) * 40 < PH - FOOT - 20) chunk.push(ls[i++]);
+          if (!chunk.length) { newPage(); continue; }
+          const h = 40 + chunk.length * 40; g.fillStyle = C.soft; rr(g, P, y, CW, h, 20); g.fill(); g.fillStyle = C.green2; rr(g, P, y, 8, h, 4); g.fill();
+          chunk.forEach((l, k) => T(l, P + 40, y + 50 + k * 40, font(500, 28), C.ink)); y += h + 18; if (i < ls.length) newPage(); }
+      }
+    }
+    if (photos.length) {
+      section("Registro fotográfico", photos.length === 1 ? "Foto da lavoura" : `${photos.length} fotos da lavoura`, C.green2, 500);
+      const w = (CW - 30) / 2, h = 420;
+      for (let i = 0; i < photos.length; i += 2) {
+        const pair = photos.slice(i, i + 2);
+        const caps = pair.map((p) => { const lk = occ.find((o) => o.photo === p.id); return paras(p.caption || (lk ? lk.nome : ""), font(600, 24), w - 10).slice(0, 2); });
+        const rowH = h + 20 + Math.max(...caps.map((c) => c.length)) * 32 + 20;
+        ensure(rowH);
+        pair.forEach((p, j) => { const x = P + j * (w + 30); cover(p.im, x, y, w, h, 22); caps[j].forEach((l, k) => T(l, x + 4, y + h + 40 + k * 32, font(600, 24), C.ink)); });
+        y += rowH;
+      }
+    }
+    if (v.loc) {
+      let mapImg = null; try { const u = App.staticMap ? await App.staticMap(v.loc, v.geom, 1100, 520) : null; mapImg = await loadImg(u); } catch (e) { mapImg = null; }
+      const h = mapImg ? Math.round((CW * mapImg.height) / mapImg.width) : 0;
+      section("Localização", "Local do talhão", C.green2, h + 110);
+      if (mapImg) { cover(mapImg, P, y, CW, h, 24); y += h + 24; }
+      T(`Coordenadas: ${App.fmtLatLng(v.loc)}${v.geom_ha ? `  ·  área contornada: ${String(v.geom_ha).replace(".", ",")} ha` : ""}`, P, y + 30, font(600, 26), C.ink);
+      g.font = font(500, 22); T(wrap(g, App.mapsLink(v.loc), CW)[0], P, y + 66, font(500, 22), C.green2); y += 96;
+    }
+    if (v.recs.length) {
+      section("Recomendação técnica", "O que recomendamos", C.accent, 150);
+      v.recs.forEach((r, i) => {
+        const sub = [r.target && `Alvo: ${r.target}`, r.notes].filter(Boolean).join("  ·  ");
+        const sl = paras(sub, font(500, 25), CW - 330);
+        const h = 110 + (sl.length ? sl.length * 34 : 0);
+        ensure(h + 16);
+        g.fillStyle = "#FDF3EC"; rr(g, P, y, CW, h, 22); g.fill();
+        g.fillStyle = C.accent; g.beginPath(); g.arc(P + 52, y + 56, 26, 0, Math.PI * 2); g.fill(); T(String(i + 1), P + 52, y + 66, font(800, 26), C.white, "center");
+        g.font = font(800, 32); T(wrap(g, r.product_name, CW - 360)[0], P + 100, y + 66, font(800, 32), C.ink);
+        if (r.dose) { const t2 = `${r.dose} ${r.dose_unit || ""}`.trim(); g.font = font(800, 28); const w = g.measureText(t2).width + 44; g.fillStyle = C.accent; rr(g, PW - P - 24 - w, y + 30, w, 52, 26); g.fill(); T(t2, PW - P - 24 - w / 2, y + 66, font(800, 28), C.white, "center"); }
+        sl.forEach((l, k) => T(l, P + 100, y + 106 + k * 34, font(500, 25), C.gray));
+        y += h + 16;
+      });
+    }
+    if (v.conclusion || v.next_followup_date) {
+      const ls = paras(v.conclusion, font(600, 30), CW - 90).slice(0, 26);
+      const h = (ls.length ? 50 + ls.length * 44 : 0) + (v.next_followup_date ? 90 : 0) + 20;
+      section("Próximos passos", "Orientações ao produtor", C.green2, Math.min(h, PH - FOOT - 400));
+      g.fillStyle = C.mint; rr(g, P, y, CW, h, 24); g.fill(); g.fillStyle = C.green; rr(g, P, y, 10, h, 5); g.fill();
+      let yy = y + 20; ls.forEach((l) => { yy += 44; T(l, P + 44, yy, font(600, 30), C.ink); });
+      if (v.next_followup_date) { yy += ls.length ? 30 : 10; const t2 = `Próximo retorno: ${br(v.next_followup_date)}`; g.font = font(800, 28); const w = g.measureText(t2).width + 50; g.fillStyle = C.green; rr(g, P + 40, yy, w, 56, 28); g.fill(); T(t2, P + 65, yy + 38, font(800, 28), C.white); }
+      y += h + 24;
+    }
+    if (detail) {
+      ensure(150); y += 20;
+      if (consultor) { T("Atenciosamente,", P, y + 30, font(500, 26), C.gray); T(consultor, P, y + 74, font(800, 34), C.ink); if (phone) T(phone, P, y + 112, font(500, 26), C.gray); }
+      T("Obrigado pela confiança!", PW - P, y + 74, font(800, 32), C.green2, "right");
+    }
+
+    /* rodapé de todas as páginas */
+    pages.forEach((c, i) => {
+      g = c.getContext("2d");
+      g.fillStyle = C.line; g.fillRect(P, PH - FOOT, CW, 2);
+      const left = [consultor && `Consultor: ${consultor}`, phone].filter(Boolean).join(" · ") || "Relatório de visita técnica";
+      T(left, P, PH - FOOT + 46, font(600, 22), C.gray);
+      T(pages.length > 1 ? `${i + 1} / ${pages.length}` : br(v.date), PW - P, PH - FOOT + 46, font(700, 22), C.gray, "right");
+      if (i === pages.length - 1) T("Recomendações sujeitas a receituário agronômico. Siga a bula e use EPI.", P, PH - 16, font(500, 18), C.faint);
+    });
+    const safe = nm(v.client_name).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "cliente";
+    return { v, pages, base: `Visita_${safe}_${v.date}` };
+  }
+
+  const toBlob = (c, type = "image/jpeg", q = 0.9) => new Promise((r) => c.toBlob(r, type, q));
+  async function pdfOf(R) {
+    const { PDFDocument } = PDFLib; const doc = await PDFDocument.create();
+    doc.setTitle(`Relatório de visita técnica — ${nm(R.v.client_name)}`);
+    for (const c of R.pages) {
+      const bytes = new Uint8Array(await (await toBlob(c, "image/jpeg", 0.9)).arrayBuffer());
+      const img = await doc.embedJpg(bytes); const pg = doc.addPage([595.28, 841.89]);
+      pg.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+    }
+    return { filename: R.base + ".pdf", data: await doc.save() };
+  }
+  App.tecReport = build;
+  App.tecPdf = async (id, logo) => pdfOf(await build(id, logo));
+
+  const shareFiles = async (files, fallbackText, phone) => {
+    if (navigator.canShare && navigator.share) {
+      try { if (navigator.canShare({ files })) { await navigator.share({ files }); return true; } }
+      catch (e) { if (e && e.name === "AbortError") return false; }
+    }
+    for (const f of files) await App.save(f.name, f);
+    if (fallbackText) App.waShare(phone, fallbackText, "Relatório");
+    return true;
+  };
+
+  /* prévia + envio: resumo em imagem, todas as páginas em imagem ou PDF */
+  App.tecSend = async (id) => {
+    App.toast("Montando o relatório…");
+    let R; try { R = await build(id); } catch (e) { console.error(e); App.toast("Erro ao montar o relatório: " + (e.message || e), "error"); return; }
+    let fmt = "resumo";
+    const urls = []; const prevHtml = () => { urls.forEach((u) => URL.revokeObjectURL(u)); urls.length = 0; return R.pages.map((c, i) => { return `<img alt="Página ${i + 1}" data-pg="${i}">`; }).join(""); };
+    const fill = async (m) => { const box = m.querySelector(".tr-pages"); box.innerHTML = prevHtml(); for (const [i, c] of R.pages.entries()) { const u = URL.createObjectURL(await toBlob(c, "image/jpeg", 0.75)); urls.push(u); const im = box.querySelector(`[data-pg="${i}"]`); if (im) im.src = u; } };
+    const n = () => R.pages.length;
+    const msg = `Olá! Segue o relatório da visita técnica de ${App.date(R.v.date)}. Qualquer dúvida estou à disposição.`;
+    App.modal({
+      title: "Relatório para o cliente",
+      body: html`<div class="tr-pages"></div>
+        <div class="form" style="margin-top:10px">
+          <div class="field"><span class="fl">Enviar como</span><div class="seg tr-fmt">
+            <button type="button" data-fmt="resumo" class="on">Resumo<small>1 imagem</small></button>
+            <button type="button" data-fmt="imgs" ${n() > 1 ? "" : raw("hidden")}>Imagens<small>${n()} páginas</small></button>
+            <button type="button" data-fmt="pdf">PDF<small>documento</small></button></div></div>
+          ${raw(App.logoField())}</div>`.s,
+      actions: [{ label: "Enviar", cls: "primary", onClick: async (close) => {
+        let ok;
+        if (fmt === "pdf") { const f = await pdfOf(R); ok = await shareFiles([new File([f.data], f.filename, { type: "application/pdf" })], msg, R.v.client_phone); }
+        else { const list = fmt === "resumo" ? R.pages.slice(0, 1) : R.pages; const files = [];
+          for (const [i, c] of list.entries()) files.push(new File([await toBlob(c)], `${R.base}${list.length > 1 ? "_" + (i + 1) : ""}.jpg`, { type: "image/jpeg" }));
+          ok = await shareFiles(files, null); }
+        if (ok) close(1);
+      } }],
+      onOpen: (m) => {
+        fill(m);
+        m.querySelectorAll("[data-fmt]").forEach((b) => (b.onclick = () => { fmt = b.dataset.fmt; m.querySelectorAll("[data-fmt]").forEach((x) => x.classList.toggle("on", x === b)); m.querySelector(".tr-pages").classList.toggle("only1", fmt === "resumo"); }));
+        m.querySelector(".tr-pages").classList.add("only1");
+        App.bindLogoField(m, async () => { const box = m.querySelector(".tr-pages"); box.style.opacity = ".45"; try { R = await build(id); await fill(m); } catch (e) { App.error(e); } box.style.opacity = "";
+          const ib = m.querySelector('[data-fmt="imgs"]'); ib.hidden = n() < 2; ib.querySelector("small").textContent = `${n()} páginas`; });
       },
     });
   };
