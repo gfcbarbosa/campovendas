@@ -673,6 +673,47 @@ i.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#2E
 .hm-gname{font-size:.78rem;font-weight:600;opacity:.85;margin-top:8px}
 .hm-hero .hm-gname+.big{margin-top:2px}
 .hm-setgoal{font:inherit;font-size:.82rem;font-weight:700;color:#01522C;background:#fff;border:0;border-radius:999px;padding:7px 12px;margin-top:4px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+/* ===== cotação e calculadora de preço v2 ===== */
+.q-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem;margin-bottom:10px}
+.q-h .n{width:24px;height:24px;border-radius:8px;background:#01522C;color:#fff;font-size:.78rem;display:grid;place-items:center;flex:none}
+.pay-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin:2px 0 6px;scrollbar-width:none}
+.pay-chips::-webkit-scrollbar{display:none}
+.pay-chips button{flex:none;font:inherit;font-size:.82rem;font-weight:700;padding:8px 13px;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.pay-chips button.on{background:#01522C;border-color:#01522C;color:#fff}
+.q-more{margin-top:6px;border-top:1px dashed var(--line);padding-top:8px}
+.q-more summary{cursor:pointer;font-size:.84rem;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;list-style:none}
+.q-more summary::-webkit-details-marker{display:none}
+.q-more[open] summary{color:var(--primary)}
+.q-sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--muted)}
+.q-sum>span:not(.chip){background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:999px;padding:3px 9px;font-weight:600}
+.gfb .srow{background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:18px;padding:12px;margin:0 0 10px;box-shadow:0 4px 14px rgba(12,40,24,.05)}
+.gfb .srow:first-child{padding-top:12px;border-top:1px solid var(--line)}
+.gfb .srow.av{border-left-color:#1E9E5A} .gfb .srow.ap{border-left-color:var(--gold-strong)}
+.gfb .srow .idx{width:24px;height:24px;border-radius:8px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:.7rem}
+.gfb .srow .pname{font-weight:700;font-size:1rem}
+.q-pill{display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;border-radius:14px;font-variant-numeric:tabular-nums}
+.q-pill b{font-size:1.08rem} .q-pill small{font-size:.72rem;opacity:.8}
+.q-pill.av{background:var(--ok-soft);color:var(--ok)} .q-pill.ap{background:var(--gold-soft);color:var(--gold)}
+.gfb .sline .ltot{font-size:1rem}
+.q-foot{position:sticky;bottom:calc(94px + var(--sab));z-index:15;display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 8px 8px 16px;border-radius:24px;background:var(--glass-tab);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.q-foot-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.q-foot-t .tiny{color:var(--muted);font-weight:600}
+.q-foot-t b{font-size:1.3rem;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-foot .btn{min-height:50px;padding:0 18px;flex:none}
+@media(min-width:900px){.q-foot{bottom:12px}}
+.q-res{display:flex;align-items:flex-end;gap:10px;margin-top:10px;padding:12px 14px;border-radius:18px;border:1px solid transparent}
+.q-res.av{background:var(--ok-soft)} .q-res.ap{background:var(--gold-soft)}
+.q-res .grow{flex:1;min-width:0}
+.q-cond{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.q-res.av .q-cond{color:var(--ok)} .q-res.ap .q-cond{color:var(--gold)}
+.q-price{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.15;margin-top:2px}
+.q-price small{font-size:.85rem;font-weight:600;color:var(--muted);margin-left:2px}
+.q-tot{display:flex;flex-direction:column;align-items:flex-end;text-align:right} .q-tot b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.q-bar{position:sticky;bottom:calc(94px + var(--sab));z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding:8px;border-radius:22px;background:var(--glass-tab);border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.q-bar .btn{min-height:48px}
+@media(min-width:900px){.q-bar{bottom:12px}}
+.pc-item{padding:14px}
+.pc-item input.pc-name{font-weight:700;font-size:1rem}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller){window.CV_UPDATE=true;try{App.toast("Nova versão disponível: feche e abra o app para atualizar")}catch(e){}}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -4496,6 +4537,23 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     el.querySelector(".txt").textContent = { saved: savedTxt, saving: "Salvando…", offline: window.CV_LOCAL ? savedTxt : "Sem conexão", error: "Erro ao salvar" }[st] || savedTxt;
   };
 
+  // atalhos de data de pagamento (à vista, 30/60/90 dias, safra 30/04) para cotação e calculadora de preço
+  const PAY = [["0", "À vista"], ["30", "30 dias"], ["60", "60 dias"], ["90", "90 dias"], ["safra", "Safra 30/04"]];
+  const payDate = (k, iss) => {
+    if (k === "safra") { const y = Number(iss.slice(0, 4)); const d = `${y}-04-30`; return d > iss ? d : `${y + 1}-04-30`; }
+    const d = new Date(iss + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + Number(k)); return d.toISOString().slice(0, 10);
+  };
+  App.payChipsHtml = () => html`<div class="pay-chips" role="group" aria-label="Atalhos de data de pagamento">${PAY.map(([k, l]) => html`<button type="button" data-pay="${k}">${l}</button>`)}</div>`;
+  App.bindPayChips = (root, issueInp, payInp) => {
+    const mark = () => { const iss = issueInp.value || App.todayISO(); root.querySelectorAll("[data-pay]").forEach((b) => b.classList.toggle("on", payDate(b.dataset.pay, iss) === payInp.value)); };
+    root.querySelectorAll("[data-pay]").forEach((b) => (b.onclick = () => {
+      payInp.value = payDate(b.dataset.pay, issueInp.value || App.todayISO());
+      payInp.dispatchEvent(new Event("input", { bubbles: true })); payInp.dispatchEvent(new Event("change", { bubbles: true })); mark();
+    }));
+    [payInp, issueInp].forEach((x) => { x.addEventListener("input", mark); x.addEventListener("change", mark); });
+    mark();
+  };
+
   // botão + do modo simples: ações rápidas
   App.quickSheet = function () {
     const t = (href, ic, tt, sub, cls, id) => html`<a class="qs-tile ${cls || ""}" href="${href}" ${id ? raw(`data-act="${id}"`) : ""}><span class="qs-ic">${I(ic)}</span><span><b>${tt}</b><span class="tiny">${sub}</span></span></a>`;
@@ -6802,39 +6860,41 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (!items.length) items.push({});
     view.innerHTML = html`
       ${App.backLink(id ? `#/cotacoes/${id}` : "#/cotacoes", "Voltar")}
-      <div class="page-head"><h1>${quote ? `Editar ${quote.number}` : "Simulador de preço a prazo"}</h1></div>
+      <div class="page-head"><h1>${quote ? `Editar ${quote.number}` : "Nova cotação"}</h1><span class="chip green">Regra GFB</span></div>
       <form id="sf" autocomplete="off" class="gfb">
         <div class="card form">
-          <h3 class="gfb-h">1. Condições do pedido</h3>
+          <div class="q-h"><span class="n">1</span>Cliente e pagamento</div>
           <div class="row" style="align-items:flex-end;flex-wrap:nowrap">
             <div style="flex:1;min-width:0">${field("client_id", "Cliente", { type: "select", required: true, empty: "Escolha o cliente…", options: clients, value: H.client_id })}</div>
             <button type="button" class="btn sm" id="newcli">${I("plus", "sm")} Novo</button></div>
-          <div class="f2">${field("issue_date", "Data da cotação", { type: "date", value: H.issue_date })}${field("pay_date", "Data de pagamento (padrão)", { type: "date", value: H.pay_date })}</div>
-          <div class="f3">${field("rate_pct", "Juros ao mês (%)", { value: H.rate_pct, inputmode: "decimal" })}${field("cash_limit_days", "Limite à vista (dias)", { value: H.cash_limit_days, inputmode: "decimal" })}
-            ${field("area_ha", "Área total (ha)", { value: H.area_ha, inputmode: "decimal", placeholder: "0" })}</div>
-          <div class="f2">${field("bag_crop", "Cultura da saca", { type: "select", value: H.bag_crop, options: [["soja", "Soja"], ["milho", "Milho"]] })}
-            ${field("bag_price", "Preço da saca (R$/sc)", { value: H.bag_price, inputmode: "decimal", placeholder: "0,00" })}</div>
-          <div class="gfb-cond" id="cond"></div>
+          <div class="f2">${field("issue_date", "Data da cotação", { type: "date", value: H.issue_date })}${field("pay_date", "Data de pagamento", { type: "date", value: H.pay_date })}</div>
+          ${App.payChipsHtml()}
+          <details class="q-more" id="qmore"><summary>${I("calc", "sm")} Juros, limite à vista, área e saca</summary>
+            <div class="f3" style="margin-top:8px">${field("rate_pct", "Juros ao mês (%)", { value: H.rate_pct, inputmode: "decimal" })}${field("cash_limit_days", "Limite à vista (dias)", { value: H.cash_limit_days, inputmode: "decimal" })}
+              ${field("area_ha", "Área total (ha)", { value: H.area_ha, inputmode: "decimal", placeholder: "0" })}</div>
+            <div class="f2">${field("bag_crop", "Cultura da saca", { type: "select", value: H.bag_crop, options: [["soja", "Soja"], ["milho", "Milho"]] })}
+              ${field("bag_price", "Preço da saca (R$/sc)", { value: H.bag_price, inputmode: "decimal", placeholder: "0,00" })}</div>
+            <div class="gfb-cond" id="cond"></div></details>
+          <div class="q-sum" id="qsum"></div>
         </div>
         <div class="card" style="padding-bottom:6px">
-          <div class="row between" style="margin-bottom:4px"><h3 class="gfb-h" style="margin:0">2. Produtos</h3><span id="status"></span></div>
+          <div class="row between" style="margin-bottom:4px"><div class="q-h" style="margin:0"><span class="n">2</span>Produtos</div><span id="status"></span></div>
           <datalist id="prods">${products.map((p) => html`<option value="${p.name}">${p.unit} · ${p.ref_price_cents != null ? App.brl(p.ref_price_cents) : "sem preço"}</option>`)}</datalist>
           <datalist id="units">${B.GFB_UNITS.map((u) => html`<option value="${u}"></option>`)}</datalist>
           <div id="rows"></div>
           <button type="button" class="btn" id="add" style="width:100%;margin:6px 0">${I("plus", "sm")} Adicionar produto</button>
           <div class="gfb-legend" id="legend"></div>
         </div>
-        <div class="card"><h3 class="gfb-h">Resumo</h3><div class="tiles" id="tiles"></div></div>
+        <div class="card"><div class="q-h"><span class="n">3</span>Resumo</div><div class="tiles" id="tiles"></div></div>
         <div class="card form">
-          <h3 class="gfb-h">Proposta</h3>
+          <div class="q-h"><span class="n">4</span>Proposta</div>
           <div class="f2">${field("proposal_mode", "Exibir na proposta", { type: "select", value: H.proposal_mode, options: [["unitario", "Somente unitário"], ["total", "Unitário e total"]] })}
             ${field("consultant", "Consultor", { value: H.consultant })}</div>
           <details ${H.notes ? raw("open") : ""}><summary>Observação (opcional)</summary>${field("notes", "", { type: "textarea", value: H.notes })}</details>
         </div>
-        <div class="sticky-actions" style="flex-direction:column;gap:6px">
-          <div class="card tight" style="margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="muted" id="totl">Total</span>
-            <b id="tot" style="font-family:var(--font-display);font-size:1.35rem;color:var(--primary)">R$ 0,00</b></div>
-          <button class="btn primary" type="submit" id="save" style="width:100%">Salvar cotação</button>
+        <div class="q-foot">
+          <div class="q-foot-t"><span class="tiny" id="totl">Total</span><b id="tot">R$ 0,00</b></div>
+          <button class="btn primary" type="submit" id="save">${I("check", "sm")} Salvar cotação</button>
         </div>
       </form>`.s;
     const form = view.querySelector("#sf"), rowsEl = view.querySelector("#rows");
@@ -6908,7 +6968,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         el.querySelector(".pc").placeholder = named && !x.byPrice && x.G !== null ? fmtN(x.G / 100, 2) : "0,00";
         el.querySelector(".pc-lbl").textContent = named && x.U === AP ? "Preço do pedido (a prazo)" : "Preço do pedido (à vista)";
         el.querySelector(".lcond").innerHTML = named ? condChip(x.U, ` · ${x.T} dia${x.T === 1 ? "" : "s"}`).s : "";
-        el.querySelector(".lunit").innerHTML = named && x.G !== null ? html`<span class="tiny muted">${x.U === AV ? "Preço à vista" : "Preço a prazo"}</span> <b>${brl(x.G)}</b>${x.unit ? html`<span class="tiny muted">/${x.unit}</span>` : ""}`.s : "";
+        el.querySelector(".lunit").innerHTML = named && x.G !== null ? html`<span class="q-pill ${x.U === AV ? "av" : "ap"}"><span class="tiny">${x.U === AV ? "À vista" : "A prazo"}</span> <b>${brl(x.G)}</b>${x.unit ? html`<small>/${x.unit}</small>` : ""}</span>`.s : "";
         el.querySelector(".ltot").textContent = named && x.net_cents !== null ? brl(x.net_cents) : "";
         el.querySelector(".lsacas").textContent = named && x.sacas !== null ? `${fmtN(x.sacas, 2)} sc ·` : "";
         el.querySelector(".hintline").innerHTML = !named ? "" : x.erro ? html`<span class="err">${x.erro}</span>`.s
@@ -6936,10 +6996,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="tile hero"><span class="k">${rot.tot}</span><span class="v">${brl(c.total_cents)}</span><span class="s">penhor ${fmtN(c.penhor_pct, 0)}%: ${brl(c.penhor_cents)}</span></div>
         <div class="tile"><span class="k">Sacas de ${c.bag_crop}</span><span class="v">${c.sacas === null ? "–" : fmtN(c.sacas, 2)}</span>
           <span class="s">${c.bag_price_cents ? `a ${brl(c.bag_price_cents)}/sc` : "informe o preço da saca"}</span></div>`.s;
+      view.querySelector("#qsum").innerHTML = html`${condChip(c.condicao)}<span>${c.prazo} dias</span>${c.condPadrao !== AV ? html`<span>${fmtN(c.taxaPct, 2)}% a.m.</span>` : ""}<span>válida até ${App.date(c.validade)}</span>`.s;
       view.querySelector("#totl").textContent = rot.tot;
       view.querySelector("#tot").textContent = brl(c.total_cents);
     }
     render();
+    App.bindPayChips(form, form.querySelector("[name=issue_date]"), form.querySelector("[name=pay_date]"));
     ["issue_date", "pay_date", "rate_pct", "cash_limit_days", "bag_price", "bag_crop", "proposal_mode"].forEach((n) => { const el = form.querySelector(`[name=${n}]`); if (el) { el.addEventListener("input", recalc); el.addEventListener("change", recalc); } });
     form.querySelector("[name=bag_crop]").addEventListener("change", recalc);
     view.querySelector("#add").onclick = () => { items.push({}); render(); const ins = rowsEl.querySelectorAll(".pname"); ins[ins.length - 1].focus(); };
@@ -7781,31 +7843,36 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
     const draw = () => {
       view.innerHTML = html`
-        <div class="page-head"><h1>Calculadora de preço</h1></div>
-        <p class="small muted" style="margin:-4px 0 10px">Mesma regra da cotação: até o limite de dias é preço à vista; acima disso, à vista × (1 + juros)<sup>dias ÷ 30</sup>. Nada é salvo como cotação.</p>
+        <div class="page-head"><h1>Calculadora de preço</h1><span class="chip green">Regra GFB</span></div>
+        <p class="small muted" style="margin:-4px 0 10px">Preço na hora, sem criar cotação. Até ${s.H.cash_limit_days || "10"} dias é à vista; depois, à vista × (1 + juros)<sup>dias ÷ 30</sup>.</p>
         <datalist id="pc-prods">${products.map((p) => html`<option value="${p.name}">${p.unit || ""} · ${p.ref_price_cents != null ? brl(p.ref_price_cents) : "sem preço"}</option>`)}</datalist>
         <datalist id="pc-units">${(B.GFB_UNITS || ["L", "kg", "t", "sc", "un"]).map((u) => html`<option value="${u}"></option>`)}</datalist>
-        <div class="card form" id="pc-h">
+        <div class="card form q-step" id="pc-h">
+          <div class="q-h"><span class="n">1</span>Quando o cliente paga?</div>
           <div class="grid g2">
             <label class="field"><span>Data do preço</span><input name="issue_date" type="date" value="${s.H.issue_date}"></label>
-            <label class="field"><span>Data de pagamento</span><input name="pay_date" type="date" value="${s.H.pay_date}"></label>
+            <label class="field"><span>Data de pagamento</span><input name="pay_date" type="date" value="${s.H.pay_date}"></label></div>
+          ${App.payChipsHtml()}
+          <div class="pc-cond" id="pc-cond"></div>
+          <details class="q-more"><summary>${I("calc", "sm")} Juros, limite à vista e saca</summary><div class="grid g2" style="margin-top:8px">
             <label class="field"><span>Juros ao mês (%)</span><input name="rate_pct" inputmode="decimal" value="${s.H.rate_pct}"></label>
             <label class="field"><span>À vista até (dias)</span><input name="cash_limit_days" inputmode="decimal" value="${s.H.cash_limit_days}"></label>
             <label class="field"><span>Saca para conversão</span><select name="bag_crop"><option value="soja" ${s.H.bag_crop !== "milho" ? "selected" : ""}>Soja</option><option value="milho" ${s.H.bag_crop === "milho" ? "selected" : ""}>Milho</option></select></label>
             <label class="field"><span>Preço da saca (opcional)</span><input name="bag_price" inputmode="decimal" placeholder="0,00" value="${s.H.bag_price}"></label>
-          </div>
-          <div class="pc-cond" id="pc-cond"></div>
+          </div></details>
         </div>
+        <div class="q-h" style="margin:4px 2px 8px"><span class="n">2</span>Produtos</div>
         <div id="pc-items">${s.items.map(itemCard)}</div>
         <button type="button" class="btn" id="pc-add" style="width:100%;justify-content:center;margin-bottom:12px">${I("addp")} Adicionar produto</button>
         <div id="pc-tot"></div>
-        <div class="grid g2" style="gap:8px;margin-top:10px">
-          <button type="button" class="btn" id="pc-copy">${I("copy")} Copiar</button>
-          <button type="button" class="btn" id="pc-wa">WhatsApp</button>
-          <button type="button" class="btn primary" id="pc-quote">${I("file")} Virar cotação</button>
-          <button type="button" class="btn ghost" id="pc-clear">Limpar</button>
-        </div>`.s;
+        <div class="q-bar">
+          <button type="button" class="btn wa" id="pc-wa">${I("wa", "sm")} Mandar preço</button>
+          <button type="button" class="btn primary" id="pc-quote">${I("file", "sm")} Virar cotação</button></div>
+        <div class="row" style="gap:8px;justify-content:center;margin-top:6px">
+          <button type="button" class="btn ghost sm" id="pc-copy">${I("copy", "sm")} Copiar texto</button>
+          <button type="button" class="btn ghost sm" id="pc-clear">Limpar tudo</button></div>`.s;
       bind(); update();
+      App.bindPayChips(view.querySelector("#pc-h"), view.querySelector("[name=issue_date]"), view.querySelector("[name=pay_date]"));
     };
 
     function update() {
@@ -7826,9 +7893,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         const un = s.items[i].unit ? "/" + s.items[i].unit : "";
         const prazo = it.U !== AV;
         // fora da regra do à vista, mostra só o preço a prazo; dentro dela, só o preço à vista
-        el.innerHTML = html`<div class="pc-out">
-            <div class="${prazo ? "pc-hi" : ""}"><div class="tiny muted">${prazo ? `Preço a prazo · ${dBR(it.S)} (${it.T} dias)` : "Preço à vista"}</div><b class="num">${brl(it.G)}${un}</b></div>
-            ${it.net_cents != null ? html`<div><div class="tiny muted">Total</div><b class="num">${brl(it.net_cents)}</b>${it.sacas != null ? html`<div class="tiny muted">${nf(Number(it.sacas), 2)} sc de ${c.bag_crop}</div>` : ""}</div>` : ""}
+        el.innerHTML = html`<div class="q-res ${prazo ? "ap" : "av"}">
+            <div class="grow"><span class="q-cond">${prazo ? `A prazo · ${dBR(it.S)} · ${it.T} dias` : "À vista"}</span>
+              <div class="q-price">${brl(it.G)}<small>${un}</small></div>
+              ${prazo && it.R != null ? html`<div class="tiny muted">à vista seria ${brl(it.R)}${un}</div>` : it.dc ? html`<div class="tiny muted">${nf(it.dc, 2)}% de desconto</div>` : ""}</div>
+            ${it.net_cents != null ? html`<div class="q-tot"><span class="tiny muted">Total</span><b>${brl(it.net_cents)}</b>${it.sacas != null ? html`<span class="tiny muted">${nf(Number(it.sacas), 2)} sc</span>` : ""}</div>` : ""}
           </div>`.s;
       });
       const tot = view.querySelector("#pc-tot");
