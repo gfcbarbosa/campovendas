@@ -3903,12 +3903,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       lbl("Observações", M, y); y += 5;
       wrap(q.notes.replace(/\n/g, " "), 9.5, false, TW).forEach((l) => { if (y > HH - 24) { newPage(); y = 20; } text(l, M, y, { size: 9.5, color: cinza }); y += 4.4; });
     }
-    y += 16;
-    if (y > 262) { newPage(); y = 30; }
-    text("Atenciosamente,", M, y, { size: 10, color: cinza });
-    text(consultor, M, y + 6, { size: 12, bold: true });
-    text("Obrigado pela", W - M, y, { size: 13, bold: true, color: verde2, align: "right" });
-    text("confiança!", W - M, y + 6, { size: 13, bold: true, color: verde2, align: "right" });
+    y += 14;
+    if (y > 270) { newPage(); y = 30; }
+    text("Obrigado pela confiança!", W / 2, y, { size: 13, bold: true, color: verde2, align: "center" });
     const pages = doc.getPages();
     pages.forEach((pg, i) => {
       page = pg;
@@ -9491,16 +9488,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       h = nb(false); card(h); nb(true); y += h + 28;
     }
 
-    /* assinatura */
-    y += 30;
-    if (spec.consultor) {
-      T("Atenciosamente,", P + 8, y, font(500, 28), C.gray);
-      T(spec.consultor, P + 8, y + 48, font(800, 36), C.ink);
-      if (spec.phone) T(spec.phone, P + 8, y + 90, font(500, 28), C.gray);
-    }
-    T("Obrigado pela", W - P - 8, y + 4, font(800, 34), C.green2, "right");
-    T("confiança!", W - P - 8, y + 48, font(800, 34), C.green2, "right");
-    y += spec.consultor && spec.phone ? 140 : 96;
+    /* agradecimento (o nome do consultor já vai no topo) */
+    y += 40;
+    T("Obrigado pela confiança!", W / 2, y + 10, font(800, 36), C.green2, "center");
+    y += 40;
     g.font = font(500, 22); wrap(g, spec.foot, W - 2 * P - 16).forEach((l) => { y += 32; T(l, P + 8, y, font(500, 22), C.gray); });
     y += 52;
 
