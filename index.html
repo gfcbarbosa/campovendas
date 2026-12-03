@@ -4544,9 +4544,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   };
 
   // atalhos de data de pagamento (à vista, 30/60/90 dias, safra 30/04) para cotação e calculadora de preço
-  const PAY = [["0", "À vista"], ["30", "30 dias"], ["60", "60 dias"], ["90", "90 dias"], ["safra", "Safra 30/04"]];
+  const PAY = [["0", "À vista"], ["30", "30 dias"], ["60", "60 dias"], ["90", "90 dias"], ["safra", "Safra 30/04"], ["safrinha", "Safrinha 30/08"]];
   const payDate = (k, iss) => {
-    if (k === "safra") { const y = Number(iss.slice(0, 4)); const d = `${y}-04-30`; return d > iss ? d : `${y + 1}-04-30`; }
+    const next = (md) => { const y = Number(iss.slice(0, 4)); const d = `${y}-${md}`; return d > iss ? d : `${y + 1}-${md}`; };
+    if (k === "safra") return next("04-30");
+    if (k === "safrinha") return next("08-30");
     const d = new Date(iss + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + Number(k)); return d.toISOString().slice(0, 10);
   };
   App.payChipsHtml = () => html`<div class="pay-chips" role="group" aria-label="Atalhos de data de pagamento">${PAY.map(([k, l]) => html`<button type="button" data-pay="${k}">${l}</button>`)}</div>`;
