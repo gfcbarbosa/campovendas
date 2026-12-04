@@ -2805,6 +2805,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const gq = q && q.pricing === "gfb" ? q : null;
     const ipd = s.items.map((i) => i.pay_date).filter(Boolean).sort();
     s.pay_date_eff = s.pay_date || (ipd.length ? ipd[ipd.length - 1] : (gq && gq.pay_date) || null);
+    // pagamento em uma linha só (vencimento = pagamento): "À vista" ou a data final
+    s.pay_label = /^à vista/i.test(s.payment_terms || "") ? "À vista" : s.pay_date_eff ? B.br(s.pay_date_eff) : (s.due_dates || s.payment_terms || "");
     s.gfb = gq ? { issue_date: gq.issue_date, rate_pct: gq.rate_pct, cash_limit_days: gq.cash_limit_days } : null;
     s.issue_ref = (gq && gq.issue_date) || (q && q.issue_date) || s.closed_date;
     s.edits = B.filter("audit_log", (a) => a.entity === "sale" && a.entity_id === s.id && a.action === "venda editada").length;
@@ -4047,7 +4049,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const s = B.loadSale(id);
     const d = await new Pdf().init(`Resumo da venda ${s.number}` + (internal ? " (uso interno)" : ""));
     d.kv([["Cliente", s.client.name], ["Município", s.client.city], ["Fechamento", brd(s.closed_date)], ["Origem", `Cotação ${s.quote_number} v${s.quote_version}`],
-      ["Safra / cultura", [s.season, s.crop].filter(Boolean).join(" · ")], ["Situação", s.status === "cancelada" ? "CANCELADA" : "Ativa"], ["Condição de pagamento", s.payment_terms], ["Vencimentos", s.due_dates]]);
+      ["Safra / cultura", [s.season, s.crop].filter(Boolean).join(" · ")], ["Situação", s.status === "cancelada" ? "CANCELADA" : "Ativa"], ["Pagamento", s.pay_label]]);
     d.h2("Itens");
     d.table(["Produto", "Vendido", "Entregue", "Pendente", "Total"], s.items.map((it) => {
       const b = it.balance;
@@ -9507,7 +9509,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       title: "Cotação", number: `${q.number}`, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
       lines: [[(q.farm && q.farm.name) || q.client.property_name, q.client.city].filter(Boolean).join(" · "), consultor ? `Consultor: ${consultor}` : ""],
       chips: [...(q.payment_terms ? [["Pagamento", q.payment_terms]] : []), ...(q.area_ha ? [["Área", `${nf(1).format(q.area_ha)} ha`]] : [])],
-      hero: { label: "Investimento total", value: money(q.total_cents), sub: [q.payment_terms, q.due_dates].filter(Boolean).join(" · "), cols: [] },
+      hero: { label: "Investimento total", value: money(q.total_cents), sub: q.due_dates ? `pagamento ${q.due_dates}` : q.payment_terms || "", cols: [] },
       itemsTitle: "Produtos",
       items: q.items.map((it) => ({ name: nm(it.product_name), meta: `${fmtQ(it.quantity)} ${it.unit}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
       subtotals: tot.length > 1 ? tot : [], total: money(q.total_cents), notes: o.show_notes && q.notes ? q.notes : "", consultor, phone: st.seller_phone || "",
@@ -9521,7 +9523,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return {
       title: "Resumo do pedido", number: s.number, issued: s.closed_date, issuedLabel: "fechado em", clientLabel: "Cliente", client: nm(s.client.name),
       lines: [s.client.city || "", consultor ? `Consultor: ${consultor}` : ""],
-      chips: [...(s.payment_terms ? [["Pagamento", s.payment_terms]] : []), ...(s.due_dates ? [["Vencimento", s.due_dates]] : [])],
+      chips: s.pay_label ? [["Pagamento", s.pay_label]] : [],
       hero: { label: "Valor do pedido", value: money(s.net_cents), sub: `${s.items.length} ${s.items.length === 1 ? "item" : "itens"}${s.returned_cents ? " · já descontadas as devoluções" : ""}`, cols: [] },
       itemsTitle: "Itens do pedido",
       items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), meta: `${fmtQ(b.net_quantity)} ${it.unit}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
