@@ -873,6 +873,29 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .ev-line{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:.82rem;color:var(--muted)}
 .ev-line:empty{display:none}
 .ev-line .neg{color:#C2560C}.ev-line .pos{color:#2E7D32}
+/* editar venda */
+.sale-pay{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:.84rem;background:var(--surface-2);border-radius:999px;padding:4px 10px}
+.se-note{font-size:.8rem;color:var(--muted);background:var(--surface-2);border-radius:12px;padding:8px 10px;display:flex;gap:6px;align-items:center}
+.se-rec{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--primary) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--primary) 25%,var(--line));border-radius:14px;padding:10px 12px;cursor:pointer}
+.se-rec input{margin-top:3px;width:18px;height:18px;accent-color:var(--primary)}
+.se-rec span{display:flex;flex-direction:column;gap:2px}
+.se-rec small{font-size:.74rem;color:var(--muted)}
+.se-items{display:grid;gap:8px}
+.se-it{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface)}
+.se-name{display:flex;flex-direction:column;gap:1px;margin-bottom:6px}
+.se-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:end}
+.se-row label{display:flex;flex-direction:column;gap:3px;font-size:.72rem;color:var(--muted);font-weight:600}
+.se-row input{width:100%;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.95rem;color:var(--ink)}
+.se-tot{display:flex;flex-direction:column;gap:3px;text-align:right;font-size:.72rem;color:var(--muted);font-weight:600}
+.se-tot b{font-size:.95rem;color:var(--ink);padding:9px 0}
+.se-chg{color:var(--accent);margin-top:4px;min-height:0}
+.se-chg:empty{display:none}
+.se-chg.bad{color:#C62828;font-weight:700}
+.se-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--surface-2);border-radius:14px;padding:12px;margin-top:4px}
+.se-sum div{display:flex;flex-direction:column;gap:2px;font-size:.72rem;color:var(--muted)}
+.se-sum b{font-size:.95rem;color:var(--ink)}
+.se-sum b.big{font-size:1.1rem;color:var(--primary)}
+.se-sum b.up{color:#2E7D32}.se-sum b.down{color:#C62828}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2779,6 +2802,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     s.delivery_status = deliveryStatus(s, s.items);
     const q = B.get("quotes", s.quote_id); s.quote = q ? { id: q.id, number: q.number, version: q.version, status: q.status } : { id: s.quote_id, number: s.quote_number, version: s.quote_version };
     s.margin_cents = s.items.every((i) => i.margin_cents !== null) ? s.items.reduce((a, i) => a + i.margin_cents, 0) : null;
+    const gq = q && q.pricing === "gfb" ? q : null;
+    const ipd = s.items.map((i) => i.pay_date).filter(Boolean).sort();
+    s.pay_date_eff = s.pay_date || (ipd.length ? ipd[ipd.length - 1] : (gq && gq.pay_date) || null);
+    s.gfb = gq ? { issue_date: gq.issue_date, rate_pct: gq.rate_pct, cash_limit_days: gq.cash_limit_days } : null;
+    s.issue_ref = (gq && gq.issue_date) || (q && q.issue_date) || s.closed_date;
+    s.edits = B.filter("audit_log", (a) => a.entity === "sale" && a.entity_id === s.id && a.action === "venda editada").length;
     return s;
   }
   B.loadSale = loadSale;
@@ -2813,6 +2842,68 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     B.update("sales", s.id, v);
     if (s.billed_date !== v.billed_date || s.billed_cents !== v.billed_cents) B.audit("sale", s.id, "faturamento informado", { data: v.billed_date, valor_cents: v.billed_cents, nf: v.invoice_ref });
     return { ok: true };
+  });
+  /* ===== editar venda fechada: data de pagamento, quantidades e preços ===== */
+  const gfbQuoteOf = (s) => { const q = B.get("quotes", s.quote_id); return q && q.pricing === "gfb" ? q : null; };
+  // preços pela regra GFB para uma nova data (a partir do preço à vista de cada item na cotação)
+  route("POST", "/api/sales/{id}/reprice", (req) => {
+    const s = B.owned("sales", B.param(req, "id"), "Venda"); const q = gfbQuoteOf(s);
+    const date = B.dateIso(req.body.pay_date, "Data de pagamento");
+    if (!q || !date) return { gfb: !!q, items: [] };
+    const its = sItems(s.id);
+    const calc = B.gfbCalc({ issue_date: q.issue_date, pay_date: date, rate_pct: q.rate_pct, cash_limit_days: q.cash_limit_days }, its.map((it) => {
+      const qi = it.quote_item_id ? B.get("quote_items", it.quote_item_id) : null;
+      const R = qi && qi.cash_unit_cents != null ? qi.cash_unit_cents : null;
+      return { product_name: it.product_name || "item", quantity: it.quantity, table_price: it.table_price, cash_price: R !== null ? String(R / 100) : null, unit_price_cents: R === null ? it.unit_price_cents : null };
+    }));
+    return { gfb: true, items: its.map((it, i) => ({ id: it.id, unit_price_cents: calc.items[i].G, pay_cond: calc.items[i].U })), cond: calc.condicao };
+  });
+  route("POST", "/api/sales/{id}/edit", (req) => {
+    const d = req.body; const s = B.owned("sales", B.param(req, "id"), "Venda");
+    if (s.status === "cancelada") throw new ApiError(409, "Venda cancelada não pode ser editada");
+    const q = gfbQuoteOf(s);
+    const date = B.dateIso(d.pay_date, "Data de pagamento");
+    const its = sItems(s.id); const byId = Object.fromEntries(its.map((i) => [i.id, i]));
+    const changes = [];
+    const plan = (d.items || []).map((x) => {
+      const it = byId[B.intOrNone(x.id)]; if (!it) throw new ApiError(400, "Item não pertence a esta venda");
+      const bal = B.itemBalances(it);
+      let qty; try { qty = D(x.quantity); } catch (e) { throw new ApiError(422, `${it.product_name}: quantidade inválida`); }
+      if (qty <= 0n) throw new ApiError(422, `${it.product_name}: quantidade deve ser maior que zero`);
+      const minQ = D(bal.delivered_net) + D(bal.returned);
+      if (qty < minQ) throw new ApiError(422, `${it.product_name}: já tem ${dstr(minQ)} ${it.unit} entregue/devolvido; a quantidade não pode ser menor`);
+      const price = B.money(x, "unit_price_cents", `${it.product_name}: preço`, false);
+      if (price < 0) throw new ApiError(422, `${it.product_name}: preço inválido`);
+      const net = B.roundCentsOf(qty, price);
+      if (net < bal.returned_cents) throw new ApiError(422, `${it.product_name}: o total ficaria menor que o valor já devolvido`);
+      return { it, qty, price, net };
+    });
+    let ch = 0;
+    plan.forEach(({ it, qty, price, net }) => {
+      const v = {};
+      if (D(it.quantity) !== qty) v.quantity = dstr(qty);
+      if (it.unit_price_cents !== price) v.unit_price_cents = price;
+      if (it.net_total_cents !== net) { v.net_total_cents = net; v.gross_cents = net; v.discount_cents = 0; v.discount_input = "0"; }
+      if (date && q) { if (it.pay_date !== date) v.pay_date = date; const T = Math.max(B.gdays(q.issue_date, date), 0); const U = T <= (B.gnum(q.cash_limit_days) ?? 0) ? B.GFB.AV : B.GFB.AP; if (it.pay_cond !== U) v.pay_cond = U; }
+      if (Object.keys(v).length) { B.update("sale_items", it.id, v); ch++; changes.push({ item: it.product_name, de: { qtd: it.quantity, preco_cents: it.unit_price_cents }, para: { qtd: dstr(qty), preco_cents: price } }); }
+    });
+    const fresh = sItems(s.id);
+    const itemsTotal = fresh.reduce((a, i) => a + i.net_total_cents, 0);
+    const freight = d.freight_cents !== undefined || d.freight !== undefined ? B.money(d, "freight_cents", "Frete") ?? 0 : s.freight_cents;
+    const other = d.other_cents !== undefined || d.other !== undefined ? B.money(d, "other_cents", "Outros valores") ?? 0 : s.other_cents;
+    const total = itemsTotal + freight + other;
+    const sv = { items_total_cents: itemsTotal, freight_cents: freight, other_cents: other, total_cents: total };
+    if (date) {
+      sv.due_dates = B.br(date);
+      if (q) { const U = Math.max(B.gdays(q.issue_date, date), 0) <= (B.gnum(q.cash_limit_days) ?? 0) ? B.GFB.AV : B.GFB.AP; sv.payment_terms = U === B.GFB.AV ? "À vista" : `A prazo — ${B.br(date)}`; }
+      sv.pay_date = date;
+    }
+    if (d.payment_terms !== undefined && !q) sv.payment_terms = B.s(d, "payment_terms", 300);
+    B.update("sales", s.id, sv);
+    const qq = B.get("quotes", s.quote_id);
+    if (qq && qq.status === "ganha" && qq.won_cents === s.total_cents) B.update("quotes", qq.id, { won_cents: total, updated_at: now() });
+    B.audit("sale", s.id, "venda editada", { motivo: B.s(d, "reason", 500), total_de: s.total_cents, total_para: total, pagamento_de: s.pay_date || s.due_dates, pagamento_para: date || null, itens: changes });
+    return { ok: true, changed_items: ch, total_cents: total };
   });
   route("POST", "/api/sales/{id}/cancel", (req) => {
     const d = req.body; const reason = B.reqS(d, "reason", "Motivo do cancelamento", 1000);
@@ -5995,6 +6086,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (!canceled) {
       add("Entrega", "primary", () => deliveryForm(s));
       add("Recebimento", "", () => receiptForm(s));
+      add("Editar venda", "", () => App.saleActions.edit(s));
       add("Faturamento", "", () => billingForm(s));
       add("Pós-venda", "", () => postSaleForm(s));
       add("Devolução", "", () => returnForm(s));
@@ -6907,7 +6999,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       ${App.backLink("#/vendas", "Vendas")}
       <div class="card">
         <div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><div class="eyebrow">${s.number} · cotação ${s.quote_number}</div>
-          <h1 style="margin:2px 0">${nm(s.client.name)}</h1><div class="small muted">Fechada em ${App.date(s.closed_date)}${s.payment_terms ? ` · ${s.payment_terms}` : ""}</div></div>
+          <h1 style="margin:2px 0">${nm(s.client.name)}</h1><div class="small muted">Fechada em ${App.date(s.closed_date)}${s.payment_terms && !(s.pay_date_eff && s.payment_terms.includes(App.date(s.pay_date_eff))) ? ` · ${s.payment_terms}` : ""}</div>
+          ${s.pay_date_eff ? html`<div class="sale-pay">${I("calendar", "sm")} Pagamento <b>${App.date(s.pay_date_eff)}</b></div>` : ""}</div>
           ${App.chip(s.status === "cancelada" ? "cancelada" : s.delivery_status, DST)}</div>
         <div class="sum-total" data-count="${s.net_cents}">${brl(s.net_cents)}</div>
         <div class="small muted">Recebido ${brl(s.received_cents)}${s.received_cents < s.net_cents && ok ? ` · falta ${brl(s.net_cents - s.received_cents)}` : ""}</div>
@@ -6927,7 +7020,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <details class="card"><summary>Mais ações</summary><div class="btn-bar" id="more-acts" style="margin-bottom:0"></div></details>`.s;
     const main = view.querySelector("#main-acts"), more = view.querySelector("#more-acts");
     const add = (box, label, icon, cls, fn) => { const b = document.createElement("button"); b.className = "btn " + cls; b.innerHTML = (icon ? I(icon, "sm").s + " " : "") + App.esc(label); b.onclick = () => fn(b); box.appendChild(b); };
-    if (ok) { add(main, "Entrega", "truck", "primary", () => A.delivery(s)); add(main, "Recebimento", "coins", "", () => A.receipt(s)); }
+    if (ok) { add(main, "Entrega", "truck", "primary", () => A.delivery(s)); add(main, "Recebimento", "coins", "", () => A.receipt(s)); add(main, "Editar venda", "edit", "", () => A.edit(s)); }
     add(main, "PDF", "download", "accent", (b) => App.pdf(b, "sale", s.id, { internal: false }));
     add(main, "Imagem", "image", "", () => App.docImage("sale", s.id));
     if (ok) { add(more, "Faturamento", "", "", () => A.billing(s)); add(more, "Pós-venda", "", "", () => A.post(s)); add(more, "Devolução", "", "", () => A.ret(s)); add(more, "Cancelar venda", "", "danger", () => A.cancel(s)); }
@@ -6993,6 +7086,101 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (cd) cd.onclick = async (e) => { if (!(await App.confirm("Apagar exemplos", "Apagar todos os dados [DEMO]? Seus dados reais continuam.", "Apagar"))) return; await App.busy(e.target, () => App.post("/api/demo/clear"), "Apagando…"); App.render(); };
     const lo = view.querySelector("#logout"); if (lo) lo.onclick = () => window.CV_SERVER.logout();
   }, { tab: "mais", when });
+})();
+
+/* ---- sale_edit.js ---- */
+/* Editar venda já fechada (ganha): data de pagamento, quantidades e preços.
+   Em venda pela regra GFB, trocar a data recalcula os preços a partir do preço à vista de cada item. */
+(function () {
+  "use strict";
+  const { html, raw } = App;
+  const I = App.icon;
+  const brl = App.brl;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const cents = (v) => { try { const c = App.toCents(v); return c === null || c === undefined || isNaN(c) ? null : c; } catch (e) { return null; } };
+  const qtyStr = (v) => { const t = String(v || "").trim(); return t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t; };
+  const qtyNum = (v) => { const t = qtyStr(v); const n = t === "" ? NaN : Number(t); return isFinite(n) ? n : NaN; };
+  const money = (c) => (c == null ? "" : (c / 100).toFixed(2).replace(".", ","));
+
+  function editSale(s) {
+    if (s.status === "cancelada") return App.toast("Venda cancelada não pode ser editada", "error");
+    const gfb = !!s.gfb;
+    let recalc = gfb;
+    const minQ = (it) => Number(it.balance.delivered_net) + Number(it.balance.returned);
+    App.modal({
+      title: "Editar venda",
+      body: html`<form class="form se">
+        <div class="se-note">${I("edit", "sm")} Venda ${s.number} · ${nm(s.client.name)}. As alterações ficam registradas no histórico.</div>
+        <div class="q-h" style="margin-top:4px"><span class="n">1</span>Data de pagamento</div>
+        <input type="hidden" id="se-iss" value="${s.issue_ref || s.closed_date}">
+        ${App.field("pay_date", "Vencimento", { type: "date", value: s.pay_date_eff || "" })}
+        ${App.payChipsHtml()}
+        ${gfb ? html`<label class="se-rec"><input type="checkbox" id="se-recalc" checked><span><b>Recalcular preços pela nova data</b><small>Regra GFB: juros de ${String(s.gfb.rate_pct).replace(".", ",")}% a.m. sobre o preço à vista de cada item (emissão ${App.date(s.gfb.issue_date)}).</small></span></label>` : ""}
+        <div class="q-h"><span class="n">2</span>Produtos</div>
+        <div class="se-items">${s.items.map((it) => html`<div class="se-it" data-it="${it.id}">
+          <div class="se-name"><b>${nm(it.product_name)}</b>${minQ(it) > 0 ? html`<span class="tiny muted">${App.num(String(minQ(it)))} ${it.unit} já entregue/devolvido</span>` : ""}</div>
+          <div class="se-row">
+            <label><span>Qtde (${it.unit})</span><input class="se-q" inputmode="decimal" value="${App.decInput(it.quantity)}"></label>
+            <label><span>Preço unit. (R$)</span><input class="se-p" inputmode="decimal" value="${money(it.unit_price_cents)}" data-old="${it.unit_price_cents}"></label>
+            <div class="se-tot"><span>Total</span><b class="se-t">${brl(it.net_total_cents)}</b></div>
+          </div><div class="se-chg tiny"></div></div>`)}</div>
+        ${s.freight_cents || s.other_cents ? html`<details class="q-more"><summary>Frete e outros valores</summary><div class="grid g2" style="margin-top:8px">
+          ${App.field("freight", "Frete (R$)", { value: money(s.freight_cents), inputmode: "decimal" })}${App.field("other", s.other_desc || "Outros (R$)", { value: money(s.other_cents), inputmode: "decimal" })}</div></details>` : ""}
+        ${App.field("reason", "Motivo da alteração (opcional)", { placeholder: "Ex.: cliente pediu para pagar na safrinha" })}
+        <div class="se-sum" id="se-sum"></div>
+      </form>`.s,
+      actions: [{ label: "Salvar alterações", cls: "primary", onClick: async (close, m) => {
+        const items = [...m.querySelectorAll("[data-it]")].map((r) => {
+          const p = cents(r.querySelector(".se-p").value); if (p === null) throw new Error("Confira os preços: há um valor inválido");
+          return { id: Number(r.dataset.it), quantity: qtyStr(r.querySelector(".se-q").value), unit_price_cents: p };
+        });
+        const v = App.readForm(m);
+        const body = { items, pay_date: v.pay_date || null, reason: v.reason || "" };
+        if (m.querySelector("[name=freight]")) { body.freight_cents = cents(v.freight) ?? 0; body.other_cents = cents(v.other) ?? 0; }
+        const r = await App.post(`/api/sales/${s.id}/edit`, body);
+        close(1); App.toast(`Venda atualizada · total ${brl(r.total_cents)}`, "ok"); App.render();
+      } }],
+      onOpen: (m) => {
+        const pay = m.querySelector("[name=pay_date]"), iss = m.querySelector("#se-iss");
+        App.bindPayChips(m, iss, pay);
+        const sum = () => {
+          let t = 0, bad = false;
+          m.querySelectorAll("[data-it]").forEach((r) => {
+            const it = s.items.find((x) => x.id === Number(r.dataset.it));
+            const q = qtyNum(r.querySelector(".se-q").value), p = cents(r.querySelector(".se-p").value);
+            const lt = isFinite(q) && p !== null ? Math.round(q * p) : null;
+            r.querySelector(".se-t").textContent = lt === null ? "—" : brl(lt);
+            const msgs = [];
+            if (isFinite(q) && q < minQ(it)) { msgs.push(`mínimo ${App.num(String(minQ(it)))} ${it.unit}`); bad = true; }
+            if (p !== null && p !== it.unit_price_cents) msgs.push(`preço era ${brl(it.unit_price_cents)}`);
+            if (isFinite(q) && q !== Number(it.quantity)) msgs.push(`qtde era ${App.num(it.quantity)}`);
+            const c = r.querySelector(".se-chg"); c.textContent = msgs.join(" · "); c.classList.toggle("bad", bad && isFinite(q) && q < minQ(it));
+            if (lt !== null) t += lt; else bad = true;
+          });
+          const fr = m.querySelector("[name=freight]"), ot = m.querySelector("[name=other]");
+          t += (fr ? cents(fr.value) || 0 : s.freight_cents || 0) + (ot ? cents(ot.value) || 0 : s.other_cents || 0);
+          const old = s.total_cents, diff = t - old;
+          m.querySelector("#se-sum").innerHTML = html`<div><span>Total antes</span><b>${brl(old)}</b></div><div><span>Novo total</span><b class="big">${brl(t)}</b></div>
+            <div><span>Diferença</span><b class="${diff > 0 ? "up" : diff < 0 ? "down" : ""}">${diff === 0 ? "sem mudança" : (diff > 0 ? "+ " : "− ") + brl(Math.abs(diff))}</b></div>`.s;
+        };
+        let t0 = null;
+        const reprice = async () => {
+          if (!gfb || !recalc || !pay.value) return sum();
+          try {
+            const r = await App.post(`/api/sales/${s.id}/reprice`, { pay_date: pay.value });
+            r.items.forEach((x) => { const row = m.querySelector(`[data-it="${x.id}"]`); if (row && x.unit_price_cents != null) row.querySelector(".se-p").value = money(x.unit_price_cents); });
+          } catch (e) { App.toast(e.message || "Não foi possível recalcular", "error"); }
+          sum();
+        };
+        pay.addEventListener("change", () => { clearTimeout(t0); t0 = setTimeout(reprice, 150); });
+        const rc = m.querySelector("#se-recalc");
+        if (rc) rc.onchange = () => { recalc = rc.checked; if (recalc) reprice(); else { m.querySelectorAll(".se-p").forEach((x) => (x.value = money(Number(x.dataset.old)))); sum(); } };
+        m.querySelectorAll(".se-q, .se-p, [name=freight], [name=other]").forEach((x) => x.addEventListener("input", sum));
+        sum();
+      },
+    });
+  }
+  App.saleActions.edit = editSale;
 })();
 
 /* ---- gfb_ui.js ---- */
