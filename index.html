@@ -896,6 +896,12 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .se-sum b{font-size:.95rem;color:var(--ink)}
 .se-sum b.big{font-size:1.1rem;color:var(--primary)}
 .se-sum b.up{color:#2E7D32}.se-sum b.down{color:#C62828}
+/* observação do produto na cotação */
+.srow .pnote{width:100%;margin:6px 0 2px;padding:7px 10px;border-radius:10px;border:1px dashed var(--line);background:var(--surface-2);font:inherit;font-size:.82rem;color:var(--ink)}
+.srow .pnote:focus{border-style:solid;border-color:var(--primary);background:var(--surface);outline:none}
+.srow .pnote::placeholder{color:var(--faint)}
+.item-note{font-size:.8rem;color:var(--primary);margin-top:2px;display:flex;gap:4px;align-items:center}
+.item-note svg{width:12px;height:12px;flex:0 0 12px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2561,7 +2567,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     chosen.forEach(([src, pr]) => B.insert("sale_items", { sale_id: sale.id, quote_item_id: src.id, product_id: src.product_id, product_name: src.product_name, manufacturer: src.manufacturer,
       category: src.category, unit: src.unit, package_size: src.package_size, package_label: src.package_label, quantity: pr.quantity,
       unit_price_cents: gfb ? src.final_unit_cents : src.unit_price_cents, discount_type: gfb ? "pct" : src.discount_type, discount_input: pr.discount_input,
-      gross_cents: pr.gross_cents, discount_cents: pr.discount_cents, net_total_cents: pr.net_total_cents, cost_unit_cents: src.cost_unit_cents,
+      gross_cents: pr.gross_cents, discount_cents: pr.discount_cents, net_total_cents: pr.net_total_cents, cost_unit_cents: src.cost_unit_cents, notes: src.notes || null,
       ...(gfb ? { table_price: src.table_price, table_discount: src.discount_input, pay_date: src.eff_pay_date, pay_cond: src.pay_cond } : {}) }));
     const result = { sale_id: sale.id, sale_number: number, already_existed: false, full, remainder_quote_id: null };
     if (full) B.update("quotes", qid, { status: "ganha", decided_at: closed, won_cents: total, lost_cents: 0, updated_at: now() });
@@ -3916,7 +3922,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const lbl = (t, x, y) => text(t.toUpperCase(), x, y, { size: 8, bold: true, color: verde2 });
 
     // dados (mesma lógica da aba Proposta)
-    const itens = q.items.map((it) => ({ nome: it.product_name.replace("[DEMO] ", ""), qt: it.quantity, unid: it.unit || "", G: it.final_unit_cents, H: it.net_total_cents, U: it.pay_cond, S: it.eff_pay_date }));
+    const itens = q.items.map((it) => ({ nome: it.product_name.replace("[DEMO] ", ""), obs: it.notes || "", qt: it.quantity, unid: it.unit || "", G: it.final_unit_cents, H: it.net_total_cents, U: it.pay_cond, S: it.eff_pay_date }));
     const pagItem = (it) => (it.U === AV ? "À vista" : br(it.S));
     let pag, subPag;
     if (g.variasDatas) { pag = "Datas por item"; subPag = `${g.datasProposta.length} vencimentos · ver tabela`; }
@@ -3969,12 +3975,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const drawRow = (cells, o2) => {
       const size = o2.size || fs, bold = !!o2.bold, lh2 = size * 1.15 / k;
       const lines = cells.map((c, i) => (i === 1 ? wrap(c, size, bold, cols[i].w - 2 * pad) : [T(c)]));
-      const h = Math.max(...lines.map((l) => l.length)) * lh2 + 2 * pad;
+      const ns = 7.6, nlh = ns * 1.2 / k, nl = o2.note ? wrap(o2.note, ns, false, cols[1].w - 2 * pad) : [];
+      const h = Math.max(Math.max(...lines.map((l) => l.length)) * lh2, lines[1].length * lh2 + (nl.length ? nl.length * nlh + 0.6 : 0)) + 2 * pad;
       if (y + h > HH - 18) { newPage(); y = 16; if (!o2.head) drawHead(); }
       if (o2.fill) rect(M, y, TW, h, o2.fill);
       let x = M;
       lines.forEach((ls, i) => {
         ls.forEach((l, n) => { const yy = y + pad + size * 0.78 / k + n * lh2; if (cols[i].r) text(l, x + cols[i].w - pad, yy, { size, bold, color: o2.color, align: "right" }); else text(l, x + pad, yy, { size, bold, color: o2.color }); });
+        if (i === 1 && nl.length) nl.forEach((l, n) => text(l, x + pad, y + pad + ls.length * lh2 + 0.6 + ns * 0.78 / k + n * nlh, { size: ns, color: cinza }));
         x += cols[i].w;
       });
       y += h;
@@ -3986,7 +3994,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const r = [String(i + 1).padStart(2, "0"), it.nome, ...(temQtd ? [it.qt === null || it.qt === undefined || it.qt === "" ? "-" : fmtQ(it.qt)] : []), it.unid];
       if (colData) r.push(pagItem(it));
       r.push(money(it.G)); if (total) r.push(money(it.H));
-      drawRow(r, { fill: i % 2 === 1 ? alt : null, line: true });
+      drawRow(r, { fill: i % 2 === 1 ? alt : null, line: true, note: it.obs ? "Obs.: " + it.obs : "" });
     });
     if (total) drawRow(cols.map((c, i) => (i === 1 ? "TOTAL" : i === cols.length - 1 ? money(q.total_cents) : "")), { bold: true, color: branco, fill: verde });
     void lh; void base;
@@ -4923,7 +4931,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           const p = it.product_id ? byId.get(it.product_id) : null;
           const price = p && p.ref_price_cents != null ? App.centsInput(p.ref_price_cents) : it.table_price != null ? App.decInput(it.table_price) : App.centsInput(it.unit_price_cents);
           return { product_id: it.product_id, name: it.product_name, unit: it.unit || (p && p.unit) || "", quantity: it.quantity != null ? App.decInput(it.quantity) : "",
-            price, disc: !it.cash_price && Number(it.discount_input) ? App.decInput(it.discount_input) : "", cash: "", pay_date: "" };
+            price, disc: !it.cash_price && Number(it.discount_input) ? App.decInput(it.discount_input) : "", cash: "", pay_date: "", note: it.notes || "" };
         });
         App.state.quoteDraft = { H: { client_id: cid, ...(q.area_ha != null ? { area_ha: App.decInput(q.area_ha) } : {}), ...(q.proposal_mode ? { proposal_mode: q.proposal_mode } : {}) }, items };
         close(1); App.go("#/cotacoes/nova");
@@ -7280,7 +7288,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       return { product_id: it.product_id, name: it.product_name, unit: it.unit || "", quantity: App.decInput(it.quantity),
         price: it.table_price != null ? App.decInput(it.table_price) : legacyValor ? App.centsInput(Math.round(it.net_total_cents / Number(it.quantity))) : App.centsInput(it.unit_price_cents),
         disc: it.cash_price ? "" : !legacyValor && Number(it.discount_input) ? App.decInput(it.discount_input) : "", cash: it.cash_price ? App.centsInput(it.final_unit_cents ?? it.cash_unit_cents) : "", pay_date: it.pay_date || "",
-        manufacturer: it.manufacturer, category: it.category, package_size: it.package_size, package_label: it.package_label, cost: it.cost_unit_cents };
+        manufacturer: it.manufacturer, category: it.category, package_size: it.package_size, package_label: it.package_label, cost: it.cost_unit_cents, note: it.notes || "" };
     });
     if (!quote && App.state.quoteDraft) {          // vindo da Calculadora de preço
       const d = App.state.quoteDraft; App.state.quoteDraft = null;
@@ -7331,6 +7339,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="row" style="flex-wrap:nowrap;gap:6px"><span class="idx">${String(i + 1).padStart(2, "0")}</span>
         <input class="pname" list="prods" placeholder="Digite o produto" value="${it.name || ""}" aria-label="Produto ${i + 1}" style="flex:1;min-width:0">
         <button type="button" class="btn sm ghost" data-rm="${i}" aria-label="Remover produto ${i + 1}">${I("x", "sm")}</button></div>
+      <input class="pnote" value="${it.note || ""}" maxlength="300" placeholder="Observação do produto (opcional) — ex.: igual ao produto X" aria-label="Observação do produto ${i + 1}">
       <div class="sgrid g4">
         <label class="field"><span>Qtde</span><input class="pq" inputmode="decimal" value="${it.quantity || ""}" placeholder="0"></label>
         <label class="field"><span>Unid.</span><input class="pu" list="units" value="${it.unit || ""}" placeholder="—" maxlength="20"></label>
@@ -7347,7 +7356,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const read = (el, i) => {
       const it = items[i];
       it.quantity = el.querySelector(".pq").value; it.price = el.querySelector(".pp").value; it.disc = el.querySelector(".pd").value; it.cash = el.querySelector(".pc").value;
-      it.unit = el.querySelector(".pu").value.trim(); it.pay_date = el.querySelector(".pdt").value; it.name = el.querySelector(".pname").value;
+      it.unit = el.querySelector(".pu").value.trim(); it.pay_date = el.querySelector(".pdt").value; it.name = el.querySelector(".pname").value; it.note = el.querySelector(".pnote").value;
     };
     function bind() {
       rowsEl.querySelectorAll(".srow").forEach((el) => {
@@ -7355,7 +7364,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         // desconto OU preço do pedido: digitar um limpa o outro, que passa a ser calculado
         el.querySelector(".pd").addEventListener("input", () => { el.querySelector(".pc").value = ""; });
         el.querySelector(".pc").addEventListener("input", () => { el.querySelector(".pd").value = ""; });
-        el.querySelectorAll(".pq,.pp,.pd,.pc,.pu,.pdt,.pname").forEach((inp) => inp.addEventListener("input", () => { read(el, i); recalc(); }));
+        el.querySelectorAll(".pq,.pp,.pd,.pc,.pu,.pdt,.pname,.pnote").forEach((inp) => inp.addEventListener("input", () => { read(el, i); recalc(); }));
         const pn = el.querySelector(".pname");
         pn.addEventListener("change", () => {
           const p = byName[pn.value.trim().toLowerCase()];
@@ -7448,7 +7457,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const pl = items.filter((it) => (it.name || "").trim()).map((it) => ({
         product_id: it.product_id || null, product_name: it.name.trim(), unit: it.unit || "", quantity: it.quantity, table_price: it.price, discount_input: it.cash ? "0" : it.disc || "0", cash_price: cashOf(it),
         pay_date: it.pay_date || null, manufacturer: it.manufacturer || null, category: it.category || null, package_size: it.package_size || null,
-        package_label: it.package_label || null, cost_unit_cents: it.cost ?? null }));
+        package_label: it.package_label || null, cost_unit_cents: it.cost ?? null, notes: (it.note || "").trim() || null }));
       if (!pl.length) return App.toast("Adicione pelo menos um produto", "error");
       const bad = last && last.items.find((x) => x.nome && (x.incompleto || x.erro));
       if (bad) return App.toast(`${bad.nome}: ${bad.erro || "informe quantidade e preço"}`, "error");
@@ -7497,6 +7506,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="grid g2" id="main-acts"></div>
       <div class="list" style="margin-top:12px">${q.items.map((it, i) => html`<div class="item gfb-item ${it.pay_cond === AP ? "ap" : it.pay_cond === AV ? "av" : ""}"><div class="grow">
         <div class="title">${String(i + 1).padStart(2, "0")} · ${nm(it.product_name)}</div>
+        ${it.notes ? html`<div class="item-note">${I("edit", "sm")} ${it.notes}</div>` : ""}
         <div class="meta">${(it.quantity === null || it.quantity === undefined || it.quantity === "") ? html`<b>${brl(it.final_unit_cents ?? it.unit_price_cents)}</b>${it.unit ? "/" + it.unit : ""} · preço unitário` : html`${fmtQ(it.quantity)}${it.unit ? " " + it.unit : ""} × <b>${brl(it.final_unit_cents ?? it.unit_price_cents)}</b>`}${it.table_price != null ? ` · tabela ${brl(it.unit_price_cents)}${Number(it.discount_input) ? ` −${fmtN(it.discount_input, Number.isInteger(Number(it.discount_input)) ? 0 : 2)}%` : ""}` : ""}</div>
         ${it.pay_cond ? html`<div class="meta">${condChip(it.pay_cond)} ${it.pay_cond === AP ? `até ${App.date(it.eff_pay_date)} (${it.term_days} dias)` : ""}${it.pay_date ? " · data própria" : ""}</div>` : ""}</div>
         <span class="amount">${(it.quantity === null || it.quantity === undefined || it.quantity === "") ? "" : brl(it.net_total_cents)}</span></div>`)}</div>
@@ -9483,7 +9493,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const g = q.gfb, AV = B().GFB.AV;
       const semQtd = (q.items || []).some((it) => empty(it.quantity));
       const total = !semQtd && (o.mode || q.proposal_mode) === "total";
-      const itens = q.items.map((it) => ({ nome: nm(it.product_name), qt: it.quantity, unid: it.unit || "", G: it.final_unit_cents, H: it.net_total_cents, U: it.pay_cond, S: it.eff_pay_date }));
+      const itens = q.items.map((it) => ({ nome: nm(it.product_name), obs: it.notes || "", qt: it.quantity, unid: it.unit || "", G: it.final_unit_cents, H: it.net_total_cents, U: it.pay_cond, S: it.eff_pay_date }));
       let pag, subPag;
       if (g.variasDatas) { pag = "Datas por item"; subPag = `${g.datasProposta.length} vencimentos`; }
       else { const u = itens[0]; const av = u ? u.U === AV : g.condPadrao === AV; pag = av ? "À vista" : br(u ? u.S : q.pay_date); subPag = av ? "no fechamento do pedido" : "vencimento único"; }
@@ -9495,7 +9505,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         title: "Proposta comercial", number: q.number, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
         lines: [consultor ? `Consultor: ${consultor}` : ""], chips: [["Condição", String(g.condicao || "").toLowerCase()]],
         hero, itemsTitle: "Itens da proposta",
-        items: itens.map((it) => ({ name: it.nome, meta: [empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim(), g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : ""].filter(Boolean).join(" · "),
+        items: itens.map((it) => ({ name: it.nome, note: it.obs, meta: [empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim(), g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : ""].filter(Boolean).join(" · "),
           price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "" })),
         total: total ? money(q.total_cents) : "", notes: o.notes === false ? "" : q.notes || "", consultor, phone: st.seller_phone || "",
         foot: `Proposta Nº ${q.number}. Valores sujeitos à confirmação no fechamento.`,
@@ -9511,7 +9521,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       chips: [...(q.payment_terms ? [["Pagamento", q.payment_terms]] : []), ...(q.area_ha ? [["Área", `${nf(1).format(q.area_ha)} ha`]] : [])],
       hero: { label: "Investimento total", value: money(q.total_cents), sub: q.due_dates ? `pagamento ${q.due_dates}` : q.payment_terms || "", cols: [] },
       itemsTitle: "Produtos",
-      items: q.items.map((it) => ({ name: nm(it.product_name), meta: `${fmtQ(it.quantity)} ${it.unit}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
+      items: q.items.map((it) => ({ name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(it.quantity)} ${it.unit}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
       subtotals: tot.length > 1 ? tot : [], total: money(q.total_cents), notes: o.show_notes && q.notes ? q.notes : "", consultor, phone: st.seller_phone || "",
       foot: `Cotação ${q.number}. Preços e disponibilidade sujeitos à confirmação no fechamento.`,
       filename: `Cotacao_${q.number}_${slug(q.client.name)}.png`,
@@ -9526,7 +9536,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       chips: s.pay_label ? [["Pagamento", s.pay_label]] : [],
       hero: { label: "Valor do pedido", value: money(s.net_cents), sub: `${s.items.length} ${s.items.length === 1 ? "item" : "itens"}${s.returned_cents ? " · já descontadas as devoluções" : ""}`, cols: [] },
       itemsTitle: "Itens do pedido",
-      items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), meta: `${fmtQ(b.net_quantity)} ${it.unit}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
+      items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(b.net_quantity)} ${it.unit}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
       total: money(s.net_cents), notes: "", consultor, phone: st.seller_phone || "",
       foot: `Pedido ${s.number}. Documento de acompanhamento, não substitui a nota fiscal.`,
       filename: `Pedido_${s.number}_${slug(s.client.name)}.png`,
@@ -9643,6 +9653,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           T(String(i + 1).padStart(2, "0"), X + 28, top + 28 + 32, font(800, 24), C.green, "center");
           nl.forEach((l, k) => T(l, NX, iy + k * 41, font(700, 33), C.ink));
         }
+        if (it.note) { g.font = font(500, 26); const ol = wrap(g, "Obs.: " + it.note, NW).slice(0, 3); ol.forEach((l, k) => { if (draw) T(l, NX, iy + (nl.length - 1) * 41 + 40 + k * 34, font(500, 26), C.green2); }); iy += ol.length * 34 + 6; }
         iy += (nl.length - 1) * 41 + 54;
         if (draw) {
           g.font = font(500, 27); const meta = wrap(g, it.meta || "", NW * 0.48)[0];
