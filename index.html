@@ -903,6 +903,22 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .item-note{font-size:.8rem;color:var(--primary);margin-top:2px;display:flex;gap:4px;align-items:center}
 .item-note svg{width:12px;height:12px;flex:0 0 12px}
 .dlv-chips{margin:-2px 0 10px}
+/* entregas: tudo / parcial */
+.dv-mode{display:flex;width:100%}
+.dv-mode button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.dv-rows{display:grid;gap:8px}
+.dv-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface)}
+.dv-name{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.dv-all{white-space:nowrap;font-size:.95rem;color:var(--primary)}
+.dv-all b{font-size:1.1rem}
+.dv-edit{display:none;align-items:center;gap:6px}
+.dv-edit input{width:88px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.95rem;color:var(--ink);text-align:right}
+.dv-edit .dv-max{padding:6px 8px;font-size:.72rem;white-space:nowrap}
+.partial .dv-all{display:none}
+.partial .dv-edit{display:flex}
+.partial .dv-row{flex-wrap:wrap}
+.partial .dv-name{flex-basis:100%}
+.partial .dv-edit{margin-left:auto}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2978,13 +2994,38 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const d = req.body; const dl = B.owned("deliveries", B.param(req, "id"), "Entrega");
     if (dl.status !== "prevista") throw new ApiError(409, "Entrega não está prevista");
     const doneDate = B.dateIso(d.done_date, "Data da entrega", false);
-    B.filter("delivery_items", (di) => di.delivery_id === dl.id).forEach((di) => {
+    const dis = B.filter("delivery_items", (di) => di.delivery_id === dl.id);
+    // parcial: quantidades realmente entregues por item; o restante pode continuar previsto
+    const got = {};
+    if (Array.isArray(d.items)) d.items.forEach((x) => { const id = B.intOrNone(x.delivery_item_id); if (id) got[id] = x.quantity; });
+    const partial = Array.isArray(d.items);
+    const rest = [], qOf = new Map();
+    let any = false;
+    dis.forEach((di) => {
       const si = B.get("sale_items", di.sale_item_id); const b = B.itemBalances(si);
-      if (D(di.quantity) > D(b.pending)) throw new ApiError(422, `${si.product_name}: saldo pendente (${b.pending} ${si.unit}) menor que a entrega prevista`);
+      let q = D(di.quantity);
+      if (partial) {
+        const raw = got[di.id]; let qq = 0n;
+        if (![undefined, null, ""].includes(raw)) { try { qq = D(raw, "quantidade"); } catch (e) { throw new ApiError(400, `${si.product_name}: ${e.message}`); } }
+        if (qq < 0n || qq > q) throw new ApiError(422, `${si.product_name}: a quantidade entregue deve ser até ${dstr(q)} ${si.unit} (previsto)`);
+        if (q - qq > 0n) rest.push({ sale_item_id: di.sale_item_id, quantity: q - qq });
+        q = qq;
+      }
+      if (q > D(b.pending)) throw new ApiError(422, `${si.product_name}: saldo pendente (${b.pending} ${si.unit}) menor que a entrega`);
+      if (q > 0n) any = true;
+      qOf.set(di.id, q);
     });
+    if (!any) throw new ApiError(400, "Informe a quantidade entregue de ao menos um item");
+    dis.forEach((di) => { const q = qOf.get(di.id); if (q === 0n) B.remove("delivery_items", di.id); else if (dstr(q) !== di.quantity) B.update("delivery_items", di.id, { quantity: dstr(q) }); });
     B.update("deliveries", dl.id, { status: "realizada", done_date: doneDate, occurrence: B.s(d, "occurrence", 1000) || dl.occurrence });
-    B.audit("delivery", dl.id, "entrega realizada");
-    return { ok: true };
+    let restId = null;
+    if (rest.length && d.keep_rest) {
+      const nd = B.insert("deliveries", { sale_id: dl.sale_id, planned_date: B.dateIso(d.rest_date, "Previsão do restante") || dl.planned_date, done_date: null, status: "prevista", notes: dl.notes, occurrence: null, created_at: now() });
+      rest.forEach((r) => B.insert("delivery_items", { delivery_id: nd.id, sale_item_id: r.sale_item_id, quantity: dstr(r.quantity) }));
+      restId = nd.id;
+    }
+    B.audit("delivery", dl.id, partial && rest.length ? "entrega realizada (parcial)" : "entrega realizada", restId ? { restante_previsto: restId } : null);
+    return { ok: true, rest_id: restId };
   });
   route("DELETE", "/api/deliveries/{id}", (req) => {
     const dl = B.owned("deliveries", B.param(req, "id"), "Entrega");
@@ -6107,15 +6148,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     add("Imagem p/ cliente", "", () => App.docImage("sale", s.id));
     add("PDF interno", "", (b) => App.pdf(b, "sale", s.id, { internal: true }));
     if (!canceled) add("Cancelar venda", "danger", () => cancelForm(s));
-    App.on(view, "[data-done]", "click", (e, b) => App.modal({
-      title: "Confirmar entrega", body: html`<form class="form">${field("done_date", "Data em que foi realizada", { type: "date", value: App.todayISO() })}${field("occurrence", "Ocorrência (opcional)", {})}</form>`.s,
-      actions: [{ label: "Confirmar", cls: "primary", onClick: async (close, m) => { await App.post(`/api/deliveries/${b.dataset.done}/complete`, App.readForm(m)); close(1); App.toast("Entrega confirmada", "ok"); App.render(); } }],
-    }));
+    App.on(view, "[data-done]", "click", (e, b) => App.confirmDelivery(s, b.dataset.done));
     App.on(view, "[data-cdl]", "click", async (e, b) => { if (await App.confirm("Cancelar previsão", "Cancelar esta entrega prevista?")) { await App.del(`/api/deliveries/${b.dataset.cdl}`); App.render(); } });
     App.on(view, "[data-delrec]", "click", async (e, b) => { if (await App.confirm("Remover recebimento", "Remover este lançamento? A ação fica registrada no histórico.")) { await App.del(`/api/receipts/${b.dataset.delrec}`); App.render(); } });
   }, { tab: "vendas" });
 
-  App.saleActions = { delivery: (s) => deliveryForm(s), receipt: (s) => receiptForm(s), billing: (s) => billingForm(s), post: (s) => postSaleForm(s),
+  App.saleActions = { delivery: (s) => App.deliveryForm(s), receipt: (s) => receiptForm(s), billing: (s) => billingForm(s), post: (s) => postSaleForm(s),
     ret: (s) => returnForm(s), cancel: (s) => cancelForm(s), DST };
   function qtyRows(s, key, label) {
     return html`<div class="list">${s.items.map((it) => html`<div class="item"><div class="grow"><div class="title">${it.product_name}</div>
@@ -7037,10 +7075,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     add(main, "Imagem", "image", "", () => App.docImage("sale", s.id));
     if (ok) { add(more, "Faturamento", "", "", () => A.billing(s)); add(more, "Pós-venda", "", "", () => A.post(s)); add(more, "Devolução", "", "", () => A.ret(s)); add(more, "Cancelar venda", "", "danger", () => A.cancel(s)); }
     add(more, "Abrir cotação", "", "ghost", () => App.go(`#/cotacoes/${s.quote.id}`));
-    App.on(view, "[data-done]", "click", (e, b) => App.modal({
-      title: "Confirmar entrega", body: html`<form class="form">${field("done_date", "Entregue em", { type: "date", value: App.todayISO() })}</form>`.s,
-      actions: [{ label: "Confirmar", cls: "primary", onClick: async (close, m) => { await App.post(`/api/deliveries/${b.dataset.done}/complete`, App.readForm(m)); close(1); App.toast("Entrega confirmada", "ok"); App.render(); } }],
-    }));
+    App.on(view, "[data-done]", "click", (e, b) => App.confirmDelivery(s, b.dataset.done));
   }, { tab: "vendas", when });
 
   /* ================= Painel (simples) ================= */
@@ -7193,6 +7228,111 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     });
   }
   App.saleActions.edit = editSale;
+})();
+
+/* ---- delivery_ui.js ---- */
+/* Entregas: registrar (já realizada ou prevista) e confirmar uma prevista,
+   sempre com o atalho "Tudo" (volume inteiro já preenchido) ou "Parcial" (abre os campos). */
+(function () {
+  "use strict";
+  const { html } = App;
+  const I = App.icon;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const num = (v) => App.num(String(v));
+  const qStr = (v) => { const t = String(v || "").trim(); return t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t; };
+
+  const modeSeg = (id) => html`<div class="seg dv-mode" id="${id}"><button type="button" class="on" data-m="tudo">${I("check", "sm")} Tudo</button><button type="button" data-m="parcial">Parcial</button></div>`;
+  function bindMode(m, segId, onChange) {
+    m.querySelectorAll(`#${segId} [data-m]`).forEach((b) => (b.onclick = () => {
+      m.querySelectorAll(`#${segId} [data-m]`).forEach((x) => x.classList.toggle("on", x === b)); onChange(b.dataset.m);
+    }));
+  }
+  // linhas: no modo "tudo" mostram o volume; no "parcial" viram campos (com botão "máx")
+  const rowsHtml = (rows) => html`<div class="dv-rows">${rows.map((r) => html`<div class="dv-row" data-id="${r.id}" data-max="${r.max}">
+      <div class="dv-name"><b>${nm(r.name)}</b><span class="tiny muted">${r.sub}</span></div>
+      <div class="dv-all"><b>${num(r.max)}</b> ${r.unit}</div>
+      <div class="dv-edit"><input inputmode="decimal" placeholder="0" aria-label="Quantidade de ${nm(r.name)}"><button type="button" class="btn sm ghost dv-max">máx ${num(r.max)}</button><span class="tiny muted">${r.unit}</span></div>
+    </div>`)}</div>`;
+  function bindRows(m) {
+    m.querySelectorAll(".dv-row").forEach((r) => { const inp = r.querySelector("input"); r.querySelector(".dv-max").onclick = () => { inp.value = App.decInput(r.dataset.max); inp.focus(); }; });
+  }
+  const readRows = (m, mode) => [...m.querySelectorAll(".dv-row")].map((r) => ({ id: Number(r.dataset.id), quantity: mode === "tudo" ? r.dataset.max : qStr(r.querySelector("input").value) }));
+
+  /* ---------- registrar entrega ---------- */
+  App.deliveryForm = (s) => {
+    let kind = "realizada", mode = "tudo";
+    const avail = (it) => Math.max(0, Number(it.balance.pending) - (kind === "prevista" ? Number(it.balance.planned) : 0));
+    const rows = () => s.items.map((it) => ({ id: it.id, name: it.product_name, unit: it.unit, max: avail(it),
+      sub: `falta entregar ${num(it.balance.pending)} ${it.unit}${Number(it.balance.planned) > 0 ? ` · ${num(it.balance.planned)} já previsto` : ""}` })).filter((r) => r.max > 0);
+    App.modal({
+      title: "Registrar entrega",
+      body: html`<form class="form dv">
+        <div class="seg" id="dv-kind"><button type="button" class="on" data-k="realizada">Já realizada</button><button type="button" data-k="prevista">Prevista</button></div>
+        <div id="dd">${App.field("done_date", "Data da entrega", { type: "date", value: App.todayISO() })}</div>
+        <div id="pd" class="hidden">${App.field("planned_date", "Previsão de entrega", { type: "date", value: App.addDays(App.todayISO(), 3) })}</div>
+        <div class="field"><span class="fl">Quanto foi entregue?</span>${modeSeg("dv-m")}</div>
+        <div id="dv-box"></div>
+        <details class="q-more"><summary>Ocorrência e observações</summary>${App.field("occurrence", "Ocorrência (opcional)", {})}${App.field("notes", "Observações", {})}</details></form>`.s,
+      onOpen: (m) => {
+        const box = m.querySelector("#dv-box");
+        const draw = () => {
+          const rs = rows();
+          box.innerHTML = rs.length ? rowsHtml(rs).s : html`<div class="infobox">${kind === "prevista" ? "Todo o saldo já está previsto ou entregue." : "Não há saldo a entregar nesta venda."}</div>`.s;
+          box.classList.toggle("partial", mode === "parcial"); bindRows(m);
+          const lbl = m.querySelector("#dv-m").previousElementSibling; if (lbl) lbl.textContent = kind === "prevista" ? "Quanto vai ser entregue?" : "Quanto foi entregue?";
+        };
+        m.querySelectorAll("#dv-kind [data-k]").forEach((b) => (b.onclick = () => {
+          kind = b.dataset.k; m.querySelectorAll("#dv-kind [data-k]").forEach((x) => x.classList.toggle("on", x === b));
+          m.querySelector("#dd").classList.toggle("hidden", kind !== "realizada"); m.querySelector("#pd").classList.toggle("hidden", kind !== "prevista"); draw();
+        }));
+        bindMode(m, "dv-m", (k) => { mode = k; box.classList.toggle("partial", mode === "parcial"); if (mode === "parcial") { const f = box.querySelector("input"); if (f) f.focus(); } });
+        draw();
+      },
+      actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => {
+        const v = App.readForm(m);
+        const items = readRows(m, mode).filter((x) => x.quantity && Number(x.quantity) > 0).map((x) => ({ sale_item_id: x.id, quantity: x.quantity }));
+        if (!items.length) throw new Error(mode === "parcial" ? "Digite a quantidade de ao menos um produto" : "Não há saldo para entregar");
+        const body = { items, occurrence: v.occurrence, notes: v.notes };
+        if (kind === "realizada") body.done_date = v.done_date; else body.planned_date = v.planned_date;
+        await App.post(`/api/sales/${s.id}/deliveries`, body); close(1);
+        App.toast(kind === "realizada" ? "Entrega registrada" : "Entrega prevista registrada", "ok"); App.render();
+      } }],
+    });
+  };
+
+  /* ---------- confirmar entrega prevista ---------- */
+  App.confirmDelivery = (s, deliveryId) => {
+    const dl = (s.deliveries || []).find((d) => d.id === Number(deliveryId));
+    if (!dl) return;
+    let mode = "tudo";
+    const rs = dl.items.map((i) => ({ id: i.id, name: i.product_name, unit: i.unit, max: Number(i.quantity), sub: `previsto ${num(i.quantity)} ${i.unit}` }));
+    App.modal({
+      title: "Confirmar entrega",
+      body: html`<form class="form dv">
+        <div class="se-note">${I("truck", "sm")} Prevista para ${App.date(dl.planned_date)}</div>
+        ${App.field("done_date", "Entregue em", { type: "date", value: App.todayISO() })}
+        <div class="field"><span class="fl">O que foi entregue?</span>${modeSeg("cf-m")}</div>
+        <div id="cf-box">${rowsHtml(rs)}</div>
+        <div id="cf-rest" class="hidden">
+          <label class="se-rec"><input type="checkbox" id="cf-keep" checked><span><b>Manter o que faltou como entrega prevista</b><small>O restante continua na programação para não esquecer.</small></span></label>
+          ${App.field("rest_date", "Nova previsão do restante", { type: "date", value: App.addDays(App.todayISO(), 3) })}
+        </div>
+        ${App.field("occurrence", "Ocorrência (opcional)", {})}</form>`.s,
+      onOpen: (m) => {
+        const box = m.querySelector("#cf-box"); bindRows(m);
+        bindMode(m, "cf-m", (k) => { mode = k; box.classList.toggle("partial", k === "parcial"); m.querySelector("#cf-rest").classList.toggle("hidden", k !== "parcial");
+          if (k === "parcial") box.querySelectorAll(".dv-row").forEach((r) => { const i = r.querySelector("input"); if (!i.value) i.value = App.decInput(r.dataset.max); }); });
+        m.querySelector("#cf-keep").onchange = (e) => m.querySelector("[name=rest_date]").closest(".field, label").classList.toggle("hidden", !e.target.checked);
+      },
+      actions: [{ label: "Confirmar", cls: "primary", onClick: async (close, m) => {
+        const v = App.readForm(m);
+        const body = { done_date: v.done_date, occurrence: v.occurrence };
+        if (mode === "parcial") { body.items = readRows(m, "parcial").map((x) => ({ delivery_item_id: x.id, quantity: x.quantity || "0" })); body.keep_rest = m.querySelector("#cf-keep").checked; body.rest_date = v.rest_date; }
+        const r = await App.post(`/api/deliveries/${dl.id}/complete`, body); close(1);
+        App.toast(r.rest_id ? "Entrega confirmada; o restante ficou previsto" : "Entrega confirmada", "ok"); App.render();
+      } }],
+    });
+  };
 })();
 
 /* ---- gfb_ui.js ---- */
