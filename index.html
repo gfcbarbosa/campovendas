@@ -902,6 +902,7 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .srow .pnote::placeholder{color:var(--faint)}
 .item-note{font-size:.8rem;color:var(--primary);margin-top:2px;display:flex;gap:4px;align-items:center}
 .item-note svg{width:12px;height:12px;flex:0 0 12px}
+.dlv-chips{margin:-2px 0 10px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2453,7 +2454,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return { ...gfb, client_id: clientId, farm_id: farmId, crop_cycle_id: cycleId, season, crop, area_ha: area, issue_date: issue, valid_until: valid,
       expected_close_date: B.dateIso(d.expected_close_date, "Previsão de fechamento"), payment_terms: B.s(d, "payment_terms", 300), due_dates: B.s(d, "due_dates", 500),
       freight_cents: B.money(d, "freight_cents", "Frete") || 0, other_cents: B.money(d, "other_cents", "Outros valores") || 0, other_desc: B.s(d, "other_desc", 200),
-      probability_pct: prob, notes: B.s(d, "notes", 4000), internal_notes: B.s(d, "internal_notes", 4000), next_contact_date: B.dateIso(d.next_contact_date, "Próximo contato") };
+      probability_pct: prob, notes: B.s(d, "notes", 4000), delivery_forecast: B.s(d, "delivery_forecast", 120), internal_notes: B.s(d, "internal_notes", 4000), next_contact_date: B.dateIso(d.next_contact_date, "Próximo contato") };
   }
 
   B.expireQuotes = () => {
@@ -2497,7 +2498,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   function copyQuote(src, number, version, origin, previousId, items, status = "rascunho", overrides = {}) {
     const vals = {};
     ["client_id", "farm_id", "crop_cycle_id", "season", "crop", "area_ha", "valid_until", "expected_close_date", "payment_terms", "due_dates", "freight_cents", "other_cents",
-      "other_desc", "probability_pct", "notes", "internal_notes", "next_contact_date", "agro", ...GFB_HEAD].forEach((k) => (vals[k] = src[k] === undefined ? null : src[k]));
+      "other_desc", "probability_pct", "notes", "delivery_forecast", "internal_notes", "next_contact_date", "agro", ...GFB_HEAD].forEach((k) => (vals[k] = src[k] === undefined ? null : src[k]));
     Object.assign(vals, overrides);
     const issue = vals.issue_date || B.todayIso();
     if (vals.pricing === "gfb") {         // padrão GFB: recalcula prazos/juros a partir da data da cotação desta versão
@@ -2561,7 +2562,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const total = itemsTotal + freight + other;
     const number = B.nextNumber("sale", "VEN");
     const sale = B.insert("sales", { number, quote_id: qid, quote_number: q.number, quote_version: q.version, client_id: q.client_id, farm_id: q.farm_id, crop_cycle_id: q.crop_cycle_id,
-      season: q.season, crop: q.crop, area_ha: q.area_ha, closed_date: closed, payment_terms: B.s(d, "payment_terms", 300) || q.payment_terms, due_dates: B.s(d, "due_dates", 500) || q.due_dates,
+      season: q.season, crop: q.crop, area_ha: q.area_ha, closed_date: closed, delivery_forecast: q.delivery_forecast || null, payment_terms: B.s(d, "payment_terms", 300) || q.payment_terms, due_dates: B.s(d, "due_dates", 500) || q.due_dates,
       freight_cents: freight, other_cents: other, items_total_cents: itemsTotal, total_cents: total, status: "ativa", cancel_reason: null, cancelled_at: null, billed_date: null,
       billed_cents: null, invoice_ref: null, post_sale_date: null, post_sale_notes: null, notes: B.s(d, "notes", 2000), created_at: now() });
     chosen.forEach(([src, pr]) => B.insert("sale_items", { sale_id: sale.id, quote_item_id: src.id, product_id: src.product_id, product_name: src.product_name, manufacturer: src.manufacturer,
@@ -3952,7 +3953,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     nomeL.forEach((l, i) => text(l, M, y + 7 + i * 5.3, { size: 13, bold: true }));
     const condT = String(g.condicao || "").toLowerCase(); text(condT.charAt(0).toUpperCase() + condT.slice(1), 128, y + 7, { size: 13, bold: true });
     const ex = (nomeL.length - 1) * 5.3;
-    text(`Consultor: ${consultor}`, M, y + 13 + ex, { size: 9.5, color: cinza });
+    if (consultor) text(`Consultor: ${consultor}`, M, y + 13 + ex, { size: 9.5, color: cinza });
+    if (q.delivery_forecast) { text("Previsão de entrega:", 128, y + 13, { size: 9.5, color: cinza }); text(q.delivery_forecast, 128, y + 18, { size: 10.5, bold: true }); }
     y += 21 + ex;
     roundRect(M, y, W - 2 * M, 24, 2, mint);
     const bloco = (x, t, v, s2, fs = 15) => { lbl(t, x, y + 7); text(v, x, y + 15, { size: fs, bold: true, color: verde }); if (s2) text(s2, x, y + 20.5, { size: 8.5, color: cinza }); };
@@ -4001,8 +4003,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
     if (q.notes) {
       y += 8; if (y > HH - 40) { newPage(); y = 30; }
-      lbl("Observações", M, y); y += 5;
-      wrap(q.notes.replace(/\n/g, " "), 9.5, false, TW).forEach((l) => { if (y > HH - 24) { newPage(); y = 20; } text(l, M, y, { size: 9.5, color: cinza }); y += 4.4; });
+      lbl("Observações gerais", M, y); y += 5;
+      q.notes.split(/\n/).flatMap((p) => (p.trim() ? wrap(p, 9.5, false, TW) : [""])).forEach((l) => { if (y > HH - 24) { newPage(); y = 20; } text(l, M, y, { size: 9.5, color: cinza }); y += 4.4; });
     }
     y += 14;
     if (y > 270) { newPage(); y = 30; }
@@ -7237,15 +7239,15 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const emp = st.gfb_company || "GFB AGRO", consultor = q.consultant || st.seller_name || "";
     const L = [`*PROPOSTA COMERCIAL — Nº ${q.number}*`, `${emp}${st.gfb_slogan ? " · " + st.gfb_slogan : ""}`, "",
       `Preparada para: *${nm(q.client.name)}*`, `Emitida em ${App.date(q.issue_date)}`,
-      `Condição: ${g.condicao.toLowerCase()}`, `Pagamento: ${P.pag}${P.subPag && !P.colData ? ` (${P.subPag})` : ""}`, "", "*Itens da proposta*"];
+      `Condição: ${g.condicao.toLowerCase()}`, `Pagamento: ${P.pag}${P.subPag && !P.colData ? ` (${P.subPag})` : ""}`, ...(q.delivery_forecast ? [`Previsão de entrega: ${q.delivery_forecast}`] : []), "", "*Itens da proposta*"];
     P.itens.forEach((it, i) => L.push(`${String(i + 1).padStart(2, "0")}. ${it.nome}${it.qt === null || it.qt === undefined || it.qt === "" ? "" : ` — ${fmtQ(it.qt)}${it.unid ? " " + it.unid : ""}`} — ${brl(it.G)}${it.unid ? "/" + it.unid : ""}`
       + (P.colData ? ` — ${P.pagItem(it)}` : "") + (P.total ? ` — total ${brl(it.H)}` : "")));
     if (P.total) {
       L.push("", `*Investimento total: ${brl(q.total_cents)}*`);
       if (g.sacas !== null) L.push(`Em sacas de ${g.bag_crop}: ${fmtN(g.sacas, 2)} (${g.bag_crop} a ${brl(g.bag_price_cents)})`);
     }
-    if (q.notes) L.push("", q.notes);
-    L.push("", "Atenciosamente,", consultor + (st.seller_phone ? ` · ${st.seller_phone}` : ""), "Obrigado pela confiança!");
+    if (q.notes) L.push("", "*Observações:*", q.notes);
+    L.push("", "Obrigado pela confiança!");
     return L.join("\n");
   }
   App.gfbText = gfbText;
@@ -7281,7 +7283,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       rate_pct: App.decInput(g ? quote.rate_pct : st.gfb_rate), cash_limit_days: App.decInput(g ? quote.cash_limit_days : st.gfb_cash_limit),
       bag_crop: g ? quote.bag_crop : "soja", bag_price: g && quote.bag_price_cents != null ? App.centsInput(quote.bag_price_cents) : "",
       area_ha: quote && quote.area_ha ? App.decInput(quote.area_ha) : "", penhor_pct: g ? quote.penhor_pct : st.gfb_penhor,
-      proposal_mode: g ? quote.proposal_mode : st.gfb_proposal_mode || "unitario", consultant: g ? quote.consultant || "" : st.seller_name || "", notes: quote ? quote.notes || "" : "",
+      proposal_mode: g ? quote.proposal_mode : st.gfb_proposal_mode || "unitario", consultant: g ? quote.consultant || "" : st.seller_name || "", notes: quote ? quote.notes || "" : "", delivery_forecast: quote ? quote.delivery_forecast || "" : "",
     };
     let items = (quote ? quote.items : []).map((it) => {
       const legacyValor = it.discount_type === "valor" && it.discount_cents;
@@ -7327,7 +7329,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           <div class="q-h"><span class="n">4</span>Proposta</div>
           <div class="f2">${field("proposal_mode", "Exibir na proposta", { type: "select", value: H.proposal_mode, options: [["unitario", "Somente unitário"], ["total", "Unitário e total"]] })}
             ${field("consultant", "Consultor", { value: H.consultant })}</div>
-          <details ${H.notes ? raw("open") : ""}><summary>Observação (opcional)</summary>${field("notes", "", { type: "textarea", value: H.notes })}</details>
+          ${field("delivery_forecast", "Previsão de entrega (opcional)", { value: H.delivery_forecast, placeholder: "Ex.: até 10 dias após o pedido ou 15/01/2027", maxlength: 120 })}
+          <div class="pay-chips dlv-chips">${["Imediata", "Até 7 dias", "Até 15 dias", "Até 30 dias", "Conforme disponibilidade"].map((t) => html`<button type="button" data-dlv="${t}">${t}</button>`)}</div>
+          ${field("notes", "Observação geral do pedido (opcional)", { type: "textarea", value: H.notes, placeholder: "Aparece no final da proposta. Ex.: frete por conta do cliente, entrega na sede da fazenda…" })}
         </div>
         <div class="q-foot">
           <div class="q-foot-t"><span class="tiny" id="totl">Total</span><b id="tot">R$ 0,00</b></div>
@@ -7439,6 +7443,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     }
     render();
     App.bindPayChips(form, form.querySelector("[name=issue_date]"), form.querySelector("[name=pay_date]"));
+    { const di = form.querySelector("[name=delivery_forecast]"); const mk = () => form.querySelectorAll("[data-dlv]").forEach((b) => b.classList.toggle("on", b.dataset.dlv === di.value.trim()));
+      form.querySelectorAll("[data-dlv]").forEach((b) => (b.onclick = () => { di.value = di.value.trim() === b.dataset.dlv ? "" : b.dataset.dlv; mk(); })); di.addEventListener("input", mk); mk(); }
     ["issue_date", "pay_date", "rate_pct", "cash_limit_days", "bag_price", "bag_crop", "proposal_mode"].forEach((n) => { const el = form.querySelector(`[name=${n}]`); if (el) { el.addEventListener("input", recalc); el.addEventListener("change", recalc); } });
     form.querySelector("[name=bag_crop]").addEventListener("change", recalc);
     view.querySelector("#add").onclick = () => { items.push({}); render(); const ins = rowsEl.querySelectorAll(".pname"); ins[ins.length - 1].focus(); };
@@ -7463,7 +7469,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       if (bad) return App.toast(`${bad.nome}: ${bad.erro || "informe quantidade e preço"}`, "error");
       const body = { pricing: "gfb", client_id: hv.client_id, issue_date: hv.issue_date, pay_date: hv.pay_date || null, rate_pct: hv.rate_pct, cash_limit_days: hv.cash_limit_days,
         bag_crop: hv.bag_crop, bag_price: hv.bag_price, area_ha: hv.area_ha, penhor_pct: H.penhor_pct, proposal_mode: hv.proposal_mode, consultant: hv.consultant,
-        notes: hv.notes, freight_cents: 0, other_cents: 0, items: pl };
+        notes: hv.notes, delivery_forecast: (hv.delivery_forecast || "").trim(), freight_cents: 0, other_cents: 0, items: pl };
       if (quote) Object.assign(body, { farm_id: quote.farm_id, crop_cycle_id: quote.crop_cycle_id, season: quote.season, crop: quote.crop, other_desc: quote.other_desc,
         probability_pct: quote.probability_pct, internal_notes: quote.internal_notes, expected_close_date: quote.expected_close_date, next_contact_date: quote.next_contact_date });
       try {
@@ -7490,6 +7496,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           ${App.chip(q.status, SIMPLE_Q)}</div>
         ${q.items.some((it) => (it.quantity === null || it.quantity === undefined || it.quantity === "")) && !q.total_cents ? html`<div class="sum-total" style="font-size:1.4rem">Só preço unitário</div>` : html`<div class="sum-total" data-count="${q.total_cents}">${brl(q.total_cents)}</div>`}
         ${g ? html`<div class="row" style="gap:6px;align-items:center;margin-top:2px">${condChip(g.condicao)}<span class="small muted">Pagamento: ${P.pag}${P.colData ? "" : ` · ${P.subPag}`}</span></div>
+          ${q.delivery_forecast ? html`<div class="small" style="margin-top:4px">${I("truck", "sm")} Previsão de entrega: <b>${q.delivery_forecast}</b></div>` : ""}
           <div class="tiles mini" style="margin-top:10px">
             <div class="tile"><span class="k">Tabela</span><span class="v">${brl(g.tabela_cents)}</span></div>
             <div class="tile"><span class="k">Desconto · ${fmtN(g.pctDesconto * 100, 1)}%</span><span class="v">${brl(g.desconto_cents)}</span></div>
@@ -9503,7 +9510,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         : { label: "Data de pagamento", value: pag, sub: subPag, cols: [] };
       return {
         title: "Proposta comercial", number: q.number, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
-        lines: [consultor ? `Consultor: ${consultor}` : ""], chips: [["Condição", String(g.condicao || "").toLowerCase()]],
+        lines: [consultor ? `Consultor: ${consultor}` : ""], chips: [["Condição", String(g.condicao || "").toLowerCase()], ...(q.delivery_forecast ? [["Entrega", q.delivery_forecast]] : [])],
         hero, itemsTitle: "Itens da proposta",
         items: itens.map((it) => ({ name: it.nome, note: it.obs, meta: [empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim(), g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : ""].filter(Boolean).join(" · "),
           price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "" })),
@@ -9533,7 +9540,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return {
       title: "Resumo do pedido", number: s.number, issued: s.closed_date, issuedLabel: "fechado em", clientLabel: "Cliente", client: nm(s.client.name),
       lines: [s.client.city || "", consultor ? `Consultor: ${consultor}` : ""],
-      chips: s.pay_label ? [["Pagamento", s.pay_label]] : [],
+      chips: [...(s.pay_label ? [["Pagamento", s.pay_label]] : []), ...(s.delivery_forecast ? [["Entrega", s.delivery_forecast]] : [])],
       hero: { label: "Valor do pedido", value: money(s.net_cents), sub: `${s.items.length} ${s.items.length === 1 ? "item" : "itens"}${s.returned_cents ? " · já descontadas as devoluções" : ""}`, cols: [] },
       itemsTitle: "Itens do pedido",
       items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(b.net_quantity)} ${it.unit}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
