@@ -1027,6 +1027,9 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .pn-bar{position:sticky;bottom:calc(var(--tabbar-h,84px) + 8px);display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:8px;border-radius:18px;background:var(--glass,var(--surface));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(1,40,20,.12);z-index:5}
 .pn-bar .btn{justify-content:center}
 .pn-fl{font-size:.8rem;color:var(--muted);font-weight:650}
+.tabbar a.tb-ag{position:relative}
+.tb-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:#C62828;color:#fff;font-style:normal;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1}
+.tb-badge[hidden]{display:none}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -5009,7 +5012,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           <a href="#/cotacoes" data-tab="cotacoes">${I("file")}Cotações</a>
           <button class="fab" id="fab" aria-label="Nova cotação">${raw('<span class="circle">')}${I("plus")}${raw("</span>")}</button>
           <a href="#/vendas" data-tab="vendas">${I("truck")}Vendas</a>
-          <a href="#/painel" data-tab="painel">${I("chart")}Painel</a>` : html`
+          <a href="#/tarefas" data-tab="agenda" class="tb-ag">${I("calendar")}Agenda<i class="tb-badge" id="tb-badge" hidden></i></a>` : html`
           <a href="#/" data-tab="inicio">${I("home")}Início</a>
           <a href="#/clientes" data-tab="clientes">${I("users")}Clientes</a>
           <button class="fab" id="fab" aria-label="Novo">${raw('<span class="circle">')}${I("plus")}${raw("</span>")}</button>
@@ -7281,7 +7284,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const L = (h, i, t, s) => html`<a class="item" href="${h}">${I(i)}<div class="grow"><div class="title">${t}</div>${s ? html`<div class="meta">${s}</div>` : ""}</div><span class="chev">${I("right", "sm")}</span></a>`;
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
-      <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
+      <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
         ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
@@ -7551,6 +7554,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       // número no ícone: atrasadas + de hoje
       const today = App.todayISO(); const n = r.items.filter((t) => t.due_date && t.due_date <= today).length;
       if (navigator.setAppBadge) { try { n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (e) { /* ok */ } }
+      const tb = document.getElementById("tb-badge"); if (tb) { tb.hidden = !n; tb.textContent = n > 9 ? "9+" : String(n); }
     } catch (e) { /* silencioso */ } finally { busy = false; }
   };
   setTimeout(() => { App.checkReminders(); setInterval(App.checkReminders, 30000); }, 4000);
