@@ -919,6 +919,114 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .partial .dv-row{flex-wrap:wrap}
 .partial .dv-name{flex-basis:100%}
 .partial .dv-edit{margin-left:auto}
+/* ===== minha agenda ===== */
+.hm-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hm-tile{position:relative}
+.hm-badge{position:absolute;top:6px;right:8px;min-width:20px;height:20px;border-radius:10px;background:#C62828;color:#fff;font-style:normal;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.hm-ag{display:grid;gap:6px;margin-bottom:6px}
+.hm-agadd{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line);background:var(--glass,var(--surface));border-radius:16px;padding:14px;font:inherit;font-weight:700;color:var(--primary);cursor:pointer}
+.tk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tk-head .red,.tk-g.red{color:#C62828}
+.tk-quick{display:flex;gap:6px;margin-bottom:10px}
+.tk-quick input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass,var(--surface));font:inherit;color:var(--ink)}
+.tk-notify{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:16px;padding:10px 12px;margin-bottom:10px;font-size:.8rem}
+.tk-notify>svg{flex:0 0 18px;color:var(--accent)}
+.tk-notify div{display:flex;flex-direction:column;gap:2px;flex:1}
+.tk-notify span{color:var(--muted)}
+.tk-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.tk-week div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0;border-radius:14px;background:var(--glass,var(--surface));font-size:.7rem;color:var(--muted)}
+.tk-week b{font-size:1rem;color:var(--ink)}
+.tk-week i{font-style:normal;font-weight:800;color:var(--accent);min-height:14px;font-size:.72rem}
+.tk-week div.on{background:var(--primary);color:#fff}.tk-week div.on b,.tk-week div.on i{color:#fff}
+.tk-tabs{display:flex;gap:6px;margin-bottom:6px;overflow-x:auto}
+.tk-tabs a{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:var(--glass,var(--surface));font-weight:700;font-size:.84rem;color:var(--muted);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+.tk-tabs a.on{background:var(--ink);color:var(--surface);box-shadow:none}
+.tk-g{margin:14px 2px 6px;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tk-list{display:grid;gap:6px}
+.tk-row{display:flex;align-items:center;gap:10px;background:var(--glass,var(--surface));border:1px solid var(--line);border-left:4px solid var(--k,var(--primary));border-radius:14px;padding:8px 10px;transition:opacity .25s}
+.tk-row.late{border-left-color:#C62828}
+.tk-row.done{opacity:.55}.tk-row.done b{text-decoration:line-through}
+.tk-check{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;padding:0}
+.tk-row.done .tk-check{background:var(--primary);border-color:var(--primary)}
+.tk-check svg{width:14px;height:14px}
+.tk-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:0;padding:4px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.tk-main b{font-size:.95rem;font-weight:700}
+.tk-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.76rem;color:var(--muted)}
+.tk-time{font-weight:800;color:var(--primary)}
+.tk-row.late .tk-meta>span:first-child{color:#C62828;font-weight:700}
+.tk-bell svg,.tk-rep svg{width:13px;height:13px;vertical-align:-2px}
+.tk-bell{color:var(--accent)}
+.tk-hi{color:#C62828;font-weight:900}
+.tk-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;text-align:center}
+.tk-empty svg{width:30px;height:30px;color:var(--primary)}
+.tk-days,.tk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tk-days{margin:-2px 0 8px}
+.tk-days button,.tk-chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+.tk-days button.on,.tk-chips button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tk-form .hint{color:var(--primary);font-weight:600}
+.tk-detail{display:grid;gap:8px;font-size:.9rem}
+.tk-detail div{display:flex;gap:6px;align-items:center}
+.tk-detail p{margin:4px 0 0;color:var(--muted)}
+/* ===== penhor de área ===== */
+.pn-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pn-hero{background:linear-gradient(135deg,var(--primary),#0B6B3D);color:#fff;border-radius:24px;padding:16px;box-shadow:0 12px 30px rgba(1,82,44,.25);margin-bottom:12px;position:relative;overflow:hidden}
+.pn-hero:after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.pn-cults{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1}
+.pn-cults::-webkit-scrollbar{display:none}
+.pn-cults button{flex:0 0 auto;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:700;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.pn-cults button.on{background:#fff;color:var(--primary)}
+.pn-cults.sm button{background:var(--surface-2);color:var(--ink)}
+.pn-cults.sm button.on{background:var(--accent);color:#fff}
+.pn-big{display:flex;flex-direction:column;margin:14px 0 10px;position:relative;z-index:1}
+.pn-big span{font-size:.7rem;font-weight:800;letter-spacing:.08em;opacity:.8}
+.pn-big b{font-size:3.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.pn-big i{font-style:normal;font-size:.9rem;opacity:.85}
+.pn-hs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.pn-hs div{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.pn-hs span{font-size:.66rem;opacity:.8}
+.pn-hs b{font-size:.86rem}
+.pn-sec{margin-bottom:12px}
+.pn-upd{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
+.pn-upd.old{color:var(--accent)}
+.pn-ph,.pn-pr{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center}
+.pn-ph{font-size:.68rem;color:var(--muted);font-weight:700;margin:4px 0 6px}
+.pn-pr{padding:8px 0;border-top:1px solid var(--line)}
+.pn-pr b{font-size:.9rem}
+.pn-pr input{width:100%;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid color-mix(in srgb,#E0A800 45%,var(--line));background:color-mix(in srgb,#E0A800 8%,var(--surface));font:inherit;font-size:.95rem;color:var(--ink);text-align:right}
+.pn-vha{grid-column:1/-1;font-size:.74rem;color:var(--muted);margin-top:-2px}
+.pn-vha b{color:var(--primary)}
+.pn-mx{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;background:var(--surface)}
+.pn-mxh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pn-mxneed{font-size:.72rem;color:var(--muted)}
+.pn-mxr{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:end;margin-top:6px}
+.pn-mxr label{display:flex;flex-direction:column;gap:3px;font-size:.7rem;color:var(--muted);font-weight:600}
+.pn-mxr input{width:100%;padding:9px 10px;border-radius:10px;border:1px solid color-mix(in srgb,#E0A800 45%,var(--line));background:color-mix(in srgb,#E0A800 8%,var(--surface));font:inherit;font-size:.95rem;color:var(--ink);text-align:right}
+.pn-mxo{display:flex;flex-direction:column;gap:5px;padding-bottom:4px}
+.pn-bar2{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.pn-bar2 i{display:block;height:100%;background:var(--primary);border-radius:4px;transition:width .25s}
+.pn-mxtxt{font-size:.74rem;color:var(--muted)}
+.pn-mxtxt b{color:var(--primary)}
+.pn-sit{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;margin-top:8px}
+.pn-sit svg{width:26px;height:26px;flex:0 0 26px}
+.pn-sit div{display:flex;flex-direction:column;gap:2px}
+.pn-sit b{font-size:1rem;letter-spacing:.02em}
+.pn-sit span{font-size:.8rem}
+.pn-sit.ok{background:#E5F3E6;color:#1E5E22}
+.pn-sit.bad{background:#FBE6E6;color:#A61B1B}
+.pn-prog{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;margin:10px 0}
+.pn-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),#2E7D32);border-radius:5px}
+.pn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pn-grid div{background:var(--surface-2);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.pn-grid span{font-size:.7rem;color:var(--muted)}
+.pn-grid b{font-size:.95rem}
+.pn-falta{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.pn-faltam{display:flex;align-items:baseline;gap:8px;background:#FDF3EC;border-radius:14px;padding:12px 14px;flex-wrap:wrap}
+.pn-faltam span{font-size:.78rem;color:var(--muted);flex-basis:100%}
+.pn-faltam b{font-size:1.8rem;color:var(--accent);font-weight:800}
+.pn-faltam i{font-style:normal;color:var(--muted)}
+.pn-bar{position:sticky;bottom:calc(var(--tabbar-h,84px) + 8px);display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:8px;border-radius:18px;background:var(--glass,var(--surface));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(1,40,20,.12);z-index:5}
+.pn-bar .btn{justify-content:center}
+.pn-fl{font-size:.8rem;color:var(--muted);font-weight:650}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -1745,7 +1853,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const CHUNK = 100;
   const TABLES = ["clients", "farms", "fields", "crop_cycles", "products", "needs", "quotes", "quote_items", "sales", "sale_items",
     "sale_returns", "sale_return_items", "receipts", "deliveries", "delivery_items", "plan_templates", "plan_steps", "visits",
-    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas"];
+    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas", "penhores"];
   const S = (B.store = { t: {}, maxId: {}, dirty: new Set(), dirtyRows: new Map(), journal: null, db: null, base: null, media: null, pendingWrites: 0, mem: false, lastError: null });
   TABLES.forEach((t) => { S.t[t] = new Map(); S.maxId[t] = 0; });
   const ck = (table, id) => `${table}~${Math.floor(id / CHUNK)}`;
@@ -1936,7 +2044,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -3392,18 +3500,40 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const kind = d.kind || "tarefa", prio = d.priority || "normal";
     if (!["tarefa", "contato", "retorno"].includes(kind) || !["alta", "normal", "baixa"].includes(prio)) throw new ApiError(400, "Tipo ou prioridade inválidos");
     return { client_id: cid, visit_id: B.intOrNone(d.visit_id), quote_id: B.intOrNone(d.quote_id), sale_id: B.intOrNone(d.sale_id), title: B.reqS(d, "title", "Título", 300),
-      kind, due_date: B.dateIso(d.due_date, "Prazo"), priority: prio, notes: B.s(d, "notes", 2000) };
+      kind, due_date: B.dateIso(d.due_date, "Prazo"), priority: prio, notes: B.s(d, "notes", 2000),
+      due_time: /^([01]\d|2[0-3]):[0-5]\d$/.test(String(d.due_time || "")) ? d.due_time : null,
+      remind: ["", "0", "15", "60", "1440"].includes(String(d.remind ?? "")) ? String(d.remind ?? "") : "",
+      repeat: ["", "diario", "semanal", "mensal"].includes(d.repeat || "") ? d.repeat || "" : "" };
+  };
+  const nextDue = (date, rep) => {
+    const x = new Date(date + "T12:00:00Z");
+    if (rep === "diario") x.setUTCDate(x.getUTCDate() + 1); else if (rep === "semanal") x.setUTCDate(x.getUTCDate() + 7);
+    else if (rep === "mensal") { const day = x.getUTCDate(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + 1); const last = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); x.setUTCDate(Math.min(day, last)); }
+    return x.toISOString().slice(0, 10);
   };
   route("GET", "/api/tasks", (req) => {
     let items = B.all("tasks");
     if ((req.query.open || "1") === "1") items = items.filter((t) => !t.done_at);
+    else if (req.query.open === "done") items = items.filter((t) => t.done_at).sort((a, b) => (b.done_at || "").localeCompare(a.done_at || "")).slice(0, 100);
     if (req.query.client_id) items = items.filter((t) => t.client_id === Number(req.query.client_id));
-    items.sort((a, b) => (a.done_at ? 1 : 0) - (b.done_at ? 1 : 0) || (a.due_date || "9999").localeCompare(b.due_date || "9999") || a.id - b.id);
+    if (req.query.open !== "done") items.sort((a, b) => (a.done_at ? 1 : 0) - (b.done_at ? 1 : 0) || (a.due_date || "9999").localeCompare(b.due_date || "9999") || (a.due_time || "99").localeCompare(b.due_time || "99") || a.id - b.id);
     return { items: items.slice(0, 500).map((t) => ({ ...t, client_name: (B.get("clients", t.client_id) || {}).name })) };
   });
   route("POST", "/api/tasks", (req) => ({ id: B.insert("tasks", { ...taskValues(req.body), done_at: null, created_at: now() }).id }));
   route("PUT", "/api/tasks/{id}", (req) => { const t = B.owned("tasks", B.param(req, "id"), "Tarefa"); B.update("tasks", t.id, taskValues(req.body)); return { ok: true }; });
-  route("POST", "/api/tasks/{id}/done", (req) => { const t = B.owned("tasks", B.param(req, "id"), "Tarefa"); B.update("tasks", t.id, { done_at: req.body.undo ? null : now() }); return { ok: true }; });
+  route("POST", "/api/tasks/{id}/done", (req) => {
+    const t = B.owned("tasks", B.param(req, "id"), "Tarefa");
+    if (req.body.undo) { B.update("tasks", t.id, { done_at: null }); return { ok: true }; }
+    B.update("tasks", t.id, { done_at: now() });
+    // tarefa que se repete: já cria a próxima
+    let next = null;
+    if (t.repeat && t.due_date && !t.next_id) {
+      const n = B.insert("tasks", { client_id: t.client_id, visit_id: null, quote_id: t.quote_id, sale_id: t.sale_id, title: t.title, kind: t.kind, priority: t.priority, notes: t.notes,
+        due_date: nextDue(t.due_date, t.repeat), due_time: t.due_time || null, remind: t.remind || "", repeat: t.repeat, done_at: null, created_at: now() });
+      B.update("tasks", t.id, { next_id: n.id }); next = { id: n.id, due_date: n.due_date };
+    }
+    return { ok: true, next };
+  });
   route("DELETE", "/api/tasks/{id}", (req) => { const t = B.owned("tasks", B.param(req, "id"), "Tarefa"); B.remove("tasks", t.id); B.audit("task", t.id, "excluída", { titulo: t.title }); return { ok: true }; });
 
   route("POST", "/api/needs", (req) => {
@@ -4372,6 +4502,23 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     for (let i = 0; i < pts.length; i++) { const [la1, lo1] = pts[i], [la2, lo2] = pts[(i + 1) % pts.length]; a += (lo2 - lo1) * rad * (2 + Math.sin(la1 * rad) + Math.sin(la2 * rad)); }
     return Math.abs((a * R * R) / 2) / 10000;
   };
+  /* ================= Penhor de área (simulações salvas) ================= */
+  const penRow = (p) => ({ ...p, client_name: p.client_id ? ((B.get("clients", p.client_id) || {}).name || p.client_name) : p.client_name });
+  const penVals = (d) => {
+    const cid = B.intOrNone(d.client_id); if (cid) B.owned("clients", cid, "Cliente");
+    const S = (k, n) => B.s(d, k, n);
+    return { client_id: cid, client_name: S("client_name", 200), doc: S("doc", 40), farm: S("farm", 300), order_no: S("order_no", 60), safra: S("safra", 20),
+      value_cents: Math.max(0, Math.round(Number(d.value_cents) || 0)), pct: String(d.pct || "130").slice(0, 8), date: B.dateIso(d.date, "Data da cotação") || B.nowIso().slice(0, 10),
+      cultura: S("cultura", 60), completar: S("completar", 60), quote_id: B.intOrNone(d.quote_id),
+      precos: Array.isArray(d.precos) ? d.precos.slice(0, 12).map((c) => ({ nome: String(c.nome || "").slice(0, 60), prod: String(c.prod || ""), preco: String(c.preco || "") })) : [],
+      mix: d.mix && typeof d.mix === "object" ? Object.fromEntries(Object.entries(d.mix).slice(0, 12).map(([k, v]) => [String(k).slice(0, 60), String(v || "")])) : {},
+      resumo: d.resumo && typeof d.resumo === "object" ? d.resumo : null, notes: S("notes", 1000) };
+  };
+  route("GET", "/api/penhores", () => ({ items: B.all("penhores").sort((a, b) => (b.updated_at || b.created_at || "").localeCompare(a.updated_at || a.created_at || "")).slice(0, 200).map(penRow) }));
+  route("GET", "/api/penhores/{id}", (req) => penRow(B.owned("penhores", B.param(req, "id"), "Penhor")));
+  route("POST", "/api/penhores", (req) => { const p = B.insert("penhores", { ...penVals(req.body), created_at: B.nowIso(), updated_at: B.nowIso() }); return { id: p.id }; });
+  route("PUT", "/api/penhores/{id}", (req) => { const p = B.owned("penhores", B.param(req, "id"), "Penhor"); B.update("penhores", p.id, { ...penVals(req.body), updated_at: B.nowIso() }); return { ok: true }; });
+  route("DELETE", "/api/penhores/{id}", (req) => { const p = B.owned("penhores", B.param(req, "id"), "Penhor"); B.remove("penhores", p.id); return { ok: true }; });
   /* ================= Visita técnica ================= */
   const recClean = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 60).map((x) => ({
     product_id: B.intOrNone(x.product_id), product_name: String(x.product_name || "").trim().slice(0, 200), dose: String(x.dose == null ? "" : x.dose).trim().slice(0, 30),
@@ -4784,6 +4931,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4a4 4 0 0 1 0 8"/><path d="M22 21c0-3-1.8-5.5-4.5-6.5"/>',
     file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', plus: '<path d="M12 5v14M5 12h14"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', chart: '<path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/>',
     box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>', check: '<path d="m5 12 5 5L20 7"/>',
@@ -4944,12 +5092,16 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           ${t("#/calculadora", "calc", "Juros", "Calculadora financeira", "o")}
           ${t("#/visita-tecnica", "camera", "Visita técnica", "Fotos e relatório")}
           ${t("#/solo", "sprout", "Análise de solo", "Fertilidade do Cerrado")}
+          ${t("#", "bell", "Compromisso", "Anotar e ser lembrado", "", "task")}
+          ${t("#/tarefas", "calendar", "Minha agenda", "O que tenho que fazer")}
+          ${t("#/penhor", "farm", "Penhor de área", "Hectares pelo preço do dia")}
         </div>
         ${t("#/pedido-anterior", "truck", "Pedido já fechado", "Lançar venda feita fora do app", "row")}</div>`.s,
       onOpen: (m, close) => {
         m.querySelectorAll("a").forEach((el) => el.addEventListener("click", (e) => {
           close(null);
           if (el.dataset.act === "repeat") { e.preventDefault(); e.stopPropagation(); App.repeatQuote(); }
+          if (el.dataset.act === "task") { e.preventDefault(); e.stopPropagation(); App.taskForm({}); }
         }, true));
       },
     });
@@ -6922,7 +7074,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   /* ================= Início ================= */
   route("/", async (view) => {
-    const [d, sales] = await Promise.all([App.get("/api/today"), App.get("/api/sales?status=ativa")])
+    const [d, sales, tk] = await Promise.all([App.get("/api/today"), App.get("/api/sales?status=ativa"), App.get("/api/tasks?open=1")]);
+    const agList = tk.items.filter((t) => t.due_date && t.due_date <= App.todayISO()), agN = agList.length;
     const s = d.summary;
     const gv = App.state.settings.home_goal === "mes" ? "mes" : "geral";
     const g = gv === "mes" ? s.goal_month : s.goal_general || s.goal_month;
@@ -6970,18 +7123,26 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="hm-tiles">
         <a class="hm-tile pri" href="#/cotacoes/nova">${I("plus")}Cotação</a>
         <a class="hm-tile vis" href="#/visita-tecnica">${I("camera")}Visita técnica</a>
+        <a class="hm-tile ag" href="#/tarefas">${I("calendar")}Agenda${agN ? html`<i class="hm-badge">${agN}</i>` : ""}</a>
         <a class="hm-tile" href="#/preco">${I("tag")}Preço</a>
         <a class="hm-tile" href="#/margem">${I("percent")}Margem</a>
         <button type="button" class="hm-tile" id="hm-rep">${I("repeat")}Repetir</button>
         <a class="hm-tile" href="#/solo">${I("sprout")}Solo</a>
         <a class="hm-tile" href="#/calculadora">${I("calc")}Juros</a>
-        <a class="hm-tile" href="#/pedido-anterior">${I("truck")}Pedido fechado</a></div>
+        <a class="hm-tile" href="#/penhor">${I("farm")}Penhor</a></div>
       <div class="grid g2 hm-kpis">
         <a class="kpi" href="#/cotacoes"><div class="label"><i class="dot b"></i>Em negociação</div><div class="value" data-count="${s.open_quotes_cents}">${brl(s.open_quotes_cents)}</div><div class="sub">${s.open_quotes} cotação(ões)</div></a>
         <a class="kpi" href="#/vendas"><div class="label"><i class="dot o"></i>A entregar</div><div class="value">${toDeliver.length} ${toDeliver.length === 1 ? "venda" : "vendas"}</div><div class="sub">com saldo</div></a>
       </div>
+      <div class="section-title row between"><h2>Minha agenda</h2><a class="small bold" href="#/tarefas">Ver agenda</a></div>
+      <div class="hm-ag">${agList.length ? agList.slice(0, 4).map((t) => html`<div class="tk-row ${t.due_date < App.todayISO() ? "late" : ""}"><button type="button" class="tk-check" data-tkdone="${t.id}" aria-label="Concluir: ${t.title}"></button>
+          <a class="tk-main" href="#/tarefas"><b>${t.title}</b><span class="tk-meta">${t.due_time ? html`<span class="tk-time">${t.due_time}</span>` : ""}${t.due_date < App.todayISO() ? html`<span>atrasada</span>` : ""}${t.client_name ? html`<span>${String(t.client_name).replace("[DEMO] ", "")}</span>` : ""}</span></a></div>`)
+        : html`<button type="button" class="hm-agadd" id="hm-agadd">${I("plus", "sm")} Anotar um compromisso para não esquecer</button>`}
+        ${agList.length > 4 ? html`<a class="small bold" href="#/tarefas" style="display:block;margin-top:6px">+ ${agList.length - 4} para hoje</a>` : ""}</div>
       <div class="section-title row between"><h2>Para hoje</h2><a class="small bold" href="#/cotacoes">Ver tudo</a></div>
       ${rows.length ? html`<div class="list hm-list">${rows}</div>` : html`<div class="card tight small muted">Nada pendente para hoje. Tudo em dia.</div>`}`.s;
+    view.querySelectorAll("[data-tkdone]").forEach((b) => (b.onclick = async () => { b.closest(".tk-row").classList.add("done"); await App.post(`/api/tasks/${b.dataset.tkdone}/done`, {}); App.toast("Feito!", "ok"); setTimeout(() => App.render(), 300); }));
+    { const ad = view.querySelector("#hm-agadd"); if (ad) ad.onclick = () => App.taskForm({}); }
     view.querySelector("#hm-rep").onclick = () => App.repeatQuote();
     const hero = view.querySelector("#hm-hero");
     hero.addEventListener("click", (e) => { if (!e.target.closest("button")) App.go("#/painel"); });
@@ -7121,6 +7282,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
+        ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
         ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
@@ -7333,6 +7495,377 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       } }],
     });
   };
+})();
+
+/* ---- tarefas.js ---- */
+/* Minha agenda: tarefas com data, hora, lembrete e repetição.
+   Lembretes: notificação do aparelho enquanto o app está aberto ou em segundo plano recente,
+   aviso dentro do app ao abrir, número no ícone e, para garantir com o app fechado,
+   a opção de mandar o lembrete para o calendário do celular (.ics com alarme). */
+(function () {
+  "use strict";
+  const { html, route } = App;
+  const I = App.icon;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const REM = [["", "Sem lembrete"], ["0", "Na hora"], ["15", "15 min antes"], ["60", "1 hora antes"], ["1440", "1 dia antes"]];
+  const REP = [["", "Não repete"], ["diario", "Todo dia"], ["semanal", "Toda semana"], ["mensal", "Todo mês"]];
+  const KIND = { tarefa: ["Tarefa", "#2D6A4F"], contato: ["Ligar / contato", "#1F6FB2"], retorno: ["Retorno", "#C2560C"] };
+  const LS = "cv_lembretes_avisados";
+
+  /* ---------- quando o lembrete dispara ---------- */
+  const at = (t) => {
+    if (!t.due_date || t.remind === "" || t.remind == null) return null;
+    const time = t.due_time || "08:00";
+    const d = new Date(`${t.due_date}T${time}:00`);
+    return new Date(d.getTime() - Number(t.remind) * 60000);
+  };
+  const whenTxt = (t) => {
+    const today = App.todayISO(), tm = App.addDays(today, 1);
+    const day = t.due_date === today ? "Hoje" : t.due_date === tm ? "Amanhã" : t.due_date ? `${App.weekday(t.due_date)} ${App.date(t.due_date).slice(0, 5)}` : "Sem data";
+    return t.due_time ? `${day} · ${t.due_time}` : day;
+  };
+
+  /* ---------- notificações ---------- */
+  const notified = () => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } };
+  const markNotified = (k) => { try { const m = notified(); m[k] = Date.now(); const keys = Object.keys(m); if (keys.length > 300) keys.slice(0, keys.length - 300).forEach((x) => delete m[x]); localStorage.setItem(LS, JSON.stringify(m)); } catch (e) { /* ok */ } };
+  const canNotify = () => "Notification" in window;
+  async function showNote(title, body, tag) {
+    if (canNotify() && Notification.permission === "granted") {
+      try { const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration()); if (reg && reg.showNotification) { await reg.showNotification(title, { body, tag, icon: "icon-192.png", badge: "icon-192.png", data: { url: "#/tarefas" } }); return true; } } catch (e) { /* tenta o outro jeito */ }
+      try { new Notification(title, { body, tag }); return true; } catch (e) { /* sem suporte */ }
+    }
+    return false;
+  }
+  let busy = false;
+  App.checkReminders = async () => {
+    if (busy || !App.state || !window.Backend) return; busy = true;
+    try {
+      const r = await App.get("/api/tasks?open=1"); const now = Date.now(), seen = notified();
+      const due = r.items.filter((t) => { const a = at(t); return a && a.getTime() <= now && now - a.getTime() < 3 * 86400000 && !seen[`${t.id}@${a.getTime()}`]; });
+      for (const t of due) {
+        const a = at(t); markNotified(`${t.id}@${a.getTime()}`);
+        const body = [t.due_time ? `às ${t.due_time}` : "", t.client_name ? nm(t.client_name) : "", t.notes || ""].filter(Boolean).join(" · ");
+        const shown = await showNote(`⏰ ${t.title}`, body || whenTxt(t), `task-${t.id}`);
+        if (!shown || document.visibilityState === "visible") App.toast(`⏰ ${t.title}${t.due_time ? " · " + t.due_time : ""}`, "ok");
+      }
+      // número no ícone: atrasadas + de hoje
+      const today = App.todayISO(); const n = r.items.filter((t) => t.due_date && t.due_date <= today).length;
+      if (navigator.setAppBadge) { try { n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } catch (e) { /* ok */ } }
+    } catch (e) { /* silencioso */ } finally { busy = false; }
+  };
+  setTimeout(() => { App.checkReminders(); setInterval(App.checkReminders, 30000); }, 4000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") App.checkReminders(); });
+
+  /* ---------- lembrete no calendário do celular (.ics) ---------- */
+  const pad = (n) => String(n).padStart(2, "0");
+  const icsDate = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const esc = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  App.taskIcs = (t) => {
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CampoVendas//Agenda//PT", "CALSCALE:GREGORIAN", "BEGIN:VEVENT", `UID:tarefa-${t.id}-${t.due_date}@campovendas`, `DTSTAMP:${icsDate(new Date())}`];
+    if (t.due_time) { const s = new Date(`${t.due_date}T${t.due_time}:00`); L.push(`DTSTART:${icsDate(s)}`, `DTEND:${icsDate(new Date(s.getTime() + 30 * 60000))}`); }
+    else { L.push(`DTSTART;VALUE=DATE:${t.due_date.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${App.addDays(t.due_date, 1).replace(/-/g, "")}`); }
+    L.push(`SUMMARY:${esc(t.title)}`);
+    const desc = [t.client_name && `Cliente: ${nm(t.client_name)}`, t.notes].filter(Boolean).join("\n"); if (desc) L.push(`DESCRIPTION:${esc(desc)}`);
+    if (t.repeat) L.push(`RRULE:FREQ=${{ diario: "DAILY", semanal: "WEEKLY", mensal: "MONTHLY" }[t.repeat]}`);
+    const rm = t.remind === "" || t.remind == null ? (t.due_time ? "0" : "") : String(t.remind);
+    if (rm !== "" || !t.due_time) {
+      // dia inteiro: avisa às 8h do dia (ou 8h do dia anterior, se "1 dia antes")
+      const trig = !t.due_time ? (rm === "1440" ? "-PT16H" : "PT8H") : rm === "0" ? "PT0M" : `-PT${rm}M`;
+      L.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(t.title)}`, `TRIGGER:${trig}`, "END:VALARM");
+    }
+    L.push("END:VEVENT", "END:VCALENDAR");
+    return L.join("\r\n");
+  };
+  App.taskToPhoneCalendar = async (t) => {
+    const ics = App.taskIcs(t);
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios) { window.location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); return; }
+    await App.save(`lembrete-${(t.title || "tarefa").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40)}.ics`, new Blob([ics], { type: "text/calendar" }));
+  };
+
+  /* ---------- formulário ---------- */
+  App.taskForm = async function (pre = {}, onDone) {
+    const clients = await App.clientOptions();
+    const today = App.todayISO();
+    App.modal({
+      title: pre.id ? "Editar compromisso" : "Novo compromisso",
+      body: html`<form class="form tk-form">${App.field("title", "O que você precisa fazer?", { required: true, value: pre.title, placeholder: "Ex.: ligar para o João sobre o fungicida" })}
+        <div class="tk-days">${[["Hoje", today], ["Amanhã", App.addDays(today, 1)], ["Em 2 dias", App.addDays(today, 2)], ["Próx. semana", App.addDays(today, 7)]].map(([l, d]) => html`<button type="button" data-d="${d}">${l}</button>`)}</div>
+        <div class="f2">${App.field("due_date", "Data", { type: "date", value: pre.due_date || today })}${App.field("due_time", "Hora (opcional)", { type: "time", value: pre.due_time || "" })}</div>
+        <div class="field"><span class="fl">Lembrete</span><div class="tk-chips" data-grp="remind">${REM.map(([v, l]) => html`<button type="button" data-v="${v}" class="${String(pre.remind ?? (pre.id ? "" : "0")) === v ? "on" : ""}">${l}</button>`)}</div></div>
+        <div class="field"><span class="fl">Repetir</span><div class="tk-chips" data-grp="repeat">${REP.map(([v, l]) => html`<button type="button" data-v="${v}" class="${(pre.repeat || "") === v ? "on" : ""}">${l}</button>`)}</div></div>
+        <details class="q-more" ${pre.client_id || pre.notes || (pre.kind && pre.kind !== "tarefa") || (pre.priority && pre.priority !== "normal") ? App.raw("open") : ""}><summary>Cliente, tipo e observações</summary>
+          ${App.field("client_id", "Cliente (opcional)", { type: "select", empty: "—", options: clients, value: pre.client_id })}
+          <div class="f2">${App.field("kind", "Tipo", { type: "select", options: Object.entries(KIND).map(([k, [l]]) => [k, l]), value: pre.kind || "tarefa" })}
+          ${App.field("priority", "Prioridade", { type: "select", options: [["normal", "Normal"], ["alta", "Alta"], ["baixa", "Baixa"]], value: pre.priority || "normal" })}</div>
+          ${App.field("notes", "Observações", { type: "textarea", value: pre.notes })}</details>
+        <p class="hint" id="tk-hint"></p></form>`.s,
+      onOpen: (m) => {
+        const st = { remind: String(pre.remind ?? (pre.id ? "" : "0")), repeat: pre.repeat || "" };
+        m._tk = st;
+        m.querySelectorAll(".tk-chips").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => { st[g.dataset.grp] = b.dataset.v; g.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); hint(); })));
+        const dt = m.querySelector("[name=due_date]"), tm = m.querySelector("[name=due_time]");
+        const days = () => m.querySelectorAll("[data-d]").forEach((b) => b.classList.toggle("on", b.dataset.d === dt.value));
+        m.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => { dt.value = b.dataset.d; days(); hint(); }));
+        dt.addEventListener("change", () => { days(); hint(); }); tm.addEventListener("change", hint); days();
+        function hint() {
+          const h = m.querySelector("#tk-hint"); if (st.remind === "") { h.textContent = ""; return; }
+          const a = at({ due_date: dt.value, due_time: tm.value, remind: st.remind });
+          h.textContent = a ? `Vou te lembrar ${a.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" })} às ${a.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}${tm.value ? "" : " (sem hora definida, aviso às 8h)"}.` : "";
+        }
+        hint();
+      },
+      actions: [{
+        label: "Salvar", cls: "primary", onClick: async (close, m) => {
+          const d = { ...pre, ...App.readForm(m), remind: m._tk.remind, repeat: m._tk.repeat };
+          if (pre.id) await App.put(`/api/tasks/${pre.id}`, d); else await App.post("/api/tasks", d);
+          close(true); App.toast("Compromisso salvo", "ok");
+          if (d.remind !== "" && canNotify() && Notification.permission === "default") setTimeout(() => App.askNotify(), 400);
+          onDone ? onDone() : App.render();
+        },
+      }],
+    });
+  };
+
+  App.askNotify = async () => {
+    if (!canNotify()) { App.toast("Este aparelho não permite notificações do navegador. No iPhone, instale o app na tela de início.", "error"); return false; }
+    const r = await Notification.requestPermission();
+    if (r === "granted") { App.toast("Notificações ativadas", "ok"); showNote("CampoVendas", "Pronto! Vou te avisar dos seus compromissos.", "cv-test"); return true; }
+    App.toast("Notificações bloqueadas. Libere nos Ajustes do aparelho.", "error"); return false;
+  };
+
+  /* ---------- tela ---------- */
+  route("/tarefas", async (view, p, q) => {
+    const f = q.f || "hoje";
+    const today = App.todayISO();
+    const [open, done] = await Promise.all([App.get("/api/tasks?open=1"), f === "feitas" ? App.get("/api/tasks?open=done") : Promise.resolve({ items: [] })]);
+    const all = open.items;
+    const late = all.filter((t) => t.due_date && t.due_date < today), tod = all.filter((t) => t.due_date === today);
+    const week = all.filter((t) => t.due_date && t.due_date > today && t.due_date <= App.addDays(today, 7));
+    const list = f === "hoje" ? [...late, ...tod] : f === "semana" ? week : f === "todas" ? all : done.items;
+    const groups = {};
+    list.forEach((t) => { const k = f === "feitas" ? "Concluídas" : !t.due_date ? "Sem data" : t.due_date < today ? "Atrasadas" : t.due_date === today ? "Hoje" : `${App.weekday(t.due_date)}, ${App.date(t.due_date)}`; (groups[k] = groups[k] || []).push(t); });
+    const perm = canNotify() ? Notification.permission : "indisponivel";
+    const row = (t) => {
+      const k = KIND[t.kind] || KIND.tarefa, isLate = !t.done_at && t.due_date && t.due_date < today;
+      return html`<div class="tk-row ${t.done_at ? "done" : ""} ${isLate ? "late" : ""}" style="--k:${k[1]}">
+        <button type="button" class="tk-check" data-done="${t.id}" aria-label="${t.done_at ? "Desmarcar" : "Concluir"}: ${t.title}">${t.done_at ? I("check", "sm") : ""}</button>
+        <button type="button" class="tk-main" data-edit="${t.id}">
+          <b>${t.title}</b>
+          <span class="tk-meta">${t.due_time ? html`<span class="tk-time">${t.due_time}</span>` : ""}${f !== "hoje" || isLate ? html`<span>${isLate ? `atrasada · ${App.date(t.due_date).slice(0, 5)}` : whenTxt(t).replace(/ · \d\d:\d\d$/, "")}</span>` : ""}
+            ${t.client_name ? html`<span>${nm(t.client_name)}</span>` : ""}${t.kind !== "tarefa" ? html`<span style="color:${k[1]}">${k[0]}</span>` : ""}
+            ${t.remind !== "" && t.remind != null && !t.done_at ? html`<span class="tk-bell">${I("bell", "sm")}</span>` : ""}${t.repeat ? html`<span class="tk-rep">${I("repeat", "sm")}</span>` : ""}${t.priority === "alta" ? html`<span class="tk-hi">!</span>` : ""}</span>
+        </button></div>`;
+    };
+    // faixa da semana
+    const strip = []; for (let i = 0; i < 7; i++) { const d = App.addDays(today, i); strip.push([d, all.filter((t) => t.due_date === d).length]); }
+    view.innerHTML = html`
+      <div class="tk-head"><div><h1 style="margin:0">Minha agenda</h1><p class="small muted" style="margin:2px 0 0">${late.length ? html`<b class="red">${late.length} atrasada(s)</b> · ` : ""}${tod.length} para hoje · ${week.length} nos próximos 7 dias</p></div>
+        <button class="btn primary" id="tk-new">${I("plus", "sm")} Novo</button></div>
+      <form class="tk-quick" id="tk-quick"><input name="q" placeholder="Anotar rápido para hoje… (Enter)" autocomplete="off"><button class="btn" aria-label="Adicionar">${I("plus", "sm")}</button></form>
+      ${perm !== "granted" ? html`<div class="tk-notify">${I("bell", "sm")}<div><b>${perm === "denied" ? "Notificações bloqueadas" : "Ative os lembretes no celular"}</b>
+        <span>${perm === "indisponivel" ? "No iPhone, os avisos funcionam com o app instalado na tela de início (Compartilhar → Adicionar à Tela de Início)." : perm === "denied" ? "Libere em Ajustes → Notificações → CampoVendas." : "O app avisa na hora marcada. Para garantir mesmo com o app fechado, use “Lembrar no calendário do celular” no compromisso."}</span></div>
+        ${perm === "default" ? html`<button class="btn sm primary" id="tk-perm">Ativar</button>` : ""}</div>` : ""}
+      <div class="tk-week">${strip.map(([d, n]) => html`<div class="${d === today ? "on" : ""}"><span>${App.weekday(d).slice(0, 3)}</span><b>${Number(d.slice(8))}</b><i>${n ? n : ""}</i></div>`)}</div>
+      <div class="tk-tabs">${[["hoje", `Hoje${late.length + tod.length ? ` (${late.length + tod.length})` : ""}`], ["semana", "7 dias"], ["todas", "Todas"], ["feitas", "Feitas"]].map(([k, l]) => html`<a href="#/tarefas?f=${k}" class="${f === k ? "on" : ""}">${l}</a>`)}</div>
+      ${list.length ? Object.entries(groups).map(([g, ts]) => html`<h3 class="tk-g ${g === "Atrasadas" ? "red" : ""}">${g}</h3><div class="tk-list">${ts.map(row)}</div>`)
+        : html`<div class="card empty tk-empty">${I("check")}<b>${f === "hoje" ? "Nada pendente para hoje" : f === "feitas" ? "Nenhum compromisso concluído ainda" : "Nenhum compromisso aqui"}</b><span class="small muted">Toque em “Novo” para anotar o que precisa fazer.</span></div>`}`.s;
+    const byId = Object.fromEntries([...all, ...done.items].map((t) => [t.id, t]));
+    view.querySelector("#tk-new").onclick = () => App.taskForm({}, () => App.render());
+    const pb = view.querySelector("#tk-perm"); if (pb) pb.onclick = async () => { await App.askNotify(); App.render(); };
+    view.querySelector("#tk-quick").onsubmit = async (e) => { e.preventDefault(); const v = e.target.q.value.trim(); if (!v) return; await App.post("/api/tasks", { title: v, due_date: today, remind: "" }); App.toast("Anotado para hoje", "ok"); App.render(); };
+    view.querySelectorAll("[data-done]").forEach((b) => (b.onclick = async () => {
+      const t = byId[b.dataset.done]; b.closest(".tk-row").classList.toggle("done", !t.done_at);
+      const r = await App.post(`/api/tasks/${t.id}/done`, t.done_at ? { undo: true } : {});
+      App.toast(t.done_at ? "Voltou para a agenda" : r.next ? `Feito! Próximo em ${App.date(r.next.due_date)}` : "Feito!", "ok"); setTimeout(() => App.render(), 350);
+    }));
+    view.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => {
+      const t = byId[b.dataset.edit];
+      App.modal({
+        title: t.title,
+        body: html`<div class="tk-detail"><div>${I("calendar", "sm")} ${whenTxt(t)}${t.repeat ? ` · ${REP.find((x) => x[0] === t.repeat)[1].toLowerCase()}` : ""}</div>
+          ${t.remind !== "" && t.remind != null ? html`<div>${I("bell", "sm")} Lembrete: ${REM.find((x) => x[0] === String(t.remind))[1].toLowerCase()}</div>` : ""}
+          ${t.client_name ? html`<div>${I("users", "sm")} ${nm(t.client_name)}</div>` : ""}${t.notes ? html`<p>${t.notes}</p>` : ""}</div>`.s,
+        actions: [
+          { label: "Excluir", cls: "ghost danger", onClick: async (close) => { if (await App.confirm("Excluir compromisso", `Excluir “${t.title}”?`)) { await App.del(`/api/tasks/${t.id}`); close(1); App.render(); } } },
+          { label: "Lembrar no calendário", cls: "", onClick: async (close) => { if (!t.due_date) throw new Error("Defina uma data primeiro"); close(1); await App.taskToPhoneCalendar(t); } },
+          { label: "Editar", cls: "primary", onClick: (close) => { close(1); App.taskForm(t, () => App.render()); } },
+        ],
+      });
+    }));
+    App.checkReminders();
+  }, { tab: "agenda" });
+})();
+
+/* ---- penhor.js ---- */
+/* Penhor de área — a planilha "Penhor de Área" dentro do app.
+   Hectares = (pedido × % de penhor) ÷ (produtividade × preço do dia), arredondado para cima (2 casas).
+   Composição: cada cultura cobre (ha oferecidos ÷ ha se fosse só ela); soma ≥ 100% = suficiente. */
+(function () {
+  "use strict";
+  const { html, route } = App;
+  const I = App.icon;
+  const brl = App.brl;
+  const nm = (s) => String(s || "").replace("[DEMO] ", "");
+  const DEF = [{ nome: "Soja", prod: "65", preco: "124" }, { nome: "Milho safrinha", prod: "80", preco: "54" }, { nome: "Milho verão", prod: "150", preco: "54" }, { nome: "Sorgo", prod: "60", preco: "46" }];
+  const num = (v) => { const t = String(v ?? "").trim(); if (!t) return 0; const n = Number(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); return isFinite(n) ? n : 0; };
+  const f2 = (n, d = 2) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n || 0);
+  const f0 = (n) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }).format(n || 0);
+  const pct = (n) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format((n || 0) * 100) + "%";
+  const up2 = (x) => Math.ceil(x * 100 - 1e-9) / 100;
+  const dec = (n) => (n ? String(n).replace(".", ",") : "");
+
+  const loadPrecos = () => { try { const p = JSON.parse(App.state.settings.penhor_precos || "null"); if (p && Array.isArray(p.cults) && p.cults.length) return p; } catch (e) { /* padrão */ } return { date: "", cults: DEF.map((c) => ({ ...c })) }; };
+
+  /* cálculo (igual à planilha) */
+  function calc(st) {
+    const valor = (st.value_cents || 0) / 100, p = num(st.pct) / 100, penhor = valor * p;
+    const cults = st.precos.map((c) => {
+      const prod = num(c.prod), preco = num(c.preco), vha = prod * preco;
+      const ha = vha > 0 ? up2(penhor / vha) : 0, sacas = preco > 0 ? penhor / preco : 0;
+      const of = num(st.mix[c.nome]), cob = ha > 0 ? of / ha : 0;
+      return { ...c, prodN: prod, precoN: preco, vha, ha, sacas, of, cob, garantia: of * vha, sacasOf: of * prod };
+    });
+    const sel = cults.find((c) => c.nome === st.cultura) || cults[0];
+    const tot = { of: cults.reduce((a, c) => a + c.of, 0), cob: cults.reduce((a, c) => a + c.cob, 0), garantia: cults.reduce((a, c) => a + c.garantia, 0), sacas: cults.reduce((a, c) => a + c.sacasOf, 0) };
+    const comp = cults.find((c) => c.nome === st.completar) || sel;
+    const ok = tot.cob >= 1 - 1e-9;
+    const faltam = ok || !comp ? 0 : up2((1 - tot.cob) * comp.ha);
+    return { valor, penhor, cults, sel, tot, ok, faltam, comp, cobPedido: valor > 0 ? tot.garantia / valor : 0, anyMix: tot.of > 0 };
+  }
+
+  /* histórico */
+  route("/penhor/historico", async (view) => {
+    const r = await App.get("/api/penhores");
+    view.innerHTML = html`${App.backLink("#/penhor", "Novo penhor")}<h1>Penhores salvos</h1>
+      ${r.items.length ? html`<div class="list">${r.items.map((p) => html`<a class="item" href="#/penhor/${p.id}"><div class="grow"><div class="title">${nm(p.client_name) || "Sem cliente"}${p.order_no ? ` · ${p.order_no}` : ""}</div>
+        <div class="meta">${App.date(p.date)} · pedido ${brl(p.value_cents)}${p.resumo ? ` · ${f2(p.resumo.ha)} ha de ${String(p.resumo.cultura || "").toLowerCase()}` : ""}</div></div>
+        ${p.resumo && p.resumo.cobertura ? App.chip(p.resumo.ok ? "ok" : "no", { ok: ["Suficiente", "green"], no: ["Insuficiente", "red"] }) : ""}</a>`)}</div>`
+        : html`<div class="card empty">Nenhum penhor salvo ainda.</div>`}`.s;
+  }, { tab: "mais" });
+  route("/penhor", async (view, p, q) => pageFor(view, q), { tab: "mais" });
+  route("/penhor/:id", async (view, { id }) => pageFor(view, {}, Number(id)), { tab: "mais" });
+
+  async function pageFor(view, q, id) {
+    const pr = loadPrecos();
+    const [clients, saved, quotes] = await Promise.all([App.clientOptions(), id ? App.get(`/api/penhores/${id}`) : null, App.get("/api/quotes?status=rascunho,enviada,em_negociacao,ganha,parcialmente_ganha").catch(() => ({ items: [] }))]);
+    const st = saved ? { ...saved, precos: saved.precos && saved.precos.length ? saved.precos : pr.cults.map((c) => ({ ...c })), mix: saved.mix || {} }
+      : { client_id: null, client_name: "", doc: "", farm: "", order_no: "", safra: safraAtual(), value_cents: 0, pct: App.state.settings.gfb_penhor || "130", date: App.todayISO(),
+        cultura: pr.cults[0].nome, completar: pr.cults[0].nome, precos: pr.cults.map((c) => ({ ...c })), mix: {}, quote_id: null };
+    if (!saved && q.quote) await fromQuote(Number(q.quote));
+    async function fromQuote(qid) {
+      try { const qq = await App.get(`/api/quotes/${qid}`); st.quote_id = qq.id; st.client_id = qq.client_id; st.value_cents = qq.total_cents; st.order_no = qq.number;
+        const c = await App.get(`/api/clients/${qq.client_id}`).catch(() => null); if (c) { st.doc = c.document || st.doc; st.farm = st.farm || c.property_name || ""; } } catch (e) { App.toast("Não foi possível puxar a cotação", "error"); }
+    }
+    const qOpts = (quotes.items || []).slice(0, 80).map((x) => [x.id, `${x.number} · ${nm(x.client_name)} · ${brl(x.total_cents)}`]);
+
+    view.innerHTML = html`
+      <div class="pn-head"><div><h1 style="margin:0">Penhor de área</h1><p class="small muted" style="margin:2px 0 0">Hectares para garantir o pedido, pelo preço do dia</p></div>
+        <a class="btn sm" href="#/penhor/historico">${I("history", "sm")} Salvos</a></div>
+
+      <div class="pn-hero" id="pn-hero"></div>
+
+      <div class="card pn-sec"><div class="q-h"><span class="n">1</span>Dados do pedido</div>
+        ${qOpts.length ? App.field("quote", "Puxar de uma cotação (opcional)", { type: "select", empty: "—", options: qOpts, value: st.quote_id }) : ""}
+        <div class="form">
+          ${App.field("client_id", "Cliente", { type: "select", empty: "— digitar nome —", options: clients, value: st.client_id })}
+          <div id="pn-cname" class="${st.client_id ? "hidden" : ""}">${App.field("client_name", "Nome do cliente", { value: st.client_name })}</div>
+          <div class="f2">${App.field("value", "Valor do pedido (R$)", { value: "", inputmode: "decimal", placeholder: "0,00" })}
+            ${App.field("pct", "% de penhor", { value: dec(st.pct), inputmode: "decimal" })}</div>
+          <details class="q-more" ${st.doc || st.farm || st.order_no ? App.raw("open") : ""}><summary>CPF/CNPJ, fazenda, nº do pedido, safra e data</summary>
+            <div class="f2">${App.field("doc", "CPF / CNPJ", { value: st.doc })}${App.field("order_no", "Nº do pedido", { value: st.order_no })}</div>
+            ${App.field("farm", "Fazenda / matrícula do imóvel", { value: st.farm })}
+            <div class="f2">${App.field("safra", "Safra", { value: st.safra })}${App.field("date", "Data da cotação", { type: "date", value: st.date })}</div></details>
+        </div></div>
+
+      <div class="card pn-sec"><div class="q-h"><span class="n">2</span>Preços do dia<span class="pn-upd" id="pn-upd"></span></div>
+        <div class="pn-prices" id="pn-prices"></div>
+        <button type="button" class="btn sm ghost" id="pn-savep" style="margin-top:6px">${I("check", "sm")} Salvar como preços de hoje</button></div>
+
+      <div class="card pn-sec"><div class="q-h"><span class="n">3</span>Composição do penhor<span class="tiny muted" style="margin-left:auto;font-weight:500">quando misturar culturas</span></div>
+        <div id="pn-mix"></div></div>
+
+      <div class="card pn-sec" id="pn-res"></div>
+      <div class="pn-bar"><button class="btn" id="pn-share">${I("wa", "sm")} Enviar</button><button class="btn primary" id="pn-save">${I("check", "sm")} ${id ? "Salvar alterações" : "Salvar"}</button></div>`.s;
+
+    const $ = (s) => view.querySelector(s);
+    const drawPrices = () => {
+      $("#pn-upd").textContent = pr.date ? `atualizado em ${App.date(pr.date)}` : "valores de exemplo";
+      $("#pn-upd").classList.toggle("old", !pr.date || pr.date < App.todayISO());
+      $("#pn-prices").innerHTML = html`<div class="pn-ph"><span>Cultura</span><span>Produtiv. (sc/ha)</span><span>Preço do dia (R$/sc)</span></div>
+        ${st.precos.map((c, i) => html`<div class="pn-pr" data-i="${i}"><b>${c.nome}</b><input data-k="prod" inputmode="decimal" value="${dec(c.prod)}" aria-label="Produtividade ${c.nome}"><input data-k="preco" inputmode="decimal" value="${dec(c.preco)}" aria-label="Preço do dia ${c.nome}"><span class="pn-vha" data-vha="${i}"></span></div>`)}`.s;
+      view.querySelectorAll(".pn-pr input").forEach((inp) => inp.addEventListener("input", () => { const i = Number(inp.closest(".pn-pr").dataset.i); st.precos[i][inp.dataset.k] = inp.value.replace(",", "."); update(); }));
+    };
+    const drawMix = () => {
+      $("#pn-mix").innerHTML = html`${st.precos.map((c) => html`<div class="pn-mx" data-c="${c.nome}"><div class="pn-mxh"><b>${c.nome}</b><span class="pn-mxneed"></span></div>
+        <div class="pn-mxr"><label><span>Hectares oferecidos</span><input inputmode="decimal" value="${dec(st.mix[c.nome] || "")}" placeholder="0"></label>
+          <div class="pn-mxo"><div class="pn-bar2"><i></i></div><span class="pn-mxtxt"></span></div></div></div>`)}`.s;
+      view.querySelectorAll(".pn-mx input").forEach((inp) => inp.addEventListener("input", () => { st.mix[inp.closest(".pn-mx").dataset.c] = inp.value.replace(",", "."); update(); }));
+    };
+    function update() {
+      const r = calc(st);
+      // herói
+      $("#pn-hero").innerHTML = html`<div class="pn-cults">${r.cults.map((c) => html`<button type="button" data-cult="${c.nome}" class="${c.nome === r.sel.nome ? "on" : ""}">${c.nome}</button>`)}</div>
+        <div class="pn-big"><span>HECTARES A PENHORAR</span><b>${r.penhor > 0 ? f2(r.sel.ha) : "—"}</b><i>ha de ${r.sel.nome.toLowerCase()}</i></div>
+        <div class="pn-hs"><div><span>Penhor (${dec(num(st.pct))}%)</span><b>${brl(Math.round(r.penhor * 100))}</b></div><div><span>Preço do dia</span><b>R$ ${f2(r.sel.precoN)}/sc</b></div><div><span>Sacas equivalentes</span><b>${f0(r.sel.sacas)} sc</b></div></div>`.s;
+      view.querySelectorAll("[data-cult]").forEach((b) => (b.onclick = () => { st.cultura = b.dataset.cult; if (!r.anyMix) st.completar = b.dataset.cult; update(); }));
+      // preços: valor por ha e ha se fosse só ela
+      r.cults.forEach((c, i) => { const el = view.querySelector(`[data-vha="${i}"]`); if (el) el.innerHTML = `R$ ${f0(c.vha)}/ha · <b>${r.penhor > 0 ? f2(c.ha) : "—"} ha</b>`; });
+      // composição
+      r.cults.forEach((c) => {
+        const row = view.querySelector(`.pn-mx[data-c="${CSS.escape(c.nome)}"]`); if (!row) return;
+        row.querySelector(".pn-mxneed").textContent = r.penhor > 0 ? `só ela: ${f2(c.ha)} ha` : "";
+        row.querySelector(".pn-bar2 i").style.width = Math.min(100, c.cob * 100).toFixed(1) + "%";
+        row.querySelector(".pn-mxtxt").innerHTML = c.of > 0 ? `<b>${pct(c.cob)}</b> do penhor · ${brl(Math.round(c.garantia * 100))} · ${f0(c.sacasOf)} sc` : "não usada";
+      });
+      // resultado
+      const cob = Math.min(r.tot.cob, 1);
+      $("#pn-res").innerHTML = html`<div class="q-h"><span class="n">4</span>Resultado</div>
+        ${!r.anyMix ? html`<p class="small muted" style="margin:4px 0 0">Preencha os hectares oferecidos na composição para ver se o penhor é suficiente.</p>` : html`
+        <div class="pn-sit ${r.ok ? "ok" : "bad"}">${I(r.ok ? "check" : "alert")}<div><b>${r.ok ? "PENHOR SUFICIENTE" : "PENHOR INSUFICIENTE"}</b><span>${r.ok ? `Cobre ${pct(r.tot.cob)} do penhor exigido` : `Cobre só ${pct(r.tot.cob)} — aumentar a área`}</span></div></div>
+        <div class="pn-prog"><i style="width:${(cob * 100).toFixed(1)}%"></i></div>
+        <div class="pn-grid"><div><span>Penhor mínimo exigido</span><b>${brl(Math.round(r.penhor * 100))}</b></div><div><span>Garantia oferecida</span><b>${brl(Math.round(r.tot.garantia * 100))}</b></div>
+          <div><span>Cobertura sobre o pedido</span><b>${pct(r.cobPedido)}</b></div><div><span>Área total oferecida</span><b>${f2(r.tot.of)} ha</b></div></div>
+        ${r.ok ? "" : html`<div class="pn-falta"><span class="pn-fl">Completar a falta com</span><div class="pn-cults sm">${r.cults.map((c) => html`<button type="button" data-comp="${c.nome}" class="${c.nome === r.comp.nome ? "on" : ""}">${c.nome}</button>`)}</div>
+          <div class="pn-faltam"><span>Hectares que faltam</span><b>${f2(r.faltam)} ha</b><i>de ${r.comp.nome.toLowerCase()}</i></div></div>`}`}`.s;
+      view.querySelectorAll("[data-comp]").forEach((b) => (b.onclick = () => { st.completar = b.dataset.comp; update(); }));
+      st._r = r;
+    }
+    drawPrices(); drawMix(); update();
+
+    // dados do pedido
+    const val = $("[name=value]"), pc = $("[name=pct]");
+    val.addEventListener("input", () => { const c = App.toCents(val.value); st.value_cents = c == null || isNaN(c) ? 0 : c; update(); });
+    const fmtVal = () => { if (st.value_cents) val.value = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(st.value_cents / 100); };
+    val.addEventListener("blur", fmtVal); fmtVal();
+    pc.addEventListener("input", () => { st.pct = String(num(pc.value)); update(); });
+    $("[name=client_id]").addEventListener("change", (e) => { st.client_id = Number(e.target.value) || null; $("#pn-cname").classList.toggle("hidden", !!st.client_id); });
+    const qs = $("[name=quote]"); if (qs) qs.addEventListener("change", async () => { if (!qs.value) return; await fromQuote(Number(qs.value)); fmtVal(); $("[name=client_id]").value = st.client_id || ""; $("#pn-cname").classList.toggle("hidden", !!st.client_id); $("[name=order_no]").value = st.order_no || ""; $("[name=doc]").value = st.doc || ""; $("[name=farm]").value = st.farm || ""; update(); App.toast("Dados puxados da cotação", "ok"); });
+    $("#pn-savep").onclick = async () => {
+      const next = { date: App.todayISO(), cults: st.precos.map((c) => ({ nome: c.nome, prod: String(num(c.prod)), preco: String(num(c.preco)) })) };
+      App.state.settings = await App.put("/api/settings", { penhor_precos: JSON.stringify(next) }); pr.date = next.date; pr.cults = next.cults; drawPrices(); update(); App.toast("Preços do dia salvos", "ok");
+    };
+    const body = () => {
+      const v = App.readForm(view.querySelector(".pn-sec .form")); const r = st._r;
+      return { ...st, ...v, value_cents: st.value_cents, pct: String(num(pc.value)), client_id: st.client_id, client_name: st.client_id ? "" : v.client_name,
+        resumo: { penhor_cents: Math.round(r.penhor * 100), ha: r.sel.ha, cultura: r.sel.nome, cobertura: r.tot.cob, garantia_cents: Math.round(r.tot.garantia * 100), ok: r.ok, faltam: r.faltam } };
+    };
+    $("#pn-save").onclick = (e) => App.busy(e.currentTarget, async () => {
+      const b = body(); if (!b.value_cents) throw new Error("Informe o valor do pedido");
+      if (id) await App.put(`/api/penhores/${id}`, b); else { const r = await App.post("/api/penhores", b); App.go(`#/penhor/${r.id}`, { replace: true }); }
+      App.toast("Penhor salvo", "ok");
+    });
+    $("#pn-share").onclick = () => {
+      const b = body(), r = st._r; const cn = b.client_id ? (clients.find((c) => String(c[0]) === String(b.client_id)) || [, ""])[1] : b.client_name;
+      const L = ["*Penhor de área*", cn ? `Cliente: ${nm(cn)}` : "", b.order_no ? `Pedido: ${b.order_no}` : "", `Valor do pedido: ${brl(b.value_cents)}`, `Penhor (${dec(b.pct)}%): ${brl(Math.round(r.penhor * 100))}`, "",
+        `*Hectares a penhorar (${r.sel.nome}): ${f2(r.sel.ha)} ha*`, `Produtividade ${f2(r.sel.prodN, 0)} sc/ha · preço do dia R$ ${f2(r.sel.precoN)}/sc`];
+      if (r.anyMix) { L.push("", "*Composição*"); r.cults.filter((c) => c.of > 0).forEach((c) => L.push(`• ${c.nome}: ${f2(c.of)} ha (${pct(c.cob)} do penhor)`)); L.push(`Garantia oferecida: ${brl(Math.round(r.tot.garantia * 100))}`, r.ok ? "✅ Penhor suficiente" : `⚠️ Penhor insuficiente — faltam ${f2(r.faltam)} ha de ${r.comp.nome.toLowerCase()}`); }
+      App.waShare(null, L.filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n"), "Penhor");
+    };
+  }
+
+  function safraAtual() { const d = new Date(); const y = d.getFullYear(), m = d.getMonth() + 1; return m >= 7 ? `${y}/${String(y + 1).slice(2)}` : `${y - 1}/${String(y).slice(2)}`; }
+
 })();
 
 /* ---- gfb_ui.js ---- */
