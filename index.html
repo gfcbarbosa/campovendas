@@ -1032,6 +1032,7 @@ div.field>span.fl{font-size:.8rem;color:var(--muted);font-weight:650}
 .tb-badge[hidden]{display:none}
 .hm-tile.wide{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:10px;padding-left:16px;padding-right:16px;min-height:0;text-align:left}
 .hm-tile.wide span{margin-left:auto;font-size:.72rem;font-weight:500;color:var(--muted)}
+.hm-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -7130,12 +7131,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <a class="hm-tile vis" href="#/visita-tecnica">${I("camera")}Visita técnica</a>
         <a class="hm-tile ag" href="#/tarefas">${I("calendar")}Agenda${agN ? html`<i class="hm-badge">${agN}</i>` : ""}</a>
         <a class="hm-tile" href="#/preco">${I("tag")}Preço</a>
-        <a class="hm-tile" href="#/margem">${I("percent")}Margem</a>
-        <button type="button" class="hm-tile" id="hm-rep">${I("repeat")}Repetir</button>
         <a class="hm-tile" href="#/solo">${I("sprout")}Solo</a>
         <a class="hm-tile" href="#/calculadora">${I("calc")}Juros</a>
         <a class="hm-tile" href="#/penhor">${I("farm")}Penhor</a>
-        <a class="hm-tile wide" href="#/pedido-anterior">${I("truck")}Pedido fechado<span>lançar venda feita fora do app</span></a></div>
+        <a class="hm-tile" href="#/pedido-anterior">${I("truck")}Pedido fechado</a></div>
       <div class="grid g2 hm-kpis">
         <a class="kpi" href="#/cotacoes"><div class="label"><i class="dot b"></i>Em negociação</div><div class="value" data-count="${s.open_quotes_cents}">${brl(s.open_quotes_cents)}</div><div class="sub">${s.open_quotes} cotação(ões)</div></a>
         <a class="kpi" href="#/vendas"><div class="label"><i class="dot o"></i>A entregar</div><div class="value">${toDeliver.length} ${toDeliver.length === 1 ? "venda" : "vendas"}</div><div class="sub">com saldo</div></a>
@@ -7149,7 +7148,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       ${rows.length ? html`<div class="list hm-list">${rows}</div>` : html`<div class="card tight small muted">Nada pendente para hoje. Tudo em dia.</div>`}`.s;
     view.querySelectorAll("[data-tkdone]").forEach((b) => (b.onclick = async () => { b.closest(".tk-row").classList.add("done"); await App.post(`/api/tasks/${b.dataset.tkdone}/done`, {}); App.toast("Feito!", "ok"); setTimeout(() => App.render(), 300); }));
     { const ad = view.querySelector("#hm-agadd"); if (ad) ad.onclick = () => App.taskForm({}); }
-    view.querySelector("#hm-rep").onclick = () => App.repeatQuote();
     const hero = view.querySelector("#hm-hero");
     hero.addEventListener("click", (e) => { if (!e.target.closest("button")) App.go("#/painel"); });
     hero.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === hero) App.go("#/painel"); });
