@@ -1244,6 +1244,19 @@ html[data-pal="coopercitrus"] .ag-row.next{background:#FFF8DC;box-shadow:inset 0
 html[data-pal="coopercitrus"] .cv-gsel button.on,html[data-pal="coopercitrus"] .ag-new,html[data-pal="coopercitrus"] .cv-setgoal{color:var(--hdr)}
 html[data-pal="coopercitrus"] .cv-hero{background:linear-gradient(160deg,#1F5433 0%,#1A472B 55%,#13331F 100%)}
 html[data-pal="coopercitrus"] .tabbar .fab svg,html[data-pal="coopercitrus"] .cv-tile.f1>span svg,html[data-pal="coopercitrus"] .big-new svg,html[data-pal="coopercitrus"] .btn.accent svg{stroke:var(--cta-ink);color:var(--cta-ink)}
+/* regras da cotação */
+.rg{display:flex;flex-direction:column;gap:12px}
+.rg-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.rg-sec h3 svg{color:var(--primary)}
+.rg-ex{background:var(--tint);border-radius:16px;padding:12px;margin-top:4px}
+.rg-ex-h{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.rg-ex-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.rg-ex-g>div{background:var(--card);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.rg-ex-g span{font-size:.7rem;font-weight:700;color:var(--muted)}
+.rg-ex-g b{font-family:var(--font-display);font-size:.95rem;color:var(--ink)}
+.rg-ex-g em{font-style:normal;font-size:.7rem;font-weight:700;color:var(--accent)}
+.rg-ex-g .av em{color:var(--primary)}
+.rg-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding-bottom:12px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2260,7 +2273,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   B.DEFAULT_SETTINGS = {
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
-    gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
+    gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", gfb_bag_crop: "soja", gfb_safra: "30/04", gfb_safrinha: "30/08", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
     color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
@@ -3827,6 +3840,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (d.palette !== undefined && !["coopercitrus", "verde", "oliva", "azul", "grafite", "cerrado", "empresa"].includes(d.palette)) d.palette = "verde";
     ["pal_c1", "pal_c2", "pal_c3"].forEach((k) => { if (d[k] !== undefined && d[k] !== "" && !/^#[0-9a-fA-F]{6}$/.test(d[k])) delete d[k]; });
     if (d.doc_logo !== undefined && !["", "gfb", "empresa", "none"].includes(d.doc_logo)) d.doc_logo = "";
+    if (d.gfb_bag_crop !== undefined && !["soja", "milho"].includes(d.gfb_bag_crop)) d.gfb_bag_crop = "soja";
+    ["gfb_safra", "gfb_safrinha"].forEach((k) => { if (d[k] !== undefined && !/^\d{2}\/\d{2}$/.test(d[k])) delete d[k]; });
     if (d.gfb_proposal_mode !== undefined && !["unitario", "total"].includes(d.gfb_proposal_mode)) d.gfb_proposal_mode = "unitario";
     delete d.logo_file; delete d.logo_ratio; delete d.img_logo; delete d.img_logo_ratio;
     B.setSettings(d); B.audit("settings", null, "configurações alteradas", Object.keys(d));
@@ -5368,14 +5383,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   };
 
   // atalhos de data de pagamento (à vista, 30/60/90 dias, safra 30/04) para cotação e calculadora de preço
-  const PAY = [["0", "À vista"], ["30", "30 dias"], ["60", "60 dias"], ["90", "90 dias"], ["safra", "Safra 30/04"], ["safrinha", "Safrinha 30/08"]];
+  // as datas da safra/safrinha vêm de Mais → Regras da cotação
+  const PAY = () => [["0", "À vista"], ["30", "30 dias"], ["60", "60 dias"], ["90", "90 dias"], ["safra", `Safra ${App.safraLabel ? App.safraLabel("safra") : "30/04"}`], ["safrinha", `Safrinha ${App.safraLabel ? App.safraLabel("safrinha") : "30/08"}`]];
   const payDate = (k, iss) => {
-    const next = (md) => { const y = Number(iss.slice(0, 4)); const d = `${y}-${md}`; return d > iss ? d : `${y + 1}-${md}`; };
-    if (k === "safra") return next("04-30");
-    if (k === "safrinha") return next("08-30");
+    if (k === "safra" || k === "safrinha") return App.safraDate ? App.safraDate(k, iss) : `${Number(iss.slice(0, 4)) + 1}-${k === "safra" ? "04" : "08"}-30`;
     const d = new Date(iss + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + Number(k)); return d.toISOString().slice(0, 10);
   };
-  App.payChipsHtml = () => html`<div class="pay-chips" role="group" aria-label="Atalhos de data de pagamento">${PAY.map(([k, l]) => html`<button type="button" data-pay="${k}">${l}</button>`)}</div>`;
+  App.payChipsHtml = () => html`<div class="pay-chips" role="group" aria-label="Atalhos de data de pagamento">${PAY().map(([k, l]) => html`<button type="button" data-pay="${k}">${l}</button>`)}</div>`;
   App.bindPayChips = (root, issueInp, payInp) => {
     const mark = () => { const iss = issueInp.value || App.todayISO(); root.querySelectorAll("[data-pay]").forEach((b) => b.classList.toggle("on", payDate(b.dataset.pay, iss) === payInp.value)); };
     root.querySelectorAll("[data-pay]").forEach((b) => (b.onclick = () => {
@@ -7615,7 +7629,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const L = (h, i, t, s) => html`<a class="item" href="${h}">${I(i)}<div class="grow"><div class="title">${t}</div>${s ? html`<div class="meta">${s}</div>` : ""}</div><span class="chev">${I("right", "sm")}</span></a>`;
     const demo = await App.get("/api/demo/status").catch(() => ({ demo_clients: 0 }));
     view.innerHTML = html`<h1>Mais</h1>
-      <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
+      <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/regras-cotacao", "percent", "Regras da cotação", "juros, preço à vista, safra e penhor")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
         ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
@@ -8375,6 +8389,85 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   }, { tab: "mais" });
 })();
 
+/* ---- regras.js ---- */
+/* Regras da cotação: juros, limite à vista, datas da safra, penhor e padrão da proposta.
+   Valem para as próximas cotações — cada cotação guarda as regras com que foi feita. */
+(function () {
+  "use strict";
+  const { html, route, field } = App;
+  const I = App.icon;
+  const B = () => window.Backend;
+  const DEF = { gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", gfb_bag_crop: "soja", gfb_safra: "30/04", gfb_safrinha: "30/08" };
+  const nf2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const okDM = (s) => { const m = /^(\d{1,2})\/(\d{1,2})$/.exec(String(s || "").trim()); if (!m) return null; const d = +m[1], mo = +m[2]; if (mo < 1 || mo > 12 || d < 1 || d > 31) return null; return `${String(d).padStart(2, "0")}/${String(mo).padStart(2, "0")}`; };
+
+  /* data da próxima safra/safrinha a partir da data da cotação (usada nos atalhos de pagamento) */
+  App.safraDate = (kind, iss) => {
+    const st = App.state.settings || {};
+    const dm = okDM(kind === "safrinha" ? st.gfb_safrinha : st.gfb_safra) || (kind === "safrinha" ? "30/08" : "30/04");
+    const [d, m] = dm.split("/"); const y = Number(String(iss || App.todayISO()).slice(0, 4)); const x = `${y}-${m}-${d}`;
+    return x > iss ? x : `${y + 1}-${m}-${d}`;
+  };
+  App.safraLabel = (kind) => { const st = App.state.settings || {}; return (okDM(kind === "safrinha" ? st.gfb_safrinha : st.gfb_safra) || (kind === "safrinha" ? "30/08" : "30/04")); };
+
+  route("/regras-cotacao", async (view) => {
+    const s = { ...DEF, ...App.state.settings };
+    view.innerHTML = html`${App.backLink("#/mais", "Mais")}
+      <h1>Regras da cotação</h1>
+      <p class="small muted" style="margin:-4px 0 12px">Valem para as próximas cotações. As que você já fez continuam com as regras de quando foram criadas.</p>
+      <form id="rg" class="rg" autocomplete="off">
+        <section class="card form rg-sec"><h3>${I("percent", "sm")} Juros e preço à vista</h3>
+          <div class="f2">${field("gfb_rate", "Juros ao mês (%)", { value: App.decInput(s.gfb_rate), inputmode: "decimal", required: true })}
+            ${field("gfb_cash_limit", "Preço à vista até (dias)", { value: App.decInput(s.gfb_cash_limit), inputmode: "numeric", required: true })}</div>
+          <p class="hint">Pagamento até esse número de dias = <b>à vista</b>, sem juros. Acima disso = <b>a prazo</b>: preço à vista × (1 + juros) elevado a (dias ÷ 30).</p>
+          <div class="rg-ex" id="rg-ex"></div>
+        </section>
+        <section class="card form rg-sec"><h3>${I("calendar", "sm")} Datas da safra</h3>
+          <div class="f2">${field("gfb_safra", "Safra vence em (dia/mês)", { value: s.gfb_safra, placeholder: "30/04", inputmode: "numeric" })}
+            ${field("gfb_safrinha", "Safrinha vence em (dia/mês)", { value: s.gfb_safrinha, placeholder: "30/08", inputmode: "numeric" })}</div>
+          <p class="hint">São os atalhos “Safra” e “Safrinha” da data de pagamento na cotação.</p>
+        </section>
+        <section class="card form rg-sec"><h3>${I("file", "sm")} Proposta</h3>
+          ${field("gfb_proposal_mode", "Mostrar na proposta", { type: "select", value: s.gfb_proposal_mode, options: [["unitario", "Só o preço unitário"], ["total", "Preço unitário e total"]] })}
+          ${field("gfb_bag_crop", "Cultura da saca (padrão)", { type: "select", value: s.gfb_bag_crop, options: [["soja", "Soja"], ["milho", "Milho"]] })}
+          ${field("gfb_penhor", "Penhor (% do total do pedido)", { value: App.decInput(s.gfb_penhor), inputmode: "decimal" })}
+          <p class="hint">As sacas só aparecem na proposta quando você coloca o preço da saca na cotação.</p>
+        </section>
+        <div class="rg-acts"><button type="button" class="btn ghost" id="rg-def">Voltar ao padrão</button><button class="btn primary" id="rg-save">${I("check", "sm")} Salvar regras</button></div>
+      </form>`.s;
+    const form = view.querySelector("#rg");
+    const ex = () => {
+      const v = App.readForm(form); const t = (B().gnum(v.gfb_rate) || 0) / 100, lim = B().gnum(v.gfb_cash_limit) || 0;
+      const iss = App.todayISO(); const base = 100;
+      const sf = okDM(v.gfb_safra); const saf = sf ? (() => { const [d, m] = sf.split("/"); const y = Number(iss.slice(0, 4)); const x = `${y}-${m}-${d}`; return x > iss ? x : `${y + 1}-${m}-${d}`; })() : null;
+      const rows = [[`${Math.round(lim)} dias`, Math.round(lim)], ["30 dias", 30], ["60 dias", 60], ["90 dias", 90]];
+      if (saf) rows.push([`Safra ${sf}`, B().gdays(iss, saf)]);
+      const val = (d) => (d <= lim ? base : Math.round(base * Math.pow(1 + t, d / 30) * 100) / 100);
+      view.querySelector("#rg-ex").innerHTML = html`<div class="rg-ex-h">Exemplo: produto de <b>R$ 100,00</b> à vista, cotado hoje</div>
+        <div class="rg-ex-g">${rows.map(([l, d]) => { const x = val(d); return html`<div class="${x === base ? "av" : ""}"><span>${l}</span><b>R$ ${nf2.format(x)}</b><em>${x === base ? "à vista" : `+${nf2.format(x - base)}%`.replace(",00%", "%")}</em></div>`; })}</div>`.s;
+    };
+    form.addEventListener("input", ex); ex();
+    view.querySelector("#rg-def").onclick = async () => {
+      if (!(await App.confirm("Voltar ao padrão", "Juros 1,49% ao mês, à vista até 10 dias, safra 30/04, safrinha 30/08, penhor 130% e proposta só com preço unitário. Continuar?"))) return;
+      App.state.settings = await App.put("/api/settings", DEF); App.toast("Regras voltaram ao padrão", "ok"); App.render();
+    };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const v = App.readForm(form);
+      const sf = okDM(v.gfb_safra), sfi = okDM(v.gfb_safrinha);
+      if (!sf || !sfi) return App.toast("Escreva as datas da safra como dia/mês, ex.: 30/04", "error");
+      const rate = B().gnum(v.gfb_rate), lim = B().gnum(v.gfb_cash_limit), pen = B().gnum(v.gfb_penhor);
+      if (rate === null || rate < 0 || rate > 20) return App.toast("Juros ao mês deve ficar entre 0 e 20%", "error");
+      if (lim === null || lim < 0 || lim > 365) return App.toast("Dias para preço à vista deve ficar entre 0 e 365", "error");
+      if (pen === null || pen <= 0 || pen > 1000) return App.toast("Penhor deve ser maior que 0", "error");
+      try {
+        App.state.settings = await App.put("/api/settings", { gfb_rate: String(rate), gfb_cash_limit: String(Math.round(lim)), gfb_penhor: String(pen), gfb_proposal_mode: v.gfb_proposal_mode, gfb_bag_crop: v.gfb_bag_crop, gfb_safra: sf, gfb_safrinha: sfi });
+        App.toast("Regras salvas. Valem nas próximas cotações.", "ok"); App.render();
+      } catch (err) { App.toast(err.message || "Não foi possível salvar", "error"); }
+    };
+  }, { tab: "mais" });
+})();
+
 /* ---- gfb_ui.js ---- */
 /* Cotação no padrão da Calculadora de Preço GFB AGRO (vale para o modo simples e o completo).
    Condições do pedido → produtos (preço de tabela, desconto, data própria) → preço à vista / a prazo → proposta. */
@@ -8461,7 +8554,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const H = {
       client_id: quote ? quote.client_id : q.client || "", issue_date: quote ? quote.issue_date : today, pay_date: g ? quote.pay_date || "" : today,
       rate_pct: App.decInput(g ? quote.rate_pct : st.gfb_rate), cash_limit_days: App.decInput(g ? quote.cash_limit_days : st.gfb_cash_limit),
-      bag_crop: g ? quote.bag_crop : "soja", bag_price: g && quote.bag_price_cents != null ? App.centsInput(quote.bag_price_cents) : "",
+      bag_crop: g ? quote.bag_crop : st.gfb_bag_crop === "milho" ? "milho" : "soja", bag_price: g && quote.bag_price_cents != null ? App.centsInput(quote.bag_price_cents) : "",
       area_ha: quote && quote.area_ha ? App.decInput(quote.area_ha) : "", penhor_pct: g ? quote.penhor_pct : st.gfb_penhor,
       proposal_mode: g ? quote.proposal_mode : st.gfb_proposal_mode || "unitario", consultant: g ? quote.consultant || "" : st.seller_name || "", notes: quote ? quote.notes || "" : "", delivery_forecast: quote ? quote.delivery_forecast || "" : "",
     };
@@ -9407,7 +9500,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   function fresh() {
     const st = App.state.settings || {}, today = App.todayISO();
-    return { H: { issue_date: today, pay_date: today, rate_pct: App.decInput(st.gfb_rate || "1.49"), cash_limit_days: App.decInput(st.gfb_cash_limit || "10"), bag_crop: "soja", bag_price: "" },
+    return { H: { issue_date: today, pay_date: today, rate_pct: App.decInput(st.gfb_rate || "1.49"), cash_limit_days: App.decInput(st.gfb_cash_limit || "10"), bag_crop: st.gfb_bag_crop === "milho" ? "milho" : "soja", bag_price: "" },
       items: [{ name: "", quantity: "", unit: "", price: "", disc: "", pay_date: "" }] };
   }
   function load() { try { const s = JSON.parse(App.ls(LS) || "null"); if (s && s.H && Array.isArray(s.items) && s.items.length) return s; } catch (e) {} return fresh(); }
