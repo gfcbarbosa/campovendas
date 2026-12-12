@@ -4268,6 +4268,29 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   Docs.Pdf = Pdf;
 
+  /* Cores da proposta (imagem e PDF) — seguem a paleta escolhida em Mais → Aparência.
+     hdr: topo/títulos · deep: tom mais escuro · acc: destaque claro (fundo ou texto sobre o topo) · gold: texto de destaque sobre branco */
+  const THEMES = {
+    coopercitrus: { hdr: "#1A472B", deep: "#12301D", acc: "#FFCB01", accInk: "#13331F", gold: "#806632", tint: "#EAF0EC", soft: "#FFF5CC", bg: "#F5F3EE" },
+    verde: { hdr: "#01522C", deep: "#013A1F", acc: "#F2B33D", accInk: "#3A2600", gold: "#B4500B", tint: "#EAF2EC", soft: "#FDF0D5", bg: "#F4F6F3" },
+    oliva: { hdr: "#4E5B31", deep: "#363F22", acc: "#D9B26A", accInk: "#33280F", gold: "#94511F", tint: "#EEEDE2", soft: "#F7EEDB", bg: "#F5F2EA" },
+    azul: { hdr: "#0F4C5C", deep: "#0A3540", acc: "#F4C430", accInk: "#2E2400", gold: "#B4520F", tint: "#E5EEF1", soft: "#FDF3D0", bg: "#F2F5F6" },
+    grafite: { hdr: "#1F2623", deep: "#141917", acc: "#E9C46A", accInk: "#2E2410", gold: "#3F7312", tint: "#ECEEEC", soft: "#F9F0D8", bg: "#F3F4F3" },
+    cerrado: { hdr: "#0E6B4E", deep: "#094A36", acc: "#D9A441", accInk: "#332300", gold: "#A2481F", tint: "#E5F1EC", soft: "#F8EDD6", bg: "#F6F4EF" },
+  };
+  Docs.theme = () => {
+    const st = B.settings(); const ok = (h) => /^#[0-9a-f]{6}$/i.test(h || "");
+    if (st.palette === "empresa" && ok(st.pal_c1)) return { ...THEMES.verde, hdr: st.pal_c1, deep: st.pal_c1, acc: ok(st.pal_c3) ? st.pal_c3 : THEMES.verde.acc, gold: ok(st.pal_c2) ? st.pal_c2 : THEMES.verde.gold };
+    return THEMES[st.palette] || THEMES.coopercitrus;
+  };
+  /* ícone do app desenhado em PNG (para a imagem e o PDF) */
+  Docs.iconPng = async (name, color, px = 96) => {
+    const svg = String(window.App && App.icon ? App.icon(name) : "").replace(/currentColor/g, color);
+    const inner = (/<svg[^>]*>([\s\S]*)<\/svg>/.exec(svg) || [])[1]; if (!inner) return null;
+    const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`);
+    return await new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+  };
+
   /* Proposta comercial no layout da Calculadora de Preço GFB AGRO (A4, medidas em mm como no original). */
   Docs.gfbPdf = async (q, o = {}) => {
     const { PDFDocument, StandardFonts, rgb } = PDFLib;
@@ -4321,89 +4344,145 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const colData = g.variasDatas;
 
     newPage();
-    rect(0, 0, W, 36, verde);
+    const TH = Docs.theme(), hx = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const cHdr = hx(TH.hdr), cDeep = hx(TH.deep), cAcc = hx(TH.acc), cAccInk = hx(TH.accInk), cGold = hx(TH.gold), cTint = hx(TH.tint), cSoft = hx(TH.soft);
+    const cLine = [232, 230, 224], cGray = [94, 107, 99];
+    const spaced = (s, x, y2, size, color, sp = 0.5) => { let xx = x; for (const ch of T(s)) { text(ch, xx, y2, { size, bold: true, color }); xx += width(ch, size, true) + sp; } return xx - x; };
+    const circle = (x, y2, r, color, op = 1) => page.drawCircle({ x: x * k, y: (HH - y2) * k, size: r * k, color: C(color), opacity: op });
+    const icon = async (name, color) => { const im = await Docs.iconPng(name, color, 96); if (!im) return null; const cv = document.createElement("canvas"); cv.width = 96; cv.height = 96; cv.getContext("2d").drawImage(im, 0, 0); const d = cv.toDataURL("image/png"); return doc.embedPng(Uint8Array.from(atob(d.split(",")[1]), (ch) => ch.charCodeAt(0))); };
+
+    /* topo */
+    const BH = 46;
+    rect(0, 0, W, BH, cHdr);
+    circle(W - 18, 4, 38, [255, 255, 255], 0.05); circle(W - 62, BH + 6, 22, [255, 255, 255], 0.05);
+    rect(0, BH, W, 1.4, cAcc);
     const lk = o.logo || Docs.defaultLogo();
     let lgImg = null; const lgData = lk !== "none" ? await Docs.logoData(lk, true) : null;
     if (lgData) { try { const bytes = Uint8Array.from(atob(lgData.split(",")[1]), (c) => c.charCodeAt(0)); lgImg = lgData.startsWith("data:image/png") ? await doc.embedPng(bytes) : await doc.embedJpg(bytes); } catch (e) { lgImg = null; } }
-    let tx = M;
     if (lgImg) {
-      const box = lk === "empresa", lh = box ? 17 : 22, lw = Math.min(48, (lgImg.width / lgImg.height) * lh), dh = Math.min(lh, (lw / lgImg.width) * lgImg.height);
-      if (box) roundRect(M, 7, lw + 6, 22, 2.5, branco);
-      page.drawImage(lgImg, { x: (M + (box ? 3 : 0)) * k, y: (HH - 18 - dh / 2) * k, width: lw * k, height: dh * k });
-      tx = M + lw + (box ? 6 : 0) + 6;
-    }
-    const sub = lk === "empresa" ? (st.img_company || "") : `${empresa}${slogan ? " · " + slogan : ""}`;
-    text("PROPOSTA COMERCIAL", tx, 18, { size: lgImg ? 17 : 20, bold: true, color: branco });
-    if (sub) text(sub, tx, 26, { size: 10, color: branco });
-    text(`Nº ${q.number}`, W - M, 18, { size: 12, bold: true, color: branco, align: "right" });
-    text(`Emitida em ${br(q.issue_date)}`, W - M, 26, { size: 9.5, color: branco, align: "right" });
-    let y = 48;
-    lbl("Preparada para", M, y); lbl("Condição", 128, y);
-    const nomeL = wrap(q.client.name.replace("[DEMO] ", "") || "-", 13, true, 105);
-    nomeL.forEach((l, i) => text(l, M, y + 7 + i * 5.3, { size: 13, bold: true }));
-    const condT = String(g.condicao || "").toLowerCase(); text(condT.charAt(0).toUpperCase() + condT.slice(1), 128, y + 7, { size: 13, bold: true });
-    const ex = (nomeL.length - 1) * 5.3;
-    if (consultor) text(`Consultor: ${consultor}`, M, y + 13 + ex, { size: 9.5, color: cinza });
-    if (q.delivery_forecast) { text("Previsão de entrega:", 128, y + 13, { size: 9.5, color: cinza }); text(q.delivery_forecast, 128, y + 18, { size: 10.5, bold: true }); }
-    y += 21 + ex;
-    roundRect(M, y, W - 2 * M, 24, 2, mint);
-    const bloco = (x, t, v, s2, fs = 15) => { lbl(t, x, y + 7); text(v, x, y + 15, { size: fs, bold: true, color: verde }); if (s2) text(s2, x, y + 20.5, { size: 8.5, color: cinza }); };
-    if (total) {
-      bloco(M + 6, "Investimento total", money(q.total_cents), `${itens.length} itens · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}`);
-      bloco(M + 70, "Pagamento", pag, subPag, g.variasDatas ? 12 : 15);
-      bloco(M + 124, `Em sacas de ${g.bag_crop}`, g.sacas === null ? "-" : fmtN(g.sacas, 2), g.bag_price_cents ? `${g.bag_crop} a R$ ${fmtN(g.bag_price_cents / 100, 2)}` : "");
-    } else bloco(M + 6, "Data de pagamento", pag, subPag);
-    y += 32;
-    lbl("Itens da proposta", M, y); y += 3;
+      const box = lk === "empresa", lh = box ? 15 : 20, lw = Math.min(46, (lgImg.width / lgImg.height) * lh), dh = Math.min(lh, (lw / lgImg.width) * lgImg.height);
+      if (box) roundRect(M, 12, lw + 10, 23, 3, branco);
+      page.drawImage(lgImg, { x: (M + (box ? 5 : 0)) * k, y: (HH - 23.5 - dh / 2) * k, width: lw * k, height: dh * k });
+    } else text(lk === "empresa" && st.img_company ? st.img_company : empresa, M, 26, { size: 15, bold: true, color: branco });
+    spaced("PROPOSTA COMERCIAL", W - M - width("PROPOSTA COMERCIAL", 8.5, true) - 0.5 * 17, 17, 8.5, cAcc, 0.5);
+    text(`Nº ${q.number}`, W - M, 26, { size: 15, bold: true, color: branco, align: "right" });
+    text(`Emitida em ${br(q.issue_date)}`, W - M, 33, { size: 9, color: [215, 228, 220], align: "right" });
 
-    // tabela (como o autoTable da calculadora)
+    /* cliente */
+    let y = BH + 14;
+    spaced("PREPARADA PARA", M, y, 7.5, cGold, 0.45);
+    const nomeL = wrap(q.client.name.replace("[DEMO] ", "") || "-", 17, true, W - 2 * M);
+    nomeL.forEach((l, i) => text(l, M, y + 8 + i * 6.6, { size: 17, bold: true }));
+    y += 8 + (nomeL.length - 1) * 6.6;
+    if (consultor) { y += 6.5; text(`Consultor ${consultor}`, M, y, { size: 9.5, color: cGray }); }
+    y += 9;
+
+    /* resumo */
+    const condT0 = String(g.condicao || "").toLowerCase(), condT = condT0.charAt(0).toUpperCase() + condT0.slice(1);
+    const tiles = [];
+    if (total) tiles.push({ main: true, l: "Investimento total", v: money(q.total_cents), s: `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "à vista" : g.misto ? "misto" : "a prazo"}`, w: 1.45 });
+    else tiles.push({ main: true, l: "Data de pagamento", v: pag, s: subPag, w: 1.25 });
+    if (total) tiles.push({ ic: "calendar", l: "Pagamento", v: pag, s: subPag, w: 1 });
+    if (condT) tiles.push({ ic: "tag", l: "Condição", v: condT, s: "", w: 1 });
+    if (q.delivery_forecast) tiles.push({ ic: "truck", l: "Entrega", v: q.delivery_forecast, s: "previsão", w: 1 });
+    if (total && g.sacas !== null && g.sacas !== undefined) tiles.push({ sacas: true, l: `Em sacas de ${String(g.bag_crop || "").toLowerCase()}`, v: fmtN(g.sacas, 2), s: g.bag_price_cents ? `a ${money(g.bag_price_cents)}/sc` : "", w: 1.05 });
+    const gap = 3, TWs = W - 2 * M - gap * (tiles.length - 1), wsum = tiles.reduce((a, t) => a + t.w, 0), tH = 27;
+    let tx2 = M;
+    for (const t of tiles) {
+      const tw = (TWs * t.w) / wsum;
+      roundRect(tx2, y, tw, tH, 3, t.main ? cHdr : t.sacas ? cSoft : cTint);
+      const pad2 = 4.2; let lx = tx2 + pad2;
+      if (t.ic) { const im = await icon(t.ic, TH.hdr); if (im) page.drawImage(im, { x: lx * k, y: (HH - y - 8.6) * k, width: 4.4 * k, height: 4.4 * k }); }
+      const lab = t.l.toUpperCase(); let ls = 6.6; while (width(lab, ls, true) > tw - 2 * pad2 - (t.ic ? 6 : 0) && ls > 5) ls -= 0.2;
+      text(lab, lx + (t.ic ? 6 : 0), y + 7.6, { size: ls, bold: true, color: t.main ? cAcc : t.sacas ? cGold : cGray });
+      let vs = t.main ? 15 : 12; while (width(t.v, vs, true) > tw - 2 * pad2 && vs > 7.5) vs -= 0.5;
+      text(t.v, lx, y + 16.8, { size: vs, bold: true, color: t.main ? branco : t.sacas ? cAccInk : ink });
+      if (t.s) { let ss = 7.4; while (width(t.s, ss, false) > tw - 2 * pad2 && ss > 5.5) ss -= 0.2; text(t.s, lx, y + 22.4, { size: ss, color: t.main ? [205, 222, 212] : cGray }); }
+      tx2 += tw + gap;
+    }
+    y += tH + 11;
+    spaced("ITENS DA PROPOSTA", M, y, 7.5, cGold, 0.45);
+    text(`${itens.length} ${itens.length === 1 ? "item" : "itens"}`, W - M, y, { size: 8, color: cGray, align: "right" });
+    y += 3;
+
+    /* tabela */
     const temQtd = itens.some((it) => !(it.qt === null || it.qt === undefined || it.qt === ""));
-    const cols = [{ h: "#", w: 10 }, { h: "Produto", w: 0 }, ...(temQtd ? [{ h: "Qtde", w: 16, r: 1 }] : []), { h: "Unid.", w: 13 }];
+    const cols = [{ h: "", w: 11 }, { h: "Produto", w: 0 }, ...(temQtd ? [{ h: "Qtde", w: 16, r: 1 }] : []), { h: "Unid.", w: 13 }];
     if (colData) cols.push({ h: "Pagamento", w: 24 });
-    cols.push({ h: "Preço unitário", w: 30, r: 1 });
-    if (total) cols.push({ h: "Total", w: 32, r: 1 });
+    cols.push({ h: total ? "Preço unit." : "Preço unitário", w: 28, r: 1 });
+    if (total) cols.push({ h: "Total", w: 30, r: 1 });
     const TW = W - 2 * M; cols[1].w = TW - cols.reduce((a, c) => a + c.w, 0);
-    const pad = 2.4, fs = 9, lh = fs * 1.15 / k, base = fs * 0.78 / k;
-    const drawRow = (cells, o2) => {
-      const size = o2.size || fs, bold = !!o2.bold, lh2 = size * 1.15 / k;
-      const lines = cells.map((c, i) => (i === 1 ? wrap(c, size, bold, cols[i].w - 2 * pad) : [T(c)]));
-      const ns = 7.6, nlh = ns * 1.2 / k, nl = o2.note ? wrap(o2.note, ns, false, cols[1].w - 2 * pad) : [];
-      const h = Math.max(Math.max(...lines.map((l) => l.length)) * lh2, lines[1].length * lh2 + (nl.length ? nl.length * nlh + 0.6 : 0)) + 2 * pad;
-      if (y + h > HH - 18) { newPage(); y = 16; if (!o2.head) drawHead(); }
-      if (o2.fill) rect(M, y, TW, h, o2.fill);
-      let x = M;
-      lines.forEach((ls, i) => {
-        ls.forEach((l, n) => { const yy = y + pad + size * 0.78 / k + n * lh2; if (cols[i].r) text(l, x + cols[i].w - pad, yy, { size, bold, color: o2.color, align: "right" }); else text(l, x + pad, yy, { size, bold, color: o2.color }); });
-        if (i === 1 && nl.length) nl.forEach((l, n) => text(l, x + pad, y + pad + ls.length * lh2 + 0.6 + ns * 0.78 / k + n * nlh, { size: ns, color: cinza }));
-        x += cols[i].w;
-      });
-      y += h;
-      if (o2.line) hline(M, M + TW, y, linha, 0.2);
+    const pad = 2.6, fs = 9.2;
+    const drawHead = () => {
+      roundRect(M, y, TW, 8, 2, cTint);
+      let x = M; cols.forEach((c) => { const t = c.h.toUpperCase(); if (c.r) text(t, x + c.w - pad, y + 5.3, { size: 6.8, bold: true, color: cHdr, align: "right" }); else text(t, x + pad, y + 5.3, { size: 6.8, bold: true, color: cHdr }); x += c.w; });
+      y += 8;
     };
-    const drawHead = () => drawRow(cols.map((c) => c.h), { head: true, size: 8, bold: true, color: branco, fill: verde });
-    drawHead();
-    itens.forEach((it, i) => {
-      const r = [String(i + 1).padStart(2, "0"), it.nome, ...(temQtd ? [it.qt === null || it.qt === undefined || it.qt === "" ? "-" : fmtQ(it.qt)] : []), it.unid];
+    const drawRow = (it, i) => {
+      const r = ["", it.nome, ...(temQtd ? [it.qt === null || it.qt === undefined || it.qt === "" ? "-" : fmtQ(it.qt)] : []), it.unid];
       if (colData) r.push(pagItem(it));
       r.push(money(it.G)); if (total) r.push(money(it.H));
-      drawRow(r, { fill: i % 2 === 1 ? alt : null, line: true, note: it.obs ? "Obs.: " + it.obs : "" });
-    });
-    if (total) drawRow(cols.map((c, i) => (i === 1 ? "TOTAL" : i === cols.length - 1 ? money(q.total_cents) : "")), { bold: true, color: branco, fill: verde });
-    void lh; void base;
-
-    if (q.notes) {
-      y += 8; if (y > HH - 40) { newPage(); y = 30; }
-      lbl("Observações gerais", M, y); y += 5;
-      q.notes.split(/\n/).flatMap((p) => (p.trim() ? wrap(p, 9.5, false, TW) : [""])).forEach((l) => { if (y > HH - 24) { newPage(); y = 20; } text(l, M, y, { size: 9.5, color: cinza }); y += 4.4; });
+      const lh2 = fs * 1.2 / k, nlw = cols[1].w - 2 * pad;
+      const nameL = wrap(it.nome, fs, true, nlw);
+      const ns = 7.6, nlh = ns * 1.25 / k, noteL = it.obs ? wrap("Obs.: " + it.obs, ns, false, nlw - 3) : [];
+      const h = Math.max(6.5, nameL.length * lh2 + (noteL.length ? noteL.length * nlh + 3.2 : 0)) + 2 * pad + 0.6;
+      if (y + h > HH - 22) { newPage(); y = 16; drawHead(); }
+      const base = y + pad + fs * 0.78 / k + 0.6;
+      circle(M + 4.6, base - 1.1, 3.2, cHdr);
+      text(String(i + 1).padStart(2, "0"), M + 4.6, base + 0.1, { size: 6.6, bold: true, color: branco, align: "center" });
+      let x = M;
+      r.forEach((c, j) => {
+        if (j === 1) {
+          nameL.forEach((l, n) => text(l, x + pad, base + n * lh2, { size: fs, bold: true }));
+          if (noteL.length) {
+            const ny = base + (nameL.length - 1) * lh2 + 2.4;
+            roundRect(x + pad, ny, nlw, noteL.length * nlh + 1.8, 1.2, cSoft);
+            noteL.forEach((l, n) => text(l, x + pad + 1.6, ny + 1 + ns * 0.78 / k + n * nlh, { size: ns, color: cGold }));
+          }
+        } else if (j > 1) {
+          const isTot = total && j === r.length - 1, isPrice = j === r.length - (total ? 2 : 1);
+          const o3 = { size: isTot ? 9.6 : fs, bold: isTot || (isPrice && !total), color: isTot || (isPrice && !total) ? cHdr : ink };
+          if (cols[j].r) text(c, x + cols[j].w - pad, base, { ...o3, align: "right" }); else text(c, x + pad, base, o3);
+        }
+        x += cols[j].w;
+      });
+      y += h;
+      hline(M, M + TW, y, cLine, 0.25);
+    };
+    drawHead();
+    itens.forEach((it, i) => drawRow(it, i));
+    if (total) {
+      y += 4; if (y + 15 > HH - 22) { newPage(); y = 20; }
+      roundRect(M, y, TW, 15, 3, cDeep);
+      rect(M, y + 2.5, 1.6, 10, cAcc);
+      spaced("TOTAL DA PROPOSTA", M + 6, y + 6.6, 7.5, cAcc, 0.45);
+      text(g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`, M + 6, y + 11.4, { size: 7.8, color: [205, 222, 212] });
+      text(money(q.total_cents), W - M - 5, y + 9.9, { size: 15, bold: true, color: branco, align: "right" });
+      y += 15;
     }
-    y += 14;
-    if (y > 270) { newPage(); y = 30; }
-    text("Obrigado pela confiança!", W / 2, y, { size: 13, bold: true, color: verde2, align: "center" });
+
+    /* observações */
+    if (q.notes) {
+      const nl = q.notes.split(/\n/).flatMap((p) => (p.trim() ? wrap(p, 9.3, false, TW - 12) : [""]));
+      const nh = 10 + nl.length * 4.5;
+      y += 7; if (y + Math.min(nh, 60) > HH - 22) { newPage(); y = 20; }
+      roundRect(M, y, TW, nh, 3, [250, 249, 246]);
+      rect(M, y, 1.4, nh, cAcc);
+      spaced("OBSERVAÇÕES", M + 6, y + 6.5, 7.2, cGold, 0.45);
+      let ny = y + 11.6; nl.forEach((l) => { if (ny > HH - 22) { newPage(); ny = 20; } text(l, M + 6, ny, { size: 9.3, color: ink }); ny += 4.5; });
+      y = Math.max(y + nh, ny - 4.5);
+    }
+    y += 16;
+    if (y > HH - 26) { newPage(); y = 30; }
+    text("Obrigado pela confiança!", W / 2, y, { size: 13, bold: true, color: cHdr, align: "center" });
+    rect(W / 2 - 7, y + 3, 14, 1.2, cAcc);
+    text("Valores sujeitos à confirmação no fechamento do pedido.", W / 2, y + 9, { size: 7.8, color: cGray, align: "center" });
     const pages = doc.getPages();
     pages.forEach((pg, i) => {
       page = pg;
-      text(`${lk === "empresa" && st.img_company ? st.img_company : empresa} · Proposta Nº ${q.number}`, M, 290, { size: 7.5, color: cinza });
-      text(`${i + 1}/${pages.length}`, W - M, 290, { size: 7.5, color: cinza, align: "right" });
+      hline(M, W - M, 284, cLine, 0.3);
+      text(`${lk === "empresa" && st.img_company ? st.img_company : empresa} · Proposta Nº ${q.number}`, M, 289.5, { size: 7.5, color: cGray });
+      text(`${i + 1}/${pages.length}`, W - M, 289.5, { size: 7.5, color: cGray, align: "right" });
     });
     doc.setTitle(clean(`Proposta ${q.number}`));
     const arq = String(q.client.name || "cliente").replace("[DEMO] ", "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
@@ -10580,7 +10659,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const B = () => window.Backend;
 
   const W = 1080, P = 48;
-  const C = { green: "#01522C", green2: "#2D6A4F", mint: "#E6F2EA", bg: "#EEF3EF", ink: "#14231B", gray: "#5A6A61", line: "#E3E9E4", white: "#FFFFFF", accent: "#C2560C" };
+  const C = { ink: "#16241C", gray: "#5E6B63", line: "#ECEAE4", white: "#FFFFFF" };
   const FF = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
   const font = (w, s) => `${w} ${s}px ${FF}`;
   const nm = (s) => String(s || "").replace("[DEMO] ", "");
@@ -10591,6 +10670,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const empty = (v) => v === null || v === undefined || v === "";
 
   /* ---------- dados ---------- */
+  /* spec: title, number, issued, issuedLabel, client, meta[], hero{label,value,sub}, badge{value,label,sub}|null,
+     info[[icone, rótulo, valor, sub]], items[{name,note,meta,price,per,total}], total, totalSub, notes, foot, filename */
   function quoteSpec(id, o = {}) {
     const q = B().loadQuote(id), st = B().settings();
     const consultor = q.consultant || st.seller_name || "";
@@ -10601,34 +10682,46 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const itens = q.items.map((it) => ({ nome: nm(it.product_name), obs: it.notes || "", qt: it.quantity, unid: it.unit || "", G: it.final_unit_cents, H: it.net_total_cents, U: it.pay_cond, S: it.eff_pay_date }));
       let pag, subPag;
       if (g.variasDatas) { pag = "Datas por item"; subPag = `${g.datasProposta.length} vencimentos`; }
-      else { const u = itens[0]; const av = u ? u.U === AV : g.condPadrao === AV; pag = av ? "À vista" : br(u ? u.S : q.pay_date); subPag = av ? "no fechamento do pedido" : "vencimento único"; }
-      const hero = total
-        ? { label: "Investimento total", value: money(q.total_cents), sub: `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}`,
-            cols: [["Pagamento", pag, subPag], ...(g.sacas !== null && g.sacas !== undefined ? [[`Em sacas de ${g.bag_crop}`, nf(2).format(g.sacas), g.bag_price_cents ? `${g.bag_crop} a ${money(g.bag_price_cents)}` : ""]] : [])] }
-        : { label: "Data de pagamento", value: pag, sub: subPag, cols: [] };
+      else { const u = itens[0]; const av = u ? u.U === AV : g.condPadrao === AV; pag = av ? "À vista" : br(u ? u.S : q.pay_date); subPag = av ? "no fechamento" : "vencimento único"; }
+      const cond = String(g.condicao || "").toLowerCase(); const condT = cond.charAt(0).toUpperCase() + cond.slice(1);
+      const info = [];
+      if (total) info.push(["calendar", "Pagamento", pag, subPag]);
+      if (condT) info.push(["tag", "Condição", condT, ""]);
+      if (q.delivery_forecast) info.push(["truck", "Entrega", q.delivery_forecast, "previsão"]);
+      const temSacas = total && g.sacas !== null && g.sacas !== undefined;
       return {
-        title: "Proposta comercial", number: q.number, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
-        lines: [consultor ? `Consultor: ${consultor}` : ""], chips: [["Condição", String(g.condicao || "").toLowerCase()], ...(q.delivery_forecast ? [["Entrega", q.delivery_forecast]] : [])],
-        hero, itemsTitle: "Itens da proposta",
-        items: itens.map((it) => ({ name: it.nome, note: it.obs, meta: [empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim(), g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : ""].filter(Boolean).join(" · "),
-          price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "" })),
-        total: total ? money(q.total_cents) : "", notes: o.notes === false ? "" : q.notes || "", consultor, phone: st.seller_phone || "",
-        foot: `Proposta Nº ${q.number}. Valores sujeitos à confirmação no fechamento.`,
+        title: "Proposta comercial", number: q.number, issued: q.issue_date, client: nm(q.client.name),
+        meta: [consultor ? `Consultor ${consultor}` : ""],
+        hero: total ? { label: "Investimento total", value: money(q.total_cents), sub: `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}` }
+          : { label: "Data de pagamento", value: pag, sub: subPag },
+        badge: temSacas ? { value: nf(2).format(g.sacas), label: `sacas de ${String(g.bag_crop || "").toLowerCase()}`, sub: g.bag_price_cents ? `a ${money(g.bag_price_cents)} a saca` : "" } : null,
+        info,
+        itemsTitle: "Itens da proposta",
+        items: itens.map((it) => {
+          const q2 = empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim();
+          const pg = g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : "";
+          return { name: it.nome, note: it.obs, meta: [total && q2 ? `${q2} × ${money(it.G)}` : q2, pg].filter(Boolean).join(" · "),
+            price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "" };
+        }),
+        total: total ? money(q.total_cents) : "", totalSub: total ? (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`) : "",
+        notes: o.notes === false ? "" : q.notes || "",
+        foot: `Proposta Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`,
         filename: `Proposta_${q.number}_${slug(q.client.name)}.png`,
       };
     }
-    const tot = [["Subtotal", money(q.items_total_cents)]];
-    if (q.freight_cents) tot.push(["Frete", money(q.freight_cents)]);
-    if (q.other_cents) tot.push([q.other_desc || "Outros valores", money(q.other_cents)]);
+    const sub = [["Subtotal", money(q.items_total_cents)]];
+    if (q.freight_cents) sub.push(["Frete", money(q.freight_cents)]);
+    if (q.other_cents) sub.push([q.other_desc || "Outros valores", money(q.other_cents)]);
+    const local = [(q.farm && q.farm.name) || q.client.property_name, q.client.city].filter(Boolean).join(" · ");
     return {
-      title: "Cotação", number: `${q.number}`, issued: q.issue_date, clientLabel: "Preparada para", client: nm(q.client.name),
-      lines: [[(q.farm && q.farm.name) || q.client.property_name, q.client.city].filter(Boolean).join(" · "), consultor ? `Consultor: ${consultor}` : ""],
-      chips: [...(q.payment_terms ? [["Pagamento", q.payment_terms]] : []), ...(q.area_ha ? [["Área", `${nf(1).format(q.area_ha)} ha`]] : [])],
-      hero: { label: "Investimento total", value: money(q.total_cents), sub: q.due_dates ? `pagamento ${q.due_dates}` : q.payment_terms || "", cols: [] },
+      title: "Cotação", number: `${q.number}`, issued: q.issue_date, client: nm(q.client.name),
+      meta: [local, consultor ? `Consultor ${consultor}` : ""],
+      hero: { label: "Investimento total", value: money(q.total_cents), sub: `${q.items.length} ${q.items.length === 1 ? "item" : "itens"}` }, badge: null,
+      info: [...(q.payment_terms || q.due_dates ? [["calendar", "Pagamento", q.payment_terms || q.due_dates, q.payment_terms && q.due_dates ? q.due_dates : ""]] : []), ...(q.area_ha ? [["map", "Área", `${nf(1).format(q.area_ha)} ha`, ""]] : [])],
       itemsTitle: "Produtos",
-      items: q.items.map((it) => ({ name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(it.quantity)} ${it.unit}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
-      subtotals: tot.length > 1 ? tot : [], total: money(q.total_cents), notes: o.show_notes && q.notes ? q.notes : "", consultor, phone: st.seller_phone || "",
-      foot: `Cotação ${q.number}. Preços e disponibilidade sujeitos à confirmação no fechamento.`,
+      items: q.items.map((it) => ({ name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(it.quantity)} ${it.unit} × ${money(it.unit_price_cents)}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
+      subtotals: sub.length > 1 ? sub : [], totalLabel: "TOTAL DA COTAÇÃO", total: money(q.total_cents), totalSub: "", notes: o.show_notes && q.notes ? q.notes : "",
+      foot: `Cotação ${q.number} · preços e disponibilidade sujeitos à confirmação no fechamento.`,
       filename: `Cotacao_${q.number}_${slug(q.client.name)}.png`,
     };
   }
@@ -10636,14 +10729,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const s = B().loadSale(id), st = B().settings();
     const consultor = st.seller_name || "";
     return {
-      title: "Resumo do pedido", number: s.number, issued: s.closed_date, issuedLabel: "fechado em", clientLabel: "Cliente", client: nm(s.client.name),
-      lines: [s.client.city || "", consultor ? `Consultor: ${consultor}` : ""],
-      chips: [...(s.pay_label ? [["Pagamento", s.pay_label]] : []), ...(s.delivery_forecast ? [["Entrega", s.delivery_forecast]] : [])],
-      hero: { label: "Valor do pedido", value: money(s.net_cents), sub: `${s.items.length} ${s.items.length === 1 ? "item" : "itens"}${s.returned_cents ? " · já descontadas as devoluções" : ""}`, cols: [] },
+      title: "Resumo do pedido", number: s.number, issued: s.closed_date, issuedLabel: "fechado em", client: nm(s.client.name),
+      meta: [s.client.city || "", consultor ? `Consultor ${consultor}` : ""],
+      hero: { label: "Valor do pedido", value: money(s.net_cents), sub: `${s.items.length} ${s.items.length === 1 ? "item" : "itens"}${s.returned_cents ? " · já descontadas as devoluções" : ""}` }, badge: null,
+      info: [...(s.pay_label ? [["calendar", "Pagamento", s.pay_label, ""]] : []), ...(s.delivery_forecast ? [["truck", "Entrega", s.delivery_forecast, "previsão"]] : [])],
       itemsTitle: "Itens do pedido",
-      items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(b.net_quantity)} ${it.unit}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
-      total: money(s.net_cents), notes: "", consultor, phone: st.seller_phone || "",
-      foot: `Pedido ${s.number}. Documento de acompanhamento, não substitui a nota fiscal.`,
+      items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(b.net_quantity)} ${it.unit} × ${money(it.unit_price_cents)}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
+      totalLabel: "TOTAL DO PEDIDO", total: money(s.net_cents), totalSub: s.pay_label ? `pagamento em ${s.pay_label}` : "", notes: "",
+      foot: `Pedido ${s.number} · documento de acompanhamento, não substitui a nota fiscal.`,
       filename: `Pedido_${s.number}_${slug(s.client.name)}.png`,
     };
   }
@@ -10664,142 +10757,164 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const loadImg = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
 
   async function render(spec, brand) {
-    try { await Promise.all(["400", "600", "700", "800"].map((w) => document.fonts.load(font(w, 30), "Ág1"))); } catch (e) { /* usa a fonte do sistema */ }
+    try { await Promise.all(["500", "600", "700", "800"].map((w) => document.fonts.load(font(w, 30), "Ág1"))); } catch (e) { /* usa a fonte do sistema */ }
+    const TH = window.Docs.theme();
     const logo = await loadImg(brand.logo);
-    const maxH = 1800 + spec.items.length * 250 + (spec.notes ? 700 : 0) + (spec.subtotals ? spec.subtotals.length * 50 : 0);
-    const c = document.createElement("canvas"); c.width = W; c.height = Math.min(maxH, 15000);
+    const icons = {}; for (const [ic] of spec.info) icons[ic] = await window.Docs.iconPng(ic, TH.hdr, 96);
+    const maxH = 2000 + spec.items.length * 300 + (spec.notes ? 800 : 0) + (spec.subtotals ? spec.subtotals.length * 60 : 0);
+    const c = document.createElement("canvas"); c.width = W; c.height = Math.min(maxH, 16000);
     const g = c.getContext("2d"); g.textBaseline = "alphabetic";
-    g.fillStyle = C.bg; g.fillRect(0, 0, W, c.height);
+    g.fillStyle = TH.bg; g.fillRect(0, 0, W, c.height);
     const T = (t, x, y, f, color, align = "left") => { g.font = f; g.fillStyle = color; g.textAlign = align; g.fillText(t, x, y); g.textAlign = "left"; };
+    const spaced = (t, x, y, size, color, sp = 3) => { g.font = font(800, size); g.fillStyle = color; let xx = x; for (const ch of t) { g.fillText(ch, xx, y); xx += g.measureText(ch).width + sp; } return xx - x; };
+    const shadowCard = (x, y, w, h, r, fill = C.white, blur = 34) => { g.save(); g.shadowColor = "rgba(10,30,18,.10)"; g.shadowBlur = blur; g.shadowOffsetY = 10; g.fillStyle = fill; rr(g, x, y, w, h, r); g.fill(); g.restore(); };
+    const P2 = 56, CW = W - 2 * P2;
 
-    /* cabeçalho */
-    let y = 56;
+    /* ---- topo ---- */
     const company = String(brand.company || "").trim();
-    let hb = 0;
-    if (logo) hb += 140; else if (company) hb += 56;
-    hb += 150;
-    const bandH = y + hb + 70;
-    const grd = g.createLinearGradient(0, 0, W, bandH); grd.addColorStop(0, C.green); grd.addColorStop(1, "#0B6B3D");
+    g.font = font(800, 58); const nameL = wrap(g, spec.client || "-", CW).slice(0, 3);
+    const metaTxt = [...spec.meta.filter(Boolean), `${spec.issuedLabel || "emitida em"} ${br(spec.issued)}`].join("  ·  ");
+    g.font = font(500, 28); const metaL = wrap(g, metaTxt, CW).slice(0, 2);
+    const topRow = logo ? 132 : company ? 70 : 60;
+    const bandH = 56 + topRow + 70 + nameL.length * 68 + metaL.length * 40 + 190;
+    const grd = g.createLinearGradient(0, 0, W * 0.6, bandH); grd.addColorStop(0, TH.hdr); grd.addColorStop(1, TH.deep);
     g.fillStyle = grd; g.fillRect(0, 0, W, bandH);
-    g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.arc(W - 90, 60, 230, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.arc(W - 30, bandH - 10, 120, 0, Math.PI * 2); g.fill();
-    if (logo && !brand.box) {
-      const lh = 112, lw = Math.min(420, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height);
-      g.drawImage(logo, P, y + (lh - dh) / 2, lw, dh); y += 140;
-    } else if (logo) {
-      const lh = 96, lw = Math.min(380, (logo.width / logo.height) * lh), bw = lw + 48, bh = lh + 32;
-      g.fillStyle = C.white; rr(g, P, y, bw, bh, 22); g.fill();
-      const dh = Math.min(lh, (lw / logo.width) * logo.height);
-      g.drawImage(logo, P + 24, y + 16 + (lh - dh) / 2, lw, dh);
-      if (company) { g.font = font(700, 30); const cw = W - P - (P + bw + 28); if (cw > 160) T(wrap(g, company.toUpperCase(), cw)[0], P + bw + 28, y + bh / 2 + 11, font(700, 30), "rgba(255,255,255,.92)"); }
-      y += 140;
-    } else if (company) { T(company.toUpperCase(), P, y + 30, font(800, 30), "rgba(255,255,255,.9)"); y += 56; }
-    T(spec.title, P, y + 64, font(800, 64), C.white);
-    T(`Nº ${spec.number} · ${spec.issuedLabel || "emitida em"} ${br(spec.issued)}`, P, y + 118, font(500, 30), "rgba(255,255,255,.85)");
-    y = bandH - 34;
+    // traços de lavoura (curvas de nível) bem suaves
+    g.save(); g.globalAlpha = 0.09; g.strokeStyle = "#fff"; g.lineWidth = 3;
+    for (let i = 0; i < 7; i++) { g.beginPath(); const yy = 40 + i * 46; g.moveTo(W * 0.45, yy + 120); g.bezierCurveTo(W * 0.62, yy - 30, W * 0.82, yy + 150, W + 40, yy + 10); g.stroke(); }
+    g.restore();
+    g.fillStyle = TH.acc; g.fillRect(0, bandH - 8, W, 8);
+    let y = 56;
+    if (logo) {
+      const lh = 84, lw = Math.min(340, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height), bw = lw + 48, bh = lh + 36;
+      if (brand.box) { g.fillStyle = C.white; rr(g, P2, y, bw, bh, 24); g.fill(); g.drawImage(logo, P2 + 24, y + 18 + (lh - dh) / 2, lw, dh); }
+      else g.drawImage(logo, P2, y + 18 + (lh - dh) / 2, lw, dh);
+    } else if (company) T(company.toUpperCase(), P2, y + 40, font(800, 30), "rgba(255,255,255,.92)");
+    // número
+    g.font = font(700, 26); const nt = `Nº ${spec.number}`; const nw = g.measureText(nt).width + 48;
+    g.fillStyle = "rgba(255,255,255,.13)"; rr(g, W - P2 - nw, y + (logo ? 36 : 4), nw, 56, 28); g.fill();
+    T(nt, W - P2 - nw / 2, y + (logo ? 36 : 4) + 37, font(700, 26), C.white, "center");
+    y += topRow + 52;
+    spaced(spec.title.toUpperCase(), P2, y, 26, TH.acc, 4);
+    y += 22;
+    nameL.forEach((l) => { y += 68; T(l, P2, y, font(800, 58), C.white); });
+    y += 14;
+    metaL.forEach((l) => { y += 40; T(l, P2, y, font(500, 28), "rgba(255,255,255,.82)"); });
+    y = bandH - 120;
 
-    /* bloco: cliente */
-    const card = (h, fill = C.white) => { g.save(); g.shadowColor = "rgba(1,40,20,.10)"; g.shadowBlur = 30; g.shadowOffsetY = 8; g.fillStyle = fill; rr(g, P, y, W - 2 * P, h, 32); g.fill(); g.restore(); };
-    const IW = W - 2 * P - 2 * 44, X = P + 44;
-    const clientBlock = (draw) => {
-      let yy = y + 64;
-      if (draw) T(spec.clientLabel.toUpperCase(), X, yy, font(700, 24), C.green2);
-      g.font = font(800, 46); const nl = wrap(g, spec.client || "-", IW);
-      nl.forEach((l, i) => { if (draw) T(l, X, yy + 60 + i * 56, font(800, 46), C.ink); });
-      yy += 60 + (nl.length - 1) * 56;
-      spec.lines.filter(Boolean).forEach((l) => { yy += 44; if (draw) T(l, X, yy, font(500, 29), C.gray); });
-      yy += 34;
-      let cx = X; const chH = 58;
-      spec.chips.filter((ch) => ch[1]).forEach(([k, v]) => {
-        g.font = font(600, 26); const kw = g.measureText(k + "  ").width; g.font = font(800, 26); const w = kw + g.measureText(v).width + 44;
-        if (cx + w > X + IW) { cx = X; yy += chH + 12; }
-        if (draw) { g.fillStyle = C.mint; rr(g, cx, yy, w, chH, 29); g.fill(); T(k, cx + 22, yy + 38, font(600, 26), C.green2); T(v, cx + 22 + kw, yy + 38, font(800, 26), C.green); }
-        cx += w + 12;
-      });
-      if (spec.chips.some((ch) => ch[1])) yy += chH;
-      return yy + 40 - y;
-    };
-    let h = clientBlock(false); card(h); clientBlock(true); y += h + 28;
-
-    /* bloco: destaque */
-    const hero = spec.hero;
-    const heroBlock = (draw) => {
-      let yy = y + 60;
-      if (draw) T(hero.label.toUpperCase(), X, yy, font(700, 24), "rgba(255,255,255,.8)");
-      g.font = font(800, 76); let vs = 76; while (g.measureText(hero.value).width > IW && vs > 40) { vs -= 4; g.font = font(800, vs); }
-      if (draw) T(hero.value, X, yy + 84, font(800, vs), C.white);
-      yy += 84;
-      if (hero.sub) { yy += 46; if (draw) T(hero.sub, X, yy, font(500, 28), "rgba(255,255,255,.85)"); }
-      if (hero.cols.length) {
-        yy += 34; if (draw) { g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(X, yy, IW, 2); }
-        const cw = IW / hero.cols.length;
-        hero.cols.forEach(([k, v, s2], i) => { const x = X + i * cw; if (draw) { T(k.toUpperCase(), x, yy + 50, font(700, 22), "rgba(255,255,255,.75)"); T(v, x, yy + 100, font(800, 42), C.white); if (s2) T(s2, x, yy + 140, font(500, 24), "rgba(255,255,255,.8)"); } });
-        yy += hero.cols.some((cc) => cc[2]) ? 140 : 104;
-      }
-      return yy + 48 - y;
-    };
-    h = heroBlock(false);
-    g.save(); g.shadowColor = "rgba(194,86,12,.25)"; g.shadowBlur = 30; g.shadowOffsetY = 10;
-    const hg = g.createLinearGradient(P, y, W - P, y + h); hg.addColorStop(0, "#D9650F"); hg.addColorStop(1, C.accent);
-    g.fillStyle = hg; rr(g, P, y, W - 2 * P, h, 32); g.fill(); g.restore();
-    heroBlock(true); y += h + 28;
-
-    /* bloco: itens */
-    const itemsBlock = (draw) => {
+    /* ---- resumo (cartão que sobe sobre o topo) ---- */
+    const hero = spec.hero, badge = spec.badge, info = spec.info;
+    const IX = P2 + 44, IW = CW - 88;
+    const summary = (draw) => {
       let yy = y + 66;
-      if (draw) { T(spec.itemsTitle, X, yy, font(800, 34), C.ink); T(`${spec.items.length} ${spec.items.length === 1 ? "item" : "itens"}`, X + IW, yy, font(600, 26), C.gray, "right"); }
-      yy += 30;
-      spec.items.forEach((it, i) => {
-        const top = yy; const NX = X + 76, NW = IW - 76;
-        g.font = font(700, 33); const nl = wrap(g, it.name, NW);
-        let iy = top + 28 + 33;
+      const bw = badge ? 300 : 0, vw = IW - (badge ? bw + 28 : 0);
+      if (draw) spaced(hero.label.toUpperCase(), IX, yy, 23, TH.gold, 3);
+      g.font = font(800, 84); let vs = 84; while (g.measureText(hero.value).width > vw && vs > 44) { vs -= 4; g.font = font(800, vs); }
+      if (draw) T(hero.value, IX, yy + 92, font(800, vs), TH.hdr);
+      let ly = yy + 92;
+      if (hero.sub) { ly += 46; if (draw) T(hero.sub, IX, ly, font(500, 28), C.gray); }
+      if (badge) {
+        const bx = IX + IW - bw, by = y + 34, bh = Math.max(ly - y - 6, 168);
         if (draw) {
-          g.fillStyle = C.mint; g.beginPath(); g.arc(X + 28, top + 28 + 22, 28, 0, Math.PI * 2); g.fill();
-          T(String(i + 1).padStart(2, "0"), X + 28, top + 28 + 32, font(800, 24), C.green, "center");
-          nl.forEach((l, k) => T(l, NX, iy + k * 41, font(700, 33), C.ink));
+          g.fillStyle = TH.soft; rr(g, bx, by, bw, bh, 26); g.fill();
+          T(badge.value, bx + bw / 2, by + bh / 2 + 4, font(800, 52), TH.accInk, "center");
+          T(badge.label, bx + bw / 2, by + bh / 2 + 44, font(700, 25), TH.gold, "center");
+          if (badge.sub) T(badge.sub, bx + bw / 2, by + bh / 2 + 78, font(500, 22), C.gray, "center");
         }
-        if (it.note) { g.font = font(500, 26); const ol = wrap(g, "Obs.: " + it.note, NW).slice(0, 3); ol.forEach((l, k) => { if (draw) T(l, NX, iy + (nl.length - 1) * 41 + 40 + k * 34, font(500, 26), C.green2); }); iy += ol.length * 34 + 6; }
-        iy += (nl.length - 1) * 41 + 54;
-        if (draw) {
-          g.font = font(500, 27); const meta = wrap(g, it.meta || "", NW * 0.48)[0];
-          T(meta, NX, iy, font(500, 27), C.gray);
-          g.font = font(600, 24); const pw = g.measureText(it.per).width;
-          T(it.per, X + IW, iy, font(600, 24), C.gray, "right");
-          T(it.price, X + IW - pw - 4, iy, font(800, 38), C.green, "right");
-        }
-        if (it.total) { iy += 40; if (draw) T(`Total ${it.total}`, X + IW, iy, font(600, 26), C.ink, "right"); }
-        yy = iy + 30;
-        if (draw && i < spec.items.length - 1) { g.fillStyle = C.line; g.fillRect(NX, yy - 2, NW, 2); }
-      });
-      if (spec.subtotals && spec.subtotals.length) {
-        yy += 10; spec.subtotals.forEach(([k, v]) => { yy += 44; if (draw) { T(k, X, yy, font(500, 27), C.gray); T(v, X + IW, yy, font(700, 27), C.ink, "right"); } }); yy += 20;
+        ly = Math.max(ly, by + bh - y + y - 10);
       }
-      if (spec.total) {
-        yy += 8;
-        if (draw) { g.fillStyle = C.green; rr(g, X - 16, yy, IW + 32, 96, 22); g.fill(); T("TOTAL", X + 12, yy + 60, font(800, 30), "rgba(255,255,255,.9)"); T(spec.total, X + IW - 12, yy + 64, font(800, 46), C.white, "right"); }
-        yy += 96 + 12;
+      yy = ly + 40;
+      if (info.length) {
+        if (draw) { g.fillStyle = C.line; g.fillRect(IX, yy, IW, 2); }
+        yy += 38;
+        const cols = info.length >= 3 ? 3 : info.length, cw = IW / cols; let rowH = 0;
+        info.forEach(([ic, k, v, s2], i) => {
+          const col = i % cols, row = Math.floor(i / cols), x = IX + col * cw, top = yy + row * 150;
+          if (draw) {
+            g.fillStyle = TH.tint; g.beginPath(); g.arc(x + 32, top + 32, 32, 0, Math.PI * 2); g.fill();
+            if (icons[ic]) g.drawImage(icons[ic], x + 16, top + 16, 32, 32);
+            T(k.toUpperCase(), x, top + 104, font(700, 21), C.gray);
+          }
+          g.font = font(800, 32); let fs = 32; while (g.measureText(v).width > cw - 16 && fs > 22) { fs -= 2; g.font = font(800, fs); }
+          if (draw) { T(v, x, top + 144, font(800, fs), C.ink); if (s2) T(s2, x, top + 178, font(500, 22), C.gray); }
+          rowH = Math.max(rowH, (row + 1) * 150 + (s2 ? 44 : 10));
+        });
+        yy += rowH;
       }
-      return yy + 26 - y;
+      return yy + 30 - y;
     };
-    h = itemsBlock(false); card(h); itemsBlock(true); y += h + 28;
+    let h = summary(false); shadowCard(P2, y, CW, h, 36); summary(true); y += h + 68;
 
-    /* observações */
-    if (spec.notes) {
-      const nb = (draw) => {
-        let yy = y + 60; if (draw) T("OBSERVAÇÕES", X, yy, font(700, 24), C.green2);
-        g.font = font(500, 28); const ls = String(spec.notes).split(/\n/).flatMap((p) => wrap(g, p, IW)).slice(0, 14);
-        ls.forEach((l) => { yy += 40; if (draw) T(l, X, yy, font(500, 28), C.ink); });
-        return yy + 40 - y;
+    /* ---- itens ---- */
+    T(spec.itemsTitle, P2 + 6, y, font(800, 38), C.ink);
+    T(`${spec.items.length} ${spec.items.length === 1 ? "item" : "itens"}`, W - P2 - 6, y, font(600, 26), C.gray, "right");
+    y += 30;
+    spec.items.forEach((it, i) => {
+      const NX = IX + 84, NW = IW - 84;
+      const block = (draw) => {
+        let yy = y + 40;
+        if (draw) { g.fillStyle = TH.hdr; rr(g, IX, yy, 60, 60, 18); g.fill(); T(String(i + 1).padStart(2, "0"), IX + 30, yy + 40, font(800, 25), C.white, "center"); }
+        g.font = font(700, 34); const nl = wrap(g, it.name, NW).slice(0, 4);
+        let ty = yy + 24;
+        nl.forEach((l) => { ty += 2; if (draw) T(l, NX, ty + 18, font(700, 34), C.ink); ty += 42; });
+        if (it.note) {
+          g.font = font(500, 25); const ol = wrap(g, it.note, NW - 104).slice(0, 3); const oh = 22 + ol.length * 34;
+          ty += 6;
+          if (draw) { g.fillStyle = TH.soft; rr(g, NX, ty, NW, oh, 16); g.fill(); T("Obs.", NX + 18, ty + 41, font(800, 24), TH.gold); ol.forEach((l, k) => T(l, NX + 86, ty + 41 + k * 34, font(500, 25), C.ink)); }
+          ty += oh + 6;
+        }
+        ty += 22;
+        if (draw) { g.fillStyle = C.line; g.fillRect(NX, ty, NW, 2); }
+        ty += 54;
+        if (draw) {
+          g.font = font(500, 27); const mw = it.total ? NW * 0.58 : NW * 0.42; const meta = wrap(g, it.meta || "", mw)[0];
+          T(meta, NX, ty, font(500, 27), C.gray);
+          if (it.total) T(it.total, X2, ty + 2, font(800, 38), TH.hdr, "right");
+          else { g.font = font(600, 24); const pw = g.measureText(it.per).width; T(it.per, X2, ty, font(600, 24), C.gray, "right"); T(it.price, X2 - pw - 4, ty + 2, font(800, 40), TH.hdr, "right"); }
+        }
+        return ty + 36 - y;
       };
-      h = nb(false); card(h); nb(true); y += h + 28;
+      const X2 = IX + IW;
+      h = block(false); shadowCard(P2, y, CW, h, 30, C.white, 22); block(true); y += h + 18;
+    });
+    if (spec.subtotals && spec.subtotals.length) {
+      y += 6; spec.subtotals.forEach(([k, v]) => { y += 42; T(k, IX, y, font(500, 27), C.gray); T(v, IX + IW, y, font(700, 27), C.ink, "right"); }); y += 24;
     }
 
-    /* agradecimento (o nome do consultor já vai no topo) */
-    y += 40;
-    T("Obrigado pela confiança!", W / 2, y + 10, font(800, 36), C.green2, "center");
-    y += 40;
-    g.font = font(500, 22); wrap(g, spec.foot, W - 2 * P - 16).forEach((l) => { y += 32; T(l, P + 8, y, font(500, 22), C.gray); });
-    y += 52;
+    /* ---- total ---- */
+    if (spec.total) {
+      const th = spec.totalSub ? 150 : 124;
+      g.save(); g.shadowColor = "rgba(10,30,18,.22)"; g.shadowBlur = 30; g.shadowOffsetY = 10;
+      const tg = g.createLinearGradient(P2, y, W - P2, y + th); tg.addColorStop(0, TH.hdr); tg.addColorStop(1, TH.deep);
+      g.fillStyle = tg; rr(g, P2, y, CW, th, 30); g.fill(); g.restore();
+      g.save(); rr(g, P2, y, CW, th, 30); g.clip(); g.fillStyle = TH.acc; g.fillRect(P2, y, 12, th); g.restore();
+      spaced(spec.totalLabel || "TOTAL DA PROPOSTA", IX, y + 58, 23, TH.acc, 3);
+      if (spec.totalSub) T(spec.totalSub, IX, y + 100, font(500, 25), "rgba(255,255,255,.8)");
+      g.font = font(800, 56); let ts = 56; while (g.measureText(spec.total).width > IW * 0.55 && ts > 36) { ts -= 4; g.font = font(800, ts); }
+      T(spec.total, IX + IW, y + th / 2 + ts * 0.36, font(800, ts), C.white, "right");
+      y += th + 28;
+    }
+
+    /* ---- observações ---- */
+    if (spec.notes) {
+      const nb = (draw) => {
+        let yy = y + 62; if (draw) spaced("OBSERVAÇÕES", IX, yy, 22, TH.gold, 3);
+        g.font = font(500, 28); const ls = String(spec.notes).split(/\n/).flatMap((p) => (p.trim() ? wrap(g, p, IW) : [""])).slice(0, 16);
+        yy += 8; ls.forEach((l) => { yy += 40; if (draw) T(l, IX, yy, font(500, 28), C.ink); });
+        return yy + 40 - y;
+      };
+      h = nb(false); shadowCard(P2, y, CW, h, 30, C.white, 22);
+      g.save(); rr(g, P2, y, CW, h, 30); g.clip(); g.fillStyle = TH.acc; g.fillRect(P2, y, 10, h); g.restore();
+      nb(true); y += h + 28;
+    }
+
+    /* ---- agradecimento (o nome do consultor já vai no topo) ---- */
+    y += 46;
+    T("Obrigado pela confiança!", W / 2, y, font(800, 38), TH.hdr, "center");
+    g.fillStyle = TH.acc; rr(g, W / 2 - 40, y + 22, 80, 8, 4); g.fill();
+    y += 30;
+    g.font = font(500, 22); wrap(g, spec.foot, CW).forEach((l) => { y += 34; T(l, W / 2, y, font(500, 22), C.gray, "center"); });
+    y += 56;
 
     const out = document.createElement("canvas"); out.width = W; out.height = Math.min(y, c.height);
     out.getContext("2d").drawImage(c, 0, 0);
