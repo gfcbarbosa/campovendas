@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><script>try{var p=localStorage.getItem("cv_pal");if(p)document.documentElement.setAttribute("data-pal",p)}catch(e){}</script>
+<html lang="pt-BR"><head><meta charset="utf-8"><script>try{var p=localStorage.getItem("cv_pal");if(p)document.documentElement.setAttribute("data-pal",p);var v=JSON.parse(localStorage.getItem("cv_palv")||"{}");for(var k in v)document.documentElement.style.setProperty(k,v[k])}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>CampoVendas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1218,6 +1218,19 @@ h1{letter-spacing:-.02em}
 .ag-links{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:700;padding:4px 4px 0}
 .ag-links a{color:var(--primary);text-decoration:none}
 .cv-hero>.cv-lines{position:absolute}
+/* paleta da empresa: o app recebe só 3 cores (topo, botão, destaque) e deriva o resto */
+html[data-pal="empresa"]{--hdr2:color-mix(in srgb,var(--hdr) 82%,#fff);--primary:var(--hdr);--primary-ink:var(--hdr);--primary-soft:color-mix(in srgb,var(--hdr) 11%,transparent);
+  --accent:var(--cta);--accent-ink:color-mix(in srgb,var(--cta) 70%,#000);--accent-soft:color-mix(in srgb,var(--cta) 16%,#fff);--tint:color-mix(in srgb,var(--hdr) 9%,#fff);
+  --bg:color-mix(in srgb,var(--hdr) 3%,#F7F7F5);--line:color-mix(in srgb,var(--hdr) 8%,#E6E8E6);--surface-2:color-mix(in srgb,var(--hdr) 4%,#F2F3F2)}
+.ap-emp{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.ap-emp h2{margin:0;font-size:1rem}
+.ap-emp-logo{display:flex;align-items:center;gap:12px}
+.ap-emp-logo img{max-width:140px;max-height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+.ap-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ap-col{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.74rem;font-weight:600;color:var(--muted);text-align:center}
+.ap-col input[type=color]{width:56px;height:56px;border:2px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+.ap-col input[type=color]::-webkit-color-swatch-wrapper{padding:0}.ap-col input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.ap-acts{display:flex;gap:8px;flex-wrap:wrap}.ap-acts .btn{flex:1}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2235,7 +2248,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "verde", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "verde", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -3798,7 +3811,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const n = B.gnum(d[k]); if (n === null || n < mn || n > mx) throw new ApiError(400, `${l}: valor inválido`);
       d[k] = String(n);
     });
-    if (d.palette !== undefined && !["verde", "oliva", "azul", "grafite", "cerrado"].includes(d.palette)) d.palette = "verde";
+    if (d.palette !== undefined && !["verde", "oliva", "azul", "grafite", "cerrado", "empresa"].includes(d.palette)) d.palette = "verde";
+    ["pal_c1", "pal_c2", "pal_c3"].forEach((k) => { if (d[k] !== undefined && d[k] !== "" && !/^#[0-9a-fA-F]{6}$/.test(d[k])) delete d[k]; });
     if (d.doc_logo !== undefined && !["", "gfb", "empresa", "none"].includes(d.doc_logo)) d.doc_logo = "";
     if (d.gfb_proposal_mode !== undefined && !["unitario", "total"].includes(d.gfb_proposal_mode)) d.gfb_proposal_mode = "unitario";
     delete d.logo_file; delete d.logo_ratio; delete d.img_logo; delete d.img_logo_ratio;
@@ -5048,10 +5062,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (!defaults.includes((s.color_primary || "").toLowerCase())) { r.setProperty("--primary", s.color_primary); r.setProperty("--primary-ink", `color-mix(in srgb, ${s.color_primary} 75%, #000)`); }
     if (!defaults.includes((s.color_accent || "").toLowerCase())) r.setProperty("--accent", s.color_accent);
     document.title = s.brand_name || "CampoVendas";
-    const pal = ["oliva", "azul", "grafite", "cerrado"].includes(s.palette) ? s.palette : "";
+    const emp = s.palette === "empresa" && /^#[0-9a-f]{6}$/i.test(s.pal_c1 || "");
+    const pal = emp ? "empresa" : ["oliva", "azul", "grafite", "cerrado"].includes(s.palette) ? s.palette : "";
     if (pal) document.documentElement.setAttribute("data-pal", pal); else document.documentElement.removeAttribute("data-pal");
-    try { localStorage.setItem("cv_pal", pal); } catch (e) { /* ok */ }
-    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", { oliva: "#4E5B31", azul: "#0F4C5C", grafite: "#1A1F1D", cerrado: "#0E6B4E" }[pal] || "#01522C");
+    const ev = emp ? { "--hdr": s.pal_c1, "--cta": s.pal_c2 || "#C2560C", "--gold": s.pal_c3 || "#F2B33D" } : {};
+    ["--hdr", "--cta", "--gold"].forEach((v) => (ev[v] ? r.setProperty(v, ev[v]) : r.removeProperty(v)));
+    try { localStorage.setItem("cv_pal", pal); localStorage.setItem("cv_palv", emp ? JSON.stringify(ev) : ""); } catch (e) { /* ok */ }
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", emp ? s.pal_c1 : { oliva: "#4E5B31", azul: "#0F4C5C", grafite: "#1A1F1D", cerrado: "#0E6B4E" }[pal] || "#01522C");
   };
 
 
@@ -8179,7 +8196,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 })();
 
 /* ---- aparencia.js ---- */
-/* Aparência: escolher a paleta de cores do app (o desenho é sempre o "Campo verde"). */
+/* Aparência: escolher a paleta de cores do app (o desenho é sempre o "Campo verde").
+   Inclui "Cores da minha empresa": o app lê as cores da logomarca enviada (ex.: Coopercitrus) e dá para ajustar. */
 (function () {
   "use strict";
   const { html, route } = App;
@@ -8191,19 +8209,108 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     ["grafite", "Grafite", "topo grafite, botão verde vivo e dourado", "#1A1F1D", "#4C8A16", "#E9C46A", "#F4F5F4"],
     ["cerrado", "Cerrado", "verde-esmeralda, terracota e ocre", "#0E6B4E", "#B4532A", "#D9A441", "#F7F5F0"],
   ];
+
+  /* ---------- cor ---------- */
+  const hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const rgb2hex = (c) => "#" + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+  const lum = (c) => { const a = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+  const contrastW = (c) => 1.05 / (lum(c) + 0.05);
+  const darkenTo = (c, min) => { let x = c.slice(); for (let i = 0; i < 40 && contrastW(x) < min; i++) x = x.map((v) => v * 0.93); return x; };
+  function hsv(c) { const [r, g, b] = c.map((v) => v / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0; if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx]; }
+  const hueDist = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+
+  /* lê a logomarca e devolve [topo, botão, destaque] */
+  App.paletteFromImage = async function (src) {
+    const im = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+    if (!im) return null;
+    const W = 80, H = Math.max(1, Math.round((80 * im.height) / im.width)); const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const cx = cv.getContext("2d"); cx.drawImage(im, 0, 0, W, H); const px = cx.getImageData(0, 0, W, H).data;
+    const bins = Array.from({ length: 24 }, () => ({ n: 0, r: 0, g: 0, b: 0 }));
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 160) continue;
+      const c = [px[i], px[i + 1], px[i + 2]]; const [h, s, v] = hsv(c);
+      if (s < 0.28 || v < 0.18) continue; // ignora branco, cinza e preto
+      const k = Math.floor(h / 15) % 24; const w = s * (v > 0.95 && s < 0.45 ? 0.4 : 1);
+      bins[k].n += w; bins[k].r += c[0] * w; bins[k].g += c[1] * w; bins[k].b += c[2] * w;
+    }
+    // junta faixas vizinhas para achar as cores dominantes
+    const groups = bins.map((b, k) => ({ k, n: b.n + 0.6 * (bins[(k + 23) % 24].n + bins[(k + 1) % 24].n), b })).filter((g) => g.b.n > 0).sort((a, b) => b.n - a.n);
+    if (!groups.length) return null;
+    const colOf = (g) => [g.b.r / g.b.n, g.b.g / g.b.n, g.b.b / g.b.n];
+    const tot = bins.reduce((a, b) => a + b.n, 0);
+    // topo: entre as cores fortes da logo, prefere a que já é escura o bastante para letra branca (ex.: o verde do nome)
+    const strong = groups.filter((g) => g.n >= groups[0].n * 0.2).slice(0, 4);
+    const main = strong.map((g) => ({ g, sc: g.n * Math.pow(Math.min(contrastW(colOf(g)), 6) / 6, 2) })).sort((a, b) => b.sc - a.sc)[0].g;
+    let c1 = colOf(main);
+    const second = groups.find((g) => hueDist(g.k * 15 + 7, main.k * 15 + 7) >= 45 && g.b.n > tot * 0.04);
+    let c2 = second ? colOf(second) : null;
+    // topo: precisa de letra branca legível
+    c1 = darkenTo(c1, 6);
+    if (c2) c2 = darkenTo(c2, 3.2); else c2 = hex2rgb("#C2560C");
+    // destaque: amarelo/laranja claro da logo, se houver
+    const warmIn = (lo, hi) => groups.find((g) => { const h = g.k * 15 + 7; return h >= lo && h <= hi && g.b.n > tot * 0.02 && g !== main; });
+    const warm = warmIn(40, 64) || warmIn(28, 64);
+    let c3 = warm ? colOf(warm) : hex2rgb("#F2B33D"); const [, , v3] = hsv(c3); if (v3 < 0.8) c3 = c3.map((x) => x + (255 - x) * 0.35);
+    return [rgb2hex(c1), rgb2hex(c2), rgb2hex(c3)];
+  };
+
+  async function loadLogo() { try { return (await App.get("/api/settings/img-logo")).data; } catch (e) { return null; } }
+
   route("/aparencia", async (view) => {
-    const cur = App.state.settings.palette || "verde";
-    view.innerHTML = html`${App.backLink("#/mais", "Mais")}
-      <h1>Aparência</h1><p class="small muted" style="margin:-4px 0 12px">Escolha as cores do app. O desenho continua o mesmo; muda na hora, em todas as telas.</p>
-      <div class="ap-list">${PALS.map(([k, n, d, h, c, g, bg]) => html`<button type="button" class="ap-card ${cur === k ? "on" : ""}" data-pal="${k}" aria-pressed="${cur === k}">
+    const st = App.state.settings; const cur = st.palette || "verde";
+    const logo = st.img_logo ? await loadLogo() : null;
+    const empName = (st.img_company || "").trim() || "minha empresa";
+    const ec = [st.pal_c1 || "#0B5D3B", st.pal_c2 || "#E07B1A", st.pal_c3 || "#F2B33D"];
+    const hasEmp = /^#[0-9a-f]{6}$/i.test(st.pal_c1 || "");
+    const card = ([k, n, d, h, c, g, bg]) => html`<button type="button" class="ap-card ${cur === k ? "on" : ""}" data-pal="${k}" aria-pressed="${cur === k}">
         <span class="ap-prev" style="background:${bg}"><span class="ap-top" style="background:${h}"><i style="background:${g}"></i></span><span class="ap-dots"><i style="background:${c}"></i><i style="background:${h}"></i><i style="background:${bg};border:1px solid #d5dbd7"></i></span></span>
         <span class="ap-txt"><b>${n}</b><span>${d}</span></span>
-        <span class="ap-ok">${cur === k ? I("check", "sm") : ""}</span></button>`)}</div>
+        <span class="ap-ok">${cur === k ? I("check", "sm") : ""}</span></button>`;
+    view.innerHTML = html`${App.backLink("#/mais", "Mais")}
+      <h1>Aparência</h1><p class="small muted" style="margin:-4px 0 12px">Escolha as cores do app. O desenho continua o mesmo; muda na hora, em todas as telas.</p>
+      <div class="ap-list">${hasEmp ? card(["empresa", `Cores da ${empName}`, "tiradas da logomarca", ec[0], ec[1], ec[2], "#F7F7F5"]) : ""}${PALS.map(card)}</div>
+      <section class="ap-emp" id="ap-emp">
+        <h2>Cores da ${empName}</h2>
+        <p class="small muted" style="margin:0">${logo ? "O app lê as cores da logomarca da empresa. Se alguma ficar diferente, toque na bolinha e ajuste." : "Envie a logomarca da empresa (PNG ou JPG) e o app monta a paleta com as cores dela."}</p>
+        <div class="ap-emp-logo">${logo ? html`<img src="${logo}" alt="Logomarca da empresa">` : ""}
+          <label class="btn sm">${I("image", "sm")} ${logo ? "Trocar logomarca" : "Enviar logomarca"}<input type="file" accept="image/png,image/jpeg" id="ap-file" hidden></label></div>
+        ${logo ? html`<div class="ap-cols">
+            <label class="ap-col"><input type="color" id="ap-c1" value="${ec[0]}">Topo e títulos</label>
+            <label class="ap-col"><input type="color" id="ap-c2" value="${ec[1]}">Botão principal</label>
+            <label class="ap-col"><input type="color" id="ap-c3" value="${ec[2]}">Destaque da meta</label></div>
+          <div class="ap-acts"><button type="button" class="btn" id="ap-auto">${I("repeat", "sm")} Ler da logomarca</button><button type="button" class="btn primary" id="ap-use">${I("check", "sm")} Usar estas cores</button></div>` : ""}
+      </section>
       <p class="tiny muted" style="margin-top:12px">Claro ou escuro acompanha o ajuste do seu celular.</p>`.s;
     view.querySelectorAll("[data-pal]").forEach((b) => (b.onclick = async () => {
       App.state.settings = await App.put("/api/settings", { palette: b.dataset.pal }); App.applyTheme(App.state.settings);
       App.toast("Cores atualizadas", "ok"); App.render();
     }));
+    const useColors = async (c) => {
+      c = [rgb2hex(darkenTo(hex2rgb(c[0]), 4.5)), rgb2hex(darkenTo(hex2rgb(c[1]), 3)), c[2]];
+      App.state.settings = await App.put("/api/settings", { palette: "empresa", pal_c1: c[0], pal_c2: c[1], pal_c3: c[2] });
+      App.applyTheme(App.state.settings); App.toast(`Cores da ${empName} aplicadas`, "ok"); App.render();
+    };
+    const fl = view.querySelector("#ap-file");
+    fl.onchange = async () => {
+      const f = fl.files && fl.files[0]; if (!f) return;
+      try {
+        const url = URL.createObjectURL(f); const im = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url; });
+        if (!im) throw new Error("Imagem inválida");
+        const s = Math.min(1, 600 / im.width, 300 / im.height); const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+        await App.api("POST", `/api/settings/img-logo?ratio=${(im.width / im.height).toFixed(4)}`, undefined, { raw: blob, contentType: "image/png" });
+        const c = await App.paletteFromImage(cv.toDataURL("image/png"));
+        if (!c) { App.state.settings = await App.get("/api/settings"); App.toast("Logomarca salva, mas não achei cores nela. Escolha nas bolinhas.", "error"); return App.render(); }
+        await useColors(c);
+      } catch (e) { App.toast(e.message || "Não foi possível usar essa imagem", "error"); }
+    };
+    const auto = view.querySelector("#ap-auto");
+    if (auto) auto.onclick = async () => { const c = await App.paletteFromImage(logo); if (!c) return App.toast("Não achei cores nessa logomarca. Ajuste nas bolinhas.", "error"); await useColors(c); };
+    const use = view.querySelector("#ap-use");
+    if (use) use.onclick = () => useColors(["#ap-c1", "#ap-c2", "#ap-c3"].map((id) => view.querySelector(id).value.toUpperCase()));
   }, { tab: "mais" });
 })();
 
