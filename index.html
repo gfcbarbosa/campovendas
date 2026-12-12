@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><script>try{var p=localStorage.getItem("cv_pal");if(p)document.documentElement.setAttribute("data-pal",p);var v=JSON.parse(localStorage.getItem("cv_palv")||"{}");for(var k in v)document.documentElement.style.setProperty(k,v[k])}catch(e){}</script>
+<html lang="pt-BR"><head><meta charset="utf-8"><script>try{var p=localStorage.getItem("cv_pal");if(p===null)p="coopercitrus";if(p)document.documentElement.setAttribute("data-pal",p);var v=JSON.parse(localStorage.getItem("cv_palv")||"{}");for(var k in v)document.documentElement.style.setProperty(k,v[k])}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>CampoVendas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1231,6 +1231,19 @@ html[data-pal="empresa"]{--hdr2:color-mix(in srgb,var(--hdr) 82%,#fff);--primary
 .ap-col input[type=color]{width:56px;height:56px;border:2px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
 .ap-col input[type=color]::-webkit-color-swatch-wrapper{padding:0}.ap-col input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
 .ap-acts{display:flex;gap:8px;flex-wrap:wrap}.ap-acts .btn{flex:1}
+/* ---------- paleta Coopercitrus: verde-floresta + amarelo-ouro (cores do site da Coopercitrus) ---------- */
+html[data-pal="coopercitrus"]{--hdr:#1A472B;--hdr2:#1F5433;--cta:#FFCB01;--cta-ink:#13331F;--gold:#FFCB01;--primary:#1A472B;--primary-ink:#1A472B;--primary-soft:rgba(26,71,43,.10);
+  --accent:#8F7200;--accent-ink:#806632;--accent-soft:#FBF1C7;--tint:#E7EEE9;--bg:#F6F4EF;--card:#FFFFFF;--line:#E6E2D8;--ink:#13221A;--muted:#5E6A62;--surface-2:#F1EFE9}
+html[data-pal="coopercitrus"] .tabbar .fab span.circle,html[data-pal="coopercitrus"] .big-new,html[data-pal="coopercitrus"] .cv-tile.f1>span{color:var(--cta-ink)}
+html[data-pal="coopercitrus"] .btn.accent{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+html[data-pal="coopercitrus"] .tabbar .fab span.circle svg,html[data-pal="coopercitrus"] .big-new svg,html[data-pal="coopercitrus"] .btn.accent svg{color:var(--cta-ink)}
+html[data-pal="coopercitrus"] .cv-tl.next .cv-tl-t,html[data-pal="coopercitrus"] .ag-row.next .ag-t{color:var(--accent)}
+html[data-pal="coopercitrus"] .cv-tl.next .cv-tl-line i{border-color:var(--accent)}
+html[data-pal="coopercitrus"] .ag-days button.on em{background:var(--accent)}
+html[data-pal="coopercitrus"] .ag-row.next{background:#FFF8DC;box-shadow:inset 0 0 0 1px #EBD27A}
+html[data-pal="coopercitrus"] .cv-gsel button.on,html[data-pal="coopercitrus"] .ag-new,html[data-pal="coopercitrus"] .cv-setgoal{color:var(--hdr)}
+html[data-pal="coopercitrus"] .cv-hero{background:linear-gradient(160deg,#1F5433 0%,#1A472B 55%,#13331F 100%)}
+html[data-pal="coopercitrus"] .tabbar .fab svg,html[data-pal="coopercitrus"] .cv-tile.f1>span svg,html[data-pal="coopercitrus"] .big-new svg,html[data-pal="coopercitrus"] .btn.accent svg{stroke:var(--cta-ink);color:var(--cta-ink)}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2248,7 +2261,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "verde", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -3811,7 +3824,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const n = B.gnum(d[k]); if (n === null || n < mn || n > mx) throw new ApiError(400, `${l}: valor inválido`);
       d[k] = String(n);
     });
-    if (d.palette !== undefined && !["verde", "oliva", "azul", "grafite", "cerrado", "empresa"].includes(d.palette)) d.palette = "verde";
+    if (d.palette !== undefined && !["coopercitrus", "verde", "oliva", "azul", "grafite", "cerrado", "empresa"].includes(d.palette)) d.palette = "verde";
     ["pal_c1", "pal_c2", "pal_c3"].forEach((k) => { if (d[k] !== undefined && d[k] !== "" && !/^#[0-9a-fA-F]{6}$/.test(d[k])) delete d[k]; });
     if (d.doc_logo !== undefined && !["", "gfb", "empresa", "none"].includes(d.doc_logo)) d.doc_logo = "";
     if (d.gfb_proposal_mode !== undefined && !["unitario", "total"].includes(d.gfb_proposal_mode)) d.gfb_proposal_mode = "unitario";
@@ -5063,12 +5076,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (!defaults.includes((s.color_accent || "").toLowerCase())) r.setProperty("--accent", s.color_accent);
     document.title = s.brand_name || "CampoVendas";
     const emp = s.palette === "empresa" && /^#[0-9a-f]{6}$/i.test(s.pal_c1 || "");
-    const pal = emp ? "empresa" : ["oliva", "azul", "grafite", "cerrado"].includes(s.palette) ? s.palette : "";
+    const pal = emp ? "empresa" : ["coopercitrus", "oliva", "azul", "grafite", "cerrado"].includes(s.palette) ? s.palette : "";
     if (pal) document.documentElement.setAttribute("data-pal", pal); else document.documentElement.removeAttribute("data-pal");
     const ev = emp ? { "--hdr": s.pal_c1, "--cta": s.pal_c2 || "#C2560C", "--gold": s.pal_c3 || "#F2B33D" } : {};
     ["--hdr", "--cta", "--gold"].forEach((v) => (ev[v] ? r.setProperty(v, ev[v]) : r.removeProperty(v)));
     try { localStorage.setItem("cv_pal", pal); localStorage.setItem("cv_palv", emp ? JSON.stringify(ev) : ""); } catch (e) { /* ok */ }
-    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", emp ? s.pal_c1 : { oliva: "#4E5B31", azul: "#0F4C5C", grafite: "#1A1F1D", cerrado: "#0E6B4E" }[pal] || "#01522C");
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", emp ? s.pal_c1 : { coopercitrus: "#1A472B", oliva: "#4E5B31", azul: "#0F4C5C", grafite: "#1A1F1D", cerrado: "#0E6B4E" }[pal] || "#01522C");
   };
 
 
@@ -5425,6 +5438,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     clearTimeout(timer);
     App.state.user = { id: uid, name: B.settings().seller_name || "Você" };
     App.state.settings = B.settings();
+    /* uma vez só: o app passa a usar as cores da Coopercitrus (dá para trocar em Mais → Aparência) */
+    if (!App.state.settings.pal_cc) { try { B.setSettings({ palette: "coopercitrus", pal_cc: "1" }); App.state.settings = B.settings(); } catch (e) { /* ok */ } }
     App.applyTheme(App.state.settings);
     await App.loadMeta(); await App.loadLogo();
     App.shell();
@@ -8203,6 +8218,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const { html, route } = App;
   const I = App.icon;
   const PALS = [
+    ["coopercitrus", "Coopercitrus", "verde-floresta e amarelo-ouro da marca", "#1A472B", "#FFCB01", "#BF9900", "#F6F4EF"],
     ["verde", "Verde GFB", "verde escuro, botão laranja e dourado", "#01522C", "#C2560C", "#F2B33D", "#F6F7F4"],
     ["oliva", "Verde-oliva e areia", "verde musgo, fundo areia e cobre", "#4E5B31", "#B5652B", "#D9B26A", "#F5F2EA"],
     ["azul", "Azul safra", "azul petróleo, laranja e amarelo-milho", "#0F4C5C", "#D9661A", "#F4C430", "#F3F6F7"],
@@ -8260,8 +8276,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   route("/aparencia", async (view) => {
     const st = App.state.settings; const cur = st.palette || "verde";
-    const logo = st.img_logo ? await loadLogo() : null;
-    const empName = (st.img_company || "").trim() || "minha empresa";
     const ec = [st.pal_c1 || "#0B5D3B", st.pal_c2 || "#E07B1A", st.pal_c3 || "#F2B33D"];
     const hasEmp = /^#[0-9a-f]{6}$/i.test(st.pal_c1 || "");
     const card = ([k, n, d, h, c, g, bg]) => html`<button type="button" class="ap-card ${cur === k ? "on" : ""}" data-pal="${k}" aria-pressed="${cur === k}">
@@ -8270,47 +8284,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <span class="ap-ok">${cur === k ? I("check", "sm") : ""}</span></button>`;
     view.innerHTML = html`${App.backLink("#/mais", "Mais")}
       <h1>Aparência</h1><p class="small muted" style="margin:-4px 0 12px">Escolha as cores do app. O desenho continua o mesmo; muda na hora, em todas as telas.</p>
-      <div class="ap-list">${hasEmp ? card(["empresa", `Cores da ${empName}`, "tiradas da logomarca", ec[0], ec[1], ec[2], "#F7F7F5"]) : ""}${PALS.map(card)}</div>
-      <section class="ap-emp" id="ap-emp">
-        <h2>Cores da ${empName}</h2>
-        <p class="small muted" style="margin:0">${logo ? "O app lê as cores da logomarca da empresa. Se alguma ficar diferente, toque na bolinha e ajuste." : "Envie a logomarca da empresa (PNG ou JPG) e o app monta a paleta com as cores dela."}</p>
-        <div class="ap-emp-logo">${logo ? html`<img src="${logo}" alt="Logomarca da empresa">` : ""}
-          <label class="btn sm">${I("image", "sm")} ${logo ? "Trocar logomarca" : "Enviar logomarca"}<input type="file" accept="image/png,image/jpeg" id="ap-file" hidden></label></div>
-        ${logo ? html`<div class="ap-cols">
-            <label class="ap-col"><input type="color" id="ap-c1" value="${ec[0]}">Topo e títulos</label>
-            <label class="ap-col"><input type="color" id="ap-c2" value="${ec[1]}">Botão principal</label>
-            <label class="ap-col"><input type="color" id="ap-c3" value="${ec[2]}">Destaque da meta</label></div>
-          <div class="ap-acts"><button type="button" class="btn" id="ap-auto">${I("repeat", "sm")} Ler da logomarca</button><button type="button" class="btn primary" id="ap-use">${I("check", "sm")} Usar estas cores</button></div>` : ""}
-      </section>
+      <div class="ap-list">${PALS.map(card)}${hasEmp && cur === "empresa" ? card(["empresa", "Cores lidas da logomarca", "versão anterior", ec[0], ec[1], ec[2], "#F7F7F5"]) : ""}</div>
       <p class="tiny muted" style="margin-top:12px">Claro ou escuro acompanha o ajuste do seu celular.</p>`.s;
     view.querySelectorAll("[data-pal]").forEach((b) => (b.onclick = async () => {
       App.state.settings = await App.put("/api/settings", { palette: b.dataset.pal }); App.applyTheme(App.state.settings);
       App.toast("Cores atualizadas", "ok"); App.render();
     }));
-    const useColors = async (c) => {
-      c = [rgb2hex(darkenTo(hex2rgb(c[0]), 4.5)), rgb2hex(darkenTo(hex2rgb(c[1]), 3)), c[2]];
-      App.state.settings = await App.put("/api/settings", { palette: "empresa", pal_c1: c[0], pal_c2: c[1], pal_c3: c[2] });
-      App.applyTheme(App.state.settings); App.toast(`Cores da ${empName} aplicadas`, "ok"); App.render();
-    };
-    const fl = view.querySelector("#ap-file");
-    fl.onchange = async () => {
-      const f = fl.files && fl.files[0]; if (!f) return;
-      try {
-        const url = URL.createObjectURL(f); const im = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url; });
-        if (!im) throw new Error("Imagem inválida");
-        const s = Math.min(1, 600 / im.width, 300 / im.height); const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
-        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
-        const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
-        await App.api("POST", `/api/settings/img-logo?ratio=${(im.width / im.height).toFixed(4)}`, undefined, { raw: blob, contentType: "image/png" });
-        const c = await App.paletteFromImage(cv.toDataURL("image/png"));
-        if (!c) { App.state.settings = await App.get("/api/settings"); App.toast("Logomarca salva, mas não achei cores nela. Escolha nas bolinhas.", "error"); return App.render(); }
-        await useColors(c);
-      } catch (e) { App.toast(e.message || "Não foi possível usar essa imagem", "error"); }
-    };
-    const auto = view.querySelector("#ap-auto");
-    if (auto) auto.onclick = async () => { const c = await App.paletteFromImage(logo); if (!c) return App.toast("Não achei cores nessa logomarca. Ajuste nas bolinhas.", "error"); await useColors(c); };
-    const use = view.querySelector("#ap-use");
-    if (use) use.onclick = () => useColors(["#ap-c1", "#ap-c2", "#ap-c3"].map((id) => view.querySelector(id).value.toUpperCase()));
   }, { tab: "mais" });
 })();
 
