@@ -1282,6 +1282,9 @@ html[data-pal="coopercitrus"] .tabbar .fab svg,html[data-pal="coopercitrus"] .cv
 .pn-pm-p input{font-size:1.1rem;font-weight:800;background:#FFFBEA;border-color:#EBD27A}
 .pn-pm-add{display:flex;gap:6px;margin-top:12px}
 .pn-pm-add input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px dashed #BFCBC4;background:var(--card);font:inherit}
+/* faixa fixa atrás da barra de status (evita o embaçado do iOS 26 sobre o topo) */
+.sb-cover{position:fixed;top:0;left:0;right:0;height:max(var(--sat),1px);background:var(--hdr);z-index:70;pointer-events:none}
+.topbar{background:var(--hdr)!important}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -5328,6 +5331,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     ["#/painel", "Painel", "chart", "painel"], ["#/clientes", "Clientes", "users", "clientes"], ["#/produtos", "Produtos", "box", "produtos"], ["#/mais", "Mais", "menu", "mais"],
   ];
   App.shell = function () {
+    /* iPhone (iOS 26+): sem um elemento fixo e opaco no topo, o sistema desenha um "vidro" embaçado claro sobre a barra de status
+       e o topo do app (logo e textos). Esta faixa fixa na cor do topo faz o iOS usar uma barra sólida. */
+    if (!document.querySelector(".sb-cover")) document.body.insertAdjacentHTML("afterbegin", '<div class="sb-cover" aria-hidden="true"></div>');
     const s = App.state.settings;
     const BR = window.CV_BRAND;
     const own = s.logo_file && App.state.logoData;
