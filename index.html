@@ -1257,6 +1257,31 @@ html[data-pal="coopercitrus"] .tabbar .fab svg,html[data-pal="coopercitrus"] .cv
 .rg-ex-g em{font-style:normal;font-size:.7rem;font-weight:700;color:var(--accent)}
 .rg-ex-g .av em{color:var(--primary)}
 .rg-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding-bottom:12px}
+/* penhor: preço do grão de hoje */
+.pn-today{border-radius:20px;padding:12px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--card)}
+.pn-today.old{background:#FFF7DB;border-color:#F0D88A}
+.pn-td-h{display:flex;align-items:center;gap:10px}
+.pn-td-h>svg{flex:0 0 18px;color:var(--primary)}
+.pn-today.old .pn-td-h>svg{color:#8F6A00}
+.pn-td-h .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pn-td-h b{font-size:.92rem}.pn-td-h span{font-size:.74rem;color:var(--muted)}
+.pn-td-l{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.pn-td-l span{flex:0 0 auto;display:flex;flex-direction:column;background:var(--surface-2);border-radius:12px;padding:6px 10px}
+.pn-today.old .pn-td-l span{background:rgba(255,255,255,.7)}
+.pn-td-l em{font-style:normal;font-size:.66rem;font-weight:700;color:var(--muted)}
+.pn-td-l b{font-size:.86rem}
+.pn-hs .pn-hs-p{background:rgba(255,255,255,.12);border:0;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.pn-hs-p span{display:flex;align-items:center;gap:4px}.pn-hs-p svg{width:11px;height:11px}
+.pn-pm{display:grid;grid-template-columns:1fr 1.25fr .85fr;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.pn-pm-n{display:flex;align-items:center;gap:4px;align-self:center}
+.pn-pm-n b{font-size:.9rem}
+.pn-pm-x{border:0;background:none;color:var(--muted);padding:4px;cursor:pointer}
+.pn-pm label{display:flex;flex-direction:column;gap:4px}
+.pn-pm label span{font-size:.66rem;font-weight:700;color:var(--muted)}
+.pn-pm input{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font:inherit;text-align:right;color:var(--ink)}
+.pn-pm-p input{font-size:1.1rem;font-weight:800;background:#FFFBEA;border-color:#EBD27A}
+.pn-pm-add{display:flex;gap:6px;margin-top:12px}
+.pn-pm-add input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px dashed #BFCBC4;background:var(--card);font:inherit}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -8201,6 +8226,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="pn-head"><div><h1 style="margin:0">Penhor de área</h1><p class="small muted" style="margin:2px 0 0">Hectares para garantir o pedido, pelo preço do dia</p></div>
         <a class="btn sm" href="#/penhor/historico">${I("history", "sm")} Salvos</a></div>
 
+      <div class="pn-today" id="pn-today"></div>
       <div class="pn-hero" id="pn-hero"></div>
 
       <div class="card pn-sec"><div class="q-h"><span class="n">1</span>Dados do pedido</div>
@@ -8227,7 +8253,56 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="pn-bar"><button class="btn" id="pn-share">${I("wa", "sm")} Enviar</button><button class="btn primary" id="pn-save">${I("check", "sm")} ${id ? "Salvar alterações" : "Salvar"}</button></div>`.s;
 
     const $ = (s) => view.querySelector(s);
+    /* faixa "preço do grão de hoje" no topo */
+    const drawToday = () => {
+      const hoje = pr.date === App.todayISO();
+      $("#pn-today").className = "pn-today " + (hoje ? "ok" : "old");
+      $("#pn-today").innerHTML = html`<div class="pn-td-h">${I(hoje ? "check" : "coins", "sm")}<div class="grow"><b>${hoje ? "Preço do grão de hoje" : "Coloque o preço do grão de hoje"}</b>
+          <span>${hoje ? `atualizado hoje, ${App.date(pr.date)}` : pr.date ? `últimos preços salvos em ${App.date(pr.date)}` : "os valores abaixo são só de exemplo"}</span></div>
+          <button type="button" class="btn sm ${hoje ? "" : "primary"}" id="pn-td-edit">${hoje ? "Alterar" : "Colocar preços"}</button></div>
+        <div class="pn-td-l">${st.precos.map((c) => html`<span><em>${c.nome}</em><b>R$ ${f2(num(c.preco))}</b></span>`)}</div>`.s;
+      $("#pn-td-edit").onclick = openPrices;
+    };
+    /* janela para digitar os preços do dia (o próprio usuário informa) */
+    function openPrices() {
+      const rows = st.precos.map((c) => ({ ...c }));
+      const row = (c, i) => html`<div class="pn-pm" data-i="${i}"><div class="pn-pm-n"><b>${c.nome}</b>${DEF.some((d) => d.nome === c.nome) ? "" : html`<button type="button" class="pn-pm-x" data-del="${i}" aria-label="Tirar ${c.nome}">${I("xmark", "sm")}</button>`}</div>
+          <label class="pn-pm-p"><span>Preço do dia (R$/saca)</span><input data-k="preco" inputmode="decimal" value="${dec(c.preco)}" placeholder="0,00" aria-label="Preço do dia ${c.nome}"></label>
+          <label class="pn-pm-q"><span>Produtiv. (sc/ha)</span><input data-k="prod" inputmode="decimal" value="${dec(c.prod)}" aria-label="Produtividade ${c.nome}"></label></div>`;
+      App.modal({
+        title: "Preço do grão de hoje",
+        body: html`<p class="small muted" style="margin:0 0 10px">Digite o preço da saca que você tem hoje. Fica salvo e já entra no cálculo do penhor.</p>
+          <div id="pn-pm-list">${rows.map(row)}</div>
+          <form class="pn-pm-add" id="pn-pm-add"><input name="nc" placeholder="Outra cultura (ex.: Feijão, Café)" aria-label="Nome da nova cultura"><button class="btn sm">${I("plus", "sm")} Incluir</button></form>`.s,
+        onOpen: (m) => {
+          const bind = () => {
+            m.querySelectorAll(".pn-pm input").forEach((inp) => (inp.oninput = () => { rows[Number(inp.closest(".pn-pm").dataset.i)][inp.dataset.k] = inp.value.replace(/\./g, "").replace(",", "."); }));
+            m.querySelectorAll("[data-del]").forEach((b) => (b.onclick = () => { rows.splice(Number(b.dataset.del), 1); redraw(); }));
+          };
+          const redraw = () => { m.querySelector("#pn-pm-list").innerHTML = rows.map(row).map(String).join(""); bind(); };
+          bind();
+          const f = m.querySelector("#pn-pm-add");
+          f.onsubmit = (e) => { e.preventDefault(); const n = f.nc.value.trim().slice(0, 30); if (!n) return; if (rows.some((r) => r.nome.toLowerCase() === n.toLowerCase())) return App.toast("Essa cultura já está na lista", "error"); rows.push({ nome: n, prod: "", preco: "" }); f.nc.value = ""; redraw(); const ins = m.querySelectorAll(".pn-pm-p input"); ins[ins.length - 1].focus(); };
+          const first = m.querySelector(".pn-pm-p input"); if (first) setTimeout(() => first.select(), 80);
+        },
+        actions: [
+          { label: "Salvar preços de hoje", cls: "primary", onClick: async (close) => {
+            const bad = rows.find((r) => !(num(r.preco) > 0) || !(num(r.prod) > 0));
+            if (bad) throw new Error(`Preencha o preço e a produtividade de ${bad.nome}`);
+            const next = { date: App.todayISO(), cults: rows.map((c) => ({ nome: c.nome, prod: String(num(c.prod)), preco: String(num(c.preco)) })) };
+            App.state.settings = await App.put("/api/settings", { penhor_precos: JSON.stringify(next) });
+            pr.date = next.date; pr.cults = next.cults;
+            st.precos = next.cults.map((c) => ({ ...c }));
+            if (!st.precos.some((c) => c.nome === st.cultura)) st.cultura = st.precos[0].nome;
+            if (!st.precos.some((c) => c.nome === st.completar)) st.completar = st.precos[0].nome;
+            Object.keys(st.mix).forEach((k) => { if (!st.precos.some((c) => c.nome === k)) delete st.mix[k]; });
+            close(1); drawPrices(); drawMix(); update(); App.toast("Preços do dia salvos", "ok");
+          } },
+        ],
+      });
+    }
     const drawPrices = () => {
+      if (view.querySelector("#pn-today")) drawToday();
       $("#pn-upd").textContent = pr.date ? `atualizado em ${App.date(pr.date)}` : "valores de exemplo";
       $("#pn-upd").classList.toggle("old", !pr.date || pr.date < App.todayISO());
       $("#pn-prices").innerHTML = html`<div class="pn-ph"><span>Cultura</span><span>Produtiv. (sc/ha)</span><span>Preço do dia (R$/sc)</span></div>
@@ -8245,7 +8320,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       // herói
       $("#pn-hero").innerHTML = html`<div class="pn-cults">${r.cults.map((c) => html`<button type="button" data-cult="${c.nome}" class="${c.nome === r.sel.nome ? "on" : ""}">${c.nome}</button>`)}</div>
         <div class="pn-big"><span>HECTARES A PENHORAR</span><b>${r.penhor > 0 ? f2(r.sel.ha) : "—"}</b><i>ha de ${r.sel.nome.toLowerCase()}</i></div>
-        <div class="pn-hs"><div><span>Penhor (${dec(num(st.pct))}%)</span><b>${brl(Math.round(r.penhor * 100))}</b></div><div><span>Preço do dia</span><b>R$ ${f2(r.sel.precoN)}/sc</b></div><div><span>Sacas equivalentes</span><b>${f0(r.sel.sacas)} sc</b></div></div>`.s;
+        <div class="pn-hs"><div><span>Penhor (${dec(num(st.pct))}%)</span><b>${brl(Math.round(r.penhor * 100))}</b></div><button type="button" class="pn-hs-p" id="pn-hs-p" aria-label="Alterar preço do dia"><span>Preço do dia ${I("edit", "sm")}</span><b>R$ ${f2(r.sel.precoN)}/sc</b></button><div><span>Sacas equivalentes</span><b>${f0(r.sel.sacas)} sc</b></div></div>`.s;
+      const hp = $("#pn-hs-p"); if (hp) hp.onclick = openPrices;
+      if ($("#pn-today")) $("#pn-today").querySelectorAll(".pn-td-l b").forEach((b, i) => { const c = st.precos[i]; if (c) b.textContent = `R$ ${f2(num(c.preco))}`; });
       view.querySelectorAll("[data-cult]").forEach((b) => (b.onclick = () => { st.cultura = b.dataset.cult; if (!r.anyMix) st.completar = b.dataset.cult; update(); }));
       // preços: valor por ha e ha se fosse só ela
       r.cults.forEach((c, i) => { const el = view.querySelector(`[data-vha="${i}"]`); if (el) el.innerHTML = `R$ ${f0(c.vha)}/ha · <b>${r.penhor > 0 ? f2(c.ha) : "—"} ha</b>`; });
