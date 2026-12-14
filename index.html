@@ -1330,6 +1330,45 @@ html[data-nav="same"] .view-enter>*,html[data-nav="swipe"] .view-enter>*{animati
 @keyframes splIn{from{opacity:0;transform:scale(.92)}}
 @keyframes splBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){.splash-in,.splash-bar em,.view-enter>*{animation:none!important}}
+/* dólar na tela inicial */
+.cv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.cv-row .cv-gsel{margin-top:0}
+.fx{display:inline-flex;align-items:baseline;gap:5px;height:38px;padding:0 12px;border-radius:19px;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;cursor:pointer;white-space:nowrap;align-items:center;flex:0 0 auto}
+.fx[hidden]{display:none}
+.fx .fx-l{font-size:.66rem;font-weight:700;opacity:.75}
+.fx b{font-family:var(--font-display);font-size:.98rem;font-weight:800;letter-spacing:-.01em}
+.fx em{font-style:normal;font-size:.7rem;font-weight:800}
+.fx.up em{color:#8EF0B4}.fx.down em{color:#FFB4A8}
+.fx.flash-up{animation:fxUp 1.2s ease}.fx.flash-down{animation:fxDn 1.2s ease}
+@keyframes fxUp{0%{background:rgba(110,231,160,.55)}100%{background:rgba(255,255,255,.14)}}
+@keyframes fxDn{0%{background:rgba(255,140,120,.55)}100%{background:rgba(255,255,255,.14)}}
+@media(max-width:360px){.fx .fx-l{display:none}.cv-gsel button{padding:0 10px}}
+.fx-big{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:18px;background:var(--tint)}
+.fx-big span{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fx-big b{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.fx-big em{font-style:normal;font-weight:800;font-size:.9rem}
+.fx-big.up em{color:#1E8E4E}.fx-big.down em{color:#C0362C}
+.fx-big small{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);margin-top:2px}
+.fx-live{width:8px;height:8px;border-radius:50%;background:#22B35E;box-shadow:0 0 0 0 rgba(34,179,94,.5);animation:fxPulse 1.8s infinite}
+@keyframes fxPulse{70%{box-shadow:0 0 0 7px rgba(34,179,94,0)}100%{box-shadow:0 0 0 0 rgba(34,179,94,0)}}
+.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fx-grid div{border:1px solid var(--line);border-radius:14px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.fx-grid span{font-size:.7rem;font-weight:700;color:var(--muted)}.fx-grid b{font-size:.98rem}
+.fx-chart{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.fx-ct{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.fx-sp{width:100%;height:90px;display:block}
+.fx-sp .l{fill:none;stroke:var(--primary);stroke-width:2.2;vector-effect:non-scaling-stroke}
+.fx-sp .a{fill:color-mix(in srgb,var(--primary) 12%,transparent)}
+.fx-sp .c{fill:var(--gold);stroke:#fff;stroke-width:2}
+.fx-sp-x{display:flex;justify-content:space-between;gap:6px;font-size:.66rem;color:var(--muted);margin-top:4px}
+.fx-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.fx-days div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;background:var(--surface-2)}
+.fx-days span{font-size:.62rem;color:var(--muted);font-weight:700}.fx-days b{font-size:.78rem}
+.ap-sw{display:flex;align-items:center;gap:12px;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.ap-sw>span{flex:1;display:flex;flex-direction:column;gap:2px}.ap-sw small{font-size:.76rem;color:var(--muted)}
+.ap-sw input{width:46px;height:28px;appearance:none;-webkit-appearance:none;background:#CBD3CE;border-radius:14px;position:relative;cursor:pointer;transition:background .2s;flex:0 0 46px}
+.ap-sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.ap-sw input:checked{background:var(--primary)}.ap-sw input:checked::after{transform:translateX(18px)}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -7527,7 +7566,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="cv-hero" id="hm-hero" role="link" tabindex="0" aria-label="Abrir painel">
         <svg class="cv-lines" aria-hidden="true" viewBox="0 0 420 300"><g fill="none" stroke="#fff" stroke-width="1.5"><path d="M-20 260 C 80 200, 160 120, 440 110"/><path d="M-20 280 C 90 220, 170 140, 440 135"/><path d="M-20 300 C 100 240, 180 160, 440 160"/><path d="M-20 320 C 110 260, 190 180, 440 185"/><path d="M-20 340 C 120 280, 200 200, 440 210"/></g></svg>
         <div class="cv-greet">${hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite"}${first2 ? `, ${first2}` : ""} · <span>${today}</span></div>
-        <div class="cv-gsel" role="group" aria-label="Meta mostrada"><button type="button" data-gv="mes" class="${gv === "mes" ? "on" : ""}" aria-pressed="${gv === "mes"}">Meta do mês</button><button type="button" data-gv="geral" class="${gv === "geral" ? "on" : ""}" aria-pressed="${gv === "geral"}">Meta geral</button></div>
+        <div class="cv-row"><div class="cv-gsel" role="group" aria-label="Meta mostrada"><button type="button" data-gv="mes" class="${gv === "mes" ? "on" : ""}" aria-pressed="${gv === "mes"}">Meta do mês</button><button type="button" data-gv="geral" class="${gv === "geral" ? "on" : ""}" aria-pressed="${gv === "geral"}">Meta geral</button></div><button type="button" class="fx" id="fx" hidden></button></div>
         <div class="cv-goal"><div class="grow">
           <div class="cv-glbl">${gLabel}</div>
           <div class="cv-gval">${ci > 0 ? money.slice(0, ci) : money}${ci > 0 ? html`<small>${money.slice(ci)}</small>` : ""}</div>
@@ -7568,6 +7607,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       await App.post(`/api/tasks/${b2.dataset.tk}/done`, b2.dataset.undo ? { undo: true } : {}); App.toast(b2.dataset.undo ? "Voltou para a agenda" : "Feito!", "ok"); App.checkReminders && App.checkReminders(); setTimeout(() => App.render(), 300);
     }));
     { const ad = view.querySelector("#hm-agadd"); if (ad) ad.onclick = () => App.taskForm({}); }
+    if (App.fxMount) App.fxMount();
     const hero = view.querySelector("#hm-hero");
     hero.addEventListener("click", (e) => { if (!e.target.closest("button")) App.go("#/painel"); });
     hero.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === hero) App.go("#/painel"); });
@@ -8509,7 +8549,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`${App.backLink("#/mais", "Mais")}
       <h1>Aparência</h1><p class="small muted" style="margin:-4px 0 12px">Escolha as cores do app. O desenho continua o mesmo; muda na hora, em todas as telas.</p>
       <div class="ap-list">${PALS.map(card)}${hasEmp && cur === "empresa" ? card(["empresa", "Cores lidas da logomarca", "versão anterior", ec[0], ec[1], ec[2], "#F7F7F5"]) : ""}</div>
+      <label class="ap-sw"><span><b>Dólar na tela inicial</b><small>cotação do dólar comercial, atualizada a cada minuto</small></span><input type="checkbox" id="ap-fx" ${App.fxOn && App.fxOn() ? "checked" : ""}></label>
       <p class="tiny muted" style="margin-top:12px">Claro ou escuro acompanha o ajuste do seu celular.</p>`.s;
+    const fxs = view.querySelector("#ap-fx"); if (fxs) fxs.onchange = () => { App.fxSet(fxs.checked); App.toast(fxs.checked ? "Dólar ligado na tela inicial" : "Dólar desligado", "ok"); };
     view.querySelectorAll("[data-pal]").forEach((b) => (b.onclick = async () => {
       App.state.settings = await App.put("/api/settings", { palette: b.dataset.pal }); App.applyTheme(App.state.settings);
       App.toast("Cores atualizadas", "ok"); App.render();
@@ -11581,6 +11623,111 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     ensure(); watch();
     requestAnimationFrame(place); setTimeout(place, 250); setTimeout(place, 700);
   }, { tab: "mais" });
+})();
+
+/* ---- fx.js ---- */
+/* Dólar comercial no topo do app, atualizando a cada minuto enquanto o app está aberto.
+   Fonte gratuita: AwesomeAPI (economia.awesomeapi.com.br). Sem internet ou fora do ar: o selo some. */
+(function () {
+  "use strict";
+  const { html } = App;
+  const API = "https://economia.awesomeapi.com.br";
+  const EVERY = 60 * 1000;
+  const f2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const f4 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  const off = () => App.ls("cv_fx_off") === "1";
+  let last = null, timer = null, sheet = null, week = null;
+
+  const spDay = (ms) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+  const spTime = (ms) => new Date(ms).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+  /* pontos do dia guardados no aparelho (para o gráfico de hoje) */
+  const loadPts = () => { try { const o = JSON.parse(App.ls("cv_fx_pts") || "null"); return o && o.day === spDay(Date.now()) ? o.pts : []; } catch (e) { return []; } };
+  const savePts = (pts) => App.ls("cv_fx_pts", JSON.stringify({ day: spDay(Date.now()), pts: pts.slice(-900) }));
+  const addPts = (arr) => {
+    const today = spDay(Date.now()); const m = new Map(loadPts().map((p) => [p[0], p[1]]));
+    arr.forEach(([t, v]) => { if (spDay(t) === today && v > 0) m.set(t, v); });
+    const pts = [...m.entries()].sort((a, b) => a[0] - b[0]); savePts(pts); return pts;
+  };
+  const getJSON = async (path) => { const r = await fetch(API + path, { cache: "no-store" }); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
+  const parse = (q) => ({ bid: +q.bid, ask: +q.ask, high: +q.high, low: +q.low, varBid: +q.varBid, pct: +q.pctChange, ts: Number(q.timestamp) * 1000 });
+
+  async function refresh() {
+    if (off()) return paint();
+    try {
+      const j = await getJSON("/json/last/USD-BRL");
+      const q = parse(j.USDBRL);
+      if (!(q.bid > 0)) throw new Error("sem cotação");
+      const prev = last; last = q;
+      addPts([[q.ts, q.bid]]);
+      paint(prev && prev.bid !== q.bid ? (q.bid > prev.bid ? "up" : "down") : "");
+      if (sheet && sheet.isConnected) drawSheet();
+    } catch (e) { if (!last) paint(); }
+  }
+  async function seed() {
+    try { const arr = await getJSON("/json/USD-BRL/100"); addPts(arr.map((q) => [Number(q.timestamp) * 1000, +q.bid])); } catch (e) { /* ok */ }
+  }
+  function paint(flash) {
+    const b = document.getElementById("fx"); if (!b) return;
+    if (off() || !last) { b.hidden = true; return; }
+    b.hidden = false;
+    const up = last.pct >= 0;
+    b.className = "fx " + (up ? "up" : "down");
+    b.innerHTML = html`<span class="fx-l">US$</span><b>${f2.format(last.bid)}</b><em>${up ? "▲" : "▼"} ${f2.format(Math.abs(last.pct))}%</em>`.s;
+    b.setAttribute("aria-label", `Dólar comercial R$ ${f4.format(last.bid)}, ${up ? "alta" : "queda"} de ${f2.format(Math.abs(last.pct))}% hoje. Toque para ver detalhes.`);
+    if (flash) { b.classList.remove("flash-up", "flash-down"); void b.offsetWidth; b.classList.add("flash-" + flash); }
+  }
+  const spark = (pts, w = 320, h = 90) => {
+    if (pts.length < 2) return "";
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), dy = y1 - y0 || 0.0001;
+    const X = (t) => ((t - x0) / (x1 - x0 || 1)) * (w - 8) + 4, Y = (v) => h - 10 - ((v - y0) / dy) * (h - 22);
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    const lp = pts[pts.length - 1];
+    return `<svg viewBox="0 0 ${w} ${h}" class="fx-sp" preserveAspectRatio="none" aria-hidden="true"><path d="${d}L${X(lp[0]).toFixed(1)},${h}L4,${h}Z" class="a"/><path d="${d}" class="l"/><circle cx="${X(lp[0]).toFixed(1)}" cy="${Y(lp[1]).toFixed(1)}" r="4" class="c"/></svg>
+      <div class="fx-sp-x"><span>${spTime(x0)}</span><span>máx R$ ${f4.format(y1)} · mín R$ ${f4.format(y0)}</span><span>${spTime(x1)}</span></div>`;
+  };
+  function drawSheet() {
+    if (!sheet || !last) return;
+    const up = last.pct >= 0, pts = loadPts();
+    sheet.querySelector(".fx-body").innerHTML = html`
+      <div class="fx-big ${up ? "up" : "down"}"><span>Dólar comercial · compra</span><b>R$ ${f4.format(last.bid)}</b>
+        <em>${up ? "▲" : "▼"} R$ ${f4.format(Math.abs(last.varBid))} (${f2.format(Math.abs(last.pct))}%) hoje</em>
+        <small><i class="fx-live"></i>${spDay(last.ts) === spDay(Date.now()) ? `atualizado às ${spTime(last.ts)} · nova consulta a cada minuto` : `última cotação: ${new Date(last.ts).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "short", day: "2-digit", month: "2-digit" })} às ${spTime(last.ts)} · mercado fechado`}</small></div>
+      <div class="fx-grid"><div><span>Compra</span><b>R$ ${f4.format(last.bid)}</b></div><div><span>Venda</span><b>R$ ${f4.format(last.ask)}</b></div>
+        <div><span>Máxima do dia</span><b>R$ ${f4.format(last.high)}</b></div><div><span>Mínima do dia</span><b>R$ ${f4.format(last.low)}</b></div></div>
+      <div class="fx-chart"><div class="fx-ct">Hoje</div>${pts.length > 1 ? App.raw(spark(pts)) : html`<p class="small muted">O gráfico do dia vai se formando enquanto o app fica aberto.</p>`}</div>
+      ${week && week.length > 1 ? html`<div class="fx-chart"><div class="fx-ct">Últimos dias (fechamento)</div><div class="fx-days">${week.map((d) => html`<div><span>${d.d}</span><b>${f2.format(d.v)}</b></div>`)}</div></div>` : ""}
+      <p class="tiny muted" style="margin:10px 0 0">Fonte: AwesomeAPI (dólar comercial). Valor de referência: pode ter alguns minutos de atraso e diferir do câmbio do banco ou da trading.</p>`.s;
+  }
+  async function openSheet() {
+    if (!last) return;
+    App.modal({
+      title: "Dólar hoje",
+      body: `<div class="fx-body"></div>`,
+      actions: [{ label: "Esconder", cls: "ghost", onClick: (close) => { App.ls("cv_fx_off", "1"); paint(); close(); App.toast("Dólar escondido. Para voltar: Mais → Aparência.", "ok"); } }],
+      onOpen: (m) => { sheet = m; drawSheet(); },
+    }).then(() => { sheet = null; });
+    refresh();
+    if (!week) {
+      try { const arr = await getJSON("/json/daily/USD-BRL/8");
+        week = arr.map((q) => ({ t: Number(q.timestamp) * 1000, v: +q.bid })).sort((a, b) => a.t - b.t).map((x) => ({ d: new Date(x.t).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" }), v: x.v }));
+        const seen = new Set(); week = week.filter((x) => (seen.has(x.d) ? false : seen.add(x.d))).slice(-7);
+        if (sheet) drawSheet();
+      } catch (e) { week = []; }
+    }
+  }
+  function loop() {
+    clearInterval(timer);
+    if (off()) return paint();
+    refresh(); timer = setInterval(() => { if (document.visibilityState === "visible" && document.getElementById("fx")) refresh(); }, EVERY);
+  }
+  App.fxStart = () => { loop(); if (!off() && loadPts().length < 5) seed(); };
+  App.fxSet = (on) => { App.ls("cv_fx_off", on ? "0" : "1"); loop(); };
+  App.fxOn = () => !off();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !off() && document.getElementById("fx")) refresh(); });
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#fx")) { e.preventDefault(); openSheet(); } });
+  /* o selo existe só na tela inicial: a tela chama App.fxMount() ao abrir */
+  App.fxMount = () => { paint(); if (!timer) App.fxStart(); else if (!last || Date.now() - last.ts > EVERY) refresh(); };
 })();
 
 /* ---- appfeel.js ---- */
