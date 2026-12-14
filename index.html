@@ -7874,7 +7874,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       </div>
       <div class="h6-tiles">
         ${tile("#/cotacoes/nova", "plus", "Cotação", { hi: true })}${tile("#/pedido-anterior", "truck", "Pedido")}${tile("#/preco", "tag", "Calcular preço")}${tile("#/calculadora", "calc", "Juros")}
-        ${tile("#/penhor", "farm", "Penhor")}${tile("#/margem/custo", "percent", "Preço pelo custo")}${tile("#/visita-tecnica", "camera", "Visita técnica")}${tile("#/solo", "sprout", "Solo")}</div>
+        ${tile("#/penhor", "farm", "Penhor")}${tile("#/visita-tecnica", "camera", "Visita técnica")}${tile("#/solo", "sprout", "Solo")}</div>
       <div class="h6-kpis">${kpi("#/cotacoes", "file", "Negociação", brl(s.open_quotes_cents).replace(/,\d\d$/, ""), `${s.open_quotes} ${s.open_quotes === 1 ? "cotação" : "cotações"}`)}
         ${kpi("#/vendas", "truck", "A entregar", toDeliver.length ? brl(delivCents).replace(/,\d\d$/, "") : "Nada", `${toDeliver.length} ${toDeliver.length === 1 ? "venda" : "vendas"}`)}
         ${kpi("#/tarefas", "calendar", "Agenda", `${dayOpen.length} hoje`, late.length ? `${late.length} atrasada${late.length === 1 ? "" : "s"}` : "em dia")}</div>
