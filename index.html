@@ -7867,14 +7867,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="h6-hh"><span class="h6-lbl">${g ? (gv === "mes" ? `META DE ${mes.toUpperCase()}` : (g.label || "META GERAL").toUpperCase()) : `VENDIDO EM ${mes.toUpperCase()}`}</span>
           <span class="h6-gsel" role="group" aria-label="Meta mostrada"><button type="button" data-gv="mes" class="${gv === "mes" ? "on" : ""}" aria-pressed="${gv === "mes"}">Mês</button><button type="button" data-gv="geral" class="${gv === "geral" ? "on" : ""}" aria-pressed="${gv === "geral"}">Geral</button></span></div>
         <div class="h6-val"><div class="grow"><div class="h6-big">${ci > 0 ? money.slice(0, ci) : money}${ci > 0 ? html`<small>${money.slice(ci)}</small>` : ""}</div>
-          ${vsPrev !== null ? html`<div class="h6-trend ${vsPrev < 0 ? "down" : ""}">${I("trend", "sm")} <b>${vsPrev >= 0 ? "+" : ""}${vsPrev}%</b> que ${prevName} no mesmo dia</div>` : html`<div class="h6-trend muted">${act.filter((x) => x.closed_date >= ms).length} ${act.filter((x) => x.closed_date >= ms).length === 1 ? "venda" : "vendas"} em ${mes}</div>`}</div>${ring}</div>
+          ${vsPrev !== null ? html`<div class="h6-trend ${vsPrev < 0 ? "down" : ""}">${I("trend", "sm")} ${g && gv !== "mes" ? html`<span>${mes}: ${brl(curTot).replace(/,\d\d$/, "")}</span>` : ""} <b>${vsPrev >= 0 ? "+" : ""}${vsPrev}%</b> ${g && gv !== "mes" ? `vs. ${prevName}` : `que ${prevName} no mesmo dia`}</div>` : html`<div class="h6-trend muted">${act.filter((x) => x.closed_date >= ms).length} ${act.filter((x) => x.closed_date >= ms).length === 1 ? "venda" : "vendas"} em ${mes}</div>`}</div>${ring}</div>
         ${spark}
         ${g ? html`<div class="h6-sp-x"><span>meta ${brl(g.target_cents)}</span><span>${daysLeft === 0 ? "último dia" : `${daysLeft} ${daysLeft === 1 ? "dia" : "dias"}`} · faltam <b>${brl(Math.max(0, g.target_cents - g.achieved_cents))}</b></span></div>`
           : html`<button type="button" class="h6-setgoal" id="hm-setgoal">${I("plus", "sm")} Definir meta ${gv === "mes" ? "do mês" : ""}</button>`}
       </div>
       <div class="h6-tiles">
         ${tile("#/cotacoes/nova", "plus", "Cotação", { hi: true })}${tile("#/pedido-anterior", "truck", "Pedido")}${tile("#/preco", "tag", "Preço")}${tile("#/calculadora", "calc", "Juros")}
-        ${tile("#/penhor", "farm", "Penhor")}${tile("#/clientes", "users", "Clientes")}${tile("#/metas", "target", "Metas")}${tile("#/solo", "sprout", "Solo")}</div>
+        ${tile("#/penhor", "farm", "Penhor")}${tile("#/clientes", "users", "Clientes")}${tile("#/visita-tecnica", "camera", "Visita técnica")}${tile("#/solo", "sprout", "Solo")}</div>
       <div class="h6-kpis">${kpi("#/cotacoes", "file", "Negociação", brl(s.open_quotes_cents).replace(/,\d\d$/, ""), `${s.open_quotes} ${s.open_quotes === 1 ? "cotação" : "cotações"}`)}
         ${kpi("#/vendas", "truck", "A entregar", toDeliver.length ? brl(delivCents).replace(/,\d\d$/, "") : "Nada", `${toDeliver.length} ${toDeliver.length === 1 ? "venda" : "vendas"}`)}
         ${kpi("#/tarefas", "calendar", "Agenda", `${dayOpen.length} hoje`, late.length ? `${late.length} atrasada${late.length === 1 ? "" : "s"}` : "em dia")}</div>
