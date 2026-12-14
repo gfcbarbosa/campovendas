@@ -5301,7 +5301,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.routes.push({ rx, keys, handler, tab: opts.tab, when: opts.when });
   };
   /* Modo simples (padrão): só cotação, vendas/entregas e painel. Preferência por aparelho. */
-  App.simple = () => (App.ls("cv_mode") || "simples") === "simples";
+  /* o app tem um modo só (o "modo completo" foi retirado); quem estava nele volta para o padrão */
+  App.simple = () => true;
+  try { if (localStorage.getItem("cv_mode") && localStorage.getItem("cv_mode") !== "simples") localStorage.setItem("cv_mode", "simples"); } catch (e) { /* sem armazenamento */ }
   App.setMode = (m) => { App.ls("cv_mode", m); App.stack = []; App.shell(); App.go("#/", { replace: true }); };
   App.current = "#/"; App.stack = [];
   App.go = (hash, opts = {}) => {
@@ -7750,11 +7752,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
-      <div class="card tight"><div class="row between"><div><b>Modo completo</b><div class="tiny muted">Mostra agenda de visitas, talhões, dose × área, margens e mais filtros.</div></div>
-        <button class="btn sm" id="full">Ativar</button></div></div>
       ${demo.demo_clients ? html`<div class="card tight"><div class="row between"><div class="small">Há dados de exemplo [DEMO].</div><button class="btn sm danger" id="cleardemo">Apagar exemplos</button></div></div>` : ""}
       ${window.CV_SERVER ? html`<div class="btn-bar"><button class="btn danger" id="logout">Sair</button></div>` : ""}`.s;
-    view.querySelector("#full").onclick = () => { App.setMode("completo"); App.toast("Modo completo ativado. Para voltar: Mais → Modo simples."); };
     const cd = view.querySelector("#cleardemo");
     if (cd) cd.onclick = async (e) => { if (!(await App.confirm("Apagar exemplos", "Apagar todos os dados [DEMO]? Seus dados reais continuam.", "Apagar"))) return; await App.busy(e.target, () => App.post("/api/demo/clear"), "Apagando…"); App.render(); };
     const lo = view.querySelector("#logout"); if (lo) lo.onclick = () => window.CV_SERVER.logout();
