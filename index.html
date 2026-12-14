@@ -1290,6 +1290,46 @@ html[data-pal="coopercitrus"] .tabbar .fab svg,html[data-pal="coopercitrus"] .cv
 html,body{background:var(--hdr)!important}
 #root{background:var(--bg);min-height:100vh;min-height:100dvh}
 .app{background:var(--bg)}
+/* =====================================================================
+   CARA DE APP: comportamento nativo, tela de abertura, transições e toque
+   ===================================================================== */
+html.appfeel{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html.appfeel body{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
+.appfeel .topbar,.appfeel .tabbar,.appfeel .btn,.appfeel button,.appfeel .cv-tile,.appfeel .cv-kpis a,.appfeel .seg,.appfeel .chip,
+.appfeel .list a,.appfeel .menu-list a,.appfeel .ag-days,.appfeel .cv-gsel,.appfeel .q-h,.appfeel h1,.appfeel .section-title,.appfeel label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.appfeel img{-webkit-touch-callout:none;-webkit-user-drag:none}
+/* resposta ao toque */
+.appfeel .btn,.appfeel .icon-btn,.appfeel .cv-tile>span,.appfeel .cv-kpis a,.appfeel .tabbar a,.appfeel .ap-card,.appfeel .ag-next,.appfeel .ag-days button,
+.appfeel .list a,.appfeel .menu-list a,.appfeel .cv-add,.appfeel .cv-next,.appfeel .cv-ck,.appfeel .ag-ck{transition:transform .12s ease,background-color .15s,opacity .15s}
+.appfeel .btn:active,.appfeel .icon-btn:active,.appfeel .cv-kpis a:active,.appfeel .ap-card:active,.appfeel .ag-next:active,.appfeel .cv-add:active,.appfeel .cv-next:active{transform:scale(.97)}
+.appfeel .cv-tile:active>span{transform:scale(.9)}
+.appfeel .tabbar a:active{transform:scale(.92)}
+.appfeel .ag-days button:active,.appfeel .cv-ck:active,.appfeel .ag-ck:active{transform:scale(.9)}
+.appfeel .list a:active,.appfeel .menu-list a:active{background:var(--tint)}
+/* transições com direção */
+html[data-nav="fwd"] .view-enter>*{animation-name:pgFwd;animation-duration:.3s}
+html[data-nav="back"] .view-enter>*{animation-name:pgBack;animation-duration:.3s}
+html[data-nav="tab"] .view-enter>*{animation-name:pgTab;animation-duration:.22s}
+html[data-nav="same"] .view-enter>*,html[data-nav="swipe"] .view-enter>*{animation:none}
+@keyframes pgFwd{from{opacity:0;transform:translateX(26px)}}
+@keyframes pgBack{from{opacity:0;transform:translateX(-26px)}}
+@keyframes pgTab{from{opacity:.25}}
+.edge-shade{display:none}
+#view{background:var(--bg)}
+/* janelas: entrada mais suave e alça */
+@media(max-width:699px){.modal{animation:sheetUp .3s cubic-bezier(.2,.9,.25,1)}.overlay{transition:background .15s}}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+/* tela de abertura */
+.splash{position:fixed;inset:0;z-index:400;background:var(--hdr);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease,transform .35s ease}
+.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.splash-in{display:flex;flex-direction:column;align-items:center;gap:26px;animation:splIn .5s cubic-bezier(.2,.8,.2,1) both}
+.splash-in img{width:168px;height:auto}
+.splash-in b{color:#fff;font-family:var(--font-display);font-size:1.8rem}
+.splash-bar{width:72px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.splash-bar em{display:block;width:40%;height:100%;border-radius:2px;background:var(--gold);animation:splBar 1s ease-in-out infinite}
+@keyframes splIn{from{opacity:0;transform:scale(.92)}}
+@keyframes splBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.splash-in,.splash-bar em,.view-enter>*{animation:none!important}}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -11541,6 +11581,153 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     ensure(); watch();
     requestAnimationFrame(place); setTimeout(place, 250); setTimeout(place, 700);
   }, { tab: "mais" });
+})();
+
+/* ---- appfeel.js ---- */
+/* "Cara de app de verdade": tela de abertura, transições com direção, gesto de voltar pela borda,
+   janelas que fecham puxando para baixo, vibração leve e comportamentos de aplicativo (sem zoom, sem seleção, sem menu de link). */
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  root.classList.add("appfeel");
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) root.classList.add("standalone");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const buzz = (ms = 10) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sem vibração */ } };
+  App.buzz = buzz;
+
+  /* ---------- tela de abertura ---------- */
+  (function splash() {
+    if (window.CV_TEST_NO_SPLASH) return;
+    const BR = window.CV_BRAND;
+    const el = document.createElement("div");
+    el.className = "splash"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<div class="splash-in">${BR ? `<img src="${BR.white}" alt="">` : `<b>CampoVendas</b>`}<i class="splash-bar"><em></em></i></div>`;
+    document.body.appendChild(el);
+    const t0 = Date.now();
+    const done = () => {
+      if (!el.isConnected) return;
+      el.classList.add("out"); setTimeout(() => el.remove(), 380);
+    };
+    const tick = () => {
+      const view = document.getElementById("view");
+      const ready = (view && view.children.length && !view.querySelector(".skel")) || document.querySelector("#root .auth, #root .welcome");
+      if ((ready && Date.now() - t0 > 650) || Date.now() - t0 > 4500) return done();
+      setTimeout(tick, 90);
+    };
+    setTimeout(tick, 200);
+  })();
+
+  /* ---------- direção da navegação (para a animação certa) ---------- */
+  let nav = "fwd";
+  const go0 = App.go, back0 = App.back;
+  App.go = (hash, opts = {}) => {
+    if (!App._navSet) nav = opts.replace ? "same" : "fwd";
+    App._navSet = false;
+    return go0(hash, opts);
+  };
+  App.back = () => { if (!App._navSet) nav = "back"; App._navSet = false; return back0(); };
+  // toques na barra inferior / menu lateral = troca de aba (sem deslizar)
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest(".tabbar a, .sidebar a, [data-tab]");
+    if (t) { nav = "tab"; App._navSet = true; if (t.closest(".tabbar")) buzz(6); }
+  }, true);
+  const render0 = App.render;
+  App.render = async function () {
+    root.dataset.nav = reduce ? "same" : nav;
+    const r = await render0.apply(this, arguments);
+    nav = "fwd";
+    return r;
+  };
+
+  /* ---------- gesto de voltar arrastando da borda esquerda (como no iPhone) ---------- */
+  (function edgeBack() {
+    let sx = 0, sy = 0, dx = 0, on = false, locked = false, t0 = 0, view = null, shade = null;
+    const EDGE = 24;
+    const canBack = () => App.stack && App.stack.length && !document.querySelector(".overlay, .search-panel:not(.hidden), .splash");
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (t.clientX > EDGE || !canBack()) return;
+      view = document.getElementById("view"); if (!view) return;
+      on = true; locked = false; sx = t.clientX; sy = t.clientY; dx = 0; t0 = Date.now();
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      if (!on) return;
+      const t = e.touches[0]; const mx = t.clientX - sx, my = t.clientY - sy;
+      if (!locked) {
+        if (Math.abs(my) > 12 && Math.abs(my) > Math.abs(mx)) { on = false; return; }
+        if (mx < 8) return;
+        locked = true;
+        view.style.transition = "none"; view.style.willChange = "transform";
+        shade = document.createElement("div"); shade.className = "edge-shade"; document.body.appendChild(shade);
+      }
+      dx = Math.max(0, mx);
+      view.style.transform = `translateX(${dx}px)`;
+      shade.style.opacity = String(Math.max(0, 0.18 - dx / window.innerWidth * 0.18));
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const end = () => {
+      if (!on) return; on = false;
+      if (!locked) return;
+      const v = dx / Math.max(1, Date.now() - t0);
+      const goBack = dx > window.innerWidth * 0.33 || (v > 0.5 && dx > 40);
+      view.style.transition = "transform .22s cubic-bezier(.2,.8,.2,1)";
+      view.style.transform = goBack ? `translateX(${window.innerWidth}px)` : "translateX(0)";
+      const v0 = view, s0 = shade; shade = null;
+      setTimeout(() => {
+        if (s0) s0.remove();
+        v0.style.transition = ""; v0.style.transform = ""; v0.style.willChange = "";
+        if (goBack) { buzz(8); nav = "swipe"; App._navSet = true; App.back(); }
+      }, 220);
+    };
+    document.addEventListener("touchend", end, { passive: true });
+    document.addEventListener("touchcancel", end, { passive: true });
+  })();
+
+  /* ---------- janelas (folhas de baixo) fecham puxando para baixo ---------- */
+  new MutationObserver((muts) => {
+    for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList.contains("overlay")) sheet(n);
+  }).observe(document.body, { childList: true });
+  function sheet(ov) {
+    const m = ov.querySelector(".modal"); if (!m || window.innerWidth >= 700) return;
+    let sy = 0, dy = 0, on = false, t0 = 0;
+    m.addEventListener("touchstart", (e) => {
+      const t = e.touches[0]; const r = m.getBoundingClientRect();
+      // só pelo topo da janela, ou quando o conteúdo já está no início
+      if (t.clientY - r.top > 64 && m.scrollTop > 0) return;
+      if (e.target.closest("input,textarea,select,[contenteditable]")) return;
+      on = true; sy = t.clientY; dy = 0; t0 = Date.now(); m.style.transition = "none";
+    }, { passive: true });
+    m.addEventListener("touchmove", (e) => {
+      if (!on) return;
+      dy = e.touches[0].clientY - sy;
+      if (dy <= 0 || (m.scrollTop > 0 && dy < 30)) { m.style.transform = ""; return; }
+      m.style.transform = `translateY(${dy}px)`;
+      ov.style.background = `rgba(8,18,12,${Math.max(0.1, 0.5 - dy / 800)})`;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    m.addEventListener("touchend", () => {
+      if (!on) return; on = false;
+      const v = dy / Math.max(1, Date.now() - t0);
+      m.style.transition = "transform .2s cubic-bezier(.2,.8,.2,1)";
+      if (dy > 120 || (v > 0.6 && dy > 40)) {
+        m.style.transform = "translateY(100%)";
+        setTimeout(() => ov.dispatchEvent(new MouseEvent("click", { bubbles: true })), 180);
+      } else { m.style.transform = ""; ov.style.background = ""; }
+    }, { passive: true });
+  }
+
+  /* ---------- vibração leve ao dar certo ---------- */
+  const toast0 = App.toast;
+  App.toast = function (msg, type) { if (type === "ok") buzz(12); else if (type === "error") buzz([20, 40, 20]); return toast0.apply(this, arguments); };
+
+  /* ---------- sem menu de "copiar link / abrir em nova aba" ao segurar um item ---------- */
+  document.addEventListener("contextmenu", (e) => {
+    if (!standalone) return;
+    if (e.target.closest("input,textarea,[contenteditable],.selectable")) return;
+    e.preventDefault();
+  });
 })();
 
 App.start();</script>
