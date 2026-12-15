@@ -1684,6 +1684,30 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .dc-new-f{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
 .dc-new input{min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;color:var(--ink)}
 .dc-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* cotação de adubo */
+.ad-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ad-num{flex:none;font-size:.74rem;font-weight:800;color:var(--primary);background:var(--tint);border-radius:999px;padding:5px 11px}
+.ad-cli{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+.ad-cli input,.ad-sec textarea{width:100%;min-width:0;padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:16px;color:var(--ink)}
+.ad-sec textarea{resize:vertical;min-height:58px}
+.ad-cli input:focus,.ad-sec textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+.ad-send{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.ad-send .btn{height:52px;font-size:.95rem;border-radius:16px}
+.ad-acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ad-acts .btn{padding:0 6px;font-size:.76rem;white-space:nowrap}
+.ad-hl{display:flex;flex-direction:column}
+.ad-hr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.ad-hl>.ad-hr:first-child{border-top:0}
+.ad-hr.on .ad-ho b{color:var(--primary)}
+.ad-ho{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:10px 0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ad-ho b{font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-ho small{grid-column:1;font-size:.72rem;color:var(--muted);font-weight:600}
+.ad-ho em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800;font-size:.86rem}
+.ad-pdfok{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--tint);margin-bottom:12px}
+.ad-pdfok>svg{width:30px;height:30px;color:var(--primary);flex:none}
+.ad-pdfok b{display:block;font-size:.84rem;word-break:break-all}.ad-pdfok small{display:block;font-size:.74rem;color:var(--muted)}
+@media (max-width:360px){.ad-cli{grid-template-columns:1fr}}
+.ad-acts{display:flex;flex-wrap:wrap;gap:8px}.ad-acts .btn{flex:1 1 auto;padding:0 10px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2728,7 +2752,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", gfb_bag_crop: "soja", gfb_safra: "30/04", gfb_safrinha: "30/08", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", doc_na: "", doc_clients: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", doc_na: "", doc_clients: "", adubo_hist: "", adubo_n: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -4847,7 +4871,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       page.drawImage(lgImg, { x: (M + (box ? 4.5 : 0)) * k, y: (HH - 15.5 - dh / 2) * k, width: lw * k, height: dh * k });
     } else text(lk === "empresa" && st.img_company ? st.img_company : empresa, M, 18, { size: 13, bold: true, color: branco });
     { const nt = `Nº ${q.number}`, nw = width(nt, 8.5, true) + 9; roundRect(W - M - nw, 10, nw, 8, 4, mix(cHdr, [255, 255, 255], 0.14)); text(nt, W - M - nw / 2, 15.3, { size: 8.5, bold: true, color: branco, align: "center" }); }
-    spaced("PROPOSTA COMERCIAL", M, 32, 7.5, cAcc, 0.5);
+    spaced((q.doc_title || "Proposta comercial").toUpperCase(), M, 32, 7.5, cAcc, 0.5);
     nomeL.forEach((l, i) => text(l, M, 39.5 + i * 7, { size: 17, bold: true, color: branco }));
     text(metaT, M, 39.5 + (nomeL.length - 1) * 7 + 6.5, { size: 8.5, color: [205, 222, 212] });
 
@@ -4882,7 +4906,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       });
     }
     y += sH + 10;
-    text("Itens da proposta", M + 1, y, { size: 12.5, bold: true });
+    text((q.doc_word ? `Itens da ${q.doc_word.toLowerCase()}` : "Itens da proposta"), M + 1, y, { size: 12.5, bold: true });
     text(`${itens.length} ${itens.length === 1 ? "item" : "itens"}`, W - M - 1, y, { size: 8.5, color: cGray, align: "right" });
     y += 3;
 
@@ -4931,7 +4955,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       y += 5; if (y + 15 > HH - 22) { newPage(); y = 20; }
       roundRect(M, y, TW, 15, 4, cDeep);
       rect(M, y + 2.5, 1.6, 10, cAcc);
-      spaced("TOTAL DA PROPOSTA", M + 6, y + 6.6, 7.5, cAcc, 0.45);
+      spaced(q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : "TOTAL DA PROPOSTA", M + 6, y + 6.6, 7.5, cAcc, 0.45);
       text(g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`, M + 6, y + 11.4, { size: 7.8, color: [205, 222, 212] });
       text(money(q.total_cents), W - M - 5, y + 9.9, { size: 15, bold: true, color: branco, align: "right" });
       y += 15;
@@ -4952,17 +4976,17 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (y > HH - 26) { newPage(); y = 30; }
     text("Obrigado pela confiança!", W / 2, y, { size: 13, bold: true, color: cHdr, align: "center" });
     rect(W / 2 - 7, y + 3, 14, 1.2, cAcc);
-    text(`Proposta Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`, W / 2, y + 9, { size: 7.6, color: cGray, align: "center" });
+    text(`${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`, W / 2, y + 9, { size: 7.6, color: cGray, align: "center" });
     const pages = doc.getPages();
     pages.forEach((pg, i) => {
       page = pg;
       hline(M, W - M, 284, cLine, 0.3);
-      text(`${lk === "empresa" && st.img_company ? st.img_company : empresa} · Proposta Nº ${q.number}`, M, 289.5, { size: 7.5, color: cGray });
+      text(`${lk === "empresa" && st.img_company ? st.img_company : empresa} · ${q.doc_word || "Proposta"} Nº ${q.number}`, M, 289.5, { size: 7.5, color: cGray });
       text(`${i + 1}/${pages.length}`, W - M, 289.5, { size: 7.5, color: cGray, align: "right" });
     });
     doc.setTitle(clean(`Proposta ${q.number}`));
     const arq = String(q.client.name || "cliente").replace("[DEMO] ", "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
-    return { filename: `Proposta_${q.number}_${arq}.pdf`, data: await doc.save() };
+    return { filename: `${q.doc_file || "Proposta"}_${q.number}_${arq}.pdf`, data: await doc.save() };
   };
 
   Docs.quotePdf = async (id, o) => {
@@ -8084,7 +8108,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       </div>
       <div class="h6-tiles">
         ${tile("#/cotacoes/nova", "plus", "Cotação", { hi: true })}${tile("#/pedido-anterior", "truck", "Pedido")}${tile("#/preco", "tag", "Calcular preço")}${tile("#/calculadora", "calc", "Juros")}
-        ${tile("#/penhor", "farm", "Penhor")}${tile("#/visita-tecnica", "camera", "Visita técnica")}${tile("#/solo", "sprout", "Solo")}${tile("#/adubo", "layers", "Preço adubo")}</div>
+        ${tile("#/penhor", "farm", "Penhor")}${tile("#/visita-tecnica", "camera", "Visita técnica")}${tile("#/solo", "sprout", "Solo")}${tile("#/adubo", "layers", "Cotação adubo")}</div>
       <div class="h6-kpis">${kpi("#/cotacoes", "file", "Negociação", brl(s.open_quotes_cents).replace(/,\d\d$/, ""), `${s.open_quotes} ${s.open_quotes === 1 ? "cotação" : "cotações"}`)}
         ${kpi("#/vendas", "truck", "A entregar", toDeliver.length ? brl(delivCents).replace(/,\d\d$/, "") : "Nada", `${toDeliver.length} ${toDeliver.length === 1 ? "venda" : "vendas"}`)}
         ${kpi("#/tarefas", "calendar", "Agenda", `${dayOpen.length} hoje`, late.length ? `${late.length} atrasada${late.length === 1 ? "" : "s"}` : "em dia")}</div>
@@ -8241,7 +8265,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/regras-cotacao", "percent", "Regras da cotação", "juros, preço à vista, safra e penhor")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
-        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/adubo", "layers", "Preço do adubo", "partida + acréscimo + juros até a data do cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/adubo", "layers", "Cotação de adubo", "partida + acréscimo + juros, com imagem e PDF para o cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       ${demo.demo_clients ? html`<div class="card tight"><div class="row between"><div class="small">Há dados de exemplo [DEMO].</div><button class="btn sm danger" id="cleardemo">Apagar exemplos</button></div></div>` : ""}
@@ -9136,13 +9160,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
    Juros composto (igual à cotação: × (1 + juros) ^ (dias ÷ 30)) ou simples (× (1 + juros × dias ÷ 30)). */
 (function () {
   "use strict";
-  const { html, route, field } = App;
+  const { html, raw, route, field } = App;
   const I = App.icon;
   const LS = "cv_adubo";
   const n2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const n1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
   const brl = (v) => "R$ " + n2.format(v);
-  const num = (s) => { if (s === null || s === undefined || s === "") return NaN; const t = String(s).trim().replace(/\s/g, ""); return Number(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); };
+  const num = (s) => { if (s === null || s === undefined || s === "") return NaN; const t = String(s).trim().replace(/\s/g, ""); return Number(t.includes(",") || /^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t); };
   const dec = (v) => (v === "" || v === null || v === undefined || (typeof v === "number" && isNaN(v)) ? "" : String(v).replace(".", ","));
   const days = (a, b) => Math.round((Date.parse(b + "T12:00:00") - Date.parse(a + "T12:00:00")) / 864e5);
   const br = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
@@ -9179,12 +9203,19 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       tipo: s0.tipo === "simples" ? "simples" : "composto",
       unid: s0.unid || "t",
       pay: s0.pay || "",
+      cliente: s0.cliente || "", fone: s0.fone || "", obs: s0.obs || "", num: s0.num || "",
     };
     const save = () => App.ls(LS, JSON.stringify(st));
+    const clients = ((await App.get("/api/clients")).items || []).map((c) => ({ id: c.id, name: (c.name || "").replace("[DEMO] ", ""), phone: c.phone || "" }));
     view.innerHTML = html`${App.backLink("#/", "Início")}
-      <h1>Preço do adubo</h1>
-      <p class="small muted" style="margin:-4px 0 12px">Preço de partida à vista + acréscimo da negociação + juros ao mês da data em que você paga o fornecedor até a data em que o cliente paga.</p>
+      <div class="ad-top"><h1>Cotação de adubo</h1><span class="ad-num" id="ad-num">${st.num ? "Nº " + st.num : "nova"}</span></div>
+      <p class="small muted" style="margin:-4px 0 12px">Preço de partida + acréscimo da negociação + juros até a data em que o cliente paga. Gere a imagem ou o PDF para mandar ao cliente.</p>
       <div class="ad">
+        <section class="card ad-sec"><h3>${I("users", "sm")} Cliente</h3>
+          <div class="ad-cli">
+            <label class="ad-n"><span>Nome do cliente</span><input name="cliente" list="ad-cl-dl" value="${st.cliente}" placeholder="Digite ou escolha" autocomplete="off" maxlength="80" aria-label="Nome do cliente"></label>
+            <label class="ad-n"><span>WhatsApp</span><input name="fone" inputmode="tel" value="${st.fone}" placeholder="opcional" aria-label="WhatsApp do cliente"></label></div>
+          <datalist id="ad-cl-dl">${clients.map((c) => html`<option value="${c.name}"></option>`)}</datalist></section>
         <section class="card ad-sec"><div class="ad-h"><h3>${I("layers", "sm")} Adubo e pagamento</h3>
             <div class="seg sm" role="group" aria-label="Unidade do preço"><button type="button" data-unid="t">por t</button><button type="button" data-unid="sc">por saco</button></div></div>
           <div id="ad-rows"></div>
@@ -9203,7 +9234,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           <p class="hint" id="ad-tipo-h" style="margin:8px 0 0"></p></section>
         <div class="ad-res" id="ad-res" aria-live="polite"></div>
         <section class="card ad-sec" id="ad-cmp"></section>
-        <div class="ad-acts"><button type="button" class="btn" id="ad-copy">${I("copy", "sm")} Copiar</button><button type="button" class="btn primary" id="ad-wa">${I("wa", "sm")} Enviar no WhatsApp</button></div>
+        <section class="card ad-sec"><h3>${I("file", "sm")} Observação para o cliente</h3>
+          <textarea name="obs" rows="2" maxlength="600" placeholder="Opcional. Ex.: frete por conta do cliente; entrega em março." aria-label="Observação para o cliente">${st.obs}</textarea>
+          <p class="hint" style="margin:6px 0 0">O cliente vê só o preço final, a quantidade, o total e a data de pagamento. Partida, acréscimo e juros não aparecem.</p></section>
+        <div class="ad-send"><button type="button" class="btn accent" id="ad-img">${I("image", "sm")} Imagem</button><button type="button" class="btn primary" id="ad-pdf">${I("file", "sm")} PDF</button></div>
+        <div class="ad-acts"><button type="button" class="btn sm" id="ad-wa">${I("wa", "sm")} Texto no WhatsApp</button><button type="button" class="btn sm" id="ad-copy">${I("copy", "sm")} Copiar</button><button type="button" class="btn sm ghost" id="ad-new">${I("plus", "sm")} Nova cotação</button></div>
+        <section class="card ad-sec" id="ad-hist" hidden></section>
         <button type="button" class="ad-sticky" id="ad-sticky" hidden></button>
         <p class="tiny muted" style="margin:4px 2px 18px">Dias contados da data de pagamento ao fornecedor até a data do cliente; mês = 30 dias. Se o cliente pagar antes do fornecedor, não entra juros.</p>
       </div>`.s;
@@ -9225,6 +9261,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     function update() {
       const f = App.readForm(view.querySelector(".ad"));
       st.partida = f.partida || st.partida; st.acresc = f.acresc; st.juros = f.juros; st.pay = f.pay || st.pay;
+      st.cliente = f.cliente || ""; st.fone = f.fone || ""; st.obs = f.obs || "";
       view.querySelectorAll("[data-unid]").forEach((b) => b.classList.toggle("on", b.dataset.unid === st.unid));
       view.querySelectorAll("[data-tipo]").forEach((b) => b.classList.toggle("on", b.dataset.tipo === st.tipo));
       $("#ad-tipo-h").textContent = st.tipo === "simples" ? "Simples: juros do mês × número de meses (sem juros sobre juros)." : "Composto: igual à cotação — juros sobre juros, proporcional aos dias.";
@@ -9268,17 +9305,71 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const text = () => {
       const pay = payDate(); const u = unidL();
       const rows = st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
-      return [`*Preço do adubo* — pagamento em ${br(pay)}`, ...rows.map((r) => { const c = calc(r.p, st, pay); return `• ${r.nome || "Adubo"}: ${brl(c.final)}/${u}${r.q > 0 ? ` (${n1.format(r.q)} ${u === "t" ? "t" : "sacos"} = ${brl(c.final * r.q)})` : ""}`; })].join("\n");
+      return [`*Cotação de adubo*${st.cliente.trim() ? " — " + st.cliente.trim() : ""}`, `Pagamento em ${br(pay)}`, ...rows.map((r) => { const c = calc(r.p, st, pay); return `• ${r.nome || "Adubo"}: ${brl(c.final)}/${u}${r.q > 0 ? ` (${n1.format(r.q)} ${u === "t" ? "t" : "sacos"} = ${brl(c.final * r.q)})` : ""}`; })].join("\n");
     };
     view.querySelector(".ad").addEventListener("input", (e) => { if (!e.target.closest("#ad-rows")) update(); });
     view.querySelector(".ad").addEventListener("change", (e) => { if (!e.target.closest("#ad-rows")) update(); });
     view.querySelectorAll("[data-tipo]").forEach((b) => (b.onclick = () => { st.tipo = b.dataset.tipo; update(); }));
     view.querySelectorAll("[data-unid]").forEach((b) => (b.onclick = () => { st.unid = b.dataset.unid; drawRows(); update(); }));
     $("#ad-add").onclick = () => { st.rows.push({ nome: "", preco: "", qtd: "" }); drawRows(); update(); const ins = view.querySelectorAll(".ad-nome"); ins[ins.length - 1].focus(); };
+    /* ----- cotação para o cliente (imagem e PDF no mesmo padrão das propostas) ----- */
+    const validRows = () => st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
+    const buildQuote = () => {
+      const pay = payDate(), u = unidL() === "t" ? "t" : "sc", ss = App.state.settings || {};
+      const rows = validRows(); let tot = 0;
+      const items = rows.map((r) => { const cents = Math.round(calc(r.p, st, pay).final * 100); const qq = r.q > 0 ? r.q : ""; const t = qq ? Math.round(cents * qq) : 0; tot += t;
+        return { product_name: (r.nome || "Adubo").trim(), notes: "", quantity: qq, unit: u, final_unit_cents: cents, net_total_cents: t, pay_cond: "A PRAZO", eff_pay_date: pay }; });
+      return { pricing: "gfb", doc_title: "Cotação de adubo", doc_word: "Cotação", doc_file: "Cotacao_adubo", number: st.num || "AD", issue_date: App.todayISO(), consultant: ss.seller_name || "",
+        client: { name: st.cliente.trim() }, items, total_cents: tot, proposal_mode: rows.every((r) => r.q > 0) ? "total" : "unitario", pay_date: pay, notes: st.obs.trim(), delivery_forecast: "",
+        gfb: { variasDatas: false, datasProposta: [], condicao: "", condPadrao: "A PRAZO", aVista: false, misto: false, bag_price_cents: 0, bag_crop: "", sacas: null } };
+    };
+    const hist = () => { try { const h = JSON.parse((App.state.settings || {}).adubo_hist || "[]"); return Array.isArray(h) ? h : []; } catch (e) { return []; } };
+    const ready = () => {
+      update();
+      if (!validRows().length) { App.toast("Digite o preço de partida do adubo", "error"); view.querySelector(".ad-rf [data-k=preco]").focus(); return false; }
+      if (!st.cliente.trim()) { App.toast("Coloque o nome do cliente", "error"); const el = view.querySelector("[name=cliente]"); el.scrollIntoView({ block: "center" }); el.focus(); return false; }
+      return true;
+    };
+    /* dá o número (AD-1, AD-2…) e guarda na lista de cotações de adubo (sincroniza entre aparelhos) */
+    const record = async () => {
+      if (!st.num) { const n = (Number((App.state.settings || {}).adubo_n) || 0) + 1; st.num = "AD-" + n; App.state.settings = await App.put("/api/settings", { adubo_n: String(n) }); $("#ad-num").textContent = "Nº " + st.num; }
+      const q = buildQuote();
+      const e = { num: st.num, date: App.todayISO(), cliente: st.cliente.trim(), fone: st.fone, rows: st.rows, partida: st.partida, pay: payDate(), acresc: st.acresc, juros: st.juros, tipo: st.tipo, unid: st.unid, obs: st.obs, total: q.total_cents, first: q.items[0] ? q.items[0].final_unit_cents : 0 };
+      const h = [e, ...hist().filter((x) => x.num !== st.num)].slice(0, 40);
+      App.state.settings = await App.put("/api/settings", { adubo_hist: JSON.stringify(h) }); save(); drawHist();
+    };
+    function drawHist() {
+      const h = hist(), box = $("#ad-hist"); box.hidden = !h.length; if (!h.length) return;
+      box.innerHTML = html`<h3>${I("repeat", "sm")} Cotações de adubo</h3>
+        <div class="ad-hl">${h.slice(0, 12).map((e) => html`<div class="ad-hr ${e.num === st.num ? "on" : ""}"><button type="button" class="ad-ho" data-open="${e.num}"><b>${e.cliente}</b>
+            <small>${e.num} · ${br(e.date)} · paga ${br(e.pay)}</small><em>${e.total ? brl(e.total / 100) : e.first ? brl(e.first / 100) + "/" + (e.unid === "sc" ? "saco" : "t") : ""}</em></button>
+            <button type="button" class="icon-btn sm" data-rmh="${e.num}" aria-label="Tirar ${e.num} da lista">${I("xmark", "sm")}</button></div>`)}</div>`.s;
+      box.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => { const e = h.find((x) => x.num === b.dataset.open); if (!e) return;
+        App.ls(LS, JSON.stringify({ rows: e.rows, partida: e.partida, pay: e.pay, acresc: e.acresc, juros: e.juros, tipo: e.tipo, unid: e.unid, cliente: e.cliente, fone: e.fone, obs: e.obs, num: e.num }));
+        App.render(); window.scrollTo(0, 0); }));
+      box.querySelectorAll("[data-rmh]").forEach((b) => (b.onclick = async () => { if (!(await App.confirm(`Tirar a cotação ${b.dataset.rmh} da lista?`))) return;
+        App.state.settings = await App.put("/api/settings", { adubo_hist: JSON.stringify(hist().filter((x) => x.num !== b.dataset.rmh)) }); drawHist(); }));
+    }
+    $("#ad-img").onclick = async () => { if (!ready()) return; await record(); await App.docImage("quote", buildQuote(), {}); };
+    $("#ad-pdf").onclick = async () => {
+      if (!ready()) return; await record();
+      const make = async () => { const f = await window.Docs.gfbPdf(buildQuote(), {}); return new File([f.data], f.filename, { type: "application/pdf" }); };
+      let file; App.toast("Gerando PDF…");
+      try { file = await make(); } catch (e) { console.error(e); App.toast("Erro ao gerar o PDF: " + (e.message || e), "error"); return; }
+      App.modal({
+        title: "PDF da cotação",
+        body: html`<div class="ad-pdfok">${I("file")}<span><b id="ad-pfn">${file.name}</b><small id="ad-psz">${Math.max(1, Math.round(file.size / 1024))} KB · pronto para enviar</small></span></div>
+          <div class="form">${raw(App.logoField())}</div>`.s,
+        actions: [{ label: "Enviar PDF", cls: "primary", onClick: async (close) => { if (await App.shareFile(file)) close(1); } }],
+        onOpen: (m) => App.bindLogoField(m, async () => { try { file = await make(); m.querySelector("#ad-psz").textContent = `${Math.max(1, Math.round(file.size / 1024))} KB · pronto para enviar`; } catch (e) { App.toast("Erro ao gerar o PDF", "error"); } }),
+      });
+    };
+    $("#ad-new").onclick = () => { st.rows = [{ nome: "", preco: "", qtd: "" }]; st.cliente = ""; st.fone = ""; st.obs = ""; st.num = ""; st.pay = ""; save(); App.render(); window.scrollTo(0, 0); };
+    { const ci = view.querySelector("[name=cliente]"); ci.addEventListener("change", () => { const c = clients.find((x) => x.name.toLowerCase() === ci.value.trim().toLowerCase()); const fo = view.querySelector("[name=fone]"); if (c && c.phone && !fo.value) { fo.value = c.phone; update(); } }); }
     $("#ad-copy").onclick = async () => { const t = text(); try { await navigator.clipboard.writeText(t); App.toast("Copiado", "ok"); } catch (e) { App.waShare("", t, "Preço do adubo"); } };
-    $("#ad-wa").onclick = () => App.waShare("", text(), "Preço do adubo");
+    $("#ad-wa").onclick = () => { update(); App.waShare(st.fone, text(), "Cotação de adubo"); };
     App.adubo = { calc, seasonDates };
-    drawRows(); fillPay(); update();
+    drawRows(); fillPay(); update(); drawHist();
   }, { tab: "inicio" });
 })();
 
@@ -11924,7 +12015,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   /* spec: title, number, issued, issuedLabel, client, meta[], hero{label,value,sub}, badge{value,label,sub}|null,
      info[[icone, rótulo, valor, sub]], items[{name,note,meta,price,per,total}], total, totalSub, notes, foot, filename */
   function quoteSpec(id, o = {}) {
-    const q = B().loadQuote(id), st = B().settings();
+    const q = id && typeof id === "object" ? id : B().loadQuote(id), st = B().settings();
     const consultor = q.consultant || st.seller_name || "";
     if (q.pricing === "gfb") {
       const g = q.gfb, AV = B().GFB.AV;
@@ -11944,13 +12035,13 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       const temSacas = total && saca && g.sacas !== null && g.sacas !== undefined;
       if (!total && saca) info.push(["coins", `Saca de ${cultura}`, money(saca), "base da conversão"]);
       return {
-        title: "Proposta comercial", number: q.number, issued: q.issue_date, client: nm(q.client.name),
+        title: q.doc_title || "Proposta comercial", number: q.number, issued: q.issue_date, client: nm(q.client.name),
         meta: [consultor ? `Consultor ${consultor}` : ""],
         hero: total ? { label: "Investimento total", value: money(q.total_cents), sub: `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}` }
           : { label: "Data de pagamento", value: pag, sub: subPag },
         badge: temSacas ? { value: nf(2).format(g.sacas), label: `sacas de ${String(g.bag_crop || "").toLowerCase()}`, sub: g.bag_price_cents ? `a ${money(g.bag_price_cents)} a saca` : "" } : null,
         info,
-        itemsTitle: "Itens da proposta",
+        itemsTitle: q.doc_word ? `Itens da ${q.doc_word.toLowerCase()}` : "Itens da proposta",
         items: itens.map((it) => {
           const q2 = empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim();
           const pg = g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : "";
@@ -11958,10 +12049,10 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
             price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "",
             sacas: !total && saca && it.G ? `≈ ${nf(2).format(it.G / saca)} sc de ${cultura}${it.unid ? "/" + it.unid : ""}` : "" };
         }),
-        total: total ? money(q.total_cents) : "", totalSub: total ? (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`) : "",
+        totalLabel: q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : "", total: total ? money(q.total_cents) : "", totalSub: total ? (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`) : "",
         notes: o.notes === false ? "" : q.notes || "",
-        foot: `Proposta Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`,
-        filename: `Proposta_${q.number}_${slug(q.client.name)}.png`,
+        foot: `${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`,
+        filename: `${q.doc_file || "Proposta"}_${q.number}_${slug(q.client.name)}.png`,
       };
     }
     const sub = [["Subtotal", money(q.items_total_cents)]];
@@ -12304,6 +12395,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     }
     return App.save(file.name, file);
   };
+
+  App.shareFile = share;
 
   /* prévia com Enviar; deixa trocar o nome/logomarca da empresa no topo */
   App.docImage = async (kind, id, o = {}, after) => {
