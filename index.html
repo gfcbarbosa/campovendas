@@ -11537,14 +11537,16 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const spaced = (t, x, y, size, color, sp = 3) => { g.font = font(800, size); g.fillStyle = color; let xx = x; for (const ch of t) { g.fillText(ch, xx, y); xx += g.measureText(ch).width + sp; } return xx - x; };
     const shadowCard = (x, y, w, h, r, fill = C.white, blur = 34) => { g.save(); g.shadowColor = "rgba(10,30,18,.10)"; g.shadowBlur = blur; g.shadowOffsetY = 10; g.fillStyle = fill; rr(g, x, y, w, h, r); g.fill(); g.restore(); };
     const P2 = 56, CW = W - 2 * P2;
+    const cp = (spec.layout || (spec.items.length > 3 ? "lista" : "cartoes")) === "lista"; // formato compacto
+    const NF = cp ? 46 : 58, NL = cp ? 54 : 68;
 
     /* ---- topo ---- */
     const company = String(brand.company || "").trim();
-    g.font = font(800, 58); const nameL = wrap(g, spec.client || "-", CW).slice(0, 3);
+    g.font = font(800, NF); const nameL = wrap(g, spec.client || "-", CW).slice(0, cp ? 2 : 3);
     const metaTxt = [...spec.meta.filter(Boolean), `${spec.issuedLabel || "emitida em"} ${br(spec.issued)}`].join("  ·  ");
-    g.font = font(500, 28); const metaL = wrap(g, metaTxt, CW).slice(0, 2);
-    const topRow = logo ? 132 : company ? 70 : 60;
-    const bandH = 56 + topRow + 70 + nameL.length * 68 + metaL.length * 40 + 190;
+    g.font = font(500, cp ? 25 : 28); const metaL = wrap(g, metaTxt, CW).slice(0, 2);
+    const topRow = logo ? (cp ? 104 : 132) : company ? 70 : 60;
+    const bandH = (cp ? 44 : 56) + topRow + (cp ? 56 : 70) + nameL.length * NL + metaL.length * (cp ? 34 : 40) + (cp ? 150 : 190);
     const grd = g.createLinearGradient(0, 0, W * 0.6, bandH); grd.addColorStop(0, TH.hdr); grd.addColorStop(1, TH.deep);
     g.fillStyle = grd; g.fillRect(0, 0, W, bandH);
     // traços de lavoura (curvas de nível) bem suaves
@@ -11552,9 +11554,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     for (let i = 0; i < 7; i++) { g.beginPath(); const yy = 40 + i * 46; g.moveTo(W * 0.45, yy + 120); g.bezierCurveTo(W * 0.62, yy - 30, W * 0.82, yy + 150, W + 40, yy + 10); g.stroke(); }
     g.restore();
     g.fillStyle = TH.acc; g.fillRect(0, bandH - 8, W, 8);
-    let y = 56;
+    let y = cp ? 44 : 56;
     if (logo) {
-      const lh = 84, lw = Math.min(340, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height), bw = lw + 48, bh = lh + 36;
+      const lh = cp ? 64 : 84, lw = Math.min(340, (logo.width / logo.height) * lh), dh = Math.min(lh, (lw / logo.width) * logo.height), bw = lw + 48, bh = lh + 36;
       if (brand.box) { g.fillStyle = C.white; rr(g, P2, y, bw, bh, 24); g.fill(); g.drawImage(logo, P2 + 24, y + 18 + (lh - dh) / 2, lw, dh); }
       else g.drawImage(logo, P2, y + 18 + (lh - dh) / 2, lw, dh);
     } else if (company) T(company.toUpperCase(), P2, y + 40, font(800, 30), "rgba(255,255,255,.92)");
@@ -11562,18 +11564,49 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     g.font = font(700, 26); const nt = `Nº ${spec.number}`; const nw = g.measureText(nt).width + 48;
     g.fillStyle = "rgba(255,255,255,.13)"; rr(g, W - P2 - nw, y + (logo ? 36 : 4), nw, 56, 28); g.fill();
     T(nt, W - P2 - nw / 2, y + (logo ? 36 : 4) + 37, font(700, 26), C.white, "center");
-    y += topRow + 52;
-    spaced(spec.title.toUpperCase(), P2, y, 26, TH.acc, 4);
-    y += 22;
-    nameL.forEach((l) => { y += 68; T(l, P2, y, font(800, 58), C.white); });
-    y += 14;
-    metaL.forEach((l) => { y += 40; T(l, P2, y, font(500, 28), "rgba(255,255,255,.82)"); });
-    y = bandH - 120;
+    y += topRow + (cp ? 40 : 52);
+    spaced(spec.title.toUpperCase(), P2, y, cp ? 22 : 26, TH.acc, 4);
+    y += cp ? 16 : 22;
+    nameL.forEach((l) => { y += NL; T(l, P2, y, font(800, NF), C.white); });
+    y += cp ? 10 : 14;
+    metaL.forEach((l) => { y += cp ? 34 : 40; T(l, P2, y, font(500, cp ? 25 : 28), "rgba(255,255,255,.82)"); });
+    y = bandH - (cp ? 96 : 120);
 
     /* ---- resumo (cartão que sobe sobre o topo) ---- */
     const hero = spec.hero, badge = spec.badge, info = spec.info;
     const IX = P2 + 44, IW = CW - 88;
+    const summaryCp = (draw) => {
+      let yy = y + 50;
+      const bw = badge ? 250 : 0, vw = IW - (badge ? bw + 24 : 0);
+      if (draw) spaced(hero.label.toUpperCase(), IX, yy, 20, TH.gold, 3);
+      g.font = font(800, 64); let vs = 64; while (g.measureText(hero.value).width > vw && vs > 40) { vs -= 4; g.font = font(800, vs); }
+      if (draw) T(hero.value, IX, yy + 70, font(800, vs), TH.hdr);
+      let ly = yy + 70;
+      if (hero.sub) { ly += 38; if (draw) T(hero.sub, IX, ly, font(500, 24), C.gray); }
+      if (badge) {
+        const bx = IX + IW - bw, by = y + 28, bh = Math.max(ly - y - 8, 130);
+        if (draw) {
+          g.fillStyle = TH.soft; rr(g, bx, by, bw, bh, 22); g.fill();
+          T(badge.value, bx + bw / 2, by + bh / 2 + 2, font(800, 42), TH.accInk, "center");
+          T(badge.label, bx + bw / 2, by + bh / 2 + 36, font(700, 21), TH.gold, "center");
+        }
+        ly = Math.max(ly, by + bh - 8);
+      }
+      yy = ly + 30;
+      if (info.length) {
+        if (draw) { g.fillStyle = C.line; g.fillRect(IX, yy, IW, 2); }
+        const cols = Math.min(info.length, 4), cw = IW / cols;
+        info.slice(0, 4).forEach(([ic, k, v, s2], i) => {
+          const x = IX + i * cw;
+          g.font = font(800, 27); let fs = 27; while (g.measureText(v).width > cw - 14 && fs > 19) { fs -= 1; g.font = font(800, fs); }
+          if (draw) { T(k.toUpperCase(), x, yy + 40, font(700, 18), C.gray); T(v, x, yy + 76, font(800, fs), C.ink); }
+        });
+        yy += 96;
+      }
+      return yy + 14 - y;
+    };
     const summary = (draw) => {
+      if (cp) return summaryCp(draw);
       let yy = y + 66;
       const bw = badge ? 300 : 0, vw = IW - (badge ? bw + 28 : 0);
       if (draw) spaced(hero.label.toUpperCase(), IX, yy, 23, TH.gold, 3);
@@ -11611,47 +11644,47 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       }
       return yy + 30 - y;
     };
-    let h = summary(false); shadowCard(P2, y, CW, h, 36); summary(true); y += h + 68;
+    let h = summary(false); shadowCard(P2, y, CW, h, 36); summary(true); y += h + (cp ? 56 : 68);
 
     /* ---- itens ---- */
-    T(spec.itemsTitle, P2 + 6, y, font(800, 38), C.ink);
-    T(`${spec.items.length} ${spec.items.length === 1 ? "item" : "itens"}`, W - P2 - 6, y, font(600, 26), C.gray, "right");
-    y += 30;
+    T(spec.itemsTitle, P2 + 6, y, font(800, cp ? 32 : 38), C.ink);
+    T(`${spec.items.length} ${spec.items.length === 1 ? "item" : "itens"}`, W - P2 - 6, y, font(600, cp ? 23 : 26), C.gray, "right");
+    y += cp ? 18 : 30;
     const fit = (t, maxW) => { t = String(t || ""); if (g.measureText(t).width <= maxW) return t; while (t.length > 1 && g.measureText(t + "…").width > maxW) t = t.slice(0, -1); return t.trimEnd() + "…"; };
-    const lista = (spec.layout || (spec.items.length > 3 ? "lista" : "cartoes")) === "lista";
+    const lista = cp;
     if (lista) {
-      /* lista compacta: uma linha por produto, tudo num cartão só */
-      const n = spec.items.length, X2 = IX + IW;
-      const rows = (draw) => {
-        let yy = y + 14;
+      /* tabela: Produto | Qtde | Unitário | Total (ou só unitário + sacas) */
+      const n = spec.items.length, X2 = IX + IW, tot = spec.items.some((it) => it.total), sac = !tot && spec.items.some((it) => it.sacas);
+      const cols = tot ? [["QTDE", 120], ["UNITÁRIO", 176], ["TOTAL", 196]] : [["QTDE", 130], ["PREÇO UNIT.", 210], ...(sac ? [["EM SACAS", 170]] : [])];
+      const rightW = cols.reduce((a2, c2) => a2 + c2[1], 0), nameW = IW - rightW - 46;
+      const colR = []; { let x = X2; for (let k = cols.length - 1; k >= 0; k--) { colR[k] = x; x -= cols[k][1]; } }
+      const table = (draw) => {
+        let yy = y + 44;
+        if (draw) { T("PRODUTO", IX + 46, yy, font(800, 18), C.gray); cols.forEach(([t], k) => T(t, colR[k], yy, font(800, 18), C.gray, "right")); }
+        yy += 16; if (draw) { g.fillStyle = TH.hdr; g.fillRect(IX, yy, IW, 3); }
+        yy += 3;
         spec.items.forEach((it, i) => {
-          if (draw && i % 2 === 1) { g.fillStyle = "rgba(20,40,28,.028)"; g.fillRect(P2 + 2, yy - 4, CW - 4, 1); }
-          const rightW = 250, nameW = IW - 54 - rightW - 18;
-          g.font = font(700, 28); const nl = wrap(g, it.name, nameW).slice(0, 2);
-          if (nl.length === 2 && wrap(g, it.name, nameW).length > 2) nl[1] = fit(nl[1] + " …", nameW);
-          const ty = yy + 33; let ly = ty;
+          g.font = font(700, 25); const all = wrap(g, it.name, nameW); const nl = all.slice(0, 2);
+          if (all.length > 2) nl[1] = fit(nl[1] + " " + all.slice(2).join(" "), nameW);
+          const ty = yy + 40; let ly = ty + (nl.length - 1) * 31;
+          if (it.note) ly += 27;
           if (draw) {
-            g.fillStyle = TH.tint; rr(g, IX, ty - 27, 40, 36, 10); g.fill();
-            T(String(i + 1).padStart(2, "0"), IX + 20, ty - 2, font(800, 19), TH.hdr, "center");
-            nl.forEach((l, k) => T(l, IX + 54, ty + k * 33, font(700, 28), C.ink));
+            if (i % 2 === 1) { g.fillStyle = "rgba(20,40,28,.035)"; g.fillRect(IX - 14, yy, IW + 28, ly + 20 - yy); }
+            T(String(i + 1).padStart(2, "0"), IX, ty, font(800, 19), TH.gold);
+            nl.forEach((l, k) => T(l, IX + 46, ty + k * 31, font(700, 25), C.ink));
+            if (it.note) { g.font = font(600, 20); T(fit("Obs.: " + it.note, nameW), IX + 46, ty + (nl.length - 1) * 31 + 27, font(600, 20), TH.gold); }
+            const qtyTxt = String(it.qty || "").split(" · ")[0];
+            g.font = font(600, 23); T(fit(qtyTxt, cols[0][1] - 10), colR[0], ty, font(600, 23), C.ink, "right");
+            if (tot) { T(it.price, colR[1], ty, font(600, 23), C.gray, "right"); T(it.total, colR[2], ty, font(800, 25), TH.hdr, "right"); }
+            else { T(it.price + it.per, colR[1], ty, font(800, 25), TH.hdr, "right"); if (sac) T(String(it.sacas || "").replace(/^≈\s*/, "").replace(/ de (soja|milho)/, ""), colR[2], ty, font(700, 21), TH.gold, "right"); }
           }
-          ly += (nl.length - 1) * 33;
-          const meta = it.total ? it.meta : it.qty;
-          if (meta) { ly += 30; if (draw) { g.font = font(500, 23); T(fit(meta, nameW), IX + 54, ly, font(500, 23), C.gray); } }
-          if (it.note) { ly += 28; if (draw) { g.font = font(600, 22); T(fit("Obs.: " + it.note, nameW), IX + 54, ly, font(600, 22), TH.gold); } }
-          if (draw) {
-            if (it.total) T(it.total, X2, ty, font(800, 30), TH.hdr, "right");
-            else { g.font = font(600, 21); const pw = g.measureText(it.per).width; T(it.per, X2, ty, font(600, 21), C.gray, "right"); T(it.price, X2 - pw - 3, ty, font(800, 30), TH.hdr, "right"); }
-            if (it.sacas) T(it.sacas, X2, ty + 30, font(700, 21), TH.gold, "right");
-          }
-          if (it.sacas) ly = Math.max(ly, ty + 30);
-          yy = ly + 19;
-          if (draw && i < n - 1) { g.fillStyle = C.line; g.fillRect(IX, yy, IW, 2); }
-          yy += 4;
+          yy = ly + 20;
+          if (draw && i < n - 1) { g.fillStyle = C.line; g.fillRect(IX, yy, IW, 1); }
+          yy += 1;
         });
-        return yy + 12 - y;
+        return yy + 18 - y;
       };
-      h = rows(false); shadowCard(P2, y + 8, CW, h, 30, C.white, 22); y += 8; rows(true); y += h + 18;
+      h = table(false); shadowCard(P2, y + 8, CW, h, 28, C.white, 22); y += 8; table(true); y += h + 18;
     } else spec.items.forEach((it, i) => {
       const NX = IX + 84, NW = IW - 84;
       const block = (draw) => {
