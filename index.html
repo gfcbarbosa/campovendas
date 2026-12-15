@@ -1708,6 +1708,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .ad-pdfok b{display:block;font-size:.84rem;word-break:break-all}.ad-pdfok small{display:block;font-size:.74rem;color:var(--muted)}
 @media (max-width:360px){.ad-cli{grid-template-columns:1fr}}
 .ad-acts{display:flex;flex-wrap:wrap;gap:8px}.ad-acts .btn{flex:1 1 auto;padding:0 10px}
+.ad-send{grid-template-columns:1fr}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -9237,7 +9238,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <section class="card ad-sec"><h3>${I("file", "sm")} Observação para o cliente</h3>
           <textarea name="obs" rows="2" maxlength="600" placeholder="Opcional. Ex.: frete por conta do cliente; entrega em março." aria-label="Observação para o cliente">${st.obs}</textarea>
           <p class="hint" style="margin:6px 0 0">O cliente vê só o preço final, a quantidade, o total e a data de pagamento. Partida, acréscimo e juros não aparecem.</p></section>
-        <div class="ad-send"><button type="button" class="btn accent" id="ad-img">${I("image", "sm")} Imagem</button><button type="button" class="btn primary" id="ad-pdf">${I("file", "sm")} PDF</button></div>
+        <div class="ad-send"><button type="button" class="btn primary" id="ad-img">${I("image", "sm")} Imagem ou PDF para o cliente</button><span id="ad-pdf" hidden></span></div>
         <div class="ad-acts"><button type="button" class="btn sm" id="ad-wa">${I("wa", "sm")} Texto no WhatsApp</button><button type="button" class="btn sm" id="ad-copy">${I("copy", "sm")} Copiar</button><button type="button" class="btn sm ghost" id="ad-new">${I("plus", "sm")} Nova cotação</button></div>
         <section class="card ad-sec" id="ad-hist" hidden></section>
         <button type="button" class="ad-sticky" id="ad-sticky" hidden></button>
@@ -9314,14 +9315,15 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     $("#ad-add").onclick = () => { st.rows.push({ nome: "", preco: "", qtd: "" }); drawRows(); update(); const ins = view.querySelectorAll(".ad-nome"); ins[ins.length - 1].focus(); };
     /* ----- cotação para o cliente (imagem e PDF no mesmo padrão das propostas) ----- */
     const validRows = () => st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
-    const buildQuote = () => {
+    const buildQuote = (mode) => {
       const pay = payDate(), u = unidL() === "t" ? "t" : "sc", ss = App.state.settings || {};
       const rows = validRows(); let tot = 0;
       const items = rows.map((r) => { const cents = Math.round(calc(r.p, st, pay).final * 100); const qq = r.q > 0 ? r.q : ""; const t = qq ? Math.round(cents * qq) : 0; tot += t;
         return { product_name: (r.nome || "Adubo").trim(), notes: "", quantity: qq, unit: u, final_unit_cents: cents, net_total_cents: t, pay_cond: "A PRAZO", eff_pay_date: pay }; });
-      return { pricing: "gfb", doc_title: "Cotação de adubo", doc_word: "Cotação", doc_file: "Cotacao_adubo", number: st.num || "AD", issue_date: App.todayISO(), consultant: ss.seller_name || "",
-        client: { name: st.cliente.trim() }, items, total_cents: tot, proposal_mode: rows.every((r) => r.q > 0) ? "total" : "unitario", pay_date: pay, notes: st.obs.trim(), delivery_forecast: "",
-        gfb: { variasDatas: false, datasProposta: [], condicao: "", condPadrao: "A PRAZO", aVista: false, misto: false, bag_price_cents: 0, bag_crop: "", sacas: null } };
+      /* mesmo padrão da proposta das cotações (títulos, condição, unitário ou total) */
+      return { pricing: "gfb", number: st.num || "AD", issue_date: App.todayISO(), consultant: ss.seller_name || "",
+        client: { name: st.cliente.trim() }, items, total_cents: tot, proposal_mode: mode || "unitario", pay_date: pay, notes: st.obs.trim(), delivery_forecast: "",
+        gfb: { variasDatas: false, datasProposta: [], condicao: "A PRAZO", condPadrao: "A PRAZO", aVista: false, misto: false, bag_price_cents: 0, bag_crop: "", sacas: null } };
     };
     const hist = () => { try { const h = JSON.parse((App.state.settings || {}).adubo_hist || "[]"); return Array.isArray(h) ? h : []; } catch (e) { return []; } };
     const ready = () => {
@@ -9333,7 +9335,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     /* dá o número (AD-1, AD-2…) e guarda na lista de cotações de adubo (sincroniza entre aparelhos) */
     const record = async () => {
       if (!st.num) { const n = (Number((App.state.settings || {}).adubo_n) || 0) + 1; st.num = "AD-" + n; App.state.settings = await App.put("/api/settings", { adubo_n: String(n) }); $("#ad-num").textContent = "Nº " + st.num; }
-      const q = buildQuote();
+      const q = buildQuote("total");
       const e = { num: st.num, date: App.todayISO(), cliente: st.cliente.trim(), fone: st.fone, rows: st.rows, partida: st.partida, pay: payDate(), acresc: st.acresc, juros: st.juros, tipo: st.tipo, unid: st.unid, obs: st.obs, total: q.total_cents, first: q.items[0] ? q.items[0].final_unit_cents : 0 };
       const h = [e, ...hist().filter((x) => x.num !== st.num)].slice(0, 40);
       App.state.settings = await App.put("/api/settings", { adubo_hist: JSON.stringify(h) }); save(); drawHist();
@@ -9350,20 +9352,32 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       box.querySelectorAll("[data-rmh]").forEach((b) => (b.onclick = async () => { if (!(await App.confirm(`Tirar a cotação ${b.dataset.rmh} da lista?`))) return;
         App.state.settings = await App.put("/api/settings", { adubo_hist: JSON.stringify(hist().filter((x) => x.num !== b.dataset.rmh)) }); drawHist(); }));
     }
-    $("#ad-img").onclick = async () => { if (!ready()) return; await record(); await App.docImage("quote", buildQuote(), {}); };
-    $("#ad-pdf").onclick = async () => {
-      if (!ready()) return; await record();
-      const make = async () => { const f = await window.Docs.gfbPdf(buildQuote(), {}); return new File([f.data], f.filename, { type: "application/pdf" }); };
-      let file; App.toast("Gerando PDF…");
-      try { file = await make(); } catch (e) { console.error(e); App.toast("Erro ao gerar o PDF: " + (e.message || e), "error"); return; }
+    /* PDF pronto: janela para enviar (WhatsApp, e-mail, salvar) */
+    const sendPdf = async (mode, logo) => {
+      let f; App.toast("Gerando PDF…");
+      try { f = await window.Docs.gfbPdf(buildQuote(mode), { mode, logo }); } catch (e) { console.error(e); App.toast("Erro ao gerar o PDF: " + (e.message || e), "error"); return; }
+      const file = new File([f.data], f.filename, { type: "application/pdf" });
       App.modal({
-        title: "PDF da cotação",
-        body: html`<div class="ad-pdfok">${I("file")}<span><b id="ad-pfn">${file.name}</b><small id="ad-psz">${Math.max(1, Math.round(file.size / 1024))} KB · pronto para enviar</small></span></div>
-          <div class="form">${raw(App.logoField())}</div>`.s,
+        title: "PDF da proposta",
+        body: html`<div class="ad-pdfok">${I("file")}<span><b id="ad-pfn">${file.name}</b><small>${Math.max(1, Math.round(file.size / 1024))} KB · pronto para enviar</small></span></div>`.s,
         actions: [{ label: "Enviar PDF", cls: "primary", onClick: async (close) => { if (await App.shareFile(file)) close(1); } }],
-        onOpen: (m) => App.bindLogoField(m, async () => { try { file = await make(); m.querySelector("#ad-psz").textContent = `${Math.max(1, Math.round(file.size / 1024))} KB · pronto para enviar`; } catch (e) { App.toast("Erro ao gerar o PDF", "error"); } }),
       });
     };
+    /* mesma janela da proposta das cotações: unitário ou total + logo, depois imagem ou PDF */
+    const openSend = async () => {
+      if (!ready()) return; await record();
+      const ss = App.state.settings || {}, temQtd = validRows().every((r) => r.q > 0);
+      App.modal({
+        title: "Proposta para o cliente",
+        body: html`<form class="form">${field("mode", "Exibir na proposta", { type: "select", value: temQtd ? ss.gfb_proposal_mode || "unitario" : "unitario", options: temQtd ? [["unitario", "Somente unitário"], ["total", "Unitário e total"]] : [["unitario", "Somente unitário"]] })}
+          ${raw(App.logoField())}
+          <p class="hint">Escolha o formato: <b>imagem</b> abre direto no WhatsApp do cliente, como foto; o <b>PDF</b> fica como documento.${temQtd ? "" : " Para mostrar o total, preencha a quantidade de todos os adubos."}</p></form>`.s,
+        actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", buildQuote(v.mode), { mode: v.mode, logo: v.logo }); } },
+          { label: "Gerar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await sendPdf(v.mode, v.logo); } }],
+        onOpen: (m) => App.bindLogoField(m),
+      });
+    };
+    $("#ad-img").onclick = openSend; $("#ad-pdf").onclick = openSend;
     $("#ad-new").onclick = () => { st.rows = [{ nome: "", preco: "", qtd: "" }]; st.cliente = ""; st.fone = ""; st.obs = ""; st.num = ""; st.pay = ""; save(); App.render(); window.scrollTo(0, 0); };
     { const ci = view.querySelector("[name=cliente]"); ci.addEventListener("change", () => { const c = clients.find((x) => x.name.toLowerCase() === ci.value.trim().toLowerCase()); const fo = view.querySelector("[name=fone]"); if (c && c.phone && !fo.value) { fo.value = c.phone; update(); } }); }
     $("#ad-copy").onclick = async () => { const t = text(); try { await navigator.clipboard.writeText(t); App.toast("Copiado", "ok"); } catch (e) { App.waShare("", t, "Preço do adubo"); } };
