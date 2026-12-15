@@ -1548,6 +1548,49 @@ input,select,textarea{border-radius:14px}
 .qs-tile.big{background:var(--cta)!important;color:var(--cta-ink)!important;border-color:var(--cta)!important}
 .qs-tile.big .qs-ic{background:var(--hdr)!important;color:#fff!important}
 .qs-tile.big .tiny,.qs-tile.big b{color:var(--cta-ink)!important}
+/* calculadora de preço do adubo */
+.ad{display:flex;flex-direction:column;gap:12px}
+.ad-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 8px}.ad-sec h3 svg{color:var(--primary)}
+.ad-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ad-h h3{margin:0}
+.seg.sm button{height:32px;font-size:.74rem;padding:0 10px}
+.ad-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ad-rn{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:var(--hdr);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:6px}
+.ad-rf{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ad-rf input{width:100%;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);font:inherit;color:var(--ink);box-sizing:border-box}
+.ad-nome{font-weight:700}
+.ad-r2{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.ad-r2 label{display:flex;flex-direction:column;gap:4px}.ad-r2 span{font-size:.68rem;font-weight:800;color:var(--muted)}
+.ad-r2 input{text-align:right;font-weight:800;font-size:1rem}
+.ad-row [data-k=preco]{background:#FFFBEA;border-color:#EBD27A}
+.ad-del{margin-top:4px}
+#ad-add{margin-top:10px}
+.ad-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ad-chips .chip.on{background:var(--hdr);color:#fff;border-color:var(--hdr)}
+.ad-hero{border-radius:26px;padding:16px;color:#fff;background:radial-gradient(70% 60% at 100% 0%,color-mix(in srgb,var(--gold) 26%,transparent) 0%,transparent 60%),linear-gradient(150deg,var(--hdr2),var(--hdr) 55%,var(--deep));box-shadow:0 14px 30px rgba(18,48,29,.2)}
+.ad-hh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.66rem;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.7)}
+.ad-pill{background:var(--gold);color:var(--deep);border-radius:999px;padding:4px 9px;letter-spacing:0;font-size:.72rem;white-space:nowrap}
+.ad-item{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px}
+.ad-it{min-width:0}.ad-it b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ad-it small{font-size:.74rem;color:rgba(255,255,255,.75)}
+.ad-iv{text-align:right;flex:0 0 auto}.ad-iv b{display:block;font-family:var(--font-display);font-size:1.7rem;font-weight:800;letter-spacing:-.04em;line-height:1.05}.ad-iv small{font-size:.72rem;color:rgba(255,255,255,.75)}
+.ad-br{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);font-size:.72rem;color:rgba(255,255,255,.78)}
+.ad-br .t{color:var(--gold);font-weight:800}
+.ad-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:.85rem}.ad-tot b{font-size:1.3rem}
+.ad-warn{margin-top:10px;font-size:.78rem;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px}
+.ad-empty{display:flex;align-items:center;gap:10px;padding:16px;border-radius:22px;border:1.5px dashed color-mix(in srgb,var(--muted) 40%,transparent);color:var(--muted);font-size:.88rem}
+.ad-empty svg{width:22px;height:22px;color:var(--primary);flex:0 0 22px}
+.ad-tbl{overflow-x:auto;margin:0 -4px}
+.ad-tr{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(auto-fit,minmax(92px,1fr));gap:6px;padding:9px 4px;border-top:1px solid var(--line);align-items:center;min-width:420px}
+.ad-tr.h{border-top:0;font-size:.7rem;font-weight:800;color:var(--muted);line-height:1.2}.ad-tr.h small{font-weight:600}
+.ad-tr span{font-size:.86rem;font-weight:800;text-align:right}.ad-tr span:first-child{text-align:left;font-weight:700}
+.ad-tr span:first-child small{display:block;font-size:.68rem;color:var(--muted);font-weight:600}
+.ad-tr span.on{color:var(--primary);background:var(--tint);border-radius:8px;padding:4px 6px}
+.ad-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.ad-sticky{position:sticky;bottom:calc(86px + var(--sab));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;border-radius:18px;border:0;background:var(--hdr);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(18,48,29,.28)}
+.ad-sticky[hidden]{display:none}
+.ad-sticky span{display:flex;flex-direction:column;min-width:0}.ad-sticky small{font-size:.7rem;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-sticky b{font-family:var(--font-display);font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
+.ad-sticky em{font-style:normal;font-size:.8rem;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:4px;white-space:nowrap}
+@media(min-width:900px){.ad-sticky{bottom:12px}}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -7874,7 +7917,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       </div>
       <div class="h6-tiles">
         ${tile("#/cotacoes/nova", "plus", "Cotação", { hi: true })}${tile("#/pedido-anterior", "truck", "Pedido")}${tile("#/preco", "tag", "Calcular preço")}${tile("#/calculadora", "calc", "Juros")}
-        ${tile("#/penhor", "farm", "Penhor")}${tile("#/visita-tecnica", "camera", "Visita técnica")}${tile("#/solo", "sprout", "Solo")}</div>
+        ${tile("#/penhor", "farm", "Penhor")}${tile("#/visita-tecnica", "camera", "Visita técnica")}${tile("#/solo", "sprout", "Solo")}${tile("#/adubo", "layers", "Preço adubo")}</div>
       <div class="h6-kpis">${kpi("#/cotacoes", "file", "Negociação", brl(s.open_quotes_cents).replace(/,\d\d$/, ""), `${s.open_quotes} ${s.open_quotes === 1 ? "cotação" : "cotações"}`)}
         ${kpi("#/vendas", "truck", "A entregar", toDeliver.length ? brl(delivCents).replace(/,\d\d$/, "") : "Nada", `${toDeliver.length} ${toDeliver.length === 1 ? "venda" : "vendas"}`)}
         ${kpi("#/tarefas", "calendar", "Agenda", `${dayOpen.length} hoje`, late.length ? `${late.length} atrasada${late.length === 1 ? "" : "s"}` : "em dia")}</div>
@@ -8031,7 +8074,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/regras-cotacao", "percent", "Regras da cotação", "juros, preço à vista, safra e penhor")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
-        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/adubo", "layers", "Preço do adubo", "partida + acréscimo + juros até a data do cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       ${demo.demo_clients ? html`<div class="card tight"><div class="row between"><div class="small">Há dados de exemplo [DEMO].</div><button class="btn sm danger" id="cleardemo">Apagar exemplos</button></div></div>` : ""}
@@ -8917,6 +8960,156 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       } catch (err) { App.toast(err.message || "Não foi possível salvar", "error"); }
     };
   }, { tab: "mais" });
+})();
+
+/* ---- adubo.js ---- */
+/* Calculadora de preço do adubo.
+   Preço de partida (à vista, pago ao fornecedor numa data) + acréscimo da negociação (%) + juros ao mês
+   contados da data de pagamento ao fornecedor até a data em que o cliente paga.
+   Juros composto (igual à cotação: × (1 + juros) ^ (dias ÷ 30)) ou simples (× (1 + juros × dias ÷ 30)). */
+(function () {
+  "use strict";
+  const { html, route, field } = App;
+  const I = App.icon;
+  const LS = "cv_adubo";
+  const n2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const n1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+  const brl = (v) => "R$ " + n2.format(v);
+  const num = (s) => { if (s === null || s === undefined || s === "") return NaN; const t = String(s).trim().replace(/\s/g, ""); return Number(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); };
+  const dec = (v) => (v === "" || v === null || v === undefined || isNaN(v) ? "" : String(v).replace(".", ","));
+  const days = (a, b) => Math.round((Date.parse(b + "T12:00:00") - Date.parse(a + "T12:00:00")) / 864e5);
+  const br = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+  const load = () => { try { return JSON.parse(App.ls(LS) || "null"); } catch (e) { return null; } };
+
+  /* fator de juros entre a partida e o pagamento do cliente */
+  function calc(base, st, payIso) {
+    const d = Math.max(0, days(st.partida, payIso));
+    const ac = (num(st.acresc) || 0) / 100, j = (num(st.juros) || 0) / 100;
+    const comAc = base * (1 + ac);
+    const f = st.tipo === "simples" ? 1 + j * (d / 30) : Math.pow(1 + j, d / 30);
+    const final = Math.round(comAc * f * 100) / 100;
+    return { d, meses: d / 30, comAc, final, acR: comAc - base, jurR: final - comAc, pct: base ? (final / base - 1) * 100 : 0 };
+  }
+  /* próximas datas de safra/safrinha depois da partida */
+  function seasonDates(partida) {
+    const st = App.state.settings || {};
+    const dm = (s, def) => (/^\d{2}\/\d{2}$/.test(s || "") ? s : def);
+    const sa = dm(st.gfb_safra, "30/04").split("/"), si = dm(st.gfb_safrinha, "30/08").split("/");
+    const y0 = Number(partida.slice(0, 4)); const out = [];
+    for (let y = y0; y <= y0 + 2; y++) {
+      out.push([`${y}-${si[1]}-${si[0]}`, "Safrinha"]); out.push([`${y}-${sa[1]}-${sa[0]}`, "Safra"]);
+    }
+    return out.filter(([d]) => d > partida).sort((a, b) => a[0].localeCompare(b[0])).slice(0, 3);
+  }
+
+  route("/adubo", async (view) => {
+    const s0 = load() || {};
+    const st = {
+      rows: Array.isArray(s0.rows) && s0.rows.length ? s0.rows : [{ nome: "", preco: "", qtd: "" }],
+      partida: s0.partida && s0.partida >= App.todayISO() ? s0.partida : App.addDays(App.todayISO(), 30),
+      acresc: s0.acresc != null ? s0.acresc : "3",
+      juros: s0.juros != null ? s0.juros : String(App.state.settings.gfb_rate || "1.49").replace(".", ","),
+      tipo: s0.tipo === "simples" ? "simples" : "composto",
+      unid: s0.unid || "t",
+      pay: s0.pay || "",
+    };
+    const save = () => App.ls(LS, JSON.stringify(st));
+    view.innerHTML = html`${App.backLink("#/", "Início")}
+      <h1>Preço do adubo</h1>
+      <p class="small muted" style="margin:-4px 0 12px">Preço de partida à vista + acréscimo da negociação + juros ao mês da data em que você paga o fornecedor até a data em que o cliente paga.</p>
+      <div class="ad">
+        <section class="card form ad-sec"><div class="ad-h"><h3>${I("layers", "sm")} Adubos</h3>
+            <div class="seg sm" role="group" aria-label="Unidade do preço"><button type="button" data-unid="t">por tonelada</button><button type="button" data-unid="sc">por saco</button></div></div>
+          <div id="ad-rows"></div>
+          <button type="button" class="btn ghost sm" id="ad-add">${I("plus", "sm")} Outro adubo</button></section>
+        <section class="card form ad-sec"><h3>${I("percent", "sm")} Condição da negociação</h3>
+          <div class="f2">${field("partida", "Pago ao fornecedor em", { type: "date", value: st.partida, required: true })}
+            ${field("acresc", "Acréscimo da negociação (%)", { value: dec(st.acresc), inputmode: "decimal", placeholder: "0" })}</div>
+          <div class="f2">${field("juros", "Juros ao mês (%)", { value: dec(st.juros), inputmode: "decimal" })}
+            <div class="field"><span class="fl">Tipo de juros</span><div class="seg" role="group" aria-label="Tipo de juros"><button type="button" data-tipo="composto">Composto</button><button type="button" data-tipo="simples">Simples</button></div></div></div>
+          <p class="hint" id="ad-tipo-h"></p></section>
+        <section class="card form ad-sec"><h3>${I("calendar", "sm")} Data de pagamento do cliente</h3>
+          ${field("pay", "Cliente paga em", { type: "date", value: st.pay, hint: "Qualquer data. Os botões abaixo são só atalhos." })}
+          <div class="ad-chips" id="ad-chips" aria-label="Atalhos de data"></div></section>
+        <div class="ad-res" id="ad-res" aria-live="polite"></div>
+        <section class="card ad-sec" id="ad-cmp"></section>
+        <div class="ad-acts"><button type="button" class="btn" id="ad-copy">${I("copy", "sm")} Copiar</button><button type="button" class="btn primary" id="ad-wa">${I("wa", "sm")} Enviar no WhatsApp</button></div>
+        <button type="button" class="ad-sticky" id="ad-sticky" hidden></button>
+        <p class="tiny muted" style="margin:4px 2px 18px">Dias contados da data de pagamento ao fornecedor até a data do cliente; mês = 30 dias. Se o cliente pagar antes do fornecedor, não entra juros.</p>
+      </div>`.s;
+    const $ = (q) => view.querySelector(q);
+    const unidL = () => (st.unid === "sc" ? "saco" : "t");
+    const drawRows = () => {
+      $("#ad-rows").innerHTML = st.rows.map((r, i) => html`<div class="ad-row" data-i="${i}">
+          <div class="ad-rn">${String(i + 1).padStart(2, "0")}</div>
+          <div class="ad-rf">
+            <input class="ad-nome" data-k="nome" value="${r.nome}" placeholder="Adubo (ex.: 04-14-08, KCl)" aria-label="Nome do adubo ${i + 1}" maxlength="60">
+            <div class="ad-r2"><label><span>Preço de partida (R$/${unidL()})</span><input data-k="preco" inputmode="decimal" value="${r.preco}" placeholder="0,00" aria-label="Preço de partida do adubo ${i + 1}"></label>
+              <label><span>Quantidade (${unidL() === "t" ? "t" : "sacos"})</span><input data-k="qtd" inputmode="decimal" value="${r.qtd}" placeholder="opcional" aria-label="Quantidade do adubo ${i + 1}"></label></div></div>
+          ${st.rows.length > 1 ? html`<button type="button" class="icon-btn sm ad-del" data-del="${i}" aria-label="Tirar adubo ${i + 1}">${I("xmark", "sm")}</button>` : ""}</div>`).map(String).join("");
+      $("#ad-rows").querySelectorAll("input").forEach((inp) => (inp.oninput = () => { st.rows[Number(inp.closest(".ad-row").dataset.i)][inp.dataset.k] = inp.value; update(); }));
+      $("#ad-rows").querySelectorAll("[data-del]").forEach((b) => (b.onclick = () => { st.rows.splice(Number(b.dataset.del), 1); drawRows(); update(); }));
+    };
+    const payDate = () => st.pay || (seasonDates(st.partida)[0] || [App.addDays(st.partida, 180)])[0];
+    const fillPay = () => { const el = view.querySelector("[name=pay]"); if (el && !el.value) { st.pay = payDate(); el.value = st.pay; } };
+    function update() {
+      const f = App.readForm(view.querySelector(".ad"));
+      st.partida = f.partida || st.partida; st.acresc = f.acresc; st.juros = f.juros; st.pay = f.pay || st.pay;
+      view.querySelectorAll("[data-unid]").forEach((b) => b.classList.toggle("on", b.dataset.unid === st.unid));
+      view.querySelectorAll("[data-tipo]").forEach((b) => b.classList.toggle("on", b.dataset.tipo === st.tipo));
+      $("#ad-tipo-h").textContent = st.tipo === "simples" ? "Simples: juros do mês × número de meses (sem juros sobre juros)." : "Composto: igual à cotação — juros sobre juros, proporcional aos dias.";
+      const sd = seasonDates(st.partida);
+      const pay = payDate();
+      // só redesenha os atalhos quando as datas mudam (senão o toque logo após digitar se perde)
+      const key = sd.map(([d]) => d).join(",");
+      if ($("#ad-chips").dataset.key !== key) {
+        $("#ad-chips").dataset.key = key;
+        $("#ad-chips").innerHTML = sd.map(([d, l]) => html`<button type="button" class="chip" data-pd="${d}">${l} ${br(d)}</button>`).map(String).join("");
+        $("#ad-chips").querySelectorAll("[data-pd]").forEach((b) => (b.onclick = () => { st.pay = b.dataset.pd; view.querySelector("[name=pay]").value = b.dataset.pd; update(); }));
+      }
+      $("#ad-chips").querySelectorAll("[data-pd]").forEach((b) => b.classList.toggle("on", b.dataset.pd === pay));
+      const rows = st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
+      const u = unidL();
+      if (!rows.length) {
+        $("#ad-res").innerHTML = html`<div class="ad-empty">${I("calc")}<span>Digite o preço de partida do adubo para ver o preço final.</span></div>`.s;
+        $("#ad-cmp").hidden = true; $("#ad-sticky").hidden = true; save(); return;
+      }
+      const lateNote = days(st.partida, pay) <= 0 ? html`<div class="ad-warn">O cliente paga antes ou no dia do pagamento ao fornecedor: sem juros, só o acréscimo.</div>` : "";
+      let totF = 0, totQ = 0;
+      $("#ad-res").innerHTML = html`<div class="ad-hero">
+          <div class="ad-hh"><span>PREÇO FINAL · CLIENTE PAGA EM ${br(pay)}</span><span class="ad-pill">${calc(rows[0].p, st, pay).d} dias</span></div>
+          ${rows.map((r) => { const c = calc(r.p, st, pay); if (r.q > 0) { totF += c.final * r.q; totQ += r.q; }
+            return html`<div class="ad-item"><div class="ad-it"><b>${r.nome || "Adubo"}</b>${r.q > 0 ? html`<small>${n1.format(r.q)} ${u === "t" ? "t" : "sacos"} · ${brl(c.final * r.q)}</small>` : ""}</div>
+              <div class="ad-iv"><b>${brl(c.final)}</b><small>/${u}${u === "t" ? ` · ${brl(c.final / 20)}/sc 50 kg` : ""}</small></div></div>
+              <div class="ad-br"><span>Partida ${brl(r.p)}</span><span>+ ${dec(st.acresc) || "0"}% = ${brl(c.comAc)}</span><span>+ juros ${n2.format(num(st.juros) || 0)}% a.m. × ${n2.format(c.meses)} meses = ${brl(c.jurR)}</span><span class="t">Total +${n2.format(c.pct)}% sobre a partida</span></div>`; })}
+          ${totQ > 0 && rows.length > 1 ? html`<div class="ad-tot"><span>Total do pedido</span><b>${brl(totF)}</b></div>` : ""}
+          ${lateNote}</div>`.s;
+      { const c0 = calc(rows[0].p, st, pay); const sb = $("#ad-sticky"); sb.hidden = false;
+        sb.innerHTML = html`<span><small>${rows.length > 1 ? `${rows[0].nome || "Adubo"} · ` : ""}cliente paga ${br(pay)}</small><b>${brl(c0.final)}/${u}</b></span><em>+${n2.format(c0.pct)}% ${I("right", "sm")}</em>`.s;
+        sb.onclick = () => $("#ad-res").scrollIntoView({ behavior: "smooth", block: "start" }); }
+      // comparação de datas
+      const dts = [...new Map([...sd, ...(st.pay && !sd.some(([d]) => d === st.pay) ? [[st.pay, "Data escolhida"]] : [])]).entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      $("#ad-cmp").hidden = false;
+      $("#ad-cmp").innerHTML = html`<h3>${I("calendar", "sm")} Comparar datas de pagamento</h3>
+        <div class="ad-tbl" role="table"><div class="ad-tr h" role="row"><span role="columnheader">Adubo</span>${dts.map(([d, l]) => html`<span role="columnheader">${l}<br><small>${br(d)} · ${Math.max(0, days(st.partida, d))} d</small></span>`)}</div>
+          ${rows.map((r) => html`<div class="ad-tr" role="row"><span role="cell">${r.nome || "Adubo"}<small>partida ${brl(r.p)}</small></span>${dts.map(([d]) => html`<span role="cell" class="${d === pay ? "on" : ""}">${brl(calc(r.p, st, d).final)}</span>`)}</div>`)}</div>`.s;
+      save();
+    }
+    const text = () => {
+      const pay = payDate(); const u = unidL();
+      const rows = st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
+      return [`*Preço do adubo* — pagamento em ${br(pay)}`, ...rows.map((r) => { const c = calc(r.p, st, pay); return `• ${r.nome || "Adubo"}: ${brl(c.final)}/${u}${r.q > 0 ? ` (${n1.format(r.q)} ${u === "t" ? "t" : "sacos"} = ${brl(c.final * r.q)})` : ""}`; })].join("\n");
+    };
+    view.querySelector(".ad").addEventListener("input", (e) => { if (!e.target.closest("#ad-rows")) update(); });
+    view.querySelector(".ad").addEventListener("change", (e) => { if (!e.target.closest("#ad-rows")) update(); });
+    view.querySelectorAll("[data-tipo]").forEach((b) => (b.onclick = () => { st.tipo = b.dataset.tipo; update(); }));
+    view.querySelectorAll("[data-unid]").forEach((b) => (b.onclick = () => { st.unid = b.dataset.unid; drawRows(); update(); }));
+    $("#ad-add").onclick = () => { st.rows.push({ nome: "", preco: "", qtd: "" }); drawRows(); update(); const ins = view.querySelectorAll(".ad-nome"); ins[ins.length - 1].focus(); };
+    $("#ad-copy").onclick = async () => { const t = text(); try { await navigator.clipboard.writeText(t); App.toast("Copiado", "ok"); } catch (e) { App.waShare("", t, "Preço do adubo"); } };
+    $("#ad-wa").onclick = () => App.waShare("", text(), "Preço do adubo");
+    App.adubo = { calc, seasonDates };
+    drawRows(); fillPay(); update();
+  }, { tab: "inicio" });
 })();
 
 /* ---- gfb_ui.js ---- */
