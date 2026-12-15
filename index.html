@@ -1612,6 +1612,53 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .ad-tipo{display:flex;margin-top:10px}.ad-tipo button{flex:1}
 .ad-sec>.ad-h{margin-bottom:6px}
 .ci-lay{display:flex;margin:10px 0 4px}.ci-lay button{flex:1}
+/* documentos dos clientes */
+.dc-hero{display:flex;align-items:center;gap:14px;margin-top:6px;padding:18px;border-radius:26px;color:#fff;background:radial-gradient(70% 60% at 100% 0%,color-mix(in srgb,var(--gold) 26%,transparent) 0%,transparent 60%),linear-gradient(150deg,var(--hdr2),var(--hdr) 55%,var(--deep));box-shadow:0 14px 30px rgba(18,48,29,.2)}
+.dc-hero .grow{flex:1;min-width:0}.dc-hero h1{margin:4px 0 2px;color:#fff;font-size:1.3rem;line-height:1.15}
+.dc-lbl{font-size:.66rem;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.65)}.dc-sub{font-size:.82rem;color:rgba(255,255,255,.8)}
+.dc-ring{position:relative;width:64px;height:64px;flex:0 0 64px}.dc-ring svg{width:64px;height:64px}.dc-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800}
+.dc-ask{width:100%;margin-top:12px;background:#25D366;color:#fff;border-color:#25D366;justify-content:center}
+.dc-ask svg{color:#fff;stroke:#fff}
+.dc-note{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:.8rem;background:var(--accent-soft);color:var(--accent-ink);border-radius:14px;padding:10px 12px}
+.dc-group{margin-top:12px}.dc-group h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:.95rem}.dc-group h3 svg{color:var(--primary)}
+.dc-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.dc-group h3+.dc-item{border-top:0}
+.dc-item .grow{flex:1;min-width:0}.dc-item b{display:block;font-size:.88rem;line-height:1.25}
+.dc-item small{display:block;font-size:.74rem;color:var(--muted);font-weight:600;margin-top:2px}
+.dc-st{width:26px;height:26px;flex:0 0 26px;border-radius:50%;border:2px solid #C9D3CD;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;margin-top:1px}
+.dc-item.ok .dc-st{background:var(--primary);border-color:var(--primary);color:#fff}.dc-item.ok .dc-st svg{width:14px;height:14px}
+.dc-item.vencido .dc-st{background:#FDE3DF;border-color:#E5483B;color:#B42318}.dc-item.vencido small{color:#B42318}
+.dc-item.falta small{color:#B42318}
+.dc-item.na{opacity:.55}.dc-item.na .dc-st{border-style:dashed}
+.dc-add{width:36px;height:36px;flex:0 0 36px;border-radius:12px;border:0;background:var(--cta);color:var(--cta-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dc-item.ok .dc-add{background:var(--tint);color:var(--primary)}
+.dc-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dc-th{position:relative;width:52px;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);overflow:hidden;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dc-th img{width:100%;height:100%;object-fit:cover}.dc-th span{font-size:.66rem;font-weight:800;color:#B42318}
+.dc-th i{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--gold);border:1.5px solid #fff}
+.dc-na{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.dc-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dc-pk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:18px;border:1px solid var(--line);background:var(--card);font:inherit;color:var(--ink);cursor:pointer}
+.dc-pk:first-child{background:var(--cta);border-color:var(--cta);color:var(--cta-ink)}
+.dc-pk svg{width:26px;height:26px}.dc-pk b{font-size:.9rem}.dc-pk span{font-size:.72rem;color:var(--muted)}.dc-pk:first-child span{color:var(--cta-ink);opacity:.75}
+.dc-view{min-height:120px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.85rem}
+.dc-view img{max-width:100%;max-height:60vh;border-radius:14px;border:1px solid var(--line)}
+.dc-pdf{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;color:var(--ink)}.dc-pdf svg{width:40px;height:40px;color:#B42318}.dc-pdf span{font-size:.76rem;color:var(--muted)}
+.dc-search{display:flex;align-items:center;gap:8px;height:50px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);margin:4px 0 6px}
+.dc-search input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:.95rem;color:var(--ink);outline:none}.dc-search>span{color:var(--muted);display:flex}
+.dc-list{padding:4px 14px}
+.dc-row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer}
+.dc-list>.dc-row:first-child{border-top:0}
+.dc-row .grow{flex:1;min-width:0}.dc-row b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dc-row small{display:block;font-size:.74rem;color:var(--muted);font-weight:600}
+.dc-row>svg{color:var(--muted);width:15px;height:15px}
+.dc-ic{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--tint);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
+.dc-ic img{width:100%;height:100%;object-fit:cover}.dc-ic.ok{background:var(--primary);color:#fff}.dc-ic.warn{background:#FDE3DF;color:#B42318}
+.dc-setup{margin-top:12px;border-radius:18px;background:#FFF7DB;border:1px solid #F0D88A;padding:12px 14px}
+.dc-setup summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;cursor:pointer;list-style:none}.dc-setup summary::-webkit-details-marker{display:none}
+.dc-setup summary span{flex-basis:100%;font-size:.76rem;color:var(--muted)}
+.dc-setup ol{margin:10px 0;padding-left:20px;font-size:.84rem;line-height:1.5}
+.dc-setup pre{white-space:pre-wrap;word-break:break-word;font-size:.66rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;max-height:180px;overflow:auto}
+.dc-item.falta.cond small{color:var(--muted)}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -1973,6 +2020,33 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     },
   };
   let resolveReady; const ready = new Promise((r) => (resolveReady = r));
+  /* ---------- arquivos grandes (documentos dos clientes) no Storage do Supabase ----------
+     Ficam fora da sincronização: cada aparelho baixa só o arquivo que abrir. Pasta = id do usuário. */
+  const BUCKET = "documentos";
+  async function storageCall(method, path, body, ctype) {
+    if (!sess) throw { code: "offline" };
+    if (sess.expires_at - 60 < Date.now() / 1000) { try { await refresh(); } catch (e) { throw { code: "offline" }; } }
+    const url = API + "/storage/v1/object/" + (method === "GET" ? "authenticated/" : "") + BUCKET + "/" + path.split("/").map(enc).join("/");
+    const go = () => fetch(url, { method, headers: { apikey: KEY, Authorization: "Bearer " + sess.access_token, ...(ctype ? { "Content-Type": ctype, "x-upsert": "true", "cache-control": "max-age=31536000" } : {}) }, body });
+    let r;
+    try { r = await go(); } catch (e) { throw { code: "offline" }; }
+    if (r.status === 401) { try { await refresh(); r = await go(); } catch (e) { throw { code: "offline" }; } }
+    if (!r.ok) {
+      const d = await r.json().catch(() => null); const m = (d && (d.message || d.error)) || "";
+      if (/bucket not found/i.test(m) || (r.status === 404 && /bucket/i.test(m))) throw { code: "nobucket", message: m };
+      if (/row-level security|policy|unauthorized/i.test(m) || r.status === 403) throw { code: "nopolicy", message: m };
+      if (r.status === 404 || /not found/i.test(m)) throw { code: "notfound", message: m };
+      if (r.status === 413 || /too large|exceeded/i.test(m)) throw { code: "toolarge", message: m };
+      throw { code: "server", status: r.status, message: m || `Erro ${r.status}` };
+    }
+    return r;
+  }
+  window.CV_FILES = {
+    uid: () => (sess && sess.user ? sess.user.id : null),
+    async put(name, blob) { await storageCall("POST", sess.user.id + "/" + name, blob, blob.type || "application/octet-stream"); return true; },
+    async get(name) { const r = await storageCall("GET", sess.user.id + "/" + name); return await r.blob(); },
+    async del(name) { try { await storageCall("DELETE", sess.user.id + "/" + name); } catch (e) { if (e.code !== "notfound") throw e; } return true; },
+  };
   window.claude = { use: async (name) => { await ready; return { db, user, downloads }[name] || null; } };
   window.CV_SERVER = {
     email: "", name: "",
@@ -2438,7 +2512,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const CHUNK = 100;
   const TABLES = ["clients", "farms", "fields", "crop_cycles", "products", "needs", "quotes", "quote_items", "sales", "sale_items",
     "sale_returns", "sale_return_items", "receipts", "deliveries", "delivery_items", "plan_templates", "plan_steps", "visits",
-    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas", "penhores"];
+    "photos", "tasks", "notes", "goals", "commission_rules", "day_overrides", "audit_log", "counters", "settings", "receitas", "penhores", "documents"];
   const S = (B.store = { t: {}, maxId: {}, dirty: new Set(), dirtyRows: new Map(), journal: null, db: null, base: null, media: null, pendingWrites: 0, mem: false, lastError: null });
   TABLES.forEach((t) => { S.t[t] = new Map(); S.maxId[t] = 0; });
   const ck = (table, id) => `${table}~${Math.floor(id / CHUNK)}`;
@@ -2629,7 +2703,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", gfb_bag_crop: "soja", gfb_safra: "30/04", gfb_safrinha: "30/08", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", doc_na: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -5289,6 +5363,41 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("GET", "/api/client-names", () => ({ clients: B.filter("clients", (c) => !c.deleted_at).map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) }));
 })();
 
+/* ---- b9_docs.js ---- */
+/* Documentos dos clientes: os dados (cliente, tipo, data) ficam na base sincronizada;
+   o arquivo em si fica no Storage do Supabase (ou só no aparelho, enquanto não sobe). */
+(function () {
+  "use strict";
+  const B = window.Backend;
+  const route = B.route;
+  const S = (d, k, n) => String(d[k] == null ? "" : d[k]).trim().slice(0, n);
+  const row = (d) => ({ ...d, client_name: d.client_id ? ((B.get("clients", d.client_id) || {}).name || "") : "" });
+  const vals = (d, cur) => {
+    const cid = B.intOrNone(d.client_id !== undefined ? d.client_id : cur && cur.client_id);
+    if (!cid) throw new B.ApiError(400, "Escolha o cliente");
+    B.owned("clients", cid, "Cliente");
+    const out = { client_id: cid };
+    if (d.tipo !== undefined) out.tipo = S(d, "tipo", 40) || "outro";
+    if (d.nome !== undefined) out.nome = S(d, "nome", 120);
+    if (d.file !== undefined) out.file = S(d, "file", 200);
+    if (d.mime !== undefined) out.mime = S(d, "mime", 80);
+    if (d.size !== undefined) out.size = Math.max(0, Math.round(Number(d.size) || 0));
+    if (d.thumb !== undefined) out.thumb = typeof d.thumb === "string" && d.thumb.length < 60000 && d.thumb.startsWith("data:image/") ? d.thumb : "";
+    if (d.doc_date !== undefined) out.doc_date = d.doc_date ? B.dateIso(d.doc_date, "Data do documento") : null;
+    if (d.sync !== undefined) out.sync = d.sync === "ok" ? "ok" : "pendente";
+    if (d.notes !== undefined) out.notes = S(d, "notes", 400);
+    return out;
+  };
+  route("GET", "/api/documents", (req) => {
+    const cid = B.intOrNone(req.query && req.query.client_id);
+    const items = B.all("documents").filter((d) => !cid || d.client_id === cid).sort((a, b) => (b.created_at || "").localeCompare(a.created_at || "")).map(row);
+    return { items };
+  });
+  route("POST", "/api/documents", (req) => { const d = B.insert("documents", { ...vals(req.body), created_at: B.nowIso(), updated_at: B.nowIso() }); return row(d); });
+  route("PUT", "/api/documents/{id}", (req) => { const cur = B.owned("documents", B.param(req, "id"), "Documento"); B.update("documents", cur.id, { ...vals(req.body, cur), updated_at: B.nowIso() }); return row(B.get("documents", cur.id)); });
+  route("DELETE", "/api/documents/{id}", (req) => { const cur = B.owned("documents", B.param(req, "id"), "Documento"); B.remove("documents", cur.id); return { ok: true, file: cur.file }; });
+})();
+
 /* ---- core.js ---- */
 /* CampoVendas — núcleo da interface: API, formatação, rotas, componentes. */
 (function () {
@@ -6253,6 +6362,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <button class="btn sm" id="visit">${App.icon("plus","sm")} Visita</button><button class="btn sm" id="task">${App.icon("plus","sm")} Tarefa</button>
         <button class="btn sm" id="note">${App.icon("plus","sm")} Observação</button><button class="btn sm" id="need">${App.icon("plus","sm")} Necessidade</button>
         <a class="btn sm" href="#/visita-tecnica?client=${c.id}">${App.icon("camera","sm")} Visita técnica</a>
+        <a class="btn sm" href="#/clientes/${c.id}/documentos">${App.icon("file","sm")} Documentos</a>
         <button class="btn sm" id="edit">Editar</button>
         <button class="btn sm" data-pdf="client:${c.id}">PDF resumo</button>
       </div>
@@ -8099,7 +8209,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/regras-cotacao", "percent", "Regras da cotação", "juros, preço à vista, safra e penhor")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
-        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/adubo", "layers", "Preço do adubo", "partida + acréscimo + juros até a data do cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/adubo", "layers", "Preço do adubo", "partida + acréscimo + juros até a data do cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       ${demo.demo_clients ? html`<div class="card tight"><div class="row between"><div class="small">Há dados de exemplo [DEMO].</div><button class="btn sm danger" id="cleardemo">Apagar exemplos</button></div></div>` : ""}
@@ -9138,6 +9248,277 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.adubo = { calc, seasonDates };
     drawRows(); fillPay(); update();
   }, { tab: "inicio" });
+})();
+
+/* ---- documentos.js ---- */
+/* Documentos dos clientes — checklist de cadastro da Coopercitrus, busca e envio.
+   O arquivo é guardado primeiro no aparelho (funciona sem internet) e sobe para a nuvem
+   de documentos (Storage do Supabase) quando der; outros aparelhos baixam só ao abrir. */
+(function () {
+  "use strict";
+  const { html, route, raw } = App;
+  const I = App.icon;
+
+  /* ---------- checklist (igual ao material "Checklist de documentos para cadastro") ---------- */
+  const GROUPS = [
+    ["pessoais", "Documentos pessoais", "users", [
+      ["identidade", "Documento de identidade com foto — titular"],
+      ["identidade_conjuge", "Documento de identidade com foto — cônjuge", "se houver"],
+      ["certidao", "Certidão de registro civil (casamento, divórcio, união estável)"],
+      ["comprovante", "Comprovante de residência", "", 30],
+      ["ir", "Declaração atualizada do Imposto de Renda", "", 400],
+    ]],
+    ["propriedade", "Documentos da propriedade", "leaf", [
+      ["ie", "Inscrição estadual"],
+      ["car", "CAR"],
+      ["arrendamento", "Contrato de arrendamento", "se houver"],
+      ["vacinacao", "Declaração de vacinação do rebanho", "se houver atividade pecuária"],
+      ["ccir", "CCIR — Cadastro de Imóvel Rural do INCRA"],
+    ]],
+    ["outros", "Outros documentos", "file", [
+      ["matricula", "Matrícula do imóvel", "opcional"],
+      ["analise_solo", "Análise de solo", "opcional"],
+      ["contrato", "Contrato / proposta assinada", "opcional"],
+      ["outro", "Outro documento", "opcional"],
+    ]],
+  ];
+  const TYPES = {}; GROUPS.forEach(([g, , , items]) => items.forEach(([k, l, opt, maxAge]) => (TYPES[k] = { k, l, opt: opt || "", maxAge: maxAge || 0, g })));
+  const short = (k) => (TYPES[k] ? TYPES[k].l.replace(/ — .*$/, "").replace(/ \(.*\)$/, "") : "Documento");
+  const REQUIRED = GROUPS.filter(([g]) => g !== "outros").flatMap(([, , , it]) => it.map(([k]) => k));
+  App.DOC_TYPES = TYPES;
+
+  /* ---------- "não se aplica" por cliente (guardado nas configurações, sincroniza) ---------- */
+  const naMap = () => { try { return JSON.parse(App.state.settings.doc_na || "{}") || {}; } catch (e) { return {}; } };
+  const naOf = (cid) => naMap()[cid] || [];
+  async function setNa(cid, k, on) {
+    const m = naMap(); const s = new Set(m[cid] || []); on ? s.add(k) : s.delete(k); m[cid] = [...s];
+    App.state.settings = await App.put("/api/settings", { doc_na: JSON.stringify(m) });
+  }
+
+  /* ---------- arquivos no aparelho (IndexedDB) ---------- */
+  let dbp = null;
+  const idb = () => dbp || (dbp = new Promise((ok) => { try { const r = indexedDB.open("cv-docs", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } }));
+  const lput = async (k, blob) => { const d = await idb(); if (!d) return; await new Promise((ok) => { const t = d.transaction("files", "readwrite"); t.objectStore("files").put(blob, k); t.oncomplete = ok; t.onerror = ok; }); };
+  const lget = async (k) => { const d = await idb(); if (!d) return null; return new Promise((ok) => { try { const q = d.transaction("files").objectStore("files").get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); } catch (e) { ok(null); } }); };
+  const ldel = async (k) => { const d = await idb(); if (!d) return; await new Promise((ok) => { const t = d.transaction("files", "readwrite"); t.objectStore("files").delete(k); t.oncomplete = ok; t.onerror = ok; }); };
+  const cloud = () => window.CV_FILES && window.CV_FILES.uid && window.CV_FILES.uid() ? window.CV_FILES : null;
+  let cloudState = "?"; // "?" | "ok" | "nobucket"
+
+  async function getBlob(d) {
+    let b = await lget(d.file);
+    if (b) return b;
+    const c = cloud(); if (!c) return null;
+    b = await c.get(d.file); await lput(d.file, b); return b;
+  }
+  /* envia para a nuvem o que ainda está só no aparelho */
+  let syncing = null;
+  App.docsSync = () => syncing || (syncing = (async () => {
+    const c = cloud(); if (!c || !navigator.onLine) return;
+    try {
+      const { items } = await App.get("/api/documents");
+      for (const d of items.filter((x) => x.sync !== "ok")) {
+        const b = await lget(d.file); if (!b) continue;
+        try { await c.put(d.file, b); await App.put(`/api/documents/${d.id}`, { sync: "ok" }); cloudState = "ok"; }
+        catch (e) { if (e.code === "nobucket" || e.code === "nopolicy") { cloudState = "nobucket"; break; } if (e.code === "offline") break; }
+      }
+    } finally { syncing = null; }
+  })());
+  window.addEventListener("online", () => App.docsSync());
+  setTimeout(() => { try { App.docsSync(); } catch (e) { /* tenta de novo depois */ } }, 9000);
+
+  /* ---------- preparar o arquivo: foto reduzida (leve, mas legível) ou PDF como está ---------- */
+  const loadImg = (blob) => new Promise((ok, no) => { const u = URL.createObjectURL(blob); const im = new Image(); im.onload = () => { URL.revokeObjectURL(u); ok(im); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error("Não consegui abrir essa imagem")); }; im.src = u; });
+  async function prepare(file) {
+    const isImg = /^image\//.test(file.type) || /\.(jpe?g|png|heic|webp)$/i.test(file.name);
+    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    if (!isImg && !isPdf) throw new Error("Use foto (JPG/PNG) ou PDF");
+    if (isPdf) { if (file.size > 20 * 1024 * 1024) throw new Error("PDF muito grande (máx. 20 MB)"); return { blob: file, mime: "application/pdf", ext: "pdf", thumb: "" }; }
+    const im = await loadImg(file);
+    const s = Math.min(1, 1800 / Math.max(im.width, im.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+    const blob = await new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.82));
+    const ts = Math.min(1, 240 / Math.max(cv.width, cv.height)); const tc = document.createElement("canvas"); tc.width = Math.round(cv.width * ts); tc.height = Math.round(cv.height * ts);
+    tc.getContext("2d").drawImage(cv, 0, 0, tc.width, tc.height);
+    return { blob, mime: "image/jpeg", ext: "jpg", thumb: tc.toDataURL("image/jpeg", 0.6) };
+  }
+  async function addDoc(cid, tipo, file, extra = {}) {
+    const p = await prepare(file);
+    const name = `c${cid}/${tipo}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${p.ext}`;
+    await lput(name, p.blob);
+    const d = await App.post("/api/documents", { client_id: cid, tipo, nome: extra.nome || "", file: name, mime: p.mime, size: p.blob.size, thumb: p.thumb, doc_date: extra.doc_date || App.todayISO(), sync: "pendente" });
+    App.docsSync();
+    return d;
+  }
+  /* escolher foto/arquivo: câmera ou arquivo */
+  function pickFiles(camera) {
+    return new Promise((ok) => {
+      const inp = document.createElement("input"); inp.type = "file"; inp.accept = camera ? "image/*" : "image/*,application/pdf"; if (camera) inp.capture = "environment"; else inp.multiple = true;
+      inp.onchange = () => ok([...(inp.files || [])]); inp.click();
+    });
+  }
+  App.docAdd = function (cid, tipo, after) {
+    const t = TYPES[tipo] || TYPES.outro;
+    App.modal({
+      title: short(tipo),
+      body: html`<p class="small muted" style="margin:0 0 12px">${t.l}${t.maxAge === 30 ? " · atualizado há no máximo 30 dias" : ""}</p>
+        <div class="dc-pick"><button type="button" class="dc-pk" data-src="cam">${I("camera")}<b>Tirar foto</b><span>câmera do celular</span></button>
+          <button type="button" class="dc-pk" data-src="file">${I("upload")}<b>Escolher arquivo</b><span>foto ou PDF</span></button></div>
+        <form class="form" style="margin-top:12px">${tipo === "outro" ? App.field("nome", "Nome do documento", { placeholder: "Ex.: procuração" }) : ""}
+          ${App.field("doc_date", t.maxAge ? "Data do documento (emissão)" : "Data", { type: "date", value: App.todayISO() })}</form>`.s,
+      onOpen: (m, close) => {
+        m.querySelectorAll("[data-src]").forEach((b) => (b.onclick = async () => {
+          const files = await pickFiles(b.dataset.src === "cam"); if (!files.length) return;
+          const f = App.readForm(m.querySelector("form"));
+          b.disabled = true; b.querySelector("b").textContent = "Salvando…";
+          try { for (const file of files) await addDoc(cid, tipo, file, f); App.toast(files.length > 1 ? `${files.length} documentos salvos` : "Documento salvo", "ok"); close(1); if (after) after(); }
+          catch (e) { App.toast(e.message || "Não foi possível salvar", "error"); b.disabled = false; b.querySelector("b").textContent = b.dataset.src === "cam" ? "Tirar foto" : "Escolher arquivo"; }
+        }));
+      },
+    });
+  };
+  /* ---------- ver / enviar / apagar ---------- */
+  async function shareBlob(blob, filename) {
+    const file = new File([blob], filename, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: filename }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  }
+  const fname = (d) => `${short(d.tipo)}_${App.nm ? App.nm(d.client_name) : d.client_name}`.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60) + (d.mime === "application/pdf" ? ".pdf" : ".jpg");
+  App.docOpen = async function (d, after) {
+    let url = null, blob = null;
+    App.modal({
+      title: d.nome || short(d.tipo),
+      body: html`<div class="small muted" style="margin:-4px 0 10px">${(d.client_name || "").replace("[DEMO] ", "")} · ${d.doc_date ? "de " + App.date(d.doc_date) : "salvo em " + App.date(d.created_at)}${d.sync !== "ok" ? " · ainda só neste aparelho" : ""}</div>
+        <div class="dc-view" id="dc-view"><span class="spinner"></span> Abrindo…</div>`.s,
+      actions: [
+        { label: "Apagar", cls: "ghost danger", onClick: async (close) => {
+          if (!(await App.confirm("Apagar documento", `Apagar "${d.nome || short(d.tipo)}" de ${(d.client_name || "").replace("[DEMO] ", "")}? Não dá para desfazer.`))) return;
+          await App.del(`/api/documents/${d.id}`); await ldel(d.file); const c = cloud(); if (c && d.sync === "ok") { try { await c.del(d.file); } catch (e) { /* fica na nuvem, sem ligação */ } }
+          close(1); App.toast("Documento apagado", "ok"); if (after) after(); } },
+        { label: "Enviar", cls: "primary", onClick: async () => { if (!blob) throw new Error("Aguarde o documento abrir"); await shareBlob(blob, fname(d)); } },
+      ],
+      onOpen: async (m) => {
+        const v = m.querySelector("#dc-view");
+        try {
+          blob = await getBlob(d);
+          if (!blob) { v.innerHTML = html`<p class="small">O arquivo ainda está só no aparelho em que foi salvo. Abra o app nele com internet para enviar para a nuvem.</p>`.s; return; }
+          url = URL.createObjectURL(blob);
+          v.innerHTML = d.mime === "application/pdf"
+            ? html`<div class="dc-pdf">${I("file")}<b>Documento em PDF</b><span>${Math.max(1, Math.round(blob.size / 1024))} KB</span><a class="btn primary sm" href="${url}" target="_blank" rel="noopener">Abrir PDF</a></div>`.s
+            : html`<img src="${url}" alt="${short(d.tipo)}">`.s;
+        } catch (e) { v.innerHTML = html`<p class="small">${e.code === "offline" ? "Sem internet: este documento ainda não foi baixado neste aparelho." : "Não foi possível abrir o documento."}</p>`.s; }
+      },
+    }).then(() => { if (url) URL.revokeObjectURL(url); });
+  };
+
+  /* ---------- situação de cada item do checklist ---------- */
+  function statusOf(k, docs, na) {
+    const t = TYPES[k]; const list = docs.filter((d) => d.tipo === k);
+    if (na.includes(k)) return { st: "na", list };
+    if (!list.length) return { st: t.opt === "opcional" ? "opt" : "falta", list };
+    const newest = list.map((d) => d.doc_date || (d.created_at || "").slice(0, 10)).sort().pop();
+    if (t.maxAge && newest && App.addDays(newest, t.maxAge) < App.todayISO()) return { st: "vencido", list, newest };
+    return { st: "ok", list, newest };
+  }
+  const progress = (docs, cid) => { const na = naOf(cid); const req = REQUIRED.filter((k) => !na.includes(k)); const ok = req.filter((k) => statusOf(k, docs, na).st === "ok").length; return { ok, total: req.length }; };
+  App.docProgress = progress;
+
+  /* ---------- documentos de um cliente ---------- */
+  route("/clientes/:id/documentos", async (view, { id }) => {
+    const cid = Number(id);
+    const [c, { items }] = await Promise.all([App.get(`/api/clients/${cid}`), App.get(`/api/documents?client_id=${cid}`)]);
+    const na = naOf(cid), pr = progress(items, cid);
+    const missing = REQUIRED.filter((k) => !na.includes(k) && statusOf(k, items, na).st !== "ok");
+    const pending = items.filter((d) => d.sync !== "ok").length;
+    const pct = pr.total ? Math.round((pr.ok / pr.total) * 100) : 0;
+    const Cc = 2 * Math.PI * 26;
+    view.innerHTML = html`${App.backLink(`#/clientes/${cid}`, (c.name || "").replace("[DEMO] ", ""))}
+      <div class="dc-hero"><div class="grow"><span class="dc-lbl">CHECKLIST DE CADASTRO</span><h1>${(c.name || "").replace("[DEMO] ", "")}</h1>
+          <div class="dc-sub">${pr.ok === pr.total ? "Cadastro completo" : `Faltam ${pr.total - pr.ok} de ${pr.total} documentos`}</div></div>
+        <div class="dc-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7"/>${pr.ok ? html`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${((Cc * pct) / 100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90 32 32)"/>` : ""}</svg><b>${pr.ok}/${pr.total}</b></div></div>
+      ${cloudState === "nobucket" ? setupBanner() : pending ? html`<div class="dc-note">${I("bell", "sm")} ${pending} ${pending === 1 ? "documento ainda está" : "documentos ainda estão"} só neste aparelho; sobe para a nuvem quando tiver internet.</div>` : ""}
+      ${missing.length ? html`<button type="button" class="btn dc-ask" id="dc-ask">${I("wa", "sm")} Pedir ao cliente os ${missing.length} que faltam</button>` : ""}
+      ${GROUPS.map(([g, gl, gi, its]) => html`<section class="card dc-group"><h3>${I(gi, "sm")} ${gl}</h3>
+        ${its.map(([k]) => { const t = TYPES[k]; const s = statusOf(k, items, na);
+          return html`<div class="dc-item ${s.st} ${s.st === "falta" && t.opt ? "cond" : ""}">
+            <span class="dc-st" aria-hidden="true">${s.st === "ok" ? I("check", "sm") : s.st === "vencido" ? "!" : s.st === "na" ? "–" : ""}</span>
+            <div class="grow"><b>${t.l}</b>
+              <small>${s.st === "ok" ? `${s.list.length} ${s.list.length === 1 ? "arquivo" : "arquivos"}${s.newest ? " · " + App.date(s.newest) : ""}` : s.st === "vencido" ? `vencido · de ${App.date(s.newest)} (vale ${t.maxAge === 30 ? "30 dias" : "1 ano"})` : s.st === "na" ? "não se aplica a este cliente" : t.opt ? t.opt : "falta"}</small>
+              ${s.list.length ? html`<div class="dc-thumbs">${s.list.map((d) => html`<button type="button" class="dc-th" data-open="${d.id}" aria-label="Abrir ${t.l}">${d.thumb ? html`<img src="${d.thumb}" alt="">` : html`<span>PDF</span>`}${d.sync !== "ok" ? html`<i title="só neste aparelho"></i>` : ""}</button>`)}</div>` : ""}
+              ${t.opt && t.opt !== "opcional" ? html`<label class="dc-na"><input type="checkbox" data-na="${k}" ${s.st === "na" ? "checked" : ""}> Não se aplica</label>` : ""}</div>
+            ${s.st !== "na" ? html`<button type="button" class="dc-add" data-add="${k}" aria-label="Adicionar ${t.l}">${I("plus", "sm")}</button>` : ""}</div>`; })}</section>`)}
+      <p class="tiny muted" style="margin:8px 2px 18px">Documentos pessoais são dados protegidos (LGPD): ficam só na sua conta. Guarde apenas o necessário para o cadastro.</p>`.s;
+    const byId = Object.fromEntries(items.map((d) => [d.id, { ...d, client_name: c.name }]));
+    view.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => App.docAdd(cid, b.dataset.add, () => App.render())));
+    view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => App.docOpen(byId[b.dataset.open], () => App.render())));
+    view.querySelectorAll("[data-na]").forEach((b) => (b.onchange = async () => { await setNa(cid, b.dataset.na, b.checked); App.render(); }));
+    const ask = view.querySelector("#dc-ask");
+    if (ask) ask.onclick = () => {
+      const first = ((c.contact_name || c.name || "").replace("[DEMO] ", "").split(" ")[0]) || "";
+      const txt = [`Olá${first ? ", " + first : ""}! Para concluir seu cadastro na Coopercitrus, preciso destes documentos:`, "", ...missing.map((k) => `• ${TYPES[k].l}${TYPES[k].maxAge === 30 ? " (atualizado há no máximo 30 dias)" : ""}`), "", "Pode me enviar por aqui mesmo, legíveis, completos e atualizados. Obrigado!"].join("\n");
+      App.waShare(c.phone || "", txt, "Documentos para cadastro");
+    };
+    const sb = view.querySelector("#dc-sql"); if (sb) bindSetup(view);
+    if (cloudState === "?" || pending) App.docsSync().then(() => { if (cloudState === "nobucket" && !view.querySelector(".dc-setup")) App.render(); });
+  }, { tab: "clientes" });
+
+  /* ---------- todos os documentos: busca ---------- */
+  route("/documentos", async (view, p, q) => {
+    const [{ items }, cl] = await Promise.all([App.get("/api/documents"), App.get("/api/clients")]);
+    const clients = (cl.items || cl).filter((c) => !c.archived);
+    const term = (q.q || "").trim();
+    const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const words = norm(term).split(/\s+/).filter(Boolean);
+    const docs = items.map((d) => ({ ...d, label: d.nome || (TYPES[d.tipo] || TYPES.outro).l }));
+    const found = words.length ? docs.filter((d) => { const h = norm(`${d.client_name} ${d.label} ${short(d.tipo)} ${d.tipo === "car" ? "cadastro ambiental rural" : ""} ${d.tipo === "identidade" ? "rg cnh" : ""}`); return words.every((w) => h.includes(w)); }) : [];
+    const byClient = new Map(); docs.forEach((d) => { if (!byClient.has(d.client_id)) byClient.set(d.client_id, []); byClient.get(d.client_id).push(d); });
+    const venc = [];
+    byClient.forEach((list, cid) => { const na = naOf(cid); ["comprovante", "ir"].forEach((k) => { const s = statusOf(k, list, na); if (s.st === "vencido") venc.push({ cid, k, name: list[0].client_name, newest: s.newest }); }); });
+    const row = (d) => html`<button type="button" class="dc-row" data-open="${d.id}"><span class="dc-ic">${d.thumb ? html`<img src="${d.thumb}" alt="">` : I("file", "sm")}</span>
+        <span class="grow"><b>${d.label}</b><small>${(d.client_name || "").replace("[DEMO] ", "")} · ${App.date(d.doc_date || d.created_at)}</small></span>${I("right", "sm")}</button>`;
+    view.innerHTML = html`${App.backLink("#/mais", "Mais")}
+      <h1>Documentos dos clientes</h1>
+      <form class="dc-search" id="dc-s"><span>${I("search", "sm")}</span><input name="q" value="${term}" placeholder="Buscar: cliente ou documento (ex.: CAR João)" autocomplete="off" aria-label="Buscar documentos"></form>
+      ${cloudState === "nobucket" ? setupBanner() : ""}
+      ${words.length ? html`<div class="h6-sec"><h2>${found.length} ${found.length === 1 ? "resultado" : "resultados"}</h2></div>
+          <div class="card dc-list">${found.length ? found.slice(0, 60).map(row) : html`<p class="small muted" style="margin:8px 0">Nada encontrado para "${term}".</p>`}</div>` : html`
+        ${venc.length ? html`<div class="h6-sec"><h2>Vencidos</h2></div><div class="card dc-list">${venc.map((v) => html`<a class="dc-row" href="#/clientes/${v.cid}/documentos"><span class="dc-ic warn">!</span><span class="grow"><b>${TYPES[v.k].l}</b><small>${(v.name || "").replace("[DEMO] ", "")} · de ${App.date(v.newest)}</small></span>${I("right", "sm")}</a>`)}</div>` : ""}
+        <div class="h6-sec"><h2>Por cliente</h2></div>
+        <div class="card dc-list">${clients.length ? clients.map((c) => { const list = byClient.get(c.id) || []; const p2 = progress(list, c.id);
+            return html`<a class="dc-row" href="#/clientes/${c.id}/documentos"><span class="dc-ic ${p2.ok === p2.total ? "ok" : ""}">${p2.ok === p2.total ? I("check", "sm") : `${p2.ok}`}</span>
+              <span class="grow"><b>${(c.name || "").replace("[DEMO] ", "")}</b><small>${list.length ? `${p2.ok} de ${p2.total} do checklist · ${list.length} ${list.length === 1 ? "arquivo" : "arquivos"}` : "nenhum documento ainda"}</small></span>${I("right", "sm")}</a>`; })
+          : html`<p class="small muted" style="margin:8px 0">Cadastre um cliente para guardar os documentos dele.</p>`}</div>`}
+      <p class="tiny muted" style="margin:10px 2px 18px">Documentos pessoais são dados protegidos (LGPD): ficam só na sua conta.</p>`.s;
+    view.querySelector("#dc-s").onsubmit = (e) => { e.preventDefault(); const v = e.target.q.value.trim(); App.go(`#/documentos${v ? "?q=" + encodeURIComponent(v) : ""}`, { replace: true }); };
+    let tmr; view.querySelector("#dc-s input").oninput = (e) => { clearTimeout(tmr); tmr = setTimeout(() => { const v = e.target.value.trim(); App.go(`#/documentos${v ? "?q=" + encodeURIComponent(v) : ""}`, { replace: true }); setTimeout(() => { const i = document.querySelector("#dc-s input"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 30); }, 350); };
+    const byId = Object.fromEntries(docs.map((d) => [d.id, d]));
+    view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => App.docOpen(byId[b.dataset.open], () => App.render())));
+    if (view.querySelector("#dc-sql")) bindSetup(view);
+    App.docsSync().then(() => { if (cloudState === "nobucket" && !view.querySelector(".dc-setup")) App.render(); });
+  }, { tab: "mais" });
+
+  /* ---------- ativação única da nuvem de documentos ---------- */
+  const SQL = `insert into storage.buckets (id, name, public, file_size_limit)
+values ('documentos', 'documentos', false, 20971520)
+on conflict (id) do nothing;
+
+create policy "documentos: ver os meus" on storage.objects for select to authenticated
+  using (bucket_id = 'documentos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "documentos: enviar os meus" on storage.objects for insert to authenticated
+  with check (bucket_id = 'documentos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "documentos: trocar os meus" on storage.objects for update to authenticated
+  using (bucket_id = 'documentos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "documentos: apagar os meus" on storage.objects for delete to authenticated
+  using (bucket_id = 'documentos' and (storage.foldername(name))[1] = auth.uid()::text);`;
+  function setupBanner() {
+    return html`<details class="dc-setup"><summary>${I("bell", "sm")} <b>Ative a nuvem de documentos (só 1 vez)</b><span>Até lá, os documentos ficam guardados só neste aparelho.</span></summary>
+      <ol><li>No computador, abra o painel do Supabase do app e entre no projeto.</li><li>Menu <b>SQL Editor</b> → <b>New query</b>.</li><li>Cole o texto abaixo e toque em <b>Run</b>.</li><li>Volte aqui: os documentos sobem sozinhos.</li></ol>
+      <pre id="dc-sql">${SQL}</pre><button type="button" class="btn sm" id="dc-copy">${I("copy", "sm")} Copiar texto</button></details>`;
+  }
+  function bindSetup(view) {
+    const b = view.querySelector("#dc-copy");
+    if (b) b.onclick = async () => { try { await navigator.clipboard.writeText(SQL); App.toast("Copiado", "ok"); } catch (e) { App.waShare("", SQL, "SQL"); } };
+  }
 })();
 
 /* ---- gfb_ui.js ---- */
