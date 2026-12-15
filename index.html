@@ -1611,6 +1611,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .ad-in em{font-style:normal;font-size:.78rem;font-weight:800;color:var(--muted);white-space:nowrap}
 .ad-tipo{display:flex;margin-top:10px}.ad-tipo button{flex:1}
 .ad-sec>.ad-h{margin-bottom:6px}
+.ci-lay{display:flex;margin:10px 0 4px}.ci-lay button{flex:1}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -11466,7 +11467,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         items: itens.map((it) => {
           const q2 = empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim();
           const pg = g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : "";
-          return { name: it.nome, note: it.obs, meta: [total && q2 ? `${q2} × ${money(it.G)}` : q2, pg].filter(Boolean).join(" · "),
+          return { name: it.nome, note: it.obs, qty: [q2, pg].filter(Boolean).join(" · "), meta: [total && q2 ? `${q2} × ${money(it.G)}` : q2, pg].filter(Boolean).join(" · "),
             price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "",
             sacas: !total && saca && it.G ? `≈ ${nf(2).format(it.G / saca)} sc de ${cultura}${it.unid ? "/" + it.unid : ""}` : "" };
         }),
@@ -11486,7 +11487,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       hero: { label: "Investimento total", value: money(q.total_cents), sub: `${q.items.length} ${q.items.length === 1 ? "item" : "itens"}` }, badge: null,
       info: [...(q.payment_terms || q.due_dates ? [["calendar", "Pagamento", q.payment_terms || q.due_dates, q.payment_terms && q.due_dates ? q.due_dates : ""]] : []), ...(q.area_ha ? [["map", "Área", `${nf(1).format(q.area_ha)} ha`, ""]] : [])],
       itemsTitle: "Produtos",
-      items: q.items.map((it) => ({ name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(it.quantity)} ${it.unit} × ${money(it.unit_price_cents)}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
+      items: q.items.map((it) => ({ name: nm(it.product_name), note: it.notes || "", qty: `${fmtQ(it.quantity)} ${it.unit}`, meta: `${fmtQ(it.quantity)} ${it.unit} × ${money(it.unit_price_cents)}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(it.net_total_cents) })),
       subtotals: sub.length > 1 ? sub : [], totalLabel: "TOTAL DA COTAÇÃO", total: money(q.total_cents), totalSub: "", notes: o.show_notes && q.notes ? q.notes : "",
       foot: `Cotação ${q.number} · preços e disponibilidade sujeitos à confirmação no fechamento.`,
       filename: `Cotacao_${q.number}_${slug(q.client.name)}.png`,
@@ -11501,7 +11502,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       hero: { label: "Valor do pedido", value: money(s.net_cents), sub: `${s.items.length} ${s.items.length === 1 ? "item" : "itens"}${s.returned_cents ? " · já descontadas as devoluções" : ""}` }, badge: null,
       info: [...(s.pay_label ? [["calendar", "Pagamento", s.pay_label, ""]] : []), ...(s.delivery_forecast ? [["truck", "Entrega", s.delivery_forecast, "previsão"]] : [])],
       itemsTitle: "Itens do pedido",
-      items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), note: it.notes || "", meta: `${fmtQ(b.net_quantity)} ${it.unit} × ${money(it.unit_price_cents)}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
+      items: s.items.map((it) => { const b = it.balance; return { name: nm(it.product_name), note: it.notes || "", qty: `${fmtQ(b.net_quantity)} ${it.unit}`, meta: `${fmtQ(b.net_quantity)} ${it.unit} × ${money(it.unit_price_cents)}${b.pending > 0 ? ` · a entregar ${fmtQ(b.pending)}` : ""}`, price: money(it.unit_price_cents), per: "/" + it.unit, total: money(b.net_total_cents) }; }),
       totalLabel: "TOTAL DO PEDIDO", total: money(s.net_cents), totalSub: s.pay_label ? `pagamento em ${s.pay_label}` : "", notes: "",
       foot: `Pedido ${s.number} · documento de acompanhamento, não substitui a nota fiscal.`,
       filename: `Pedido_${s.number}_${slug(s.client.name)}.png`,
@@ -11616,7 +11617,42 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     T(spec.itemsTitle, P2 + 6, y, font(800, 38), C.ink);
     T(`${spec.items.length} ${spec.items.length === 1 ? "item" : "itens"}`, W - P2 - 6, y, font(600, 26), C.gray, "right");
     y += 30;
-    spec.items.forEach((it, i) => {
+    const fit = (t, maxW) => { t = String(t || ""); if (g.measureText(t).width <= maxW) return t; while (t.length > 1 && g.measureText(t + "…").width > maxW) t = t.slice(0, -1); return t.trimEnd() + "…"; };
+    const lista = (spec.layout || (spec.items.length > 3 ? "lista" : "cartoes")) === "lista";
+    if (lista) {
+      /* lista compacta: uma linha por produto, tudo num cartão só */
+      const n = spec.items.length, X2 = IX + IW;
+      const rows = (draw) => {
+        let yy = y + 14;
+        spec.items.forEach((it, i) => {
+          if (draw && i % 2 === 1) { g.fillStyle = "rgba(20,40,28,.028)"; g.fillRect(P2 + 2, yy - 4, CW - 4, 1); }
+          const rightW = 250, nameW = IW - 54 - rightW - 18;
+          g.font = font(700, 28); const nl = wrap(g, it.name, nameW).slice(0, 2);
+          if (nl.length === 2 && wrap(g, it.name, nameW).length > 2) nl[1] = fit(nl[1] + " …", nameW);
+          const ty = yy + 33; let ly = ty;
+          if (draw) {
+            g.fillStyle = TH.tint; rr(g, IX, ty - 27, 40, 36, 10); g.fill();
+            T(String(i + 1).padStart(2, "0"), IX + 20, ty - 2, font(800, 19), TH.hdr, "center");
+            nl.forEach((l, k) => T(l, IX + 54, ty + k * 33, font(700, 28), C.ink));
+          }
+          ly += (nl.length - 1) * 33;
+          const meta = it.total ? it.meta : it.qty;
+          if (meta) { ly += 30; if (draw) { g.font = font(500, 23); T(fit(meta, nameW), IX + 54, ly, font(500, 23), C.gray); } }
+          if (it.note) { ly += 28; if (draw) { g.font = font(600, 22); T(fit("Obs.: " + it.note, nameW), IX + 54, ly, font(600, 22), TH.gold); } }
+          if (draw) {
+            if (it.total) T(it.total, X2, ty, font(800, 30), TH.hdr, "right");
+            else { g.font = font(600, 21); const pw = g.measureText(it.per).width; T(it.per, X2, ty, font(600, 21), C.gray, "right"); T(it.price, X2 - pw - 3, ty, font(800, 30), TH.hdr, "right"); }
+            if (it.sacas) T(it.sacas, X2, ty + 30, font(700, 21), TH.gold, "right");
+          }
+          if (it.sacas) ly = Math.max(ly, ty + 30);
+          yy = ly + 19;
+          if (draw && i < n - 1) { g.fillStyle = C.line; g.fillRect(IX, yy, IW, 2); }
+          yy += 4;
+        });
+        return yy + 12 - y;
+      };
+      h = rows(false); shadowCard(P2, y + 8, CW, h, 30, C.white, 22); y += 8; rows(true); y += h + 18;
+    } else spec.items.forEach((it, i) => {
       const NX = IX + 84, NW = IW - 84;
       const block = (draw) => {
         let yy = y + 40;
@@ -11697,7 +11733,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return { logo: null, company: "" };
   };
   App.cv = { wrap, rr, loadImg, brand, font, FF };
-  App.docImageBlob = async (kind, id, o = {}) => { const spec = kind === "sale" ? saleSpec(id) : quoteSpec(id, o); return { filename: spec.filename, blob: await render(spec, await brand(o.logo)) }; };
+  App.docImageBlob = async (kind, id, o = {}) => { const spec = kind === "sale" ? saleSpec(id) : quoteSpec(id, o); const lay = o.layout || App.ls("cv_img_layout"); if (lay === "lista" || lay === "cartoes") spec.layout = lay; return { filename: spec.filename, n: spec.items.length, blob: await render(spec, await brand(o.logo)) }; };
 
   /* escolha da logo (PDF e imagem) — fica salva como padrão */
   App.logoField = () => {
@@ -11759,6 +11795,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.modal({
       title: kind === "sale" ? "Imagem do pedido" : "Imagem da cotação",
       body: html`<div class="ci-prev"><img id="ci-img" alt="Prévia da imagem" src="${url}"></div>
+        <div class="seg ci-lay" role="group" aria-label="Formato dos produtos"><button type="button" data-lay="lista">Lista compacta</button><button type="button" data-lay="cartoes">Cartões grandes</button></div>
         <div class="form ci-brand">${raw(App.logoField())}<p class="hint" style="margin:0">A escolha fica salva para as próximas cotações.</p></div>`.s,
       actions: [{ label: "Enviar imagem", cls: "primary", onClick: async (close) => {
         const ok = await share(new File([cur.blob], cur.filename, { type: "image/png" }));
@@ -11773,6 +11810,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           img.style.opacity = "";
         };
         App.bindLogoField(m, () => { o = { ...o, logo: undefined }; redo(); });
+        const curLay = () => o.layout || App.ls("cv_img_layout") || "auto";
+        const paintLay = (nItems) => m.querySelectorAll("[data-lay]").forEach((b) => b.classList.toggle("on", curLay() === b.dataset.lay || (curLay() === "auto" && b.dataset.lay === (nItems > 3 ? "lista" : "cartoes"))));
+        const nItems = Number(cur.items || 0) || (img.dataset.n ? Number(img.dataset.n) : 4);
+        paintLay(cur.n || 4);
+        m.querySelectorAll("[data-lay]").forEach((b) => (b.onclick = () => { App.ls("cv_img_layout", b.dataset.lay); o = { ...o, layout: b.dataset.lay }; paintLay(); redo(); }));
       },
     });
   };
