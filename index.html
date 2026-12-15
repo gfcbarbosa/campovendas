@@ -1591,6 +1591,26 @@ input,select,textarea{border-radius:14px}
 .ad-sticky b{font-family:var(--font-display);font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
 .ad-sticky em{font-style:normal;font-size:.8rem;font-weight:800;color:var(--gold);display:flex;align-items:center;gap:4px;white-space:nowrap}
 @media(min-width:900px){.ad-sticky{bottom:12px}}
+/* iPhone: campo de data não pode passar da largura da coluna (ficava "encavalado") */
+input[type=date],input[type=time]{min-width:0;max-width:100%;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;display:block}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+.f2>*,.f3>*,.grid2>*{min-width:0}
+/* preço do adubo: datas no topo, junto do adubo */
+.ad-dates{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:end;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ad-d{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ad-d span{font-size:.7rem;font-weight:800;color:var(--muted)}
+.ad-d input{padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);font:inherit;font-weight:800;font-size:.92rem;color:var(--ink);height:48px}
+.ad-d.pay input{background:#FFFBEA;border-color:#EBD27A}
+.ad-arrow{display:flex;align-items:center;justify-content:center;height:48px;color:var(--muted)}
+.ad-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ad-n{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ad-n>span{font-size:.7rem;font-weight:800;color:var(--muted)}
+.ad-in{display:flex;align-items:center;gap:6px;height:48px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.ad-in:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.ad-in input{flex:1;min-width:0;border:0;background:none;font:inherit;font-weight:800;font-size:1.1rem;color:var(--ink);text-align:right;padding:0;outline:none}
+.ad-in em{font-style:normal;font-size:.78rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.ad-tipo{display:flex;margin-top:10px}.ad-tipo button{flex:1}
+.ad-sec>.ad-h{margin-bottom:6px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -8976,7 +8996,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const n1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
   const brl = (v) => "R$ " + n2.format(v);
   const num = (s) => { if (s === null || s === undefined || s === "") return NaN; const t = String(s).trim().replace(/\s/g, ""); return Number(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); };
-  const dec = (v) => (v === "" || v === null || v === undefined || isNaN(v) ? "" : String(v).replace(".", ","));
+  const dec = (v) => (v === "" || v === null || v === undefined || (typeof v === "number" && isNaN(v)) ? "" : String(v).replace(".", ","));
   const days = (a, b) => Math.round((Date.parse(b + "T12:00:00") - Date.parse(a + "T12:00:00")) / 864e5);
   const br = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
   const load = () => { try { return JSON.parse(App.ls(LS) || "null"); } catch (e) { return null; } };
@@ -9007,8 +9027,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const st = {
       rows: Array.isArray(s0.rows) && s0.rows.length ? s0.rows : [{ nome: "", preco: "", qtd: "" }],
       partida: s0.partida && s0.partida >= App.todayISO() ? s0.partida : App.addDays(App.todayISO(), 30),
-      acresc: s0.acresc != null ? s0.acresc : "3",
-      juros: s0.juros != null ? s0.juros : String(App.state.settings.gfb_rate || "1.49").replace(".", ","),
+      acresc: s0.acresc != null && s0.acresc !== "" ? s0.acresc : "3",
+      juros: s0.juros ? s0.juros : String(App.state.settings.gfb_rate || "1.49").replace(".", ","),
       tipo: s0.tipo === "simples" ? "simples" : "composto",
       unid: s0.unid || "t",
       pay: s0.pay || "",
@@ -9018,19 +9038,22 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <h1>Preço do adubo</h1>
       <p class="small muted" style="margin:-4px 0 12px">Preço de partida à vista + acréscimo da negociação + juros ao mês da data em que você paga o fornecedor até a data em que o cliente paga.</p>
       <div class="ad">
-        <section class="card form ad-sec"><div class="ad-h"><h3>${I("layers", "sm")} Adubos</h3>
-            <div class="seg sm" role="group" aria-label="Unidade do preço"><button type="button" data-unid="t">por tonelada</button><button type="button" data-unid="sc">por saco</button></div></div>
+        <section class="card ad-sec"><div class="ad-h"><h3>${I("layers", "sm")} Adubo e pagamento</h3>
+            <div class="seg sm" role="group" aria-label="Unidade do preço"><button type="button" data-unid="t">por t</button><button type="button" data-unid="sc">por saco</button></div></div>
           <div id="ad-rows"></div>
-          <button type="button" class="btn ghost sm" id="ad-add">${I("plus", "sm")} Outro adubo</button></section>
-        <section class="card form ad-sec"><h3>${I("percent", "sm")} Condição da negociação</h3>
-          <div class="f2">${field("partida", "Pago ao fornecedor em", { type: "date", value: st.partida, required: true })}
-            ${field("acresc", "Acréscimo da negociação (%)", { value: dec(st.acresc), inputmode: "decimal", placeholder: "0" })}</div>
-          <div class="f2">${field("juros", "Juros ao mês (%)", { value: dec(st.juros), inputmode: "decimal" })}
-            <div class="field"><span class="fl">Tipo de juros</span><div class="seg" role="group" aria-label="Tipo de juros"><button type="button" data-tipo="composto">Composto</button><button type="button" data-tipo="simples">Simples</button></div></div></div>
-          <p class="hint" id="ad-tipo-h"></p></section>
-        <section class="card form ad-sec"><h3>${I("calendar", "sm")} Data de pagamento do cliente</h3>
-          ${field("pay", "Cliente paga em", { type: "date", value: st.pay, hint: "Qualquer data. Os botões abaixo são só atalhos." })}
-          <div class="ad-chips" id="ad-chips" aria-label="Atalhos de data"></div></section>
+          <button type="button" class="btn ghost sm" id="ad-add">${I("plus", "sm")} Outro adubo</button>
+          <div class="ad-dates">
+            <label class="ad-d"><span>Pago ao fornecedor</span><input type="date" name="partida" value="${st.partida}" required aria-label="Data de pagamento ao fornecedor"></label>
+            <span class="ad-arrow" aria-hidden="true">${I("right", "sm")}</span>
+            <label class="ad-d pay"><span>Cliente paga em</span><input type="date" name="pay" value="${st.pay}" aria-label="Data de pagamento do cliente"></label></div>
+          <div class="ad-chips" id="ad-chips" aria-label="Atalhos de data"></div>
+          <p class="hint" style="margin:6px 0 0">Qualquer data serve; os botões são só atalhos de safra e safrinha.</p></section>
+        <section class="card ad-sec"><h3>${I("percent", "sm")} Acréscimo e juros</h3>
+          <div class="ad-two">
+            <label class="ad-n"><span>Acréscimo da negociação</span><div class="ad-in"><input name="acresc" inputmode="decimal" value="${dec(st.acresc)}" placeholder="0" aria-label="Acréscimo da negociação em porcentagem"><em>%</em></div></label>
+            <label class="ad-n"><span>Juros ao mês</span><div class="ad-in"><input name="juros" inputmode="decimal" value="${dec(st.juros)}" placeholder="1,49" aria-label="Juros ao mês em porcentagem"><em>% a.m.</em></div></label></div>
+          <div class="seg ad-tipo" role="group" aria-label="Tipo de juros"><button type="button" data-tipo="composto">Juros composto</button><button type="button" data-tipo="simples">Juros simples</button></div>
+          <p class="hint" id="ad-tipo-h" style="margin:8px 0 0"></p></section>
         <div class="ad-res" id="ad-res" aria-live="polite"></div>
         <section class="card ad-sec" id="ad-cmp"></section>
         <div class="ad-acts"><button type="button" class="btn" id="ad-copy">${I("copy", "sm")} Copiar</button><button type="button" class="btn primary" id="ad-wa">${I("wa", "sm")} Enviar no WhatsApp</button></div>
