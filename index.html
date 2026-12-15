@@ -1659,6 +1659,31 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .dc-setup ol{margin:10px 0;padding-left:20px;font-size:.84rem;line-height:1.5}
 .dc-setup pre{white-space:pre-wrap;word-break:break-word;font-size:.66rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;max-height:180px;overflow:auto}
 .dc-item.falta.cond small{color:var(--muted)}
+/* área Documentos */
+.h6-sw button{font-size:.8rem;gap:5px;padding:0 4px;white-space:nowrap}
+.h6-sw button svg{width:15px;height:15px;flex:0 0 15px}
+.dc-h6{cursor:default}
+.dc-addc{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:12px;border:0;background:var(--cta);color:var(--cta-ink);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.dc-cl{margin-top:9px}
+.dc-crow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.dc-cl>.dc-crow:first-child{border-top:0}
+.dc-crow .grow{flex:1;min-width:0}.dc-crow b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc-crow small{display:block;font-size:.74rem;color:var(--muted);font-weight:600;margin-top:1px}.dc-crow small em.r{font-style:normal;color:#B42318;font-weight:800}
+.dc-crow>svg{color:var(--muted);width:15px;height:15px;flex:0 0 15px}
+.dc-av{width:44px;height:44px;flex:0 0 44px;border-radius:15px;background:var(--tint);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem}
+.dc-av.ok{background:var(--primary);color:#fff}
+.dc-bar{display:block;height:5px;border-radius:3px;background:var(--surface-2);margin-top:6px;overflow:hidden}.dc-bar i{display:block;height:100%;border-radius:3px;background:var(--gold)}
+.dc-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 8px;text-align:center;color:var(--muted);font-size:.82rem}.dc-empty svg{width:30px;height:30px;color:var(--primary)}.dc-empty b{color:var(--ink);font-size:.95rem}
+.dc-plist{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:2px 12px}
+.dc-prow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.dc-plist>.dc-prow:first-child{border-top:0}
+.dc-prow .grow{flex:1;min-width:0}.dc-prow b{display:block;font-size:.88rem}.dc-prow small{display:block;font-size:.72rem;color:var(--muted)}
+.dc-prow em{font-style:normal;font-size:.7rem;font-weight:800;color:var(--primary);background:var(--tint);border-radius:999px;padding:3px 8px}
+.dc-prow svg{color:var(--primary)}
+.dc-new{margin-top:12px;padding:12px;border-radius:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px}
+.dc-new-f{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.dc-new input{min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;color:var(--ink)}
+.dc-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -2703,7 +2728,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     home_goal: "geral",
     brand_name: "CampoVendas", seller_name: "", seller_phone: "",
     gfb_company: "GFB AGRO", gfb_slogan: "Soluções em insumos agrícolas", gfb_rate: "1.49", gfb_cash_limit: "10", gfb_penhor: "130", gfb_proposal_mode: "unitario", gfb_bag_crop: "soja", gfb_safra: "30/04", gfb_safrinha: "30/08", company_label: "", regions: "Morrinhos, Piracanjuba, Caldas Novas",
-    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", doc_na: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
+    color_primary: "#17663a", color_accent: "#e8730c", logo_file: "", logo_ratio: "", img_logo: "", img_logo_ratio: "", img_company: "", doc_logo: "", penhor_precos: "", palette: "coopercitrus", pal_cc: "", doc_na: "", doc_clients: "", pal_c1: "", pal_c2: "", pal_c3: "", quote_validity_days: "7", followup_days: "5",
     expiring_days: "3", doc_show_discount: "1", doc_show_cost_ha: "1", doc_show_technical: "1", doc_show_notes: "1", doc_show_document: "0",
     doc_footer: "Valores sujeitos à confirmação de disponibilidade e crédito. Documento gerencial, não é nota fiscal.",
   };
@@ -5808,7 +5833,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         </div>
         <nav class="tabbar">
           ${App.simple() ? html`<div class="tb-links">
-          ${App.area() === "tec" ? html`
+          ${App.area() === "doc" ? html`
+          <a href="#/" data-tab="inicio">${I("home")}<span class="tbl">Início</span></a>
+          <a href="#/documentos" data-tab="docs">${I("search")}<span class="tbl">Buscar</span></a>
+          <a href="#/clientes" data-tab="clientes">${I("users")}<span class="tbl">Clientes</span></a>` : App.area() === "tec" ? html`
           <a href="#/" data-tab="inicio">${I("home")}<span class="tbl">Início</span></a>
           <a href="#/visita-tecnica" data-tab="visitas">${I("camera")}<span class="tbl">Visitas</span></a>
           <a href="#/clientes" data-tab="clientes">${I("users")}<span class="tbl">Clientes</span></a>` : html`
@@ -5816,7 +5844,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           <a href="#/cotacoes" data-tab="cotacoes">${I("file")}<span class="tbl">Cotações</span></a>
           <a href="#/vendas" data-tab="vendas">${I("truck")}<span class="tbl">Vendas</span></a>`}
           <a href="#/tarefas" data-tab="agenda" class="tb-ag">${I("calendar")}<span class="tbl">Agenda</span><i class="tb-badge" id="tb-badge" hidden></i></a></div>
-          <button class="fab" id="fab" aria-label="${App.area() === "tec" ? "Nova visita e outras ações" : "Nova cotação e outras ações"}">${raw('<span class="circle">')}${I("plus")}${raw("</span>")}</button>` : html`
+          <button class="fab" id="fab" aria-label="${App.area() === "doc" ? "Adicionar cliente aos documentos" : App.area() === "tec" ? "Nova visita e outras ações" : "Nova cotação e outras ações"}">${raw('<span class="circle">')}${I("plus")}${raw("</span>")}</button>` : html`
           <a href="#/" data-tab="inicio">${I("home")}Início</a>
           <a href="#/clientes" data-tab="clientes">${I("users")}Clientes</a>
           <button class="fab" id="fab" aria-label="Novo">${raw('<span class="circle">')}${I("plus")}${raw("</span>")}</button>
@@ -5835,7 +5863,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     inp.addEventListener("blur", () => setTimeout(() => box.classList.add("hidden"), 200));
     box.addEventListener("click", () => { inp.value = ""; box.classList.add("hidden"); });
     const nw = () => (App.simple() ? App.go("#/cotacoes/nova") : App.quickAdd());
-    document.getElementById("fab").onclick = () => (!App.simple() ? App.quickAdd() : App.area() === "tec" ? App.quickSheetTec() : App.quickSheet());
+    document.getElementById("fab").onclick = () => (!App.simple() ? App.quickAdd() : App.area() === "doc" ? App.docPickClient() : App.area() === "tec" ? App.quickSheetTec() : App.quickSheet());
     document.getElementById("sidenew").onclick = (e) => { e.preventDefault(); e.stopPropagation(); nw(); };
     document.getElementById("msearch").onclick = App.searchPanel;
     App.updateSync();
@@ -5886,10 +5914,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   // botão + do modo simples: ações rápidas
   /* ---------- áreas do app: Comercial (vendas) e Técnico (consultoria) ---------- */
-  App.area = () => (App.ls("cv_area") === "tec" ? "tec" : "com");
+  App.area = () => (["tec", "doc"].includes(App.ls("cv_area")) ? App.ls("cv_area") : "com");
   App.setArea = (a) => {
     if (a === App.area()) return;
-    App.ls("cv_area", a === "tec" ? "tec" : "com");
+    App.ls("cv_area", ["tec", "doc"].includes(a) ? a : "com");
     document.documentElement.dataset.area = App.area();
     App.stack = []; App.shell(); App.go("#/", { replace: true });
   };
@@ -7932,7 +7960,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <button type="button" class="fx" id="fx" hidden></button></div>
       <div class="h6-sw" role="tablist" aria-label="Área do app">
         <button type="button" role="tab" data-area="com" aria-selected="${area === "com"}" class="${area === "com" ? "on" : ""}">${I("truck", "sm")} Comercial</button>
-        <button type="button" role="tab" data-area="tec" aria-selected="${area === "tec"}" class="${area === "tec" ? "on" : ""}">${I("leaf", "sm")} Técnico</button></div>`;
+        <button type="button" role="tab" data-area="tec" aria-selected="${area === "tec"}" class="${area === "tec" ? "on" : ""}">${I("leaf", "sm")} Técnico</button>
+        <button type="button" role="tab" data-area="doc" aria-selected="${area === "doc"}" class="${area === "doc" ? "on" : ""}">${I("file", "sm")} Documentos</button></div>`;
     const bindTop = () => {
       view.querySelectorAll("[data-area]").forEach((b) => (b.onclick = () => App.setArea(b.dataset.area)));
       if (App.fxMount) App.fxMount();
@@ -7941,6 +7970,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const tile = (href, ic, label, opt = {}) => html`<a class="h6-tile ${opt.hi ? "hi" : ""}" href="${href}" ${opt.soon ? raw(`data-soon="${opt.soon}"`) : ""} ${opt.id ? raw(`id="${opt.id}"`) : ""}>
         <span>${I(ic)}</span><b>${label}</b>${opt.badge ? html`<i class="h6-badge">${opt.badge}</i>` : ""}${opt.soon ? html`<em class="h6-soon">em breve</em>` : ""}</a>`;
     const kpi = (href, ic, label, val, sub) => html`<a class="h6-kpi" href="${href}"><span>${I(ic, "sm")} ${label}</span><b>${val}</b><small>${sub}</small></a>`;
+
+    /* ======================= ÁREA DE DOCUMENTOS ======================= */
+    if (area === "doc") { await App.docHome(view, glow, top); bindTop(); return; }
 
     /* ======================= ÁREA TÉCNICA ======================= */
     if (area === "tec") {
@@ -9295,6 +9327,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.state.settings = await App.put("/api/settings", { doc_na: JSON.stringify(m) });
   }
 
+  /* ---------- clientes da área de Documentos (guardado nas configurações) ---------- */
+  const dcList = () => { try { const a = JSON.parse(App.state.settings.doc_clients || "[]"); return Array.isArray(a) ? a.map(Number).filter(Boolean) : []; } catch (e) { return []; } };
+  async function dcSet(ids) { App.state.settings = await App.put("/api/settings", { doc_clients: JSON.stringify([...new Set(ids)]) }); }
+  App.docClientAdd = async (cid) => { const l = dcList(); if (!l.includes(Number(cid))) await dcSet([...l, Number(cid)]); };
+  App.docClientRemove = async (cid) => dcSet(dcList().filter((x) => x !== Number(cid)));
+
   /* ---------- arquivos no aparelho (IndexedDB) ---------- */
   let dbp = null;
   const idb = () => dbp || (dbp = new Promise((ok) => { try { const r = indexedDB.open("cv-docs", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } }));
@@ -9346,6 +9384,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const p = await prepare(file);
     const name = `c${cid}/${tipo}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${p.ext}`;
     await lput(name, p.blob);
+    App.docClientAdd(cid).catch(() => {});
     const d = await App.post("/api/documents", { client_id: cid, tipo, nome: extra.nome || "", file: name, mime: p.mime, size: p.blob.size, thumb: p.thumb, doc_date: extra.doc_date || App.todayISO(), sync: "pendente" });
     App.docsSync();
     return d;
@@ -9432,7 +9471,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const pending = items.filter((d) => d.sync !== "ok").length;
     const pct = pr.total ? Math.round((pr.ok / pr.total) * 100) : 0;
     const Cc = 2 * Math.PI * 26;
-    view.innerHTML = html`${App.backLink(`#/clientes/${cid}`, (c.name || "").replace("[DEMO] ", ""))}
+    const inDoc = App.area() === "doc";
+    view.innerHTML = html`${inDoc ? App.backLink("#/", "Documentos") : App.backLink(`#/clientes/${cid}`, (c.name || "").replace("[DEMO] ", ""))}
       <div class="dc-hero"><div class="grow"><span class="dc-lbl">CHECKLIST DE CADASTRO</span><h1>${(c.name || "").replace("[DEMO] ", "")}</h1>
           <div class="dc-sub">${pr.ok === pr.total ? "Cadastro completo" : `Faltam ${pr.total - pr.ok} de ${pr.total} documentos`}</div></div>
         <div class="dc-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7"/>${pr.ok ? html`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${((Cc * pct) / 100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90 32 32)"/>` : ""}</svg><b>${pr.ok}/${pr.total}</b></div></div>
@@ -9447,7 +9487,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
               ${s.list.length ? html`<div class="dc-thumbs">${s.list.map((d) => html`<button type="button" class="dc-th" data-open="${d.id}" aria-label="Abrir ${t.l}">${d.thumb ? html`<img src="${d.thumb}" alt="">` : html`<span>PDF</span>`}${d.sync !== "ok" ? html`<i title="só neste aparelho"></i>` : ""}</button>`)}</div>` : ""}
               ${t.opt && t.opt !== "opcional" ? html`<label class="dc-na"><input type="checkbox" data-na="${k}" ${s.st === "na" ? "checked" : ""}> Não se aplica</label>` : ""}</div>
             ${s.st !== "na" ? html`<button type="button" class="dc-add" data-add="${k}" aria-label="Adicionar ${t.l}">${I("plus", "sm")}</button>` : ""}</div>`; })}</section>`)}
+      <div class="dc-foot">${inDoc ? html`<a class="btn sm ghost" href="#/clientes/${cid}">${I("users", "sm")} Ficha do cliente</a>` : ""}
+        ${dcList().includes(cid) && !items.length ? html`<button type="button" class="btn sm ghost" id="dc-rm">Tirar da lista de documentos</button>` : ""}</div>
       <p class="tiny muted" style="margin:8px 2px 18px">Documentos pessoais são dados protegidos (LGPD): ficam só na sua conta. Guarde apenas o necessário para o cadastro.</p>`.s;
+    { const rm = view.querySelector("#dc-rm"); if (rm) rm.onclick = async () => { await App.docClientRemove(cid); App.toast("Tirado da lista", "ok"); App.go("#/", { replace: true }); }; }
     const byId = Object.fromEntries(items.map((d) => [d.id, { ...d, client_name: c.name }]));
     view.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => App.docAdd(cid, b.dataset.add, () => App.render())));
     view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => App.docOpen(byId[b.dataset.open], () => App.render())));
@@ -9476,8 +9519,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     byClient.forEach((list, cid) => { const na = naOf(cid); ["comprovante", "ir"].forEach((k) => { const s = statusOf(k, list, na); if (s.st === "vencido") venc.push({ cid, k, name: list[0].client_name, newest: s.newest }); }); });
     const row = (d) => html`<button type="button" class="dc-row" data-open="${d.id}"><span class="dc-ic">${d.thumb ? html`<img src="${d.thumb}" alt="">` : I("file", "sm")}</span>
         <span class="grow"><b>${d.label}</b><small>${(d.client_name || "").replace("[DEMO] ", "")} · ${App.date(d.doc_date || d.created_at)}</small></span>${I("right", "sm")}</button>`;
-    view.innerHTML = html`${App.backLink("#/mais", "Mais")}
-      <h1>Documentos dos clientes</h1>
+    view.innerHTML = html`${App.area() === "doc" ? App.backLink("#/", "Documentos") : App.backLink("#/mais", "Mais")}
+      <h1>${App.area() === "doc" ? "Buscar documentos" : "Documentos dos clientes"}</h1>
       <form class="dc-search" id="dc-s"><span>${I("search", "sm")}</span><input name="q" value="${term}" placeholder="Buscar: cliente ou documento (ex.: CAR João)" autocomplete="off" aria-label="Buscar documentos"></form>
       ${cloudState === "nobucket" ? setupBanner() : ""}
       ${words.length ? html`<div class="h6-sec"><h2>${found.length} ${found.length === 1 ? "resultado" : "resultados"}</h2></div>
@@ -9495,7 +9538,66 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => App.docOpen(byId[b.dataset.open], () => App.render())));
     if (view.querySelector("#dc-sql")) bindSetup(view);
     App.docsSync().then(() => { if (cloudState === "nobucket" && !view.querySelector(".dc-setup")) App.render(); });
-  }, { tab: "mais" });
+  }, { tab: "docs" });
+
+  /* ---------- área Documentos: início com a lista de clientes ---------- */
+  App.docHome = async function (view, glow, top) {
+    const [{ items }, cl] = await Promise.all([App.get("/api/documents"), App.get("/api/clients")]);
+    const all = cl.items || [];
+    const byClient = new Map(); items.forEach((d) => { if (!byClient.has(d.client_id)) byClient.set(d.client_id, []); byClient.get(d.client_id).push(d); });
+    const ids = new Set([...dcList(), ...byClient.keys()]);
+    const list = all.filter((c) => ids.has(c.id)).map((c) => { const docs = byClient.get(c.id) || []; const p2 = progress(docs, c.id);
+      const na = naOf(c.id); const venc = ["comprovante", "ir"].filter((k) => docs.length && statusOf(k, docs, na).st === "vencido").length;
+      return { c, docs, p2, venc, last: docs.map((d) => d.created_at || "").sort().pop() || "" }; })
+      .sort((a, b) => (b.venc - a.venc) || (a.p2.ok === a.p2.total) - (b.p2.ok === b.p2.total) || (a.c.name || "").localeCompare(b.c.name || "", "pt-BR"));
+    const completos = list.filter((x) => x.p2.ok === x.p2.total).length, vencidos = list.reduce((a2, x) => a2 + x.venc, 0);
+    const pend = items.filter((d) => d.sync !== "ok").length;
+    view.innerHTML = html`${glow}${top}
+      <div class="h6-hero dc-h6"><div class="h6-hh"><span class="h6-lbl">DOCUMENTOS DOS CLIENTES</span>${vencidos ? html`<span class="h6-pill y">${vencidos} vencido${vencidos === 1 ? "" : "s"}</span>` : ""}</div>
+        <div class="h6-stats"><div><b>${list.length}</b><span>${list.length === 1 ? "cliente" : "clientes"}</span></div><div><b class="y">${completos}</b><span>${completos === 1 ? "completo" : "completos"}</span></div><div><b>${items.length}</b><span>${items.length === 1 ? "arquivo" : "arquivos"}</span></div></div></div>
+      <form class="dc-search" id="dc-hs"><span>${I("search", "sm")}</span><input name="q" placeholder="Buscar cliente ou documento" autocomplete="off" aria-label="Buscar documentos"></form>
+      ${cloudState === "nobucket" ? setupBanner() : pend ? html`<div class="dc-note">${I("bell", "sm")} ${pend} ${pend === 1 ? "documento ainda está" : "documentos ainda estão"} só neste aparelho.</div>` : ""}
+      <div class="h6-sec"><h2>Clientes</h2><button type="button" class="dc-addc" id="dc-addc">${I("plus", "sm")} Adicionar cliente</button></div>
+      <div class="card dc-list dc-cl">${list.length ? list.map((x) => { const pc = x.p2.total ? Math.round((x.p2.ok / x.p2.total) * 100) : 0; const done = x.p2.ok === x.p2.total;
+          return html`<a class="dc-crow" href="#/clientes/${x.c.id}/documentos"><span class="dc-av ${done ? "ok" : ""}">${done ? I("check", "sm") : (x.c.name || "?").replace("[DEMO] ", "").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
+            <span class="grow"><b>${(x.c.name || "").replace("[DEMO] ", "")}</b>
+              <small>${x.venc ? html`<em class="r">${x.venc} vencido${x.venc === 1 ? "" : "s"}</em> · ` : ""}${done ? "cadastro completo" : `${x.p2.ok} de ${x.p2.total} documentos`}${x.c.city ? " · " + x.c.city : ""}</small>
+              <i class="dc-bar"><i style="width:${pc}%"></i></i></span>${I("right", "sm")}</a>`; })
+        : html`<div class="dc-empty">${I("file")}<b>Nenhum cliente na lista ainda</b><span>Toque em "Adicionar cliente" para começar o checklist de cadastro.</span></div>`}</div>
+      <p class="tiny muted" style="margin:10px 2px 18px">Documentos pessoais são dados protegidos (LGPD): ficam só na sua conta.</p>`.s;
+    view.querySelector("#dc-addc").onclick = () => App.docPickClient();
+    view.querySelector("#dc-hs").onsubmit = (e) => { e.preventDefault(); const v = e.target.q.value.trim(); App.go(`#/documentos${v ? "?q=" + encodeURIComponent(v) : ""}`); };
+    if (view.querySelector("#dc-sql")) bindSetup(view);
+    App.docsSync().then(() => { if (cloudState === "nobucket" && !view.querySelector(".dc-setup") && App.area() === "doc" && location.hash.replace("#", "") in { "": 1, "/": 1 }) App.render(); });
+  };
+  /* escolher (ou cadastrar) o cliente para a lista de documentos */
+  App.docPickClient = async function () {
+    const cl = await App.get("/api/clients"); const all = cl.items || []; const inList = new Set(dcList());
+    const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    App.modal({
+      title: "Adicionar cliente",
+      body: html`<form class="dc-search" id="dc-ps" style="margin:0 0 8px"><span>${I("search", "sm")}</span><input name="q" placeholder="Buscar cliente cadastrado" autocomplete="off" aria-label="Buscar cliente"></form>
+        <div class="dc-plist" id="dc-plist"></div>
+        <div class="dc-new"><b>Cliente novo</b><div class="dc-new-f"><input name="nn" placeholder="Nome do cliente" aria-label="Nome do cliente novo"><input name="np" placeholder="WhatsApp (opcional)" inputmode="tel" aria-label="WhatsApp do cliente novo"></div>
+          <button type="button" class="btn primary sm" id="dc-create">${I("plus", "sm")} Cadastrar e abrir checklist</button></div>`.s,
+      onOpen: (m, close) => {
+        const draw = (q) => {
+          const w = norm(q).split(/\s+/).filter(Boolean);
+          const f = all.filter((c) => w.every((x) => norm(`${c.name} ${c.city || ""} ${c.property_name || ""}`).includes(x))).slice(0, 40);
+          m.querySelector("#dc-plist").innerHTML = f.length ? f.map((c) => html`<button type="button" class="dc-prow" data-pick="${c.id}"><span class="grow"><b>${(c.name || "").replace("[DEMO] ", "")}</b><small>${[c.city, c.property_name].filter(Boolean).join(" · ") || "cliente"}</small></span>${inList.has(c.id) ? html`<em>na lista</em>` : I("plus", "sm")}</button>`).map(String).join("") : html`<p class="small muted" style="margin:6px 2px">Nenhum cliente encontrado.</p>`.s;
+          m.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = async () => { const id = Number(b.dataset.pick); await App.docClientAdd(id); close(1); App.go(`#/clientes/${id}/documentos`); }));
+        };
+        draw("");
+        const inp = m.querySelector("#dc-ps input"); inp.oninput = () => draw(inp.value); m.querySelector("#dc-ps").onsubmit = (e) => e.preventDefault();
+        m.querySelector("#dc-create").onclick = async () => {
+          const name = m.querySelector("[name=nn]").value.trim(), phone = m.querySelector("[name=np]").value.trim();
+          if (name.length < 2) return App.toast("Escreva o nome do cliente", "error");
+          try { const c = await App.post("/api/clients", { name, phone }); await App.docClientAdd(c.id); close(1); App.toast("Cliente cadastrado", "ok"); App.go(`#/clientes/${c.id}/documentos`); }
+          catch (e) { App.toast(e.message || "Não foi possível cadastrar", "error"); }
+        };
+      },
+    });
+  };
 
   /* ---------- ativação única da nuvem de documentos ---------- */
   const SQL = `insert into storage.buckets (id, name, public, file_size_limit)
