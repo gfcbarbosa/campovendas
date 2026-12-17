@@ -9175,9 +9175,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const load = () => { try { return JSON.parse(App.ls(LS) || "null"); } catch (e) { return null; } };
   const UNITS = ["t", "sc", "kg", "big bag"];
 
-  /* preço final de um adubo pago pelo cliente em payIso */
+  /* preço final de um adubo pago pelo cliente em payIso.
+     À vista (cliente paga até a data do fornecedor): preço final = preço digitado, sem acréscimo e sem juros.
+     A prazo: acréscimo da negociação + juros. */
   function calc(base, st, payIso) {
     const d = Math.max(0, days(st.partida, payIso));
+    if (d === 0) return { d, meses: 0, f: 1, comAc: base, final: Math.round(base * 100) / 100, acR: 0, jurR: 0, pct: 0, av: true };
     const ac = (num(st.acresc) || 0) / 100, j = (num(st.juros) || 0) / 100;
     const comAc = base * (1 + ac);
     const f = st.tipo === "simples" ? 1 + j * (d / 30) : Math.pow(1 + j, d / 30);
@@ -9267,7 +9270,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="sgrid g4">
         <label class="field"><span>Qtde</span><input class="pq" inputmode="decimal" value="${r.qtd}" placeholder="0"></label>
         <label class="field"><span>Unid.</span><input class="pu" list="ad-units" value="${r.unid}" placeholder="t" maxlength="20"></label>
-        <label class="field"><span>Preço de partida</span><input class="pp" inputmode="decimal" value="${r.preco}" placeholder="0,00"></label>
+        <label class="field"><span class="pp-lbl">Preço de partida</span><input class="pp" inputmode="decimal" value="${r.preco}" placeholder="0,00"></label>
         <label class="field"><span>Data pagto. (opcional)</span><input class="pdt" type="date" value="${r.data}"></label>
       </div>
       <div class="sline"><span class="lcond"></span><span class="lunit"></span></div>
@@ -9289,26 +9292,27 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       st.partida = f.partida || st.partida; st.pay = f.pay || st.pay; st.acresc = f.acresc; st.juros = f.juros; st.tipo = f.tipo === "simples" ? "simples" : "composto";
       st.client_id = f.client_id || ""; st.obs = f.obs || ""; st.mode = f.mode || "unitario"; st.consultor = f.consultor || "";
     };
-    const chipOf = (d) => (d > 0 ? html`<span class="chip gold">A PRAZO · ${d} dia${d === 1 ? "" : "s"}</span>` : html`<span class="chip green">SEM JUROS</span>`);
+    const chipOf = (d) => (d > 0 ? html`<span class="chip gold">A PRAZO · ${d} dia${d === 1 ? "" : "s"}</span>` : html`<span class="chip green">À VISTA</span>`);
     function recalc() {
       readHeader();
       const rows = validRows();
-      let partT = 0, acT = 0, jurT = 0, totT = 0, nQ = 0, bad = null, own = 0;
+      let partT = 0, acT = 0, jurT = 0, totT = 0, nQ = 0, bad = null, own = 0, nAV = 0, nAP = 0;
       st.rows.forEach((r, i) => {
         const el = rowsEl.querySelector(`[data-i="${i}"]`); if (!el) return;
         const p = num(r.preco), q = num(r.qtd), named = !!(r.nome || "").trim() || p > 0, u = (r.unid || "t").trim() || "t";
         const pay = rowPay(r), c = p > 0 ? calc(p, st, pay) : null;
         el.classList.toggle("own", named && !!r.data); el.classList.toggle("ap", named && !!c && c.d > 0); el.classList.toggle("av", named && !!c && c.d === 0);
         el.querySelector(".pp").classList.toggle("falta", named && !(p > 0));
+        el.querySelector(".pp-lbl").textContent = c && c.d === 0 ? "Preço à vista" : "Preço de partida";
         el.querySelector(".pq").classList.toggle("falta", named && st.mode === "total" && !(q > 0));
         el.querySelector(".pq").placeholder = st.mode === "unitario" ? "opcional" : "0";
         el.querySelector(".lcond").innerHTML = named && c ? chipOf(c.d).s : "";
-        el.querySelector(".lunit").innerHTML = named && c ? html`<span class="q-pill ${c.d > 0 ? "ap" : "av"}"><span class="tiny">Preço final</span> <b>${brl(c.final)}</b><small>/${u}</small></span>`.s : "";
+        el.querySelector(".lunit").innerHTML = named && c ? html`<span class="q-pill ${c.d > 0 ? "ap" : "av"}"><span class="tiny">${c.d > 0 ? "A prazo" : "À vista"}</span> <b>${brl(c.final)}</b><small>/${u}</small></span>`.s : "";
         el.querySelector(".ltot").textContent = named && c && q > 0 ? brl(c.final * q) : "";
         el.querySelector(".hintline").innerHTML = !named ? "" : !c ? html`<span class="err">falta o preço de partida</span>`.s
-          : `${c.d > 0 ? `até ${br(pay)} · ` : ""}+${n2.format(c.pct)}% sobre a partida${u === "t" ? ` · ${brl(c.final / 20)}/sc 50 kg` : ""}`;
+          : `${c.d > 0 ? `até ${br(pay)} · +${n2.format(c.pct)}% sobre a partida` : "à vista: preço digitado, sem acréscimo e sem juros"}${u === "t" ? ` · ${brl(c.final / 20)}/sc 50 kg` : ""}`;
         if (named && !c && !bad) bad = r.nome || `Adubo ${i + 1}`;
-        if (c) { if (r.data) own++; const k = q > 0 ? q : 0; if (k) { nQ++; partT += p * k; acT += c.acR * k; jurT += c.jurR * k; totT += c.final * k; } }
+        if (c) { if (c.d === 0) nAV++; else nAP++; if (r.data) own++; const k = q > 0 ? q : 0; if (k) { nQ++; partT += p * k; acT += c.acR * k; jurT += c.jurR * k; totT += c.final * k; } }
       });
       const d0 = Math.max(0, days(st.partida, st.pay)), f0 = calc(100, st, st.pay);
       const jm = num(st.juros) || 0, ac = num(st.acresc) || 0;
@@ -9322,24 +9326,27 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="ln"><span>Fator de juros</span><b>${new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(f0.f)}</b></div>
         <div class="ln"><span>Acréscimo + juros sobre a partida</span><b>${n2.format(f0.pct)}%</b></div>
         <div class="ln"><span>Adubos com data própria</span><b>${own}</b></div>`.s;
-      $("#qsum").innerHTML = html`${chipOf(d0)}<span>+${dec(st.acresc) || "0"}% acréscimo</span>${d0 > 0 ? html`<span>${n2.format(jm)}% a.m. ${st.tipo === "simples" ? "simples" : "composto"}</span>` : ""}`.s;
+      $("#qsum").innerHTML = d0 > 0 ? html`${chipOf(d0)}<span>+${dec(st.acresc) || "0"}% acréscimo</span><span>${n2.format(jm)}% a.m. ${st.tipo === "simples" ? "simples" : "composto"}</span>`.s
+        : html`${chipOf(d0)}<span>sem acréscimo e sem juros</span>`.s;
       $("#legend").innerHTML = html`<span><i class="sw pc"></i>Preço de partida = preço que você paga ao fornecedor na data de pagamento dele</span>
         <span><i class="sw own"></i>Data pagto. em branco = usa a data do cliente; preenchida = vale só para aquele adubo</span>
-        <span><i class="sw av"></i>Cliente paga até a data do fornecedor = só o acréscimo, sem juros</span>
+        <span><i class="sw av"></i>À VISTA (cliente paga até a data do fornecedor) = o preço digitado, sem acréscimo e sem juros</span>
         <span><i class="sw ap"></i>Depois disso = A PRAZO: partida × (1 + ${n1.format(ac)}%) × ${st.tipo === "simples" ? "(1 + juros × dias ÷ 30)" : "(1 + juros)^(dias ÷ 30)"}</span>`.s;
       // resumo em quadros, como na cotação
       const one = rows.find((r) => r.p > 0), c1 = one ? calc(one.p, st, rowPay(one)) : null, u1 = one ? one.u : "t";
       const useTot = nQ > 0;
+      const totLbl = nAP === 0 ? "Total à vista" : nAV === 0 ? "Total a prazo" : "Total do pedido";
+      const soPrazo = nAP === 0;
       $("#tiles").innerHTML = useTot ? html`
-        <div class="tile"><span class="k">Partida · ${nQ} ${nQ === 1 ? "item" : "itens"}</span><span class="v">${brl(partT)}</span><span class="s">qtde × preço de partida</span></div>
-        <div class="tile"><span class="k">Acréscimo · ${n1.format(ac)}%</span><span class="v">${brl(acT)}</span><span class="s">da negociação</span></div>
-        <div class="tile ${d0 > 0 ? "t-ap" : "t-av"}"><span class="k">Juros · ${n2.format(partT + acT ? (jurT / (partT + acT)) * 100 : 0)}%</span><span class="v">${brl(jurT)}</span><span class="s">${n2.format(jm)}% a.m. · ${own ? `${own} adubo(s) com data própria` : `${d0} dias`}</span></div>
-        <div class="tile hero"><span class="k">${d0 > 0 ? "Total a prazo" : "Total"}</span><span class="v">${brl(totT)}</span><span class="s">cliente paga em ${br(st.pay)}</span></div>`.s
+        <div class="tile"><span class="k">${soPrazo ? "Preço à vista" : "Partida"} · ${nQ} ${nQ === 1 ? "item" : "itens"}</span><span class="v">${brl(partT)}</span><span class="s">qtde × ${soPrazo ? "preço à vista" : "preço de partida"}</span></div>
+        <div class="tile"><span class="k">Acréscimo · ${soPrazo ? "não entra" : n1.format(ac) + "%"}</span><span class="v">${brl(acT)}</span><span class="s">${soPrazo ? "só no pagamento a prazo" : nAV ? "só nos adubos a prazo" : "da negociação"}</span></div>
+        <div class="tile ${soPrazo ? "t-av" : "t-ap"}"><span class="k">Juros · ${soPrazo ? "não entra" : n2.format(partT + acT ? (jurT / (partT + acT)) * 100 : 0) + "%"}</span><span class="v">${brl(jurT)}</span><span class="s">${soPrazo ? "só no pagamento a prazo" : `${n2.format(jm)}% a.m. · ${own ? `${own} adubo(s) com data própria` : `${d0} dias`}`}</span></div>
+        <div class="tile hero"><span class="k">${totLbl}</span><span class="v">${brl(totT)}</span><span class="s">${nAV && nAP ? "à vista e a prazo" : `cliente paga em ${br(st.pay)}`}</span></div>`.s
         : c1 ? html`
-        <div class="tile"><span class="k">Partida</span><span class="v">${brl(one.p)}</span><span class="s">por ${u1} · ${one.nome || "adubo"}</span></div>
-        <div class="tile"><span class="k">Acréscimo · ${n1.format(ac)}%</span><span class="v">${brl(c1.acR)}</span><span class="s">por ${u1}</span></div>
-        <div class="tile ${c1.d > 0 ? "t-ap" : "t-av"}"><span class="k">Juros · ${n2.format(c1.comAc ? (c1.jurR / c1.comAc) * 100 : 0)}%</span><span class="v">${brl(c1.jurR)}</span><span class="s">${n2.format(jm)}% a.m. · ${c1.d} dias</span></div>
-        <div class="tile hero"><span class="k">Preço final</span><span class="v">${brl(c1.final)}</span><span class="s">por ${u1} · preencha a qtde para o total</span></div>`.s
+        <div class="tile"><span class="k">${c1.d ? "Partida" : "Preço à vista"}</span><span class="v">${brl(one.p)}</span><span class="s">por ${u1} · ${one.nome || "adubo"}</span></div>
+        <div class="tile"><span class="k">Acréscimo · ${c1.d ? n1.format(ac) + "%" : "não entra"}</span><span class="v">${brl(c1.acR)}</span><span class="s">${c1.d ? `por ${u1}` : "só no pagamento a prazo"}</span></div>
+        <div class="tile ${c1.d > 0 ? "t-ap" : "t-av"}"><span class="k">Juros · ${c1.d ? n2.format(c1.comAc ? (c1.jurR / c1.comAc) * 100 : 0) + "%" : "não entra"}</span><span class="v">${brl(c1.jurR)}</span><span class="s">${c1.d ? `${n2.format(jm)}% a.m. · ${c1.d} dias` : "só no pagamento a prazo"}</span></div>
+        <div class="tile hero"><span class="k">${c1.d > 0 ? "Preço a prazo" : "Preço à vista"}</span><span class="v">${brl(c1.final)}</span><span class="s">por ${u1} · preencha a qtde para o total</span></div>`.s
         : html`<p class="small muted" style="margin:2px">Digite o preço de partida do adubo para ver o resumo.</p>`.s;
       // comparar datas de pagamento
       const sd = seasonDates(st.partida);
@@ -9350,7 +9357,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           ${pr.map((r) => html`<div class="ad-tr" role="row"><span role="cell">${r.nome || "Adubo"}<small>partida ${brl(r.p)}/${r.u}</small></span>${dts.map(([d]) => html`<span role="cell" class="${d === st.pay ? "on" : ""}">${brl(calc(r.p, st, d).final)}</span>`)}</div>`)}</div></details>`.s : "";
       if ($("#cmp details") && App._adCmpOpen) $("#cmp details").open = true;
       { const dd = $("#cmp details"); if (dd) dd.ontoggle = () => (App._adCmpOpen = dd.open); }
-      $("#totl").textContent = useTot ? (d0 > 0 ? "Total a prazo" : "Total") : c1 ? `Preço final /${u1}` : "Total";
+      $("#totl").textContent = useTot ? totLbl : c1 ? `${c1.d > 0 ? "Preço a prazo" : "Preço à vista"} /${u1}` : "Total";
       $("#tot").textContent = useTot ? brl(totT) : c1 ? brl(c1.final) : "R$ 0,00";
       save();
     }
@@ -9360,12 +9367,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const buildQuote = (mode) => {
       const rows = validRows().filter((r) => r.p > 0); let tot = 0;
       const items = rows.map((r) => { const pay = rowPay(r); const cents = Math.round(calc(r.p, st, pay).final * 100); const qq = r.q > 0 ? r.q : ""; const t = qq ? Math.round(cents * qq) : 0; tot += t;
-        return { product_name: (r.nome || "Adubo").trim(), notes: (r.obs || "").trim(), quantity: qq, unit: r.u, final_unit_cents: cents, net_total_cents: t, pay_cond: "A PRAZO", eff_pay_date: pay }; });
+        const av = days(st.partida, pay) <= 0;
+        return { product_name: (r.nome || "Adubo").trim(), notes: (r.obs || "").trim(), quantity: qq, unit: r.u, final_unit_cents: cents, net_total_cents: t, pay_cond: av ? "À VISTA" : "A PRAZO", eff_pay_date: pay }; });
       const datas = [...new Set(items.map((it) => it.eff_pay_date))].sort();
+      const nAV = items.filter((it) => it.pay_cond === "À VISTA").length, cond = !items.length || nAV === items.length ? (items.length ? "À VISTA" : "A PRAZO") : nAV ? "MISTO" : "A PRAZO";
       const c = clientOf();
       return { pricing: "gfb", number: st.num || "AD", issue_date: App.todayISO(), consultant: st.consultor.trim(),
         client: { name: c ? c.name : "" }, items, total_cents: tot, proposal_mode: mode || st.mode, pay_date: st.pay, notes: st.obs.trim(), delivery_forecast: "",
-        gfb: { variasDatas: datas.length > 1, datasProposta: datas, condicao: "A PRAZO", condPadrao: "A PRAZO", aVista: false, misto: false, bag_price_cents: 0, bag_crop: "", sacas: null } };
+        gfb: { variasDatas: datas.length > 1, datasProposta: datas, condicao: cond, condPadrao: days(st.partida, st.pay) <= 0 ? "À VISTA" : "A PRAZO", aVista: cond === "À VISTA", misto: cond === "MISTO", bag_price_cents: 0, bag_crop: "", sacas: null } };
     };
     const hist = () => { try { const h = JSON.parse((App.state.settings || {}).adubo_hist || "[]"); return Array.isArray(h) ? h : []; } catch (e) { return []; } };
     const ready = () => {
@@ -9423,7 +9432,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     };
     const text = () => {
       const c = clientOf(), rows = validRows().filter((r) => r.p > 0);
-      return [`*Cotação de adubo*${c ? " — " + c.name.replace("[DEMO] ", "") : ""}`, `Pagamento em ${br(st.pay)}`, ...rows.map((r) => { const x = calc(r.p, st, rowPay(r)); return `• ${r.nome || "Adubo"}: ${brl(x.final)}/${r.u}${r.q > 0 ? ` (${n1.format(r.q)} ${r.u} = ${brl(x.final * r.q)})` : ""}${r.data ? ` — pagto. ${br(r.data)}` : ""}`; })].join("\n");
+      return [`*Cotação de adubo*${c ? " — " + c.name.replace("[DEMO] ", "") : ""}`, `Pagamento em ${br(st.pay)}`, ...rows.map((r) => { const x = calc(r.p, st, rowPay(r)); return `• ${r.nome || "Adubo"}: ${brl(x.final)}/${r.u}${x.d === 0 ? " à vista" : ""}${r.q > 0 ? ` (${n1.format(r.q)} ${r.u} = ${brl(x.final * r.q)})` : ""}${r.data ? ` — pagto. ${br(r.data)}` : ""}`; })].join("\n");
     };
     ["partida", "pay", "acresc", "juros", "tipo", "mode", "client_id", "obs", "consultor"].forEach((n) => { const el = form.querySelector(`[name=${n}]`); if (el) { el.addEventListener("input", recalc); el.addEventListener("change", recalc); } });
     App.bindPayChips(form, form.querySelector("[name=partida]"), form.querySelector("[name=pay]"));
