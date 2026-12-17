@@ -1709,6 +1709,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 @media (max-width:360px){.ad-cli{grid-template-columns:1fr}}
 .ad-acts{display:flex;flex-wrap:wrap;gap:8px}.ad-acts .btn{flex:1 1 auto;padding:0 10px}
 .ad-send{grid-template-columns:1fr}
+.gfb .srow .ltot{white-space:nowrap}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
@@ -9155,8 +9156,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 })();
 
 /* ---- adubo.js ---- */
-/* Calculadora de preço do adubo.
-   Preço de partida (à vista, pago ao fornecedor numa data) + acréscimo da negociação (%) + juros ao mês
+/* Cotação de adubo — mesmo padrão e mesmo visual da tela de cotação (1 Cliente e pagamento, 2 Adubos, 3 Resumo, 4 Proposta).
+   Preço de partida (pago ao fornecedor numa data) + acréscimo da negociação (%) + juros ao mês
    contados da data de pagamento ao fornecedor até a data em que o cliente paga.
    Juros composto (igual à cotação: × (1 + juros) ^ (dias ÷ 30)) ou simples (× (1 + juros × dias ÷ 30)). */
 (function () {
@@ -9165,197 +9166,240 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const I = App.icon;
   const LS = "cv_adubo";
   const n2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const n1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+  const n1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const brl = (v) => "R$ " + n2.format(v);
   const num = (s) => { if (s === null || s === undefined || s === "") return NaN; const t = String(s).trim().replace(/\s/g, ""); return Number(t.includes(",") || /^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t); };
   const dec = (v) => (v === "" || v === null || v === undefined || (typeof v === "number" && isNaN(v)) ? "" : String(v).replace(".", ","));
   const days = (a, b) => Math.round((Date.parse(b + "T12:00:00") - Date.parse(a + "T12:00:00")) / 864e5);
   const br = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
   const load = () => { try { return JSON.parse(App.ls(LS) || "null"); } catch (e) { return null; } };
+  const UNITS = ["t", "sc", "kg", "big bag"];
 
-  /* fator de juros entre a partida e o pagamento do cliente */
+  /* preço final de um adubo pago pelo cliente em payIso */
   function calc(base, st, payIso) {
     const d = Math.max(0, days(st.partida, payIso));
     const ac = (num(st.acresc) || 0) / 100, j = (num(st.juros) || 0) / 100;
     const comAc = base * (1 + ac);
     const f = st.tipo === "simples" ? 1 + j * (d / 30) : Math.pow(1 + j, d / 30);
     const final = Math.round(comAc * f * 100) / 100;
-    return { d, meses: d / 30, comAc, final, acR: comAc - base, jurR: final - comAc, pct: base ? (final / base - 1) * 100 : 0 };
+    return { d, meses: d / 30, f, comAc, final, acR: comAc - base, jurR: final - comAc, pct: base ? (final / base - 1) * 100 : 0 };
   }
-  /* próximas datas de safra/safrinha depois da partida */
+  /* próximas datas de safra/safrinha depois da partida (para comparar) */
   function seasonDates(partida) {
     const st = App.state.settings || {};
     const dm = (s, def) => (/^\d{2}\/\d{2}$/.test(s || "") ? s : def);
     const sa = dm(st.gfb_safra, "30/04").split("/"), si = dm(st.gfb_safrinha, "30/08").split("/");
     const y0 = Number(partida.slice(0, 4)); const out = [];
-    for (let y = y0; y <= y0 + 2; y++) {
-      out.push([`${y}-${si[1]}-${si[0]}`, "Safrinha"]); out.push([`${y}-${sa[1]}-${sa[0]}`, "Safra"]);
-    }
+    for (let y = y0; y <= y0 + 2; y++) { out.push([`${y}-${si[1]}-${si[0]}`, "Safrinha"]); out.push([`${y}-${sa[1]}-${sa[0]}`, "Safra"]); }
     return out.filter(([d]) => d > partida).sort((a, b) => a[0].localeCompare(b[0])).slice(0, 3);
   }
 
   route("/adubo", async (view) => {
-    const s0 = load() || {};
+    const s0 = load() || {}, ss = App.state.settings || {};
+    const clientsFull = (await App.get("/api/clients")).items || [];
+    const products = await App.get("/api/products").then((r) => r.items || []).catch(() => []);
+    const clientOpts = clientsFull.map((c) => [c.id, c.name + (c.city ? ` — ${c.city}` : "")]);
+    const byClientName = (n) => clientsFull.find((c) => (c.name || "").replace("[DEMO] ", "").trim().toLowerCase() === String(n || "").trim().toLowerCase());
+    const gU = s0.unid === "sc" ? "sc" : "t";
     const st = {
-      rows: Array.isArray(s0.rows) && s0.rows.length ? s0.rows : [{ nome: "", preco: "", qtd: "" }],
-      partida: s0.partida && s0.partida >= App.todayISO() ? s0.partida : App.addDays(App.todayISO(), 30),
+      rows: Array.isArray(s0.rows) && s0.rows.length ? s0.rows.map((r) => ({ nome: r.nome || "", preco: r.preco || "", qtd: r.qtd || "", unid: r.unid || gU, data: r.data || "", obs: r.obs || "" })) : [{ nome: "", preco: "", qtd: "", unid: "t", data: "", obs: "" }],
+      partida: s0.partida || App.todayISO(),
       acresc: s0.acresc != null && s0.acresc !== "" ? s0.acresc : "3",
-      juros: s0.juros ? s0.juros : String(App.state.settings.gfb_rate || "1.49").replace(".", ","),
+      juros: s0.juros ? s0.juros : String(ss.gfb_rate || "1.49").replace(".", ","),
       tipo: s0.tipo === "simples" ? "simples" : "composto",
-      unid: s0.unid || "t",
       pay: s0.pay || "",
-      cliente: s0.cliente || "", fone: s0.fone || "", obs: s0.obs || "", num: s0.num || "",
+      client_id: s0.client_id || (byClientName(s0.cliente) || {}).id || "",
+      obs: s0.obs || "", num: s0.num || "",
+      mode: s0.mode || ss.gfb_proposal_mode || "unitario",
+      consultor: s0.consultor != null ? s0.consultor : ss.seller_name || "",
     };
+    if (!st.pay) st.pay = (seasonDates(st.partida)[0] || [App.addDays(st.partida, 180)])[0];
     const save = () => App.ls(LS, JSON.stringify(st));
-    const clients = ((await App.get("/api/clients")).items || []).map((c) => ({ id: c.id, name: (c.name || "").replace("[DEMO] ", ""), phone: c.phone || "" }));
-    view.innerHTML = html`${App.backLink("#/", "Início")}
-      <div class="ad-top"><h1>Cotação de adubo</h1><span class="ad-num" id="ad-num">${st.num ? "Nº " + st.num : "nova"}</span></div>
-      <p class="small muted" style="margin:-4px 0 12px">Preço de partida + acréscimo da negociação + juros até a data em que o cliente paga. Gere a imagem ou o PDF para mandar ao cliente.</p>
-      <div class="ad">
-        <section class="card ad-sec"><h3>${I("users", "sm")} Cliente</h3>
-          <div class="ad-cli">
-            <label class="ad-n"><span>Nome do cliente</span><input name="cliente" list="ad-cl-dl" value="${st.cliente}" placeholder="Digite ou escolha" autocomplete="off" maxlength="80" aria-label="Nome do cliente"></label>
-            <label class="ad-n"><span>WhatsApp</span><input name="fone" inputmode="tel" value="${st.fone}" placeholder="opcional" aria-label="WhatsApp do cliente"></label></div>
-          <datalist id="ad-cl-dl">${clients.map((c) => html`<option value="${c.name}"></option>`)}</datalist></section>
-        <section class="card ad-sec"><div class="ad-h"><h3>${I("layers", "sm")} Adubo e pagamento</h3>
-            <div class="seg sm" role="group" aria-label="Unidade do preço"><button type="button" data-unid="t">por t</button><button type="button" data-unid="sc">por saco</button></div></div>
-          <div id="ad-rows"></div>
-          <button type="button" class="btn ghost sm" id="ad-add">${I("plus", "sm")} Outro adubo</button>
-          <div class="ad-dates">
-            <label class="ad-d"><span>Pago ao fornecedor</span><input type="date" name="partida" value="${st.partida}" required aria-label="Data de pagamento ao fornecedor"></label>
-            <span class="ad-arrow" aria-hidden="true">${I("right", "sm")}</span>
-            <label class="ad-d pay"><span>Cliente paga em</span><input type="date" name="pay" value="${st.pay}" aria-label="Data de pagamento do cliente"></label></div>
-          <div class="ad-chips" id="ad-chips" aria-label="Atalhos de data"></div>
-          <p class="hint" style="margin:6px 0 0">Qualquer data serve; os botões são só atalhos de safra e safrinha.</p></section>
-        <section class="card ad-sec"><h3>${I("percent", "sm")} Acréscimo e juros</h3>
-          <div class="ad-two">
-            <label class="ad-n"><span>Acréscimo da negociação</span><div class="ad-in"><input name="acresc" inputmode="decimal" value="${dec(st.acresc)}" placeholder="0" aria-label="Acréscimo da negociação em porcentagem"><em>%</em></div></label>
-            <label class="ad-n"><span>Juros ao mês</span><div class="ad-in"><input name="juros" inputmode="decimal" value="${dec(st.juros)}" placeholder="1,49" aria-label="Juros ao mês em porcentagem"><em>% a.m.</em></div></label></div>
-          <div class="seg ad-tipo" role="group" aria-label="Tipo de juros"><button type="button" data-tipo="composto">Juros composto</button><button type="button" data-tipo="simples">Juros simples</button></div>
-          <p class="hint" id="ad-tipo-h" style="margin:8px 0 0"></p></section>
-        <div class="ad-res" id="ad-res" aria-live="polite"></div>
-        <section class="card ad-sec" id="ad-cmp"></section>
-        <section class="card ad-sec"><h3>${I("file", "sm")} Observação para o cliente</h3>
-          <textarea name="obs" rows="2" maxlength="600" placeholder="Opcional. Ex.: frete por conta do cliente; entrega em março." aria-label="Observação para o cliente">${st.obs}</textarea>
-          <p class="hint" style="margin:6px 0 0">O cliente vê só o preço final, a quantidade, o total e a data de pagamento. Partida, acréscimo e juros não aparecem.</p></section>
-        <div class="ad-send"><button type="button" class="btn primary" id="ad-img">${I("image", "sm")} Imagem ou PDF para o cliente</button><span id="ad-pdf" hidden></span></div>
-        <div class="ad-acts"><button type="button" class="btn sm" id="ad-wa">${I("wa", "sm")} Texto no WhatsApp</button><button type="button" class="btn sm" id="ad-copy">${I("copy", "sm")} Copiar</button><button type="button" class="btn sm ghost" id="ad-new">${I("plus", "sm")} Nova cotação</button></div>
-        <section class="card ad-sec" id="ad-hist" hidden></section>
-        <button type="button" class="ad-sticky" id="ad-sticky" hidden></button>
-        <p class="tiny muted" style="margin:4px 2px 18px">Dias contados da data de pagamento ao fornecedor até a data do cliente; mês = 30 dias. Se o cliente pagar antes do fornecedor, não entra juros.</p>
-      </div>`.s;
+
+    view.innerHTML = html`
+      ${App.backLink("#/", "Voltar")}
+      <div class="page-head"><h1>Cotação de adubo</h1><span class="chip green" id="ad-num">${st.num ? "Nº " + st.num : "Regra adubo"}</span></div>
+      <form id="af" autocomplete="off" class="gfb">
+        <div class="card form">
+          <div class="q-h"><span class="n">1</span>Cliente e pagamento</div>
+          <div class="row" style="align-items:flex-end;flex-wrap:nowrap">
+            <div style="flex:1;min-width:0">${field("client_id", "Cliente", { type: "select", required: true, empty: "Escolha o cliente…", options: clientOpts, value: st.client_id })}</div>
+            <button type="button" class="btn sm" id="newcli">${I("plus", "sm")} Novo</button></div>
+          <div class="f2">${field("partida", "Pago ao fornecedor", { type: "date", value: st.partida })}${field("pay", "Cliente paga em", { type: "date", value: st.pay })}</div>
+          ${App.payChipsHtml()}
+          <details class="q-more" id="qmore"><summary>${I("calc", "sm")} Acréscimo, juros e tipo de juros</summary>
+            <div class="f3" style="margin-top:8px">${field("acresc", "Acréscimo (%)", { value: dec(st.acresc), inputmode: "decimal", placeholder: "0" })}${field("juros", "Juros ao mês (%)", { value: dec(st.juros), inputmode: "decimal", placeholder: "1,49" })}
+              ${field("tipo", "Tipo de juros", { type: "select", value: st.tipo, options: [["composto", "Composto"], ["simples", "Simples"]] })}</div>
+            <div class="gfb-cond" id="cond"></div></details>
+          <div class="q-sum" id="qsum"></div>
+        </div>
+        <div class="card" style="padding-bottom:6px">
+          <div class="row between" style="margin-bottom:4px"><div class="q-h" style="margin:0"><span class="n">2</span>Adubos</div><span id="status"></span></div>
+          <datalist id="ad-prods">${products.map((p) => html`<option value="${p.name}">${p.unit || ""}</option>`)}</datalist>
+          <datalist id="ad-units">${UNITS.map((u) => html`<option value="${u}"></option>`)}</datalist>
+          <div id="rows"></div>
+          <button type="button" class="btn" id="add" style="width:100%;margin:6px 0">${I("plus", "sm")} Adicionar adubo</button>
+          <div class="gfb-legend" id="legend"></div>
+        </div>
+        <div class="card"><div class="q-h"><span class="n">3</span>Resumo</div><div class="tiles" id="tiles"></div><div id="cmp"></div></div>
+        <div class="card form">
+          <div class="q-h"><span class="n">4</span>Proposta</div>
+          <div class="f2">${field("mode", "Exibir na proposta", { type: "select", value: st.mode, options: [["unitario", "Somente unitário"], ["total", "Unitário e total"]] })}
+            ${field("consultor", "Consultor", { value: st.consultor })}</div>
+          ${field("obs", "Observação geral (opcional)", { type: "textarea", value: st.obs, placeholder: "Aparece no final da proposta. Ex.: frete por conta do cliente, entrega na sede da fazenda…" })}
+          <p class="hint" style="margin:0">O cliente vê só o preço final, a quantidade, o total e a data de pagamento. Partida, acréscimo e juros não aparecem.</p>
+          <div class="ad-acts"><button type="button" class="btn sm" id="ad-wa">${I("wa", "sm")} Texto no WhatsApp</button><button type="button" class="btn sm" id="ad-copy">${I("copy", "sm")} Copiar</button><button type="button" class="btn sm ghost" id="ad-new">${I("plus", "sm")} Nova cotação</button></div>
+        </div>
+        <div class="card" id="ad-hist" hidden></div>
+        <div class="q-foot">
+          <div class="q-foot-t"><span class="tiny" id="totl">Total</span><b id="tot">R$ 0,00</b></div>
+          <button class="btn primary" type="submit" id="save">${I("image", "sm")} Gerar proposta</button>
+        </div>
+      </form>`.s;
+
+    const form = view.querySelector("#af"), rowsEl = view.querySelector("#rows");
     const $ = (q) => view.querySelector(q);
-    const unidL = () => (st.unid === "sc" ? "saco" : "t");
-    const drawRows = () => {
-      $("#ad-rows").innerHTML = st.rows.map((r, i) => html`<div class="ad-row" data-i="${i}">
-          <div class="ad-rn">${String(i + 1).padStart(2, "0")}</div>
-          <div class="ad-rf">
-            <input class="ad-nome" data-k="nome" value="${r.nome}" placeholder="Adubo (ex.: 04-14-08, KCl)" aria-label="Nome do adubo ${i + 1}" maxlength="60">
-            <div class="ad-r2"><label><span>Preço de partida (R$/${unidL()})</span><input data-k="preco" inputmode="decimal" value="${r.preco}" placeholder="0,00" aria-label="Preço de partida do adubo ${i + 1}"></label>
-              <label><span>Quantidade (${unidL() === "t" ? "t" : "sacos"})</span><input data-k="qtd" inputmode="decimal" value="${r.qtd}" placeholder="opcional" aria-label="Quantidade do adubo ${i + 1}"></label></div></div>
-          ${st.rows.length > 1 ? html`<button type="button" class="icon-btn sm ad-del" data-del="${i}" aria-label="Tirar adubo ${i + 1}">${I("xmark", "sm")}</button>` : ""}</div>`).map(String).join("");
-      $("#ad-rows").querySelectorAll("input").forEach((inp) => (inp.oninput = () => { st.rows[Number(inp.closest(".ad-row").dataset.i)][inp.dataset.k] = inp.value; update(); }));
-      $("#ad-rows").querySelectorAll("[data-del]").forEach((b) => (b.onclick = () => { st.rows.splice(Number(b.dataset.del), 1); drawRows(); update(); }));
+    const rowHtml = (r, i) => html`<div class="srow" data-i="${i}">
+      <div class="row" style="flex-wrap:nowrap;gap:6px"><span class="idx">${String(i + 1).padStart(2, "0")}</span>
+        <input class="pname" list="ad-prods" placeholder="Digite o adubo (ex.: 04-14-08, KCl)" value="${r.nome}" maxlength="80" aria-label="Adubo ${i + 1}" style="flex:1;min-width:0">
+        <button type="button" class="btn sm ghost" data-rm="${i}" aria-label="Remover adubo ${i + 1}">${I("xmark", "sm")}</button></div>
+      <input class="pnote" value="${r.obs}" maxlength="300" placeholder="Observação do adubo (opcional) — ex.: entrega em big bag" aria-label="Observação do adubo ${i + 1}">
+      <div class="sgrid g4">
+        <label class="field"><span>Qtde</span><input class="pq" inputmode="decimal" value="${r.qtd}" placeholder="0"></label>
+        <label class="field"><span>Unid.</span><input class="pu" list="ad-units" value="${r.unid}" placeholder="t" maxlength="20"></label>
+        <label class="field"><span>Preço de partida</span><input class="pp" inputmode="decimal" value="${r.preco}" placeholder="0,00"></label>
+        <label class="field"><span>Data pagto. (opcional)</span><input class="pdt" type="date" value="${r.data}"></label>
+      </div>
+      <div class="sline"><span class="lcond"></span><span class="lunit"></span></div>
+      <div class="sline"><span class="hintline"></span><b class="ltot"></b></div></div>`;
+    const drawRows = () => { rowsEl.innerHTML = st.rows.map((r, i) => rowHtml(r, i).s).join(""); bindRows(); recalc(); };
+    function bindRows() {
+      rowsEl.querySelectorAll(".srow").forEach((el) => {
+        const i = Number(el.dataset.i);
+        const read = () => { const r = st.rows[i]; r.nome = el.querySelector(".pname").value; r.obs = el.querySelector(".pnote").value; r.qtd = el.querySelector(".pq").value;
+          r.unid = el.querySelector(".pu").value.trim(); r.preco = el.querySelector(".pp").value; r.data = el.querySelector(".pdt").value; };
+        el.querySelectorAll("input").forEach((inp) => { inp.addEventListener("input", () => { read(); recalc(); }); inp.addEventListener("change", () => { read(); recalc(); }); });
+        el.querySelector("[data-rm]").onclick = () => { st.rows.splice(i, 1); if (!st.rows.length) st.rows.push({ nome: "", preco: "", qtd: "", unid: "t", data: "", obs: "" }); drawRows(); };
+      });
+    }
+    const rowPay = (r) => r.data || st.pay;
+    const validRows = () => st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd), u: (r.unid || "t").trim() || "t" })).filter((r) => (r.nome || "").trim() || r.p > 0);
+    const readHeader = () => {
+      const f = App.readForm(form);
+      st.partida = f.partida || st.partida; st.pay = f.pay || st.pay; st.acresc = f.acresc; st.juros = f.juros; st.tipo = f.tipo === "simples" ? "simples" : "composto";
+      st.client_id = f.client_id || ""; st.obs = f.obs || ""; st.mode = f.mode || "unitario"; st.consultor = f.consultor || "";
     };
-    const payDate = () => st.pay || (seasonDates(st.partida)[0] || [App.addDays(st.partida, 180)])[0];
-    const fillPay = () => { const el = view.querySelector("[name=pay]"); if (el && !el.value) { st.pay = payDate(); el.value = st.pay; } };
-    function update() {
-      const f = App.readForm(view.querySelector(".ad"));
-      st.partida = f.partida || st.partida; st.acresc = f.acresc; st.juros = f.juros; st.pay = f.pay || st.pay;
-      st.cliente = f.cliente || ""; st.fone = f.fone || ""; st.obs = f.obs || "";
-      view.querySelectorAll("[data-unid]").forEach((b) => b.classList.toggle("on", b.dataset.unid === st.unid));
-      view.querySelectorAll("[data-tipo]").forEach((b) => b.classList.toggle("on", b.dataset.tipo === st.tipo));
-      $("#ad-tipo-h").textContent = st.tipo === "simples" ? "Simples: juros do mês × número de meses (sem juros sobre juros)." : "Composto: igual à cotação — juros sobre juros, proporcional aos dias.";
+    const chipOf = (d) => (d > 0 ? html`<span class="chip gold">A PRAZO · ${d} dia${d === 1 ? "" : "s"}</span>` : html`<span class="chip green">SEM JUROS</span>`);
+    function recalc() {
+      readHeader();
+      const rows = validRows();
+      let partT = 0, acT = 0, jurT = 0, totT = 0, nQ = 0, bad = null, own = 0;
+      st.rows.forEach((r, i) => {
+        const el = rowsEl.querySelector(`[data-i="${i}"]`); if (!el) return;
+        const p = num(r.preco), q = num(r.qtd), named = !!(r.nome || "").trim() || p > 0, u = (r.unid || "t").trim() || "t";
+        const pay = rowPay(r), c = p > 0 ? calc(p, st, pay) : null;
+        el.classList.toggle("own", named && !!r.data); el.classList.toggle("ap", named && !!c && c.d > 0); el.classList.toggle("av", named && !!c && c.d === 0);
+        el.querySelector(".pp").classList.toggle("falta", named && !(p > 0));
+        el.querySelector(".pq").classList.toggle("falta", named && st.mode === "total" && !(q > 0));
+        el.querySelector(".pq").placeholder = st.mode === "unitario" ? "opcional" : "0";
+        el.querySelector(".lcond").innerHTML = named && c ? chipOf(c.d).s : "";
+        el.querySelector(".lunit").innerHTML = named && c ? html`<span class="q-pill ${c.d > 0 ? "ap" : "av"}"><span class="tiny">Preço final</span> <b>${brl(c.final)}</b><small>/${u}</small></span>`.s : "";
+        el.querySelector(".ltot").textContent = named && c && q > 0 ? brl(c.final * q) : "";
+        el.querySelector(".hintline").innerHTML = !named ? "" : !c ? html`<span class="err">falta o preço de partida</span>`.s
+          : `${c.d > 0 ? `até ${br(pay)} · ` : ""}+${n2.format(c.pct)}% sobre a partida${u === "t" ? ` · ${brl(c.final / 20)}/sc 50 kg` : ""}`;
+        if (named && !c && !bad) bad = r.nome || `Adubo ${i + 1}`;
+        if (c) { if (r.data) own++; const k = q > 0 ? q : 0; if (k) { nQ++; partT += p * k; acT += c.acR * k; jurT += c.jurR * k; totT += c.final * k; } }
+      });
+      const d0 = Math.max(0, days(st.partida, st.pay)), f0 = calc(100, st, st.pay);
+      const jm = num(st.juros) || 0, ac = num(st.acresc) || 0;
+      // status como na cotação
+      const allQ = rows.length && rows.every((r) => r.q > 0 && r.p > 0);
+      const stTxt = !rows.length ? ["info", "Digite os adubos abaixo"] : bad ? ["warn", "Falta preço de partida"] : st.mode === "total" && !allQ ? ["warn", "Falta quantidade para o total"] : ["ok", `${rows.length} ${rows.length === 1 ? "adubo" : "adubos"} prontos`];
+      $("#status").innerHTML = html`<span class="chip ${{ info: "blue", warn: "yellow", ok: "green" }[stTxt[0]]}">${stTxt[0] === "ok" ? "✓ " : stTxt[0] === "warn" ? "⚠ " : ""}${stTxt[1]}</span>`.s;
+      $("#cond").innerHTML = html`
+        <div class="ln"><span>Condição de pagamento</span>${chipOf(d0)}</div>
+        <div class="ln"><span>Prazo padrão</span><b>${d0} dias · ${n2.format(d0 / 30)} meses</b></div>
+        <div class="ln"><span>Fator de juros</span><b>${new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(f0.f)}</b></div>
+        <div class="ln"><span>Acréscimo + juros sobre a partida</span><b>${n2.format(f0.pct)}%</b></div>
+        <div class="ln"><span>Adubos com data própria</span><b>${own}</b></div>`.s;
+      $("#qsum").innerHTML = html`${chipOf(d0)}<span>+${dec(st.acresc) || "0"}% acréscimo</span>${d0 > 0 ? html`<span>${n2.format(jm)}% a.m. ${st.tipo === "simples" ? "simples" : "composto"}</span>` : ""}`.s;
+      $("#legend").innerHTML = html`<span><i class="sw pc"></i>Preço de partida = preço que você paga ao fornecedor na data de pagamento dele</span>
+        <span><i class="sw own"></i>Data pagto. em branco = usa a data do cliente; preenchida = vale só para aquele adubo</span>
+        <span><i class="sw av"></i>Cliente paga até a data do fornecedor = só o acréscimo, sem juros</span>
+        <span><i class="sw ap"></i>Depois disso = A PRAZO: partida × (1 + ${n1.format(ac)}%) × ${st.tipo === "simples" ? "(1 + juros × dias ÷ 30)" : "(1 + juros)^(dias ÷ 30)"}</span>`.s;
+      // resumo em quadros, como na cotação
+      const one = rows.find((r) => r.p > 0), c1 = one ? calc(one.p, st, rowPay(one)) : null, u1 = one ? one.u : "t";
+      const useTot = nQ > 0;
+      $("#tiles").innerHTML = useTot ? html`
+        <div class="tile"><span class="k">Partida · ${nQ} ${nQ === 1 ? "item" : "itens"}</span><span class="v">${brl(partT)}</span><span class="s">qtde × preço de partida</span></div>
+        <div class="tile"><span class="k">Acréscimo · ${n1.format(ac)}%</span><span class="v">${brl(acT)}</span><span class="s">da negociação</span></div>
+        <div class="tile ${d0 > 0 ? "t-ap" : "t-av"}"><span class="k">Juros · ${n2.format(partT + acT ? (jurT / (partT + acT)) * 100 : 0)}%</span><span class="v">${brl(jurT)}</span><span class="s">${n2.format(jm)}% a.m. · ${own ? `${own} adubo(s) com data própria` : `${d0} dias`}</span></div>
+        <div class="tile hero"><span class="k">${d0 > 0 ? "Total a prazo" : "Total"}</span><span class="v">${brl(totT)}</span><span class="s">cliente paga em ${br(st.pay)}</span></div>`.s
+        : c1 ? html`
+        <div class="tile"><span class="k">Partida</span><span class="v">${brl(one.p)}</span><span class="s">por ${u1} · ${one.nome || "adubo"}</span></div>
+        <div class="tile"><span class="k">Acréscimo · ${n1.format(ac)}%</span><span class="v">${brl(c1.acR)}</span><span class="s">por ${u1}</span></div>
+        <div class="tile ${c1.d > 0 ? "t-ap" : "t-av"}"><span class="k">Juros · ${n2.format(c1.comAc ? (c1.jurR / c1.comAc) * 100 : 0)}%</span><span class="v">${brl(c1.jurR)}</span><span class="s">${n2.format(jm)}% a.m. · ${c1.d} dias</span></div>
+        <div class="tile hero"><span class="k">Preço final</span><span class="v">${brl(c1.final)}</span><span class="s">por ${u1} · preencha a qtde para o total</span></div>`.s
+        : html`<p class="small muted" style="margin:2px">Digite o preço de partida do adubo para ver o resumo.</p>`.s;
+      // comparar datas de pagamento
       const sd = seasonDates(st.partida);
-      const pay = payDate();
-      // só redesenha os atalhos quando as datas mudam (senão o toque logo após digitar se perde)
-      const key = sd.map(([d]) => d).join(",");
-      if ($("#ad-chips").dataset.key !== key) {
-        $("#ad-chips").dataset.key = key;
-        $("#ad-chips").innerHTML = sd.map(([d, l]) => html`<button type="button" class="chip" data-pd="${d}">${l} ${br(d)}</button>`).map(String).join("");
-        $("#ad-chips").querySelectorAll("[data-pd]").forEach((b) => (b.onclick = () => { st.pay = b.dataset.pd; view.querySelector("[name=pay]").value = b.dataset.pd; update(); }));
-      }
-      $("#ad-chips").querySelectorAll("[data-pd]").forEach((b) => b.classList.toggle("on", b.dataset.pd === pay));
-      const rows = st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
-      const u = unidL();
-      if (!rows.length) {
-        $("#ad-res").innerHTML = html`<div class="ad-empty">${I("calc")}<span>Digite o preço de partida do adubo para ver o preço final.</span></div>`.s;
-        $("#ad-cmp").hidden = true; $("#ad-sticky").hidden = true; save(); return;
-      }
-      const lateNote = days(st.partida, pay) <= 0 ? html`<div class="ad-warn">O cliente paga antes ou no dia do pagamento ao fornecedor: sem juros, só o acréscimo.</div>` : "";
-      let totF = 0, totQ = 0;
-      $("#ad-res").innerHTML = html`<div class="ad-hero">
-          <div class="ad-hh"><span>PREÇO FINAL · CLIENTE PAGA EM ${br(pay)}</span><span class="ad-pill">${calc(rows[0].p, st, pay).d} dias</span></div>
-          ${rows.map((r) => { const c = calc(r.p, st, pay); if (r.q > 0) { totF += c.final * r.q; totQ += r.q; }
-            return html`<div class="ad-item"><div class="ad-it"><b>${r.nome || "Adubo"}</b>${r.q > 0 ? html`<small>${n1.format(r.q)} ${u === "t" ? "t" : "sacos"} · ${brl(c.final * r.q)}</small>` : ""}</div>
-              <div class="ad-iv"><b>${brl(c.final)}</b><small>/${u}${u === "t" ? ` · ${brl(c.final / 20)}/sc 50 kg` : ""}</small></div></div>
-              <div class="ad-br"><span>Partida ${brl(r.p)}</span><span>+ ${dec(st.acresc) || "0"}% = ${brl(c.comAc)}</span><span>+ juros ${n2.format(num(st.juros) || 0)}% a.m. × ${n2.format(c.meses)} meses = ${brl(c.jurR)}</span><span class="t">Total +${n2.format(c.pct)}% sobre a partida</span></div>`; })}
-          ${totQ > 0 && rows.length > 1 ? html`<div class="ad-tot"><span>Total do pedido</span><b>${brl(totF)}</b></div>` : ""}
-          ${lateNote}</div>`.s;
-      { const c0 = calc(rows[0].p, st, pay); const sb = $("#ad-sticky"); sb.hidden = false;
-        sb.innerHTML = html`<span><small>${rows.length > 1 ? `${rows[0].nome || "Adubo"} · ` : ""}cliente paga ${br(pay)}</small><b>${brl(c0.final)}/${u}</b></span><em>+${n2.format(c0.pct)}% ${I("right", "sm")}</em>`.s;
-        sb.onclick = () => $("#ad-res").scrollIntoView({ behavior: "smooth", block: "start" }); }
-      // comparação de datas
-      const dts = [...new Map([...sd, ...(st.pay && !sd.some(([d]) => d === st.pay) ? [[st.pay, "Data escolhida"]] : [])]).entries()].sort((a, b) => a[0].localeCompare(b[0]));
-      $("#ad-cmp").hidden = false;
-      $("#ad-cmp").innerHTML = html`<h3>${I("calendar", "sm")} Comparar datas de pagamento</h3>
+      const dts = [...new Map([...sd, ...(!sd.some(([d]) => d === st.pay) ? [[st.pay, "Escolhida"]] : [])]).entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      const pr = rows.filter((r) => r.p > 0);
+      $("#cmp").innerHTML = pr.length ? html`<details class="q-more" style="margin-top:10px"><summary>${I("calendar", "sm")} Comparar datas de pagamento</summary>
         <div class="ad-tbl" role="table"><div class="ad-tr h" role="row"><span role="columnheader">Adubo</span>${dts.map(([d, l]) => html`<span role="columnheader">${l}<br><small>${br(d)} · ${Math.max(0, days(st.partida, d))} d</small></span>`)}</div>
-          ${rows.map((r) => html`<div class="ad-tr" role="row"><span role="cell">${r.nome || "Adubo"}<small>partida ${brl(r.p)}</small></span>${dts.map(([d]) => html`<span role="cell" class="${d === pay ? "on" : ""}">${brl(calc(r.p, st, d).final)}</span>`)}</div>`)}</div>`.s;
+          ${pr.map((r) => html`<div class="ad-tr" role="row"><span role="cell">${r.nome || "Adubo"}<small>partida ${brl(r.p)}/${r.u}</small></span>${dts.map(([d]) => html`<span role="cell" class="${d === st.pay ? "on" : ""}">${brl(calc(r.p, st, d).final)}</span>`)}</div>`)}</div></details>`.s : "";
+      if ($("#cmp details") && App._adCmpOpen) $("#cmp details").open = true;
+      { const dd = $("#cmp details"); if (dd) dd.ontoggle = () => (App._adCmpOpen = dd.open); }
+      $("#totl").textContent = useTot ? (d0 > 0 ? "Total a prazo" : "Total") : c1 ? `Preço final /${u1}` : "Total";
+      $("#tot").textContent = useTot ? brl(totT) : c1 ? brl(c1.final) : "R$ 0,00";
       save();
     }
-    const text = () => {
-      const pay = payDate(); const u = unidL();
-      const rows = st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
-      return [`*Cotação de adubo*${st.cliente.trim() ? " — " + st.cliente.trim() : ""}`, `Pagamento em ${br(pay)}`, ...rows.map((r) => { const c = calc(r.p, st, pay); return `• ${r.nome || "Adubo"}: ${brl(c.final)}/${u}${r.q > 0 ? ` (${n1.format(r.q)} ${u === "t" ? "t" : "sacos"} = ${brl(c.final * r.q)})` : ""}`; })].join("\n");
-    };
-    view.querySelector(".ad").addEventListener("input", (e) => { if (!e.target.closest("#ad-rows")) update(); });
-    view.querySelector(".ad").addEventListener("change", (e) => { if (!e.target.closest("#ad-rows")) update(); });
-    view.querySelectorAll("[data-tipo]").forEach((b) => (b.onclick = () => { st.tipo = b.dataset.tipo; update(); }));
-    view.querySelectorAll("[data-unid]").forEach((b) => (b.onclick = () => { st.unid = b.dataset.unid; drawRows(); update(); }));
-    $("#ad-add").onclick = () => { st.rows.push({ nome: "", preco: "", qtd: "" }); drawRows(); update(); const ins = view.querySelectorAll(".ad-nome"); ins[ins.length - 1].focus(); };
-    /* ----- cotação para o cliente (imagem e PDF no mesmo padrão das propostas) ----- */
-    const validRows = () => st.rows.map((r) => ({ ...r, p: num(r.preco), q: num(r.qtd) })).filter((r) => r.p > 0);
+
+    /* ----- proposta para o cliente (mesmo padrão da cotação) ----- */
+    const clientOf = () => clientsFull.find((c) => String(c.id) === String(st.client_id)) || null;
     const buildQuote = (mode) => {
-      const pay = payDate(), u = unidL() === "t" ? "t" : "sc", ss = App.state.settings || {};
-      const rows = validRows(); let tot = 0;
-      const items = rows.map((r) => { const cents = Math.round(calc(r.p, st, pay).final * 100); const qq = r.q > 0 ? r.q : ""; const t = qq ? Math.round(cents * qq) : 0; tot += t;
-        return { product_name: (r.nome || "Adubo").trim(), notes: "", quantity: qq, unit: u, final_unit_cents: cents, net_total_cents: t, pay_cond: "A PRAZO", eff_pay_date: pay }; });
-      /* mesmo padrão da proposta das cotações (títulos, condição, unitário ou total) */
-      return { pricing: "gfb", number: st.num || "AD", issue_date: App.todayISO(), consultant: ss.seller_name || "",
-        client: { name: st.cliente.trim() }, items, total_cents: tot, proposal_mode: mode || "unitario", pay_date: pay, notes: st.obs.trim(), delivery_forecast: "",
-        gfb: { variasDatas: false, datasProposta: [], condicao: "A PRAZO", condPadrao: "A PRAZO", aVista: false, misto: false, bag_price_cents: 0, bag_crop: "", sacas: null } };
+      const rows = validRows().filter((r) => r.p > 0); let tot = 0;
+      const items = rows.map((r) => { const pay = rowPay(r); const cents = Math.round(calc(r.p, st, pay).final * 100); const qq = r.q > 0 ? r.q : ""; const t = qq ? Math.round(cents * qq) : 0; tot += t;
+        return { product_name: (r.nome || "Adubo").trim(), notes: (r.obs || "").trim(), quantity: qq, unit: r.u, final_unit_cents: cents, net_total_cents: t, pay_cond: "A PRAZO", eff_pay_date: pay }; });
+      const datas = [...new Set(items.map((it) => it.eff_pay_date))].sort();
+      const c = clientOf();
+      return { pricing: "gfb", number: st.num || "AD", issue_date: App.todayISO(), consultant: st.consultor.trim(),
+        client: { name: c ? c.name : "" }, items, total_cents: tot, proposal_mode: mode || st.mode, pay_date: st.pay, notes: st.obs.trim(), delivery_forecast: "",
+        gfb: { variasDatas: datas.length > 1, datasProposta: datas, condicao: "A PRAZO", condPadrao: "A PRAZO", aVista: false, misto: false, bag_price_cents: 0, bag_crop: "", sacas: null } };
     };
     const hist = () => { try { const h = JSON.parse((App.state.settings || {}).adubo_hist || "[]"); return Array.isArray(h) ? h : []; } catch (e) { return []; } };
     const ready = () => {
-      update();
-      if (!validRows().length) { App.toast("Digite o preço de partida do adubo", "error"); view.querySelector(".ad-rf [data-k=preco]").focus(); return false; }
-      if (!st.cliente.trim()) { App.toast("Coloque o nome do cliente", "error"); const el = view.querySelector("[name=cliente]"); el.scrollIntoView({ block: "center" }); el.focus(); return false; }
+      recalc();
+      const rows = validRows();
+      if (!st.client_id) { App.toast("Escolha o cliente", "error"); form.querySelector("[name=client_id]").focus(); return false; }
+      if (!rows.length) { App.toast("Adicione pelo menos um adubo", "error"); return false; }
+      const bad = rows.find((r) => !(r.p > 0)); if (bad) { App.toast(`${bad.nome || "Adubo"}: informe o preço de partida`, "error"); return false; }
       return true;
     };
     /* dá o número (AD-1, AD-2…) e guarda na lista de cotações de adubo (sincroniza entre aparelhos) */
     const record = async () => {
       if (!st.num) { const n = (Number((App.state.settings || {}).adubo_n) || 0) + 1; st.num = "AD-" + n; App.state.settings = await App.put("/api/settings", { adubo_n: String(n) }); $("#ad-num").textContent = "Nº " + st.num; }
-      const q = buildQuote("total");
-      const e = { num: st.num, date: App.todayISO(), cliente: st.cliente.trim(), fone: st.fone, rows: st.rows, partida: st.partida, pay: payDate(), acresc: st.acresc, juros: st.juros, tipo: st.tipo, unid: st.unid, obs: st.obs, total: q.total_cents, first: q.items[0] ? q.items[0].final_unit_cents : 0 };
+      const q = buildQuote(), c = clientOf();
+      const e = { num: st.num, date: App.todayISO(), client_id: st.client_id, cliente: c ? c.name.replace("[DEMO] ", "") : "", rows: st.rows, partida: st.partida, pay: st.pay, acresc: st.acresc, juros: st.juros, tipo: st.tipo, obs: st.obs, mode: st.mode, consultor: st.consultor,
+        total: q.items.reduce((a, it) => a + (it.net_total_cents || 0), 0), first: q.items[0] ? q.items[0].final_unit_cents : 0, unid: q.items[0] ? q.items[0].unit : "t" };
       const h = [e, ...hist().filter((x) => x.num !== st.num)].slice(0, 40);
       App.state.settings = await App.put("/api/settings", { adubo_hist: JSON.stringify(h) }); save(); drawHist();
     };
     function drawHist() {
       const h = hist(), box = $("#ad-hist"); box.hidden = !h.length; if (!h.length) return;
-      box.innerHTML = html`<h3>${I("repeat", "sm")} Cotações de adubo</h3>
+      box.innerHTML = html`<div class="q-h">${I("repeat", "sm")}&nbsp;Cotações de adubo</div>
         <div class="ad-hl">${h.slice(0, 12).map((e) => html`<div class="ad-hr ${e.num === st.num ? "on" : ""}"><button type="button" class="ad-ho" data-open="${e.num}"><b>${e.cliente}</b>
-            <small>${e.num} · ${br(e.date)} · paga ${br(e.pay)}</small><em>${e.total ? brl(e.total / 100) : e.first ? brl(e.first / 100) + "/" + (e.unid === "sc" ? "saco" : "t") : ""}</em></button>
+            <small>${e.num} · ${br(e.date)} · paga ${br(e.pay)}</small><em>${e.total ? brl(e.total / 100) : e.first ? brl(e.first / 100) + "/" + (e.unid || "t") : ""}</em></button>
             <button type="button" class="icon-btn sm" data-rmh="${e.num}" aria-label="Tirar ${e.num} da lista">${I("xmark", "sm")}</button></div>`)}</div>`.s;
       box.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => { const e = h.find((x) => x.num === b.dataset.open); if (!e) return;
-        App.ls(LS, JSON.stringify({ rows: e.rows, partida: e.partida, pay: e.pay, acresc: e.acresc, juros: e.juros, tipo: e.tipo, unid: e.unid, cliente: e.cliente, fone: e.fone, obs: e.obs, num: e.num }));
+        App.ls(LS, JSON.stringify({ rows: e.rows, partida: e.partida, pay: e.pay, acresc: e.acresc, juros: e.juros, tipo: e.tipo, unid: e.unid, client_id: e.client_id || "", cliente: e.cliente, obs: e.obs, num: e.num, mode: e.mode, consultor: e.consultor }));
         App.render(); window.scrollTo(0, 0); }));
       box.querySelectorAll("[data-rmh]").forEach((b) => (b.onclick = async () => { if (!(await App.confirm(`Tirar a cotação ${b.dataset.rmh} da lista?`))) return;
         App.state.settings = await App.put("/api/settings", { adubo_hist: JSON.stringify(hist().filter((x) => x.num !== b.dataset.rmh)) }); drawHist(); }));
     }
-    /* PDF pronto: janela para enviar (WhatsApp, e-mail, salvar) */
-    const sendPdf = async (mode, logo) => {
+    const sendPdf = async (logo) => {
       let f; App.toast("Gerando PDF…");
-      try { f = await window.Docs.gfbPdf(buildQuote(mode), { mode, logo }); } catch (e) { console.error(e); App.toast("Erro ao gerar o PDF: " + (e.message || e), "error"); return; }
+      try { f = await window.Docs.gfbPdf(buildQuote(), { mode: st.mode, logo }); } catch (e) { console.error(e); App.toast("Erro ao gerar o PDF: " + (e.message || e), "error"); return; }
       const file = new File([f.data], f.filename, { type: "application/pdf" });
       App.modal({
         title: "PDF da proposta",
@@ -9363,27 +9407,38 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         actions: [{ label: "Enviar PDF", cls: "primary", onClick: async (close) => { if (await App.shareFile(file)) close(1); } }],
       });
     };
-    /* mesma janela da proposta das cotações: unitário ou total + logo, depois imagem ou PDF */
-    const openSend = async () => {
+    /* mesma janela da proposta das cotações: logo, depois imagem ou PDF */
+    form.onsubmit = async (e) => {
+      e.preventDefault();
       if (!ready()) return; await record();
-      const ss = App.state.settings || {}, temQtd = validRows().every((r) => r.q > 0);
+      const semQtd = st.mode === "total" && validRows().some((r) => !(r.q > 0));
       App.modal({
         title: "Proposta para o cliente",
-        body: html`<form class="form">${field("mode", "Exibir na proposta", { type: "select", value: temQtd ? ss.gfb_proposal_mode || "unitario" : "unitario", options: temQtd ? [["unitario", "Somente unitário"], ["total", "Unitário e total"]] : [["unitario", "Somente unitário"]] })}
-          ${raw(App.logoField())}
-          <p class="hint">Escolha o formato: <b>imagem</b> abre direto no WhatsApp do cliente, como foto; o <b>PDF</b> fica como documento.${temQtd ? "" : " Para mostrar o total, preencha a quantidade de todos os adubos."}</p></form>`.s,
-        actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", buildQuote(v.mode), { mode: v.mode, logo: v.logo }); } },
-          { label: "Gerar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await sendPdf(v.mode, v.logo); } }],
+        body: html`<form class="form">${raw(App.logoField())}
+          <p class="hint">Escolha o formato: <b>imagem</b> abre direto no WhatsApp do cliente, como foto; o <b>PDF</b> fica como documento.${semQtd ? " Como falta quantidade em algum adubo, a proposta sai só com o preço unitário." : ""}</p></form>`.s,
+        actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", buildQuote(), { mode: st.mode, logo: v.logo }); } },
+          { label: "Gerar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await sendPdf(v.logo); } }],
         onOpen: (m) => App.bindLogoField(m),
       });
     };
-    $("#ad-img").onclick = openSend; $("#ad-pdf").onclick = openSend;
-    $("#ad-new").onclick = () => { st.rows = [{ nome: "", preco: "", qtd: "" }]; st.cliente = ""; st.fone = ""; st.obs = ""; st.num = ""; st.pay = ""; save(); App.render(); window.scrollTo(0, 0); };
-    { const ci = view.querySelector("[name=cliente]"); ci.addEventListener("change", () => { const c = clients.find((x) => x.name.toLowerCase() === ci.value.trim().toLowerCase()); const fo = view.querySelector("[name=fone]"); if (c && c.phone && !fo.value) { fo.value = c.phone; update(); } }); }
-    $("#ad-copy").onclick = async () => { const t = text(); try { await navigator.clipboard.writeText(t); App.toast("Copiado", "ok"); } catch (e) { App.waShare("", t, "Preço do adubo"); } };
-    $("#ad-wa").onclick = () => { update(); App.waShare(st.fone, text(), "Cotação de adubo"); };
+    const text = () => {
+      const c = clientOf(), rows = validRows().filter((r) => r.p > 0);
+      return [`*Cotação de adubo*${c ? " — " + c.name.replace("[DEMO] ", "") : ""}`, `Pagamento em ${br(st.pay)}`, ...rows.map((r) => { const x = calc(r.p, st, rowPay(r)); return `• ${r.nome || "Adubo"}: ${brl(x.final)}/${r.u}${r.q > 0 ? ` (${n1.format(r.q)} ${r.u} = ${brl(x.final * r.q)})` : ""}${r.data ? ` — pagto. ${br(r.data)}` : ""}`; })].join("\n");
+    };
+    ["partida", "pay", "acresc", "juros", "tipo", "mode", "client_id", "obs", "consultor"].forEach((n) => { const el = form.querySelector(`[name=${n}]`); if (el) { el.addEventListener("input", recalc); el.addEventListener("change", recalc); } });
+    App.bindPayChips(form, form.querySelector("[name=partida]"), form.querySelector("[name=pay]"));
+    $("#add").onclick = () => { st.rows.push({ nome: "", preco: "", qtd: "", unid: (st.rows[st.rows.length - 1] || {}).unid || "t", data: "", obs: "" }); drawRows(); const ins = rowsEl.querySelectorAll(".pname"); ins[ins.length - 1].focus(); };
+    $("#newcli").onclick = () => App.quickClient(async (newId) => {
+      const all = (await App.get("/api/clients")).items || []; clientsFull.splice(0, clientsFull.length, ...all);
+      const cli = form.querySelector("[name=client_id]");
+      cli.innerHTML = '<option value="">Escolha o cliente…</option>' + all.map((c) => `<option value="${c.id}">${App.esc(c.name + (c.city ? ` — ${c.city}` : ""))}</option>`).join("");
+      cli.value = newId; recalc();
+    });
+    $("#ad-new").onclick = () => { App.ls(LS, JSON.stringify({ partida: st.partida, acresc: st.acresc, juros: st.juros, tipo: st.tipo, mode: st.mode, consultor: st.consultor })); App.render(); window.scrollTo(0, 0); };
+    $("#ad-copy").onclick = async () => { recalc(); const t = text(); try { await navigator.clipboard.writeText(t); App.toast("Copiado", "ok"); } catch (e) { App.waShare("", t, "Cotação de adubo"); } };
+    $("#ad-wa").onclick = () => { recalc(); const c = clientOf(); App.waShare(c ? c.phone || "" : "", text(), "Cotação de adubo"); };
     App.adubo = { calc, seasonDates };
-    drawRows(); fillPay(); update(); drawHist();
+    drawRows(); drawHist();
   }, { tab: "inicio" });
 })();
 
@@ -12294,12 +12349,13 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         ty += 22;
         if (draw) { g.fillStyle = C.line; g.fillRect(NX, ty, NW, 2); }
         ty += 54;
+        g.font = font(500, 27); const mw = it.total ? NW * 0.58 : NW * 0.42; const metaL = wrap(g, it.meta || "", mw).slice(0, 2);
         if (draw) {
-          g.font = font(500, 27); const mw = it.total ? NW * 0.58 : NW * 0.42; const meta = wrap(g, it.meta || "", mw)[0];
-          T(meta, NX, ty, font(500, 27), C.gray);
+          metaL.forEach((l, k) => T(l, NX, ty + k * 36, font(500, 27), C.gray));
           if (it.total) T(it.total, X2, ty + 2, font(800, 38), TH.hdr, "right");
           else { g.font = font(600, 24); const pw = g.measureText(it.per).width; T(it.per, X2, ty, font(600, 24), C.gray, "right"); T(it.price, X2 - pw - 4, ty + 2, font(800, 40), TH.hdr, "right"); }
         }
+        if (metaL.length > 1) ty += 36;
         if (it.sacas) { ty += 40; if (draw) T(it.sacas, X2, ty, font(700, 25), TH.gold, "right"); }
         return ty + 36 - y;
       };
