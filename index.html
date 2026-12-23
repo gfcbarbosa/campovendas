@@ -4917,7 +4917,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const cols = [];
     if (temQtd) cols.push(["QTDE", 20]);
     if (colData) cols.push(["PAGAMENTO", 24]);
-    if (total) { cols.push(["UNITÁRIO", 28]); cols.push(["TOTAL", 31]); }
+    if (total) { cols.push(["UNITÁRIO", 33]); cols.push(["TOTAL", 31]); }
     else { cols.push(["PREÇO UNIT.", 33]); if (sacUnit) cols.push(["EM SACAS", 26]); }
     const rightW = cols.reduce((a, c2) => a + c2[1], 0), NX = IX + 8, nameW = IW - 8 - rightW - 3;
     const colR = []; { let x = IX + IW; for (let j = cols.length - 1; j >= 0; j--) { colR[j] = x; x -= cols[j][1]; } }
@@ -4944,7 +4944,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const vals = [];
       if (temQtd) vals.push([it.qt === null || it.qt === undefined || it.qt === "" ? "-" : `${fmtQ(it.qt)} ${it.unid}`.trim(), { size: 8.6, color: ink }]);
       if (colData) vals.push([pagItem(it), { size: 8.2, color: ink }]);
-      if (total) { vals.push([money(it.G), { size: 8.6, color: cGray }]); vals.push([money(it.H), { size: 9.4, bold: true, color: cHdr }]); }
+      if (total) { vals.push([money(it.G) + (it.unid ? "/" + it.unid : ""), { size: 9.2, bold: true, color: ink }]); vals.push([money(it.H), { size: 9.4, bold: true, color: cHdr }]); }
       else { vals.push([money(it.G) + (it.unid ? "/" + it.unid : ""), { size: 9.2, bold: true, color: cHdr }]); if (sacUnit) vals.push([it.G ? `${fmtN(it.G / saca, 2)} sc${it.unid ? "/" + it.unid : ""}` : "-", { size: 8.2, bold: true, color: cGold }]); }
       vals.forEach(([v, o3], j) => { let s3 = o3.size; while (width(v, s3, o3.bold) > cols[j][1] - 2 && s3 > 6) s3 -= 0.3; text(v, colR[j], base, { ...o3, size: s3, align: "right" }); });
       y += h;
@@ -12133,7 +12133,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         items: itens.map((it) => {
           const q2 = empty(it.qt) ? "" : `${fmtQ(it.qt)} ${it.unid}`.trim();
           const pg = g.variasDatas ? (it.U === AV ? "à vista" : "pagto " + br(it.S)) : "";
-          return { name: it.nome, note: it.obs, qty: [q2, pg].filter(Boolean).join(" · "), meta: [total && q2 ? `${q2} × ${money(it.G)}` : q2, pg].filter(Boolean).join(" · "),
+          return { name: it.nome, note: it.obs, q2, pg, qty: [q2, pg].filter(Boolean).join(" · "), meta: [total && q2 ? `${q2} × ${money(it.G)}` : q2, pg].filter(Boolean).join(" · "),
             price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "",
             sacas: !total && saca && it.G ? `≈ ${nf(2).format(it.G / saca)} sc de ${cultura}${it.unid ? "/" + it.unid : ""}` : "" };
         }),
@@ -12321,7 +12321,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     if (lista) {
       /* tabela: Produto | Qtde | Unitário | Total (ou só unitário + sacas) */
       const n = spec.items.length, X2 = IX + IW, tot = spec.items.some((it) => it.total), sac = !tot && spec.items.some((it) => it.sacas);
-      const cols = tot ? [["QTDE", 120], ["UNITÁRIO", 176], ["TOTAL", 196]] : [["QTDE", 130], ["PREÇO UNIT.", 210], ...(sac ? [["EM SACAS", 170]] : [])];
+      const cols = tot ? [["QTDE", 100], ["UNITÁRIO", 200], ["TOTAL", 216]] : [["QTDE", 130], ["PREÇO UNIT.", 210], ...(sac ? [["EM SACAS", 170]] : [])];
       const rightW = cols.reduce((a2, c2) => a2 + c2[1], 0), nameW = IW - rightW - 46;
       const colR = []; { let x = X2; for (let k = cols.length - 1; k >= 0; k--) { colR[k] = x; x -= cols[k][1]; } }
       const table = (draw) => {
@@ -12334,6 +12334,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           if (all.length > 2) nl[1] = fit(nl[1] + " " + all.slice(2).join(" "), nameW);
           const ty = yy + 40; let ly = ty + (nl.length - 1) * 31;
           if (it.note) ly += 27;
+          if (tot && it.per) ly = Math.max(ly, ty + 24);
           if (draw) {
             if (i % 2 === 1) { g.fillStyle = "rgba(20,40,28,.035)"; g.fillRect(IX - 14, yy, IW + 28, ly + 20 - yy); }
             T(String(i + 1).padStart(2, "0"), IX, ty, font(800, 19), TH.gold);
@@ -12341,7 +12342,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
             if (it.note) { g.font = font(600, 20); T(fit("Obs.: " + it.note, nameW), IX + 46, ty + (nl.length - 1) * 31 + 27, font(600, 20), TH.gold); }
             const qtyTxt = String(it.qty || "").split(" · ")[0];
             g.font = font(600, 23); T(fit(qtyTxt, cols[0][1] - 10), colR[0], ty, font(600, 23), C.ink, "right");
-            if (tot) { T(it.price, colR[1], ty, font(600, 23), C.gray, "right"); T(it.total, colR[2], ty, font(800, 25), TH.hdr, "right"); }
+            if (tot) { T(it.price, colR[1], ty, font(800, 25), C.ink, "right"); if (it.per) T("por " + it.per.replace("/", ""), colR[1], ty + 24, font(600, 17), C.gray, "right"); T(it.total, colR[2], ty, font(800, 25), TH.hdr, "right"); }
             else { T(it.price + it.per, colR[1], ty, font(800, 25), TH.hdr, "right"); if (sac) T(String(it.sacas || "").replace(/^≈\s*/, "").replace(/ de (soja|milho)/, ""), colR[2], ty, font(700, 21), TH.gold, "right"); }
           }
           yy = ly + 20;
@@ -12368,6 +12369,19 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         ty += 22;
         if (draw) { g.fillStyle = C.line; g.fillRect(NX, ty, NW, 2); }
         ty += 54;
+        if (it.total) {
+          /* unitário e total: três colunas com rótulo, unitário em destaque */
+          const cU = NX + NW * 0.30;
+          if (draw) {
+            T("QTDE", NX, ty - 14, font(800, 17), C.gray); T("VALOR UNITÁRIO", cU, ty - 14, font(800, 17), C.gray); T("TOTAL", X2, ty - 14, font(800, 17), C.gray, "right");
+            g.font = font(700, 29); T(fit(it.q2 || "-", NW * 0.28), NX, ty + 22, font(700, 29), C.ink);
+            g.font = font(800, 34); const pw = g.measureText(it.price).width; T(it.price, cU, ty + 22, font(800, 34), C.ink); if (it.per) T(it.per, cU + pw + 4, ty + 22, font(600, 22), C.gray);
+            T(it.total, X2, ty + 22, font(800, 36), TH.hdr, "right");
+            if (it.pg) T(it.pg.charAt(0).toUpperCase() + it.pg.slice(1), NX, ty + 60, font(500, 23), C.gray);
+          }
+          ty += it.pg ? 64 : 30;
+          return ty + 36 - y;
+        }
         g.font = font(500, 27); const mw = it.total ? NW * 0.58 : NW * 0.42; const metaL = wrap(g, it.meta || "", mw).slice(0, 2);
         if (draw) {
           metaL.forEach((l, k) => T(l, NX, ty + k * 36, font(500, 27), C.gray));
