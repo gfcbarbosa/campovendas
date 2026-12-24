@@ -1712,6 +1712,35 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .gfb .srow .ltot{white-space:nowrap}
 
 .content{padding-top:max(14px,env(safe-area-inset-top))}
+/* idade da lavoura */
+.il-lbl{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:2px 2px 6px}
+.il-seg{margin-bottom:12px}
+.il-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.il-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.82rem;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer}
+.il-chips button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.il-hero{position:relative;overflow:hidden;margin:0 0 14px;padding:18px 18px 16px;border-radius:22px;color:#fff;background:linear-gradient(150deg,var(--hdr2,#1F5433),var(--deep,#12301D));box-shadow:0 10px 26px rgba(18,48,29,.22)}
+.il-k{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--gold,#FFCB01)}
+.il-big{font-size:3.4rem;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin-top:4px}
+.il-big span{font-size:1.4rem;font-weight:700;letter-spacing:0}
+.il-big.sm{font-size:1.6rem;margin:6px 0 2px}
+.il-sub{font-size:.86rem;opacity:.85;margin-top:2px}
+.il-dap{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.84rem}
+.il-dap b{color:var(--gold,#FFCB01);font-size:1rem}
+.il-empty{margin:0;opacity:.85}
+.il-tl{display:flex;align-items:flex-start;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.il-st{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
+.il-st i{width:12px;height:12px;border-radius:50%;background:var(--gold,#FFCB01);margin-bottom:5px;box-shadow:0 0 0 4px rgba(255,203,1,.18)}
+.il-st.fut i{background:transparent;border:2px solid rgba(255,255,255,.6);box-shadow:none}
+.il-st.now i{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+.il-st span{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.il-st b{font-size:.86rem}
+.il-st small{font-size:.7rem;opacity:.7}
+.il-gap{flex:none;align-self:flex-start;margin-top:-2px;font-size:.72rem;font-weight:800;color:var(--gold,#FFCB01);padding:0 2px;white-space:nowrap}
+.il-alvo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:end;margin-bottom:10px}
+.il-alvo .field{margin:0}
+.il-alvo-r{padding:10px 12px;border-radius:14px;background:var(--tint);min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.il-alvo-r b{font-size:1.15rem;color:var(--primary)}
+.il-alvo-r small{font-size:.74rem;color:var(--muted)}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
@@ -8036,7 +8065,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           : html`<p class="h6-empty">Faça a primeira visita técnica para acompanhar as lavouras por aqui.</p>`}
           <div class="h6-sp-x"><span>${Math.round((cnt.boa / tot) * 100)}% em boas condições</span><span>Ver visitas ${I("right", "sm")}</span></div></a>
         <div class="h6-tiles">
-          ${tile("#", "camera", "Visita", { hi: true, id: "h6-newv" })}${tile("#/visita-tecnica", "file", "Visitas")}${tile("#/solo", "sprout", "Solo")}${tile("#/clientes", "users", "Clientes")}
+          ${tile("#", "camera", "Visita", { hi: true, id: "h6-newv" })}${tile("#/visita-tecnica", "file", "Visitas")}${tile("#/solo", "sprout", "Solo")}${tile("#/idade-lavoura", "calendar", "Idade lavoura")}
           ${tile("#", "flask", "Receita", { soon: "Receita" })}${tile("#", "leaf", "Manejo", { soon: "Manejo" })}${tile("#", "spark", "Estádio IA", { soon: "O estádio pela foto" })}${tile("#", "drop", "Calda", { soon: "A calculadora de calda" })}</div>
         <div class="h6-kpis">${kpi("#/visita-tecnica", "camera", "No mês", `${nMonth} ${nMonth === 1 ? "visita" : "visitas"}`, mes)}
           ${kpi("#/visita-tecnica", "calendar", "Retornos", `${retWeek} na semana`, lateRet ? `${lateRet} atrasado${lateRet === 1 ? "" : "s"}` : "em dia")}
@@ -8267,7 +8296,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/regras-cotacao", "percent", "Regras da cotação", "juros, preço à vista, safra e penhor")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
-        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/adubo", "layers", "Cotação de adubo", "partida + acréscimo + juros, com imagem e PDF para o cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/idade-lavoura", "calendar", "Idade da lavoura", "com quantos dias a soja está, data de plantio e nascimento")}${L("#/adubo", "layers", "Cotação de adubo", "partida + acréscimo + juros, com imagem e PDF para o cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       ${demo.demo_clients ? html`<div class="card tight"><div class="row between"><div class="small">Há dados de exemplo [DEMO].</div><button class="btn sm danger" id="cleardemo">Apagar exemplos</button></div></div>` : ""}
@@ -9458,6 +9487,133 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     $("#ad-wa").onclick = () => { recalc(); const c = clientOf(); App.waShare(c ? c.phone || "" : "", text(), "Cotação de adubo"); };
     App.adubo = { calc, seasonDates };
     drawRows(); drawHist();
+  }, { tab: "inicio" });
+})();
+/* Idade da lavoura — com quantos dias a soja está.
+   Informa a data em que nasceu (ou a do plantio), quantos dias levou para nascer e a data de hoje:
+   mostra os dias após o nascimento (DAE), os dias após o plantio (DAP) e as datas de plantio e nascimento.
+   Também diz em que data a lavoura completa X dias (para programar aplicações e retornos). */
+(function () {
+  "use strict";
+  const { html, route } = App;
+  const I = App.icon;
+  const LS = "cv_idade";
+  const CROPS = [["soja", "Soja"], ["milho", "Milho"], ["feijao", "Feijão"], ["algodao", "Algodão"], ["outra", "Outra"]];
+  const nome = (k) => (CROPS.find((c) => c[0] === k) || CROPS[0])[1];
+  const frase = (k) => (k === "outra" ? "a lavoura" : (k === "soja" ? "a " : "o ") + nome(k).toLowerCase()); // a soja / o milho
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const days = (a, b) => Math.round((Date.parse(b + "T12:00:00") - Date.parse(a + "T12:00:00")) / 864e5);
+  const add = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const br = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+  const WD = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const wd = (iso) => WD[new Date(iso + "T12:00:00").getDay()];
+  const semanas = (n) => { const s = Math.floor(n / 7), d = n % 7; return s ? `${s} semana${s === 1 ? "" : "s"}${d ? ` e ${d} dia${d === 1 ? "" : "s"}` : ""}` : `${n} dia${n === 1 ? "" : "s"}`; };
+  const load = () => { try { return JSON.parse(App.ls(LS) || "null") || {}; } catch (e) { return {}; } };
+
+  route("/idade-lavoura", async (view) => {
+    const s0 = load(), hoje = App.todayISO();
+    const st = {
+      base: s0.base === "plantio" ? "plantio" : "nasc",
+      data: s0.data || add(hoje, -30),
+      emerg: s0.emerg != null && s0.emerg !== "" ? String(s0.emerg) : "6",
+      hoje: hoje, // sempre abre no dia de hoje
+      cult: CROPS.some((c) => c[0] === s0.cult) ? s0.cult : "soja",
+      alvo: s0.alvo || "",
+    };
+    const save = () => App.ls(LS, JSON.stringify({ base: st.base, data: st.data, emerg: st.emerg, cult: st.cult, alvo: st.alvo }));
+    const chips = (name, vals, cur) => html`<div class="il-chips" role="group">${vals.map(([v, l]) => html`<button type="button" data-${name}="${v}" class="${String(cur) === String(v) ? "on" : ""}">${l}</button>`)}</div>`;
+
+    view.innerHTML = html`
+      ${App.backLink("#/", "Voltar")}
+      <div class="page-head"><h1>Idade da lavoura</h1></div>
+      <p class="small muted" style="margin:-4px 0 12px">Coloque a data em que nasceu, quantos dias levou para nascer e a data de hoje. O app diz com quantos dias a lavoura está.</p>
+      <form id="ilf" autocomplete="off">
+        <div class="card form">
+          <div class="q-h"><span class="n">1</span>Lavoura e datas</div>
+          <div class="il-lbl">Cultura</div>
+          <div id="il-cult">${chips("cult", CROPS, st.cult)}</div>
+          <div class="il-lbl">Eu sei a data do</div>
+          <div class="seg il-seg" role="group" aria-label="Data conhecida"><button type="button" data-base="nasc" class="${st.base === "nasc" ? "on" : ""}">Nascimento</button><button type="button" data-base="plantio" class="${st.base === "plantio" ? "on" : ""}">Plantio</button></div>
+          <div class="f2">
+            <label class="field"><span id="il-dlbl">${st.base === "nasc" ? "Nasceu em" : "Plantada em"}</span><input type="date" name="data" value="${st.data}"></label>
+            <label class="field"><span>Data de hoje</span><input type="date" name="hoje" value="${st.hoje}"></label></div>
+          <label class="field"><span>Quantos dias levou para nascer</span><input name="emerg" inputmode="numeric" value="${st.emerg}" placeholder="ex.: 6"></label>
+          <div id="il-em">${chips("em", [4, 5, 6, 7, 8, 10, 12].map((n) => [n, `${n} dias`]), st.emerg)}</div>
+        </div>
+        <div class="il-hero" id="il-res" aria-live="polite"></div>
+        <div class="card form">
+          <div class="q-h"><span class="n">2</span>Quando completa</div>
+          <div class="il-alvo"><label class="field"><span>Dias após nascer</span><input name="alvo" inputmode="numeric" value="${st.alvo}" placeholder="ex.: 25"></label><div id="il-alvo-r" class="il-alvo-r"></div></div>
+          <div id="il-alvoc">${chips("alvo", [15, 20, 25, 30, 45, 60].map((n) => [n, `${n} d`]), st.alvo)}</div>
+          <p class="hint" style="margin:6px 0 0">Útil para programar aplicações e o retorno na lavoura.</p>
+        </div>
+        <div class="ad-acts"><button type="button" class="btn sm" id="il-wa">${I("wa", "sm")} Enviar no WhatsApp</button><button type="button" class="btn sm" id="il-copy">${I("copy", "sm")} Copiar</button></div>
+      </form>`.s;
+
+    const form = view.querySelector("#ilf"), $ = (q) => view.querySelector(q);
+    const calc = () => {
+      const em = Math.max(0, Math.round(Number(String(st.emerg).replace(",", ".")) || 0));
+      if (!st.data || !st.hoje) return null;
+      const nasc = st.base === "nasc" ? st.data : add(st.data, em);
+      const plant = st.base === "nasc" ? add(st.data, -em) : st.data;
+      return { em, nasc, plant, dae: days(nasc, st.hoje), dap: days(plant, st.hoje) };
+    };
+    const texto = () => {
+      const r = calc(); if (!r) return "";
+      const c = nome(st.cult);
+      return [`*Idade da lavoura${st.cult === "outra" ? "" : " — " + c}*`,
+        r.dae >= 0 ? `${cap(frase(st.cult))} está com *${r.dae} dia${r.dae === 1 ? "" : "s"}* após nascer (${semanas(r.dae)}).` : `Ainda não nasceu: faltam ${-r.dae} dia(s) para nascer.`,
+        `Dias após o plantio: ${r.dap}`, `Plantio: ${br(r.plant)}`, `Nascimento: ${br(r.nasc)} (${r.em} dias para nascer)`, `Data de referência: ${br(st.hoje)}`].join("\n");
+    };
+    function draw() {
+      const r = calc(), box = $("#il-res");
+      $("#il-dlbl").textContent = st.base === "nasc" ? "Nasceu em" : "Plantada em";
+      form.querySelectorAll("[data-em]").forEach((b) => b.classList.toggle("on", b.dataset.em === String(st.emerg)));
+      form.querySelectorAll("[data-alvo]").forEach((b) => b.classList.toggle("on", b.dataset.alvo === String(st.alvo)));
+      form.querySelectorAll("[data-cult]").forEach((b) => b.classList.toggle("on", b.dataset.cult === st.cult));
+      form.querySelectorAll("[data-base]").forEach((b) => b.classList.toggle("on", b.dataset.base === st.base));
+      if (!r) { box.innerHTML = html`<p class="il-empty">Coloque as datas para ver a idade da lavoura.</p>`.s; return; }
+      if (r.dap < 0) { box.innerHTML = html`<div class="il-k">ATENÇÃO</div><div class="il-big sm">Data de hoje antes do plantio</div><div class="il-sub">Confira as datas: o plantio foi em ${br(r.plant)}.</div>`.s; }
+      else {
+        const nasceu = r.dae >= 0;
+        box.innerHTML = html`
+          <div class="il-k">${frase(st.cult).toUpperCase()} ESTÁ COM</div>
+          ${nasceu ? html`<div class="il-big">${r.dae}<span> ${r.dae === 1 ? "dia" : "dias"}</span></div><div class="il-sub">após nascer (DAE) · ${semanas(r.dae)}</div>`
+            : html`<div class="il-big sm">ainda não nasceu</div><div class="il-sub">faltam ${-r.dae} dia${-r.dae === 1 ? "" : "s"} para nascer · nasce em ${br(r.nasc)}</div>`}
+          <div class="il-dap"><b>${r.dap}</b> dia${r.dap === 1 ? "" : "s"} após o plantio (DAP)</div>
+          <div class="il-tl">
+            <div class="il-st"><i></i><span>Plantio</span><b>${br(r.plant)}</b><small>${wd(r.plant)}</small></div>
+            <div class="il-gap">${r.em} d</div>
+            <div class="il-st ${nasceu ? "" : "fut"}"><i></i><span>Nascimento</span><b>${br(r.nasc)}</b><small>${wd(r.nasc)}</small></div>
+            <div class="il-gap">${nasceu ? r.dae + " d" : "—"}</div>
+            <div class="il-st now"><i></i><span>${st.hoje === App.todayISO() ? "Hoje" : "Referência"}</span><b>${br(st.hoje)}</b><small>${wd(st.hoje)}</small></div>
+          </div>`.s;
+      }
+      // quando completa X dias após nascer
+      const n = Math.round(Number(String(st.alvo).replace(",", ".")));
+      const ar = $("#il-alvo-r");
+      if (!st.alvo || !(n >= 0)) ar.innerHTML = html`<span class="muted small">Escolha os dias para ver a data.</span>`.s;
+      else { const d = add(r.nasc, n), falta = days(st.hoje, d);
+        ar.innerHTML = html`<b>${br(d)}</b><small>${wd(d)} · ${falta > 0 ? `daqui a ${falta} dia${falta === 1 ? "" : "s"}` : falta === 0 ? "é hoje" : `foi há ${-falta} dia${falta === -1 ? "" : "s"}`}</small>`.s; }
+      save();
+    }
+    const read = () => { const f = App.readForm(form); st.data = f.data || ""; st.hoje = f.hoje || ""; st.emerg = f.emerg; st.alvo = f.alvo; };
+    form.querySelectorAll("input").forEach((el) => { el.addEventListener("input", () => { read(); draw(); }); el.addEventListener("change", () => { read(); draw(); }); });
+    form.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.cult) st.cult = b.dataset.cult;
+      else if (b.dataset.em) { st.emerg = b.dataset.em; form.querySelector("[name=emerg]").value = st.emerg; }
+      else if (b.dataset.alvo) { st.alvo = b.dataset.alvo; form.querySelector("[name=alvo]").value = st.alvo; }
+      else if (b.dataset.base && b.dataset.base !== st.base) {
+        // troca o que a data significa mantendo a mesma lavoura (converte a data)
+        const r = calc(); st.base = b.dataset.base; if (r) { st.data = st.base === "nasc" ? r.nasc : r.plant; form.querySelector("[name=data]").value = st.data; }
+      } else return;
+      draw();
+    });
+    form.onsubmit = (e) => e.preventDefault();
+    $("#il-copy").onclick = async () => { const t = texto(); try { await navigator.clipboard.writeText(t); App.toast("Copiado", "ok"); } catch (e) { App.waShare("", t, "Idade da lavoura"); } };
+    $("#il-wa").onclick = () => App.waShare("", texto(), "Idade da lavoura");
+    draw();
   }, { tab: "inicio" });
 })();
 
