@@ -1741,6 +1741,34 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .il-alvo-r{padding:10px 12px;border-radius:14px;background:var(--tint);min-height:52px;display:flex;flex-direction:column;justify-content:center}
 .il-alvo-r b{font-size:1.15rem;color:var(--primary)}
 .il-alvo-r small{font-size:.74rem;color:var(--muted)}
+/* notas fiscais */
+.dc-tabs{display:flex;width:100%;margin:0 0 12px}
+.dc-tabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;font-size:.86rem}
+.dc-tabs button svg{width:15px;height:15px}
+.dc-tn{font-style:normal;font-size:.7rem;font-weight:800;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--cta,#FFCB01);color:var(--cta-ink,#13331F);display:inline-flex;align-items:center;justify-content:center}
+.nf-hic{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:var(--gold,#FFCB01);flex:none}
+.nf-hic svg{width:28px;height:28px}
+.nf-add{width:100%;height:50px;border-radius:16px;margin:0 0 12px;font-size:.95rem}
+.nf-list{padding-top:4px;padding-bottom:4px}
+.nf-row{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.nf-list>.nf-row:first-child{border-top:0}
+.nf-row[hidden]{display:none}
+.nf-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.nf-main .grow{flex:1;min-width:0}.nf-main b{display:block;font-size:.92rem}
+.nf-main small{display:block;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf-main .dc-ic em{font-style:normal;font-size:.62rem;font-weight:800;color:var(--primary)}
+.nf-val{font-style:normal;font-weight:800;font-size:.86rem;color:var(--primary);white-space:nowrap}
+.nf-row .icon-btn{color:var(--leaf,#37945A)}
+.nf-enh{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin:10px 2px 0}
+.nf-pages{margin-top:12px;padding:12px;border-radius:16px;background:var(--surface-2)}
+.nf-ph{font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:8px}
+.nf-pl{display:flex;flex-wrap:wrap;gap:8px}
+.nf-pg{position:relative;width:70px;height:92px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.nf-pg img{width:100%;height:100%;object-fit:cover}
+.nf-pg span{position:absolute;left:4px;bottom:4px;font-size:.66rem;font-weight:800;background:var(--primary);color:#fff;border-radius:6px;padding:1px 5px}
+.nf-pg button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.nf-pg button svg{width:12px;height:12px}
+.nf-more{width:70px;height:92px;border-radius:10px;border:1.5px dashed var(--line);background:none;color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:.7rem;font-weight:800;cursor:pointer}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
@@ -9757,18 +9785,19 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: filename }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
-  const fname = (d) => `${short(d.tipo)}_${App.nm ? App.nm(d.client_name) : d.client_name}`.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60) + (d.mime === "application/pdf" ? ".pdf" : ".jpg");
+  const fname = (d) => `${d.tipo === "nf" ? d.nome || "Nota fiscal" : short(d.tipo)}_${App.nm ? App.nm(d.client_name) : d.client_name}`.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60) + (d.mime === "application/pdf" ? ".pdf" : ".jpg");
   App.docOpen = async function (d, after) {
     let url = null, blob = null;
     App.modal({
       title: d.nome || short(d.tipo),
-      body: html`<div class="small muted" style="margin:-4px 0 10px">${(d.client_name || "").replace("[DEMO] ", "")} · ${d.doc_date ? "de " + App.date(d.doc_date) : "salvo em " + App.date(d.created_at)}${d.sync !== "ok" ? " · ainda só neste aparelho" : ""}</div>
+      body: html`<div class="small muted" style="margin:-4px 0 10px">${(d.client_name || "").replace("[DEMO] ", "")} · ${d.doc_date ? "de " + App.date(d.doc_date) : "salvo em " + App.date(d.created_at)}${d.tipo === "nf" && nfMeta(d).valor ? " · " + brlC(nfMeta(d).valor) : ""}${d.tipo === "nf" && nfMeta(d).desc ? " · " + nfMeta(d).desc : ""}${d.sync !== "ok" ? " · ainda só neste aparelho" : ""}</div>
         <div class="dc-view" id="dc-view"><span class="spinner"></span> Abrindo…</div>`.s,
       actions: [
         { label: "Apagar", cls: "ghost danger", onClick: async (close) => {
           if (!(await App.confirm("Apagar documento", `Apagar "${d.nome || short(d.tipo)}" de ${(d.client_name || "").replace("[DEMO] ", "")}? Não dá para desfazer.`))) return;
           await App.del(`/api/documents/${d.id}`); await ldel(d.file); const c = cloud(); if (c && d.sync === "ok") { try { await c.del(d.file); } catch (e) { /* fica na nuvem, sem ligação */ } }
           close(1); App.toast("Documento apagado", "ok"); if (after) after(); } },
+        ...(d.tipo === "nf" ? [{ label: "Editar dados", cls: "ghost", onClick: (close) => { close(1); App.nfEdit(d, after); } }] : []),
         { label: "Enviar", cls: "primary", onClick: async () => { if (!blob) throw new Error("Aguarde o documento abrir"); await shareBlob(blob, fname(d)); } },
       ],
       onOpen: async (m) => {
@@ -9785,6 +9814,151 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     }).then(() => { if (url) URL.revokeObjectURL(url); });
   };
 
+
+  /* ---------- notas fiscais do cliente (várias por cliente; foto escaneada ou PDF) ---------- */
+  TYPES.nf = { k: "nf", l: "Nota fiscal", opt: "", maxAge: 0, g: "nf" };
+  const nfMeta = (d) => { try { const o = JSON.parse(d.notes || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
+  const brlC = (c) => "R$ " + (Number(c || 0) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const toCents = (s) => { const t = String(s || "").trim().replace(/[R$\s]/g, ""); if (!t) return 0; const n = Number(t.includes(",") || /^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t); return isFinite(n) ? Math.round(n * 100) : 0; };
+  App.nfMeta = nfMeta;
+  /* foto da nota com cara de escaneada: tons de cinza e papel branco (fica mais legível e mais leve) */
+  async function scanImage(file, enhance) {
+    const im = await loadImg(file);
+    const s = Math.min(1, 2000 / Math.max(im.width, im.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+    if (enhance) {
+      const id = g.getImageData(0, 0, cv.width, cv.height), px = id.data, n = px.length / 4;
+      const hist = new Uint32Array(256), lum = new Uint8Array(n);
+      for (let i = 0, j = 0; j < n; i += 4, j++) { const l = (px[i] * 77 + px[i + 1] * 150 + px[i + 2] * 29) >> 8; lum[j] = l; hist[l]++; }
+      const pct = (p) => { let acc = 0, lim = n * p; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= lim) return v; } return 255; };
+      const lo = pct(0.01), hi = Math.max(lo + 40, pct(0.55)); // o fundo (papel) vira branco
+      const lut = new Uint8Array(256);
+      for (let v = 0; v < 256; v++) { let x = (v - lo) / (hi - lo); x = x < 0 ? 0 : x > 1 ? 1 : x; lut[v] = Math.round(255 * Math.pow(x, 1.35)); }
+      for (let i = 0, j = 0; j < n; i += 4, j++) { const v = lut[lum[j]]; px[i] = px[i + 1] = px[i + 2] = v; }
+      g.putImageData(id, 0, 0);
+    }
+    const blob = await new Promise((ok) => cv.toBlob(ok, "image/jpeg", enhance ? 0.8 : 0.85));
+    const ts = Math.min(1, 240 / Math.max(cv.width, cv.height)); const tc = document.createElement("canvas"); tc.width = Math.round(cv.width * ts); tc.height = Math.round(cv.height * ts);
+    tc.getContext("2d").drawImage(cv, 0, 0, tc.width, tc.height);
+    return { blob, w: cv.width, h: cv.height, thumb: tc.toDataURL("image/jpeg", 0.6) };
+  }
+  /* várias páginas escaneadas viram um PDF só (cada foto numa folha A4) */
+  async function pagesToPdf(pages) {
+    const { PDFDocument } = PDFLib; const doc = await PDFDocument.create();
+    for (const p of pages) {
+      const img = await doc.embedJpg(new Uint8Array(await p.blob.arrayBuffer()));
+      const W = 595.28, H = 841.89, m = 18, sc = Math.min((W - 2 * m) / img.width, (H - 2 * m) / img.height);
+      const page = doc.addPage([W, H]); page.drawImage(img, { x: (W - img.width * sc) / 2, y: (H - img.height * sc) / 2, width: img.width * sc, height: img.height * sc });
+    }
+    return new Blob([await doc.save()], { type: "application/pdf" });
+  }
+  async function saveNf(cid, file, meta) {
+    const name = `c${cid}/nf-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.${file.ext}`;
+    await lput(name, file.blob);
+    App.docClientAdd(cid).catch(() => {});
+    const notes = JSON.stringify({ num: meta.num || "", valor: meta.valor || 0, desc: (meta.desc || "").slice(0, 200) });
+    const d = await App.post("/api/documents", { client_id: cid, tipo: "nf", nome: meta.num ? `NF ${meta.num}` : "Nota fiscal", file: name, mime: file.mime, size: file.blob.size, thumb: file.thumb || "", doc_date: meta.data || App.todayISO(), sync: "pendente", notes });
+    App.docsSync();
+    return d;
+  }
+  App.nfAdd = function (cid, after) {
+    const pages = []; let busy = false;
+    App.modal({
+      title: "Nova nota fiscal",
+      body: html`<form class="form" id="nf-f">
+          <div class="f2">${App.field("num", "Número da nota", { inputmode: "numeric", placeholder: "Ex.: 12345" })}${App.field("data", "Data de emissão", { type: "date", value: App.todayISO() })}</div>
+          <div class="f2">${App.field("valor", "Valor da nota (opcional)", { inputmode: "decimal", placeholder: "R$ 0,00" })}${App.field("desc", "Descrição (opcional)", { placeholder: "Ex.: adubo safra 26/27" })}</div></form>
+        <div class="dc-pick"><button type="button" class="dc-pk" data-src="cam">${I("camera")}<b>Escanear</b><span>foto da nota pela câmera</span></button>
+          <button type="button" class="dc-pk" data-src="file">${I("upload")}<b>Escolher arquivo</b><span>PDF da nota ou foto</span></button></div>
+        <label class="nf-enh"><input type="checkbox" id="nf-enh" checked> Deixar a foto como escaneada (preto e branco, mais legível)</label>
+        <div class="nf-pages" id="nf-pages" hidden></div>`.s,
+      actions: [{ label: "Salvar nota fiscal", cls: "primary", onClick: async (close, m) => {
+        if (busy) return; if (!pages.length) { App.toast("Escaneie a nota ou escolha o arquivo", "error"); throw new Error("Escaneie a nota ou escolha o arquivo"); }
+        busy = true; const f = App.readForm(m.querySelector("#nf-f"));
+        try {
+          const file = pages.length === 1 ? { blob: pages[0].blob, mime: "image/jpeg", ext: "jpg", thumb: pages[0].thumb } : { blob: await pagesToPdf(pages), mime: "application/pdf", ext: "pdf", thumb: pages[0].thumb };
+          await saveNf(cid, file, { num: (f.num || "").trim(), data: f.data, valor: toCents(f.valor), desc: f.desc });
+          App.toast(pages.length > 1 ? `Nota salva (${pages.length} páginas em PDF)` : "Nota fiscal salva", "ok"); close(1); if (after) after();
+        } catch (e) { busy = false; App.toast(e.message || "Não foi possível salvar", "error"); throw e; }
+      } }],
+      onOpen: (m, close) => {
+        const box = m.querySelector("#nf-pages");
+        const drawPages = () => {
+          box.hidden = !pages.length;
+          box.innerHTML = pages.length ? html`<div class="nf-ph">${pages.length} ${pages.length === 1 ? "página" : "páginas"}${pages.length > 1 ? " · vira um PDF só" : ""}</div>
+            <div class="nf-pl">${pages.map((p, i) => html`<div class="nf-pg"><img src="${p.thumb}" alt="Página ${i + 1}"><span>${i + 1}</span><button type="button" data-rmp="${i}" aria-label="Tirar a página ${i + 1}">${I("xmark", "sm")}</button></div>`)}
+              <button type="button" class="nf-more" id="nf-more">${I("plus", "sm")}<span>página</span></button></div>`.s : "";
+          box.querySelectorAll("[data-rmp]").forEach((b) => (b.onclick = () => { pages.splice(Number(b.dataset.rmp), 1); drawPages(); }));
+          const more = box.querySelector("#nf-more"); if (more) more.onclick = () => take(true);
+        };
+        const take = async (camera) => {
+          const files = await pickFiles(camera); if (!files.length) return;
+          const pdf = files.find((f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name));
+          const enh = m.querySelector("#nf-enh").checked;
+          if (pdf) {
+            if (pdf.size > 20 * 1024 * 1024) return App.toast("PDF muito grande (máx. 20 MB)", "error");
+            const f = App.readForm(m.querySelector("#nf-f")); busy = true;
+            try { await saveNf(cid, { blob: pdf, mime: "application/pdf", ext: "pdf", thumb: "" }, { num: (f.num || "").trim(), data: f.data, valor: toCents(f.valor), desc: f.desc }); App.toast("Nota fiscal salva", "ok"); close(1); if (after) after(); }
+            catch (e) { busy = false; App.toast(e.message || "Não foi possível salvar", "error"); }
+            return;
+          }
+          for (const file of files) { try { pages.push(await scanImage(file, enh)); } catch (e) { App.toast(e.message || "Não consegui abrir essa imagem", "error"); } }
+          drawPages();
+        };
+        m.querySelectorAll("[data-src]").forEach((b) => (b.onclick = () => take(b.dataset.src === "cam")));
+      },
+    });
+  };
+  /* editar número, data, valor e descrição de uma nota já salva */
+  App.nfEdit = function (d, after) {
+    const o = nfMeta(d);
+    App.modal({
+      title: "Dados da nota fiscal",
+      body: html`<form class="form" id="nf-e"><div class="f2">${App.field("num", "Número da nota", { inputmode: "numeric", value: o.num || "" })}${App.field("data", "Data de emissão", { type: "date", value: d.doc_date || "" })}</div>
+        <div class="f2">${App.field("valor", "Valor da nota", { inputmode: "decimal", value: o.valor ? (o.valor / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) : "" })}${App.field("desc", "Descrição", { value: o.desc || "" })}</div></form>`.s,
+      actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => {
+        const f = App.readForm(m.querySelector("#nf-e")); const num = (f.num || "").trim();
+        await App.put(`/api/documents/${d.id}`, { client_id: d.client_id, nome: num ? `NF ${num}` : "Nota fiscal", doc_date: f.data || null, notes: JSON.stringify({ num, valor: toCents(f.valor), desc: (f.desc || "").slice(0, 200) }) });
+        App.toast("Nota atualizada", "ok"); close(1); if (after) after();
+      } }],
+    });
+  };
+  /* aba "Notas fiscais" do cliente */
+  async function nfView(view, cid, c, items, inDoc, tabs) {
+    const nfs = items.filter((d) => d.tipo === "nf").map((d) => ({ ...d, client_name: c.name, m: nfMeta(d) }))
+      .sort((a, b) => (b.doc_date || b.created_at || "").localeCompare(a.doc_date || a.created_at || ""));
+    const total = nfs.reduce((s, d) => s + (Number(d.m.valor) || 0), 0);
+    const pend = nfs.filter((d) => d.sync !== "ok").length;
+    view.innerHTML = html`${inDoc ? App.backLink("#/", "Documentos") : App.backLink(`#/clientes/${cid}`, (c.name || "").replace("[DEMO] ", ""))}
+      ${raw(tabs)}
+      <div class="dc-hero"><div class="grow"><span class="dc-lbl">NOTAS FISCAIS</span><h1>${(c.name || "").replace("[DEMO] ", "")}</h1>
+        <div class="dc-sub">${nfs.length ? `${nfs.length} ${nfs.length === 1 ? "nota guardada" : "notas guardadas"}${total ? " · " + brlC(total) : ""}` : "Nenhuma nota guardada ainda"}</div></div>
+        <div class="nf-hic">${I("file")}</div></div>
+      ${cloudState === "nobucket" ? setupBanner() : pend ? html`<div class="dc-note">${I("bell", "sm")} ${pend} ${pend === 1 ? "nota ainda está" : "notas ainda estão"} só neste aparelho; sobe para a nuvem quando tiver internet.</div>` : ""}
+      <button type="button" class="btn primary nf-add" id="nf-add">${I("plus", "sm")} Adicionar nota fiscal</button>
+      ${nfs.length > 4 ? html`<form class="dc-search" id="nf-s"><span>${I("search", "sm")}</span><input name="q" placeholder="Buscar: número, data ou descrição" autocomplete="off" aria-label="Buscar nota fiscal"></form>` : ""}
+      <div class="card dc-list nf-list" id="nf-list">${nfs.length ? nfs.map((d) => html`<div class="nf-row" data-h="${[d.m.num, d.m.desc, App.date(d.doc_date || d.created_at), d.m.valor ? brlC(d.m.valor) : ""].join(" ").toLowerCase()}">
+          <button type="button" class="nf-main" data-open="${d.id}"><span class="dc-ic">${d.thumb ? html`<img src="${d.thumb}" alt="">` : html`<em>PDF</em>`}</span>
+            <span class="grow"><b>${d.nome || "Nota fiscal"}</b><small>${App.date(d.doc_date || d.created_at)}${d.m.desc ? " · " + d.m.desc : ""}${d.sync !== "ok" ? " · só neste aparelho" : ""}</small></span>
+            ${d.m.valor ? html`<em class="nf-val">${brlC(d.m.valor)}</em>` : ""}</button>
+          <button type="button" class="icon-btn sm" data-share="${d.id}" aria-label="Enviar ${d.nome || "nota fiscal"}">${I("wa", "sm")}</button></div>`)
+        : html`<div class="dc-empty">${I("file")}<b>Guarde aqui as notas deste cliente</b><span>Escaneie a nota pela câmera ou escolha o PDF. Depois é só abrir e enviar quando ele pedir.</span></div>`}</div>
+      <p class="tiny muted" style="margin:8px 2px 18px">As notas ficam só na sua conta e sincronizam entre os seus aparelhos.</p>`.s;
+    const byId = Object.fromEntries(nfs.map((d) => [d.id, d]));
+    view.querySelector("#nf-add").onclick = () => App.nfAdd(cid, () => App.render());
+    view.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => App.docOpen(byId[b.dataset.open], () => App.render())));
+    view.querySelectorAll("[data-share]").forEach((b) => (b.onclick = async () => {
+      const d = byId[b.dataset.share]; b.disabled = true;
+      try { const blob = await getBlob(d); if (!blob) return App.toast("A nota ainda está só no aparelho em que foi salva", "error"); await shareBlob(blob, fname(d)); }
+      catch (e) { App.toast(e.code === "offline" ? "Sem internet para baixar a nota" : "Não foi possível enviar", "error"); } finally { b.disabled = false; }
+    }));
+    const s = view.querySelector("#nf-s");
+    if (s) { s.onsubmit = (e) => e.preventDefault(); s.querySelector("input").oninput = (e) => { const w = e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean); view.querySelectorAll(".nf-row").forEach((r) => (r.hidden = !w.every((x) => r.dataset.h.includes(x)))); }; }
+    if (view.querySelector("#dc-sql")) bindSetup(view);
+    if (cloudState === "?" || pend) App.docsSync().then(() => { if (cloudState === "nobucket" && !view.querySelector(".dc-setup")) App.render(); });
+  }
+
   /* ---------- situação de cada item do checklist ---------- */
   function statusOf(k, docs, na) {
     const t = TYPES[k]; const list = docs.filter((d) => d.tipo === k);
@@ -9798,7 +9972,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   App.docProgress = progress;
 
   /* ---------- documentos de um cliente ---------- */
-  route("/clientes/:id/documentos", async (view, { id }) => {
+  route("/clientes/:id/documentos", async (view, { id }, q = {}) => {
     const cid = Number(id);
     const [c, { items }] = await Promise.all([App.get(`/api/clients/${cid}`), App.get(`/api/documents?client_id=${cid}`)]);
     const na = naOf(cid), pr = progress(items, cid);
@@ -9807,7 +9981,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const pct = pr.total ? Math.round((pr.ok / pr.total) * 100) : 0;
     const Cc = 2 * Math.PI * 26;
     const inDoc = App.area() === "doc";
+    const nNf = items.filter((d) => d.tipo === "nf").length, aba = q.aba === "nf" ? "nf" : "cad";
+    const tabs = html`<div class="seg dc-tabs" role="tablist" aria-label="Documentos do cliente"><button type="button" role="tab" data-aba="cad" aria-selected="${aba === "cad"}" class="${aba === "cad" ? "on" : ""}">${I("check", "sm")} Cadastro</button><button type="button" role="tab" data-aba="nf" aria-selected="${aba === "nf"}" class="${aba === "nf" ? "on" : ""}">${I("file", "sm")} Notas fiscais${nNf ? html` <i class="dc-tn">${nNf}</i>` : ""}</button></div>`.s;
+    const bindTabs = () => view.querySelectorAll("[data-aba]").forEach((b) => (b.onclick = () => { if (b.dataset.aba !== aba) App.go(`#/clientes/${cid}/documentos${b.dataset.aba === "nf" ? "?aba=nf" : ""}`, { replace: true }); }));
+    if (aba === "nf") { await nfView(view, cid, c, items, inDoc, tabs); bindTabs(); return; }
     view.innerHTML = html`${inDoc ? App.backLink("#/", "Documentos") : App.backLink(`#/clientes/${cid}`, (c.name || "").replace("[DEMO] ", ""))}
+      ${raw(tabs)}
       <div class="dc-hero"><div class="grow"><span class="dc-lbl">CHECKLIST DE CADASTRO</span><h1>${(c.name || "").replace("[DEMO] ", "")}</h1>
           <div class="dc-sub">${pr.ok === pr.total ? "Cadastro completo" : `Faltam ${pr.total - pr.ok} de ${pr.total} documentos`}</div></div>
         <div class="dc-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7"/>${pr.ok ? html`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${((Cc * pct) / 100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90 32 32)"/>` : ""}</svg><b>${pr.ok}/${pr.total}</b></div></div>
@@ -9825,6 +10004,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="dc-foot">${inDoc ? html`<a class="btn sm ghost" href="#/clientes/${cid}">${I("users", "sm")} Ficha do cliente</a>` : ""}
         ${dcList().includes(cid) && !items.length ? html`<button type="button" class="btn sm ghost" id="dc-rm">Tirar da lista de documentos</button>` : ""}</div>
       <p class="tiny muted" style="margin:8px 2px 18px">Documentos pessoais são dados protegidos (LGPD): ficam só na sua conta. Guarde apenas o necessário para o cadastro.</p>`.s;
+    bindTabs();
     { const rm = view.querySelector("#dc-rm"); if (rm) rm.onclick = async () => { await App.docClientRemove(cid); App.toast("Tirado da lista", "ok"); App.go("#/", { replace: true }); }; }
     const byId = Object.fromEntries(items.map((d) => [d.id, { ...d, client_name: c.name }]));
     view.querySelectorAll("[data-add]").forEach((b) => (b.onclick = () => App.docAdd(cid, b.dataset.add, () => App.render())));
@@ -9848,7 +10028,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
     const words = norm(term).split(/\s+/).filter(Boolean);
     const docs = items.map((d) => ({ ...d, label: d.nome || (TYPES[d.tipo] || TYPES.outro).l }));
-    const found = words.length ? docs.filter((d) => { const h = norm(`${d.client_name} ${d.label} ${short(d.tipo)} ${d.tipo === "car" ? "cadastro ambiental rural" : ""} ${d.tipo === "identidade" ? "rg cnh" : ""}`); return words.every((w) => h.includes(w)); }) : [];
+    const found = words.length ? docs.filter((d) => { const h = norm(`${d.client_name} ${d.label} ${short(d.tipo)} ${d.tipo === "car" ? "cadastro ambiental rural" : ""} ${d.tipo === "identidade" ? "rg cnh" : ""} ${d.tipo === "nf" ? "nota fiscal nf danfe " + (nfMeta(d).num || "") + " " + (nfMeta(d).desc || "") : ""}`); return words.every((w) => h.includes(w)); }) : [];
     const byClient = new Map(); docs.forEach((d) => { if (!byClient.has(d.client_id)) byClient.set(d.client_id, []); byClient.get(d.client_id).push(d); });
     const venc = [];
     byClient.forEach((list, cid) => { const na = naOf(cid); ["comprovante", "ir"].forEach((k) => { const s = statusOf(k, list, na); if (s.st === "vencido") venc.push({ cid, k, name: list[0].client_name, newest: s.newest }); }); });
@@ -9896,7 +10076,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="card dc-list dc-cl">${list.length ? list.map((x) => { const pc = x.p2.total ? Math.round((x.p2.ok / x.p2.total) * 100) : 0; const done = x.p2.ok === x.p2.total;
           return html`<a class="dc-crow" href="#/clientes/${x.c.id}/documentos"><span class="dc-av ${done ? "ok" : ""}">${done ? I("check", "sm") : (x.c.name || "?").replace("[DEMO] ", "").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
             <span class="grow"><b>${(x.c.name || "").replace("[DEMO] ", "")}</b>
-              <small>${x.venc ? html`<em class="r">${x.venc} vencido${x.venc === 1 ? "" : "s"}</em> · ` : ""}${done ? "cadastro completo" : `${x.p2.ok} de ${x.p2.total} documentos`}${x.c.city ? " · " + x.c.city : ""}</small>
+              <small>${x.venc ? html`<em class="r">${x.venc} vencido${x.venc === 1 ? "" : "s"}</em> · ` : ""}${done ? "cadastro completo" : `${x.p2.ok} de ${x.p2.total} documentos`}${x.docs.filter((d) => d.tipo === "nf").length ? ` · ${x.docs.filter((d) => d.tipo === "nf").length} NF` : ""}${x.c.city ? " · " + x.c.city : ""}</small>
               <i class="dc-bar"><i style="width:${pc}%"></i></i></span>${I("right", "sm")}</a>`; })
         : html`<div class="dc-empty">${I("file")}<b>Nenhum cliente na lista ainda</b><span>Toque em "Adicionar cliente" para começar o checklist de cadastro.</span></div>`}</div>
       <p class="tiny muted" style="margin:10px 2px 18px">Documentos pessoais são dados protegidos (LGPD): ficam só na sua conta.</p>`.s;
