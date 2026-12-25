@@ -1926,10 +1926,261 @@ html,body{background:var(--ag-deep)!important}
   .h6-card{margin-top:9px;padding:4px 14px 4px;border-radius:20px}
   .ag-band.ag-home+.dc-search{margin-top:-20px}
 }
+
+/* ===== guia de instalação ===== */
+.ins-ov{position:fixed;inset:0;z-index:300;background:rgba(6,18,11,.55);display:flex;align-items:flex-end;justify-content:center;animation:insIn .2s ease;font-family:inherit}
+.ins-ov.out{opacity:0;transition:opacity .18s}
+@keyframes insIn{from{opacity:0}}
+.ins-sheet{width:100%;max-width:560px;max-height:94dvh;overflow:auto;background:var(--bg,#F3F1EB);color:var(--ink,#12201A);border-radius:26px 26px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.3);animation:insUp .28s cubic-bezier(.2,.8,.2,1);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.ins-ov{align-items:center}.ins-sheet{border-radius:26px;max-height:90vh}}
+@keyframes insUp{from{transform:translateY(40px);opacity:.6}}
+.ins-head{position:relative;padding:18px 18px 14px;color:#fff;border-radius:26px 26px 22px 22px;background:radial-gradient(90% 130% at 100% 100%,rgba(55,148,90,.38) 0%,transparent 58%),#0B2416;overflow:hidden}
+.ins-head::before{content:"";position:absolute;inset:0;background:var(--ag-topo,none) right top/400px 520px no-repeat;pointer-events:none}
+.ins-head>*{position:relative}
+.ins-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.ins-k{font-family:var(--mono,ui-monospace,monospace);font-size:.64rem;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.6)}
+.ins-row{display:flex;align-items:center;gap:12px;margin-top:8px;padding-right:44px}
+.ins-ic{width:52px;height:52px;border-radius:13px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.ins-row h2{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:#fff}
+.ins-row p{margin:2px 0 0;font-size:.82rem;color:rgba(255,255,255,.72);line-height:1.35}
+.ins-tabs{display:flex;gap:3px;margin-top:14px;padding:3px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);overflow-x:auto}
+.ins-tabs button{flex:1;min-width:max-content;height:34px;padding:0 10px;border:0;border-radius:11px;background:none;color:rgba(255,255,255,.78);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.ins-tabs button.on{background:#fff;color:#0B2416;font-weight:800}
+.ins-body{padding:14px 16px 6px}
+.ins-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 16px;border-radius:14px;border:0;background:#0B2416;color:#fff;font:inherit;font-size:.9rem;font-weight:800;cursor:pointer;text-decoration:none}
+.ins-btn.sm{height:38px;padding:0 12px;font-size:.8rem;border-radius:12px}
+.ins-btn.ghost{background:#fff;color:var(--ink,#12201A);border:1px solid var(--line,#E4DFD3)}
+.ins-one{width:100%;height:54px;margin-bottom:12px;background:linear-gradient(150deg,#FFD83D,#FFCB01);color:#0B2416;box-shadow:0 10px 22px rgba(255,203,1,.32)}
+.ins-one[hidden]{display:none}
+.ins-ok,.ins-warn{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;margin-bottom:12px;font-size:.86rem}
+.ins-ok{background:#E7F4EA;color:#14532D}.ins-ok svg{color:#18914C;flex:none}
+.ins-warn{flex-direction:column;align-items:flex-start;background:#FFF6D6;color:#5E4A00}.ins-warn .ins-btn{margin-top:4px}
+.ins-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ins-steps li{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,#E4DFD3)}
+.ins-n{flex:none;width:24px;height:24px;margin-top:2px;border-radius:50%;background:#0B2416;color:#FFCB01;font-family:var(--mono,ui-monospace,monospace);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ins-si{flex:none;width:40px;height:40px;border-radius:12px;background:var(--tint,#ECF2EC);color:#1A472B;display:flex;align-items:center;justify-content:center}
+.ins-steps b{display:block;font-size:.92rem;font-weight:800;line-height:1.3}
+.ins-steps small{display:block;margin-top:2px;font-size:.8rem;color:var(--muted,#5F6B5E);line-height:1.4}
+.ins-steps small b{display:inline;font-size:inherit;color:var(--ink,#12201A)}
+.ins-qr{display:flex;gap:14px;align-items:center;margin-top:12px;padding:14px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,#E4DFD3)}
+.ins-qrc{flex:none;width:116px;height:116px;border-radius:12px;overflow:hidden;border:1px solid var(--line,#E4DFD3);background:#fff}
+.ins-qrc svg{display:block;width:100%;height:100%}
+.ins-qrt{min-width:0}.ins-qrt b{display:block;font-size:.9rem;font-weight:800}
+.ins-qrt small{display:block;margin-top:3px;font-size:.78rem;color:var(--muted,#5F6B5E);line-height:1.4}
+.ins-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ins-foot{margin:10px 2px 4px;text-align:center;font-family:var(--mono,ui-monospace,monospace);font-size:.68rem;color:var(--muted,#5F6B5E)}
+:root[data-theme="dark"] .ins-btn.ghost{background:var(--card);color:var(--ink)}
+/* aviso na tela inicial e no login */
+.ins-banner{display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 12px 11px 14px;border-radius:18px;background:linear-gradient(155deg,#1F5433,#0B2416);color:#fff;box-shadow:0 10px 24px rgba(11,36,22,.2)}
+.ins-banner .ins-bi{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(255,203,1,.16);color:#FFCB01;display:flex;align-items:center;justify-content:center}
+.ins-banner .grow{flex:1;min-width:0}.ins-banner b{display:block;font-size:.88rem;font-weight:800}
+.ins-banner small{display:block;font-size:.74rem;color:rgba(255,255,255,.72);line-height:1.3}
+.ins-banner .ins-go{flex:none;height:36px;padding:0 12px;border:0;border-radius:11px;background:#FFCB01;color:#0B2416;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.ins-banner .ins-no{flex:none;width:30px;height:30px;border:0;border-radius:9px;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ins-login{width:100%;margin-top:12px}
+.auth{background:var(--bg,#F3F1EB);min-height:100vh;min-height:100dvh;box-sizing:border-box}
+#root:has(> .auth){background:var(--bg,#F3F1EB)}
+.ins-login{display:flex!important;align-items:center;justify-content:center;gap:8px;height:48px;border:1.5px solid var(--hdr,#1A472B)!important;color:var(--hdr,#1A472B)!important;background:transparent!important;font-weight:800!important;border-radius:14px!important}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
    alterou é preservado. Login com e-mail e senha; cada pessoa só enxerga os próprios dados. */
+/* Instalar o app: guia passo a passo por aparelho (iPhone, iPad, Mac, Android/Windows), com QR code e link.
+   Funciona antes do login (no iPhone, o app instalado tem memória separada do Safari: melhor instalar e entrar já nele). */
+(function () {
+  "use strict";
+  /* QR code (modo byte, correção M, versões 1 a 6) — sem bibliotecas externas */
+  const QR = (function () {
+    const EC = [null, [10, 1], [16, 1], [26, 1], [18, 2], [24, 2], [16, 4]]; // [ec por bloco, nº de blocos] nível M
+    const TOTAL = [0, 26, 44, 70, 100, 134, 172];
+    const ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]];
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    (function () { let x = 1; for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; } for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255]; })();
+    const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+    function rsDivisor(deg) { let r = [1]; for (let i = 0; i < deg; i++) { const n = new Array(r.length + 1).fill(0); for (let j = 0; j < r.length; j++) { n[j] ^= r[j]; n[j + 1] ^= mul(r[j], EXP[i]); } r = n; } return r.slice(1); }
+    function rsRem(data, div) { const res = new Array(div.length).fill(0); for (const b of data) { const f = b ^ res.shift(); res.push(0); div.forEach((c, i) => (res[i] ^= mul(c, f))); } return res; }
+    function encode(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1; for (; ver <= 6; ver++) { const [ec, nb] = EC[ver]; if ((TOTAL[ver] - ec * nb) * 8 >= 4 + 8 + bytes.length * 8) break; }
+      if (ver > 6) throw new Error("Texto longo demais para o QR");
+      const [ecLen, nBlocks] = EC[ver], total = TOTAL[ver], dataCap = total - ecLen * nBlocks;
+      const bits = []; const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); };
+      put(4, 4); put(bytes.length, 8); bytes.forEach((b) => put(b, 8));
+      put(0, Math.min(4, dataCap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+      const data = []; for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+      for (let p = 0xec; data.length < dataCap; p ^= 0xec ^ 0x11) data.push(p);
+      // blocos + correção + intercalação
+      const shortLen = Math.floor(total / nBlocks), nShort = nBlocks - (total % nBlocks), div = rsDivisor(ecLen), blocks = [];
+      for (let i = 0, k = 0; i < nBlocks; i++) { const dl = shortLen - ecLen + (i < nShort ? 0 : 1); const d = data.slice(k, k + dl); k += dl; const e = rsRem(d, div); if (i < nShort) d.push(-1); blocks.push(d.concat(e)); }
+      const cw = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b) => { if (b[i] !== -1) cw.push(b[i]); });
+      // matriz
+      const size = ver * 4 + 17, m = [], fn = [];
+      for (let y = 0; y < size; y++) { m.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+      const set = (x, y, v) => { m[y][x] = v; fn[y][x] = true; };
+      for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+      [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= size || y >= size) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); set(x, y, d !== 2 && d !== 4); } });
+      const al = ALIGN[ver], la = al.length - 1;
+      al.forEach((ay, i) => al.forEach((ax, j) => { if ((i === 0 && j === 0) || (i === 0 && j === la) || (i === la && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+      const drawFormat = (mask) => {
+        const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+        const b = ((d << 10) | r) ^ 0x5412, g = (i) => ((b >>> i) & 1) === 1;
+        for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+        for (let i = 0; i < 8; i++) set(size - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, size - 15 + i, g(i)); set(8, size - 8, true);
+      };
+      drawFormat(0);
+      let i = 0;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) {
+          const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - v : v;
+          if (!fn[y][x] && i < cw.length * 8) { m[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+        }
+      }
+      const MASK = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+        (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
+        (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0];
+      const apply = (k) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && MASK[k](x, y)) m[y][x] = !m[y][x]; };
+      const score = () => { // penalidades simplificadas (sequências, blocos 2x2, equilíbrio)
+        let s = 0, dark = 0;
+        for (let y = 0; y < size; y++) for (let pass = 0; pass < 2; pass++) { let run = 1; for (let x = 1; x < size; x++) { const a = pass ? m[x][y] : m[y][x], b = pass ? m[x - 1][y] : m[y][x - 1]; if (a === b) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; } }
+        for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = m[y][x]; if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) s += 3; }
+        for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (m[y][x]) dark++;
+        return s + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+      };
+      let best = 0, bestS = Infinity;
+      for (let k = 0; k < 8; k++) { apply(k); drawFormat(k); const sc = score(); if (sc < bestS) { bestS = sc; best = k; } apply(k); }
+      apply(best); drawFormat(best);
+      return { size, modules: m, version: ver };
+    }
+    function svg(text, o = {}) {
+      const q = encode(text), mg = o.margin == null ? 4 : o.margin, n = q.size + mg * 2; let d = "";
+      for (let y = 0; y < q.size; y++) for (let x = 0; x < q.size; x++) if (q.modules[y][x]) d += `M${x + mg} ${y + mg}h1v1h-1z`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"${o.label ? ` role="img" aria-label="${o.label}"` : ' aria-hidden="true"'}><rect width="${n}" height="${n}" fill="${o.light || "#fff"}"/><path d="${d}" fill="${o.dark || "#000"}"/></svg>`;
+    }
+    return { encode, svg };
+  })();
+  const OFFICIAL = "https://gfcbarbosa.github.io/campovendas/";
+  const onApp = /github\.io$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const APP_URL = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/[^/]*$/, "") : OFFICIAL;
+  const LINK = APP_URL + "?instalar=1";
+  const ua = navigator.userAgent || "";
+  const isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isIPhone = /iPhone|iPod/.test(ua);
+  const isIOS = isIPad || isIPhone, isMac = !isIOS && /Macintosh|Mac OS X/.test(ua), isAndroid = /Android/.test(ua);
+  const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/.test(ua);
+  const browser = isIOS ? (/CriOS/.test(ua) ? "chrome" : /EdgiOS/.test(ua) ? "edge" : /FxiOS/.test(ua) ? "firefox" : inApp ? "inapp" : "safari")
+    : /Edg\//.test(ua) ? "edge" : /Chrome\//.test(ua) ? "chrome" : /Firefox\//.test(ua) ? "firefox" : /Safari\//.test(ua) ? "safari" : "outro";
+  const standalone = () => { try { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) { return false; } };
+  const device = isIPhone ? "iphone" : isIPad ? "ipad" : isMac ? "mac" : "outro";
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; const b = document.getElementById("ins-one"); if (b) b.hidden = false; });
+  window.addEventListener("appinstalled", () => { deferred = null; try { localStorage.setItem("cv_inst_done", "1"); } catch (e) {} });
+
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SV = (p, s = 22) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const IC = {
+    share: SV('<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>'),
+    plus: SV('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+    toggle: SV('<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="17" cy="12" r="3"/>'),
+    dots: SV('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'),
+    dock: SV('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 16v4M15 16v4"/>'),
+    install: SV('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v6M9 10l3 3 3-3M8 21h8"/>'),
+    menu: SV('<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>'),
+    key: SV('<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>'),
+    safari: SV('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'),
+    check: SV('<path d="m5 12 5 5 9-10"/>'),
+    x: SV('<path d="M6 6l12 12M18 6 6 18"/>'),
+    link: SV('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    copy: SV('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
+    wa: SV('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/>'),
+  };
+  const iconUrl = (document.querySelector('link[rel="apple-touch-icon"]') || {}).href || "";
+  const LOGIN = { ic: IC.key, t: "Abra pelo ícone novo e entre", d: "Use o mesmo e-mail e senha. Seus clientes, cotações e documentos voltam da nuvem." };
+
+  function steps(dev) {
+    if (dev === "iphone" || dev === "ipad") {
+      if (dev === device && browser === "inapp") return [
+        { ic: IC.safari, t: "Abra no Safari primeiro", d: "Este link abriu dentro de outro app. Toque em ⋯ (ou no ícone da bússola) e escolha <b>Abrir no Safari</b>. Se não tiver, copie o link abaixo e cole no Safari." },
+        { ic: IC.share, t: "Depois siga os passos do Safari", d: "Compartilhar → Adicionar à Tela de Início." }];
+      const chrome = dev === device && (browser === "chrome" || browser === "edge");
+      const where = dev === "iphone" ? (chrome ? "no canto direito da barra de endereço" : "na barra do Safari. No iOS 26, toque antes nos <b>⋯</b> ao lado do endereço") : (chrome ? "no canto direito da barra de endereço" : "no alto, à direita da barra de endereço");
+      return [
+        { ic: IC.share, t: "Toque em Compartilhar", d: `O quadrado com a seta para cima, ${where}.` },
+        { ic: IC.plus, t: "Toque em “Adicionar à Tela de Início”", d: "Se não aparecer, role a lista para baixo (ou toque em “Mais”)." },
+        { ic: IC.toggle, t: "Deixe ligado “Abrir como App Web” e toque em Adicionar", d: "O nome já vem como CampoVendas. O ícone aparece na tela de início." },
+        LOGIN];
+    }
+    if (dev === "mac") {
+      if (dev === device && (browser === "chrome" || browser === "edge")) return [
+        { ic: IC.install, t: "Clique no ícone de instalar", d: "No fim da barra de endereço (um monitor com seta). Ou no menu <b>⋮</b> → <b>Transmitir, salvar e compartilhar</b> → <b>Instalar página como app</b>." },
+        { ic: IC.check, t: "Clique em Instalar", d: "O CampoVendas abre na própria janela e fica no Dock e no Launchpad." }, LOGIN];
+      return [
+        { ic: IC.dock, t: "No Safari, menu Arquivo → “Adicionar ao Dock”", d: "Ou clique em Compartilhar (quadrado com seta) → <b>Adicionar ao Dock</b>. Precisa do macOS Sonoma (14) ou mais novo." },
+        { ic: IC.check, t: "Clique em Adicionar", d: "O CampoVendas vira um app com janela própria, no Dock e no Launchpad." }, LOGIN];
+    }
+    return [
+      { ic: IC.menu, t: "No Chrome, abra o menu ⋮", d: "No canto da tela (Android) ou da barra de endereço (Windows)." },
+      { ic: IC.install, t: "Toque em “Instalar app” ou “Adicionar à tela inicial”", d: "No computador também aparece um ícone de instalar no fim da barra de endereço." }, LOGIN];
+  }
+  const NAMES = { iphone: "iPhone", ipad: "iPad", mac: "Mac", outro: "Android / PC" };
+
+  function open() {
+    if (document.getElementById("ins-ov")) return;
+    let dev = device;
+    const ov = document.createElement("div"); ov.id = "ins-ov"; ov.className = "ins-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Instalar o CampoVendas");
+    document.body.appendChild(ov);
+    const draw = () => {
+      const here = dev === device, inst = standalone() && here;
+      ov.innerHTML = `<div class="ins-sheet">
+        <div class="ins-head">
+          <button type="button" class="ins-x" id="ins-x" aria-label="Fechar">${IC.x}</button>
+          <div class="ins-k">INSTALAR O APP</div>
+          <div class="ins-row">${iconUrl ? `<img src="${esc(iconUrl)}" alt="" class="ins-ic">` : ""}<div><h2>CampoVendas no seu ${NAMES[dev]}</h2>
+            <p>${inst ? "Já está instalado neste aparelho." : "Abre como app: tela cheia, mais rápido e funciona sem internet no campo."}</p></div></div>
+          <div class="ins-tabs" role="tablist">${Object.keys(NAMES).map((k) => `<button type="button" role="tab" data-dev="${k}" aria-selected="${k === dev}" class="${k === dev ? "on" : ""}">${NAMES[k]}${k === device ? " ·&nbsp;este" : ""}</button>`).join("")}</div>
+        </div>
+        <div class="ins-body">
+          ${inst ? `<div class="ins-ok">${IC.check}<span><b>Tudo certo!</b> Você está usando o app instalado.</span></div>` : ""}
+          ${!inst && here && !onApp ? `<div class="ins-warn"><b>Primeiro, abra o endereço do app</b> no ${dev === "mac" ? "Safari ou Chrome" : "Safari"} deste aparelho. Depois siga os passos.<a class="ins-btn" href="${esc(LINK)}" target="_blank" rel="noopener">${IC.link} Abrir o endereço do app</a></div>` : ""}
+          ${!inst && here ? `<button type="button" class="ins-btn ins-one" id="ins-one" ${deferred ? "" : "hidden"}>${IC.install} Instalar agora (1 clique)</button>` : ""}
+          ${inst ? "" : `<ol class="ins-steps">${steps(dev).map((s, i) => `<li><span class="ins-n">${i + 1}</span><span class="ins-si">${s.ic}</span><div><b>${s.t}</b><small>${s.d}</small></div></li>`).join("")}</ol>`}
+          <div class="ins-qr">
+            <div class="ins-qrc">${QR.svg(LINK, { margin: 2, dark: "#0B2416", label: "QR code para instalar o CampoVendas" })}</div>
+            <div class="ins-qrt"><b>${here ? "Instalar em outro aparelho" : `Está no ${NAMES[dev]} agora?`}</b>
+              <small>Aponte a câmera do iPhone ou iPad para o código, ou mande o link. Abre o app já com este guia.</small>
+              <div class="ins-acts"><button type="button" class="ins-btn sm" id="ins-share">${IC.wa} Enviar link</button><button type="button" class="ins-btn sm ghost" id="ins-copy">${IC.copy} Copiar</button></div></div>
+          </div>
+          <p class="ins-foot">${esc(APP_URL.replace(/^https?:\/\//, ""))}</p>
+        </div></div>`;
+      ov.querySelector("#ins-x").onclick = close;
+      ov.querySelectorAll("[data-dev]").forEach((b) => (b.onclick = () => { dev = b.dataset.dev; draw(); }));
+      const one = ov.querySelector("#ins-one");
+      if (one) one.onclick = async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; one.hidden = true; };
+      ov.querySelector("#ins-copy").onclick = async (e) => { try { await navigator.clipboard.writeText(LINK); e.currentTarget.innerHTML = IC.check + " Copiado"; } catch (er) { prompt("Copie o link:", LINK); } };
+      ov.querySelector("#ins-share").onclick = async () => {
+        const text = `Instale o CampoVendas: abra este link no Safari (iPhone/iPad) ou no navegador do computador e siga os passos.\n${LINK}`;
+        try { if (navigator.share) { await navigator.share({ title: "Instalar o CampoVendas", text, url: LINK }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      };
+    };
+    function close() { ov.classList.add("out"); setTimeout(() => ov.remove(), 180); document.removeEventListener("keydown", onKey); }
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
+    draw();
+    setTimeout(() => { const x = ov.querySelector("#ins-x"); if (x) x.focus(); }, 50);
+  }
+  const dismissed = () => { try { return Number(localStorage.getItem("cv_inst_hide") || 0) > Date.now() || localStorage.getItem("cv_inst_done") === "1"; } catch (e) { return false; } };
+  const dismiss = (days = 30) => { try { localStorage.setItem("cv_inst_hide", String(Date.now() + days * 864e5)); } catch (e) {} };
+  window.CVInstall = { open, standalone, dismissed, dismiss, device, LINK, APP_URL, QR };
+  // link "?instalar=1" (QR code / link enviado): abre o guia direto, menos no app já instalado
+  const want = /[?&]instalar\b/.test(location.search) || /^#instalar\b/.test(location.hash);
+  if (want && !standalone()) {
+    const go = () => setTimeout(open, 600);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+  if (want && standalone()) { try { history.replaceState(null, "", location.pathname + (location.hash && !/^#instalar/.test(location.hash) ? location.hash : "")); } catch (e) {} }
+})();
 (function () {
   "use strict";
   const CFG = window.CV_CLOUD_CONFIG;
@@ -2361,8 +2612,10 @@ html,body{background:var(--ag-deep)!important}
             <button class="btn primary" type="submit">${mode === "register" ? "Criar conta e entrar" : "Entrar"}</button>
             <button type="button" class="btn ghost" id="swap">${mode === "login" ? "Primeiro acesso? Criar conta" : "Já tenho conta: entrar"}</button>
           </form>
+          ${window.CVInstall && !window.CVInstall.standalone() ? `<button type="button" class="btn ghost ins-login" id="ins-open">Instalar o app neste aparelho</button>` : ""}
           <p class="tiny muted">Você continua conectado neste aparelho. Seus dados ficam guardados no aparelho e na sua conta na nuvem.</p></div>`;
       const f = document.getElementById("authform");
+      { const io = document.getElementById("ins-open"); if (io) io.onclick = () => window.CVInstall.open(); }
       document.getElementById("swap").onclick = () => { mode = mode === "login" ? "register" : "login"; render(null, Object.fromEntries(new FormData(f).entries())); };
       f.onsubmit = async (ev) => {
         ev.preventDefault();
@@ -8481,7 +8734,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/regras-cotacao", "percent", "Regras da cotação", "juros, preço à vista, safra e penhor")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
-        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/idade-lavoura", "calendar", "Idade da lavoura", "com quantos dias a soja está, data de plantio e nascimento")}${L("#/adubo", "layers", "Cotação de adubo", "partida + acréscimo + juros, com imagem e PDF para o cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/instalar", "download", "Instalar o app", "iPhone, iPad, Mac e computador · QR code e link")}${L("#/idade-lavoura", "calendar", "Idade da lavoura", "com quantos dias a soja está, data de plantio e nascimento")}${L("#/adubo", "layers", "Cotação de adubo", "partida + acréscimo + juros, com imagem e PDF para o cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
         ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       ${demo.demo_clients ? html`<div class="card tight"><div class="row between"><div class="small">Há dados de exemplo [DEMO].</div><button class="btn sm danger" id="cleardemo">Apagar exemplos</button></div></div>` : ""}
@@ -9814,6 +10067,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         const band = document.createElement("div"); band.className = "ag-band ag-home";
         view.insertBefore(band, greet);
         [greet, view.querySelector(":scope > .h6-sw"), view.querySelector(":scope > .h6-hero")].forEach((el) => el && band.appendChild(el));
+        if (window.CVInstall && !CVInstall.standalone() && !CVInstall.dismissed()) {
+          const bn = document.createElement("div"); bn.className = "ins-banner";
+          bn.innerHTML = '<span class="ins-bi">' + App.icon("download") + '</span><span class="grow"><b>Instale o app neste aparelho</b><small>Tela cheia, abre mais rápido e funciona sem internet.</small></span><button type="button" class="ins-go">Como instalar</button><button type="button" class="ins-no" aria-label="Agora não">' + App.icon("xmark", "sm") + "</button>";
+          const after = view.querySelector(":scope > .h6-kpis") || view.querySelector(":scope > .h6-tiles") || view.querySelector(":scope > .dc-search") || band;
+          after.insertAdjacentElement("afterend", bn);
+          bn.querySelector(".ins-go").onclick = () => CVInstall.open();
+          bn.querySelector(".ins-no").onclick = () => { CVInstall.dismiss(30); bn.remove(); };
+        }
         return;
       }
       const first = [...view.children].find((el) => !el.matches(".h6-aurora, script, style, datalist, .sr-only"));
@@ -9830,6 +10091,14 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   App.agTop = function () { const t = document.querySelector(".topbar"); if (t) document.documentElement.style.setProperty("--tbh", Math.ceil(t.getBoundingClientRect().height) + "px"); };
   window.addEventListener("resize", () => App.agTop()); window.addEventListener("orientationchange", () => setTimeout(App.agTop, 300));
   (function agWatch() { const v = document.getElementById("view"); if (!v) return setTimeout(agWatch, 300); App.agDecorate(v); })();
+
+  App.route("/instalar", (view) => {
+    view.innerHTML = App.html`${App.backLink("#/mais", "Mais")}<div class="page-head"><h1>Instalar o app</h1></div>
+      <p class="small muted">iPhone, iPad, Mac, Android ou computador: passo a passo, QR code e link para mandar.</p>
+      <button type="button" class="btn primary" id="ins-page" style="width:100%;margin-top:8px">${App.icon("download", "sm")} Ver como instalar</button>`.s;
+    view.querySelector("#ins-page").onclick = () => window.CVInstall && CVInstall.open();
+    if (window.CVInstall) setTimeout(() => CVInstall.open(), 150);
+  }, { tab: "mais" });
 })();
 
 /* ---- documentos.js ---- */

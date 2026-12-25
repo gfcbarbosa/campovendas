@@ -6,6 +6,8 @@ Novidades: **Barter** em cada cotação (sacas de soja/milho com Funrural e Sena
 
 **Abrir o app:** https://gfcbarbosa.github.io/campovendas/
 
-- Instale no iPhone: abra o endereço no Safari → Compartilhar → "Adicionar à Tela de Início".
+- **Instalar:** abra https://gfcbarbosa.github.io/campovendas/?instalar=1 — o app mostra o passo a passo do seu aparelho (iPhone, iPad, Mac, Android/PC), com QR code para abrir no celular. Também em Mais → Instalar o app, ou no botão "Instalar o app neste aparelho" da tela de login.
+  - iPhone/iPad (Safari): Compartilhar → "Adicionar à Tela de Início" → deixe ligado "Abrir como App Web" → Adicionar.
+  - Mac (Safari, macOS 14+): Arquivo → "Adicionar ao Dock". Chrome/Edge: ícone de instalar no fim da barra de endereço.
 - Os dados (clientes, cotações, vendas) ficam salvos **somente no aparelho**, não neste repositório.
 - Faça backup em Mais → Backup e Excel.
