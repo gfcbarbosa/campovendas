@@ -2037,6 +2037,10 @@ html,body{background:var(--ag-deep)!important}
 .bt-acts .btn{flex:1 1 auto}
 .ag-bchk{display:flex;align-items:flex-start;gap:10px;margin:4px 0 10px;padding:12px 14px;border-radius:16px;background:#FFF6D6;border:1px solid #F1DE9A;font-size:.86rem;color:#4A3B00}
 .ag-bchk input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:#1A472B}
+.bt-quick .bt-q{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.bt-quick .bt-q>span{font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bt-quick .seg{display:flex}.bt-quick .seg button{flex:1}
+.bt-segr td{color:var(--muted);font-size:.84rem}
 .ag-bchk b{display:block}.ag-bchk small{display:block;color:#6B5A1C;font-size:.76rem;margin-top:2px}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
@@ -5443,7 +5447,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const cols = [];
     if (temQtd) cols.push(["QTDE", 20]);
     if (colData) cols.push(["PAGAMENTO", 24]);
-    if (total) { cols.push(["UNITÁRIO", 33]); cols.push(["TOTAL", 31]); }
+    if (total) { if (!q.__noUnit) cols.push(["UNITÁRIO", 33]); cols.push([q.__noUnit ? "SACAS" : "TOTAL", q.__noUnit ? 36 : 31]); }
     else { cols.push(["PREÇO UNIT.", 33]); if (sacUnit) cols.push(["EM SACAS", 26]); }
     const rightW = cols.reduce((a, c2) => a + c2[1], 0), NX = IX + 8, nameW = IW - 8 - rightW - 3;
     const colR = []; { let x = IX + IW; for (let j = cols.length - 1; j >= 0; j--) { colR[j] = x; x -= cols[j][1]; } }
@@ -5470,7 +5474,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const vals = [];
       if (temQtd) vals.push([it.qt === null || it.qt === undefined || it.qt === "" ? "-" : `${fmtQ(it.qt)} ${it.unid}`.trim(), { size: 8.6, color: ink }]);
       if (colData) vals.push([pagItem(it), { size: 8.2, color: ink }]);
-      if (total) { vals.push([money(it.G) + (it.unid ? "/" + it.unid : ""), { size: 9.2, bold: true, color: ink }]); vals.push([money(it.H), { size: 9.4, bold: true, color: cHdr }]); }
+      if (total) { if (!q.__noUnit) vals.push([money(it.G) + (it.unid ? "/" + it.unid : ""), { size: 9.2, bold: true, color: ink }]); vals.push([money(it.H), { size: 9.4, bold: true, color: cHdr }]); }
       else { vals.push([money(it.G) + (it.unid ? "/" + it.unid : ""), { size: 9.2, bold: true, color: cHdr }]); if (sacUnit) vals.push([it.G ? `${fmtN(it.G / saca, 2)} sc${it.unid ? "/" + it.unid : ""}` : "-", { size: 8.2, bold: true, color: cGold }]); }
       vals.forEach(([v, o3], j) => { let s3 = o3.size; while (width(v, s3, o3.bold) > cols[j][1] - 2 && s3 > 6) s3 -= 0.3; text(v, colR[j], base, { ...o3, size: s3, align: "right" }); });
       y += h;
@@ -5478,6 +5482,15 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     });
     y += 2.5; closeSeg(y);
 
+    /* sacas por segmento (barter) */
+    if (q.__segs && q.__segs.length) {
+      const sh2 = 11 + q.__segs.length * 6;
+      y += 5; if (y + sh2 > HH - 22) { newPage(); y = 20; }
+      roundRect(M, y, TW, sh2, 4, [246, 248, 245]);
+      spaced("SACAS POR SEGMENTO", M + 6, y + 6.5, 7.2, cGold, 0.45);
+      let sy = y + 12; q.__segs.forEach(([n2, c2]) => { text(n2, M + 6, sy, { size: 9.4, bold: true, color: ink }); text(money(c2), W - M - 6, sy, { size: 9.6, bold: true, color: cHdr, align: "right" }); sy += 6; });
+      y += sh2;
+    }
     /* total */
     if (total) {
       y += 5; if (y + 15 > HH - 22) { newPage(); y = 20; }
@@ -5510,7 +5523,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       spaced("RESUMO PARA CPR", M + 6, y + 6.5, 7.2, cGold, 0.45);
       let cy = y + 12.5;
       rows.forEach(([k, ls]) => { text(k, M + 6, cy, { size: 6.6, bold: true, color: cGray }); ls.forEach((l, n) => text(l, M + 52, cy + n * 4.3, { size: 9.4, bold: true, color: ink })); cy += 5.4 + (ls.length - 1) * 4.3; });
-      y += ch;
+      y += ch - 7;
     }
     y += 15;
     if (y > HH - 26) { newPage(); y = 30; }
@@ -11376,6 +11389,23 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     return b;
   };
   App.barterOf = barterOf;
+  const FERT_RX = /\b\d{1,2}-\d{1,2}-\d{1,2}\b|kcl|cloreto|ur[eé]ia|\bmap\b|\bdap\b|\bssp\b|\btsp\b|superfosfato|sulfato de am|nitrato|fosfato|calc[aá]rio|gesso|adubo|fertiliz|npk|termofosfato|pot[aá]ssio/i;
+  const segOf = (it) => {
+    try {
+      const cfg = B.commissionCfg ? B.commissionCfg() : null;
+      if (cfg) {
+        const prods = B.all("products"), key = String(it.product_name || "").trim().toLowerCase();
+        const pr = (it.product_id && prods.find((x) => x.id === it.product_id)) || prods.find((x) => String(x.name || "").trim().toLowerCase() === key);
+        const rem = (cfg.names || {})[key];
+        const sid = (pr && cfg.cats[pr.category]) || (rem && rem.seg) || (it.category && cfg.cats[it.category]) || null;
+        const sg = cfg.segments.find((x) => x.id === sid); if (sg) return sg.name;
+        if (pr && pr.category && !FERT_RX.test(it.product_name || "")) return pr.category;
+      }
+    } catch (e) { /* segue */ }
+    return FERT_RX.test(it.product_name || "") ? "Fertilizantes" : it.category || "Outros";
+  };
+  const segTotals = (items, liq) => { const m = new Map(); items.forEach((it) => { const k = segOf(it); m.set(k, (m.get(k) || 0) + (it.net_total_cents || 0) / 100 / liq); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  App.barterSegOf = segOf;
   App.calcBarter = (q) => { const b = barterOf(q); return { b, r: calcBarter(b, (q.total_cents || 0) / 100, q.area_ha, aliquotas(App.state.settings || B.settings())) }; };
   const cprRows = (q, b, r) => {
     const c = q.client || {}, doc = c.document || c.cpf_cnpj || c.doc || "", cult = r.efetiva;
@@ -11414,7 +11444,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     q.__payLabel = "Entrega do grão"; q.__paySub = b.entregaLocal || "local a definir";
     q.__totalLabel = `TOTAL EM SACAS DE ${cult.toUpperCase()}`;
     q.__totalSub = `${nf(2).format(r.sacas)} sc, arredondado para cima`;
-    q.__info = [["coins", `Saca de ${cult}`, brl(r.bruto), "preço fixado"]];
+    q.__noUnit = true;
+    q.__segs = segTotals(q0.items, liq).map(([k, v]) => [k, Math.round(v * 100)]);
+    q.__info = [["file", "Valor total do pedido", App.brl(q0.total_cents), `${q0.items.length} ${q0.items.length === 1 ? "produto" : "produtos"}`], ["coins", `Saca de ${cult}`, brl(r.bruto), "preço fixado"]];
     q.__cpr = cprRows(q0, b, r);
     q.__foot = `Proposta barter Nº ${q0.number} · sacas de 60 kg, já com Funrural e Senar (${pct(r.totalDesc)}).`;
     return q;
@@ -11423,11 +11455,12 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   App.barterProposal = function (q, after) {
     const { r } = App.calcBarter(q);
     if (!r.liquido) { App.toast("Informe o preço da saca no barter", "error"); App.go(`#/cotacoes/${q.id}/barter`); return; }
+    if ((q.items || []).some((it) => it.quantity === null || it.quantity === undefined || it.quantity === "")) { App.toast("No barter, informe a quantidade de todos os produtos", "error"); return; }
     App.modal({
       title: "Proposta barter (em sacas)",
-      body: html`<form class="form">${App.field("mode", "Exibir na proposta", { type: "select", value: "total", options: [["total", "Sacas por produto e total"], ["unitario", "Só sacas por unidade"]] })}
+      body: html`<form class="form"><input type="hidden" name="mode" value="total">
         ${raw(App.logoField())}
-        <p class="hint">Total: <b>${nf(0).format(r.sacasEntrega)} sacas de ${r.efetiva.toLowerCase()}</b> (já com Funrural e Senar). A proposta vai com o resumo para a CPR.</p></form>`.s,
+        <p class="hint">O cliente vê o <b>valor total do pedido</b>, as <b>sacas de cada produto e de cada segmento</b> e o <b>total: ${nf(0).format(r.sacasEntrega)} sacas de ${r.efetiva.toLowerCase()}</b> (já com Funrural e Senar), mais o resumo para a CPR. Nada de reais por produto.</p></form>`.s,
       actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, { mode: v.mode, logo: v.logo, barter: true }, after); } },
         { label: "Baixar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.pdf(null, "quote", q.id, { mode: v.mode, logo: v.logo, barter: true }); if (after) await after(); } }],
       onOpen: (m) => App.bindLogoField(m),
@@ -11452,6 +11485,10 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           <div class="small muted">Pedido de ${App.brl(q.total_cents)}${q.gfb ? ` · ${q.gfb.condicao.toLowerCase()}` : ""} · pago em sacas</div></div><span class="saved" id="sv"></span></div>
         <div id="out"></div>
         <div class="bt-acts"><button type="button" class="btn primary" id="btprop">${I("download", "sm")} Proposta em sacas</button><button type="button" class="btn" id="btcopy">${I("copy", "sm")} Copiar resumo CPR</button></div>
+        <div class="card bt-quick"><h3>Produtor e Funrural</h3>
+          <div class="bt-q"><span>Tipo de produtor</span><div class="seg">${[["pf", "Pessoa física"], ["pj", "Pessoa jurídica"]].map(([v, l]) => html`<button type="button" data-bset="tipo:${v}" class="${b.tipo === v || (!b.tipo && v === "pf") ? "on" : ""}">${l}</button>`)}</div></div>
+          <div class="bt-q"><span>Funrural</span><div class="seg">${[["nota", "Na nota"], ["folha", "Na folha"]].map(([v, l]) => html`<button type="button" data-bset="recolhimento:${v}" class="${b.recolhimento === v || (!b.recolhimento && v === "nota") ? "on" : ""}">${l}</button>`)}</div></div>
+          <p class="hint" id="btdesc" style="margin:6px 0 0"></p></div>
         <div class="card form"><h3>Dados do barter</h3><div class="kv">
           <label>Cultura do barter${sel("cultura", b.cultura, [["soja", "Soja"], ["milho", "Milho"]])}</label>
           <label>Preço bruto da saca de soja (R$)${inp("precoSoja", b.precoSoja, { cls: "r", dec: 1, ph: "0,00" })}</label>
@@ -11477,10 +11514,12 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const calc = () => {
       const r = calcBarter(b, valor, q.area_ha, aliq), cult = r.efetiva.toLowerCase();
       // sacas por produto e resumo para CPR
+      const dd = view.querySelector("#btdesc"); if (dd) dd.textContent = `Descontos no preço da saca: ${pct(r.totalDesc)} (INSS ${pct(r.inss)} + RAT ${pct(r.rat)} + Senar ${pct(r.senar)}) · ${r.regime}`;
       const pe = view.querySelector("#btprod");
       if (pe) pe.innerHTML = r.liquido ? html`<div class="card"><h3>Sacas por produto</h3><div class="scroll-x"><table class="t"><tr><th>Produto</th><th style="text-align:right">Qtde</th><th style="text-align:right">sc por unid.</th><th style="text-align:right">Sacas</th></tr>
           ${q.items.map((it) => { const G = (it.final_unit_cents ?? it.unit_price_cents) / 100, H = (it.net_total_cents || 0) / 100, qt = it.quantity;
             return html`<tr><td>${nm(it.product_name)}</td><td class="num" style="text-align:right">${qt === null || qt === undefined || qt === "" ? "–" : fmtQ(Number(qt)) + " " + (it.unit || "")}</td><td class="num" style="text-align:right">${G ? fmtN(G / r.liquido, 2) : "–"}</td><td class="num" style="text-align:right"><b>${H ? fmtN(H / r.liquido, 2) : "–"}</b></td></tr>`; })}
+          ${segTotals(q.items, r.liquido).map(([k, v]) => html`<tr class="bt-segr"><td colspan="3">Segmento · ${k}</td><td class="num" style="text-align:right">${fmtN(v, 2)} sc</td></tr>`)}
           <tr style="font-weight:800"><td colspan="3">Total a entregar (arredondado)</td><td class="num" style="text-align:right">${fmtN(r.sacasEntrega, 0)} sc</td></tr></table></div></div>`.s : "";
       const ce = view.querySelector("#btcpr");
       if (ce) ce.innerHTML = r.liquido ? html`<div class="card"><h3>Resumo para CPR</h3><dl class="bt-cpr">${cprRows(q, b, r).map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
@@ -11506,6 +11545,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       mark("Salvando…"); calc();
     });
     view.addEventListener("click", async (e) => {
+      const bs = e.target.closest("[data-bset]");
+      if (bs) { const [k, v] = bs.dataset.bset.split(":"); b[k] = v; view.querySelectorAll(`[data-bset^="${k}:"]`).forEach((x) => x.classList.toggle("on", x === bs)); const se = view.querySelector(`[data-p="${k}"]`); if (se) se.value = v; mark("Salvando…"); salvar(); calc(); return; }
       if (e.target.closest("#btprop")) { const qq = await App.get(`/api/quotes/${q.id}`); return App.barterProposal(qq); }
       if (e.target.closest("#btcopy")) { const qq = await App.get(`/api/quotes/${q.id}`); const t = App.cprText(qq); try { await navigator.clipboard.writeText(t); App.toast("Resumo copiado", "ok"); } catch (er) { App.waShare("", t, "Resumo para CPR"); } return; }
     });
@@ -13118,7 +13159,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         }),
         totalLabel: q.__totalLabel || (q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : ""), total: total ? money(q.total_cents) : "", totalSub: total ? q.__totalSub || (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`) : "",
         notes: o.notes === false ? "" : q.notes || "",
-        cpr: q.__cpr || null,
+        cpr: q.__cpr || null, noUnit: !!q.__noUnit, segs: q.__segs ? q.__segs.map(([n2, c2]) => [n2, money(c2)]) : null,
         foot: q.__foot || `${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`,
         filename: `${q.doc_file || "Proposta"}_${q.number}_${slug(q.client.name)}.png`,
       };
@@ -13176,7 +13217,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const TH = window.Docs.theme();
     const logo = await loadImg(brand.logo);
     const icons = {}; for (const [ic] of spec.info) icons[ic] = await window.Docs.iconPng(ic, TH.hdr, 96);
-    const maxH = 2000 + spec.items.length * 300 + (spec.notes ? 800 : 0) + (spec.cpr ? 900 : 0) + (spec.subtotals ? spec.subtotals.length * 60 : 0);
+    const maxH = 2000 + spec.items.length * 300 + (spec.notes ? 800 : 0) + (spec.cpr ? 900 : 0) + (spec.segs ? 500 : 0) + (spec.subtotals ? spec.subtotals.length * 60 : 0);
     const c = document.createElement("canvas"); c.width = W; c.height = Math.min(maxH, 16000);
     const g = c.getContext("2d"); g.textBaseline = "alphabetic";
     g.fillStyle = TH.bg; g.fillRect(0, 0, W, c.height);
@@ -13302,7 +13343,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     if (lista) {
       /* tabela: Produto | Qtde | Unitário | Total (ou só unitário + sacas) */
       const n = spec.items.length, X2 = IX + IW, tot = spec.items.some((it) => it.total), sac = !tot && spec.items.some((it) => it.sacas);
-      const cols = tot ? [["QTDE", 100], ["UNITÁRIO", 200], ["TOTAL", 216]] : [["QTDE", 130], ["PREÇO UNIT.", 210], ...(sac ? [["EM SACAS", 170]] : [])];
+      const cols = tot ? (spec.noUnit ? [["QTDE", 150], ["SACAS", 240]] : [["QTDE", 100], ["UNITÁRIO", 200], ["TOTAL", 216]]) : [["QTDE", 130], ["PREÇO UNIT.", 210], ...(sac ? [["EM SACAS", 170]] : [])];
       const rightW = cols.reduce((a2, c2) => a2 + c2[1], 0), nameW = IW - rightW - 46;
       const colR = []; { let x = X2; for (let k = cols.length - 1; k >= 0; k--) { colR[k] = x; x -= cols[k][1]; } }
       const table = (draw) => {
@@ -13315,7 +13356,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           if (all.length > 2) nl[1] = fit(nl[1] + " " + all.slice(2).join(" "), nameW);
           const ty = yy + 40; let ly = ty + (nl.length - 1) * 31;
           if (it.note) ly += 27;
-          if (tot && it.per) ly = Math.max(ly, ty + 24);
+          if (tot && it.per && !spec.noUnit) ly = Math.max(ly, ty + 24);
           if (draw) {
             if (i % 2 === 1) { g.fillStyle = "rgba(20,40,28,.035)"; g.fillRect(IX - 14, yy, IW + 28, ly + 20 - yy); }
             T(String(i + 1).padStart(2, "0"), IX, ty, font(800, 19), TH.gold);
@@ -13323,7 +13364,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
             if (it.note) { g.font = font(600, 20); T(fit("Obs.: " + it.note, nameW), IX + 46, ty + (nl.length - 1) * 31 + 27, font(600, 20), TH.gold); }
             const qtyTxt = String(it.qty || "").split(" · ")[0];
             g.font = font(600, 23); T(fit(qtyTxt, cols[0][1] - 10), colR[0], ty, font(600, 23), C.ink, "right");
-            if (tot) { T(it.price, colR[1], ty, font(800, 25), C.ink, "right"); if (it.per) T("por " + it.per.replace("/", ""), colR[1], ty + 24, font(600, 17), C.gray, "right"); T(it.total, colR[2], ty, font(800, 25), TH.hdr, "right"); }
+            if (tot && spec.noUnit) { T(it.total, colR[1], ty, font(800, 27), TH.hdr, "right"); } else if (tot) { T(it.price, colR[1], ty, font(800, 25), C.ink, "right"); if (it.per) T("por " + it.per.replace("/", ""), colR[1], ty + 24, font(600, 17), C.gray, "right"); T(it.total, colR[2], ty, font(800, 25), TH.hdr, "right"); }
             else { T(it.price + it.per, colR[1], ty, font(800, 25), TH.hdr, "right"); if (sac) T(String(it.sacas || "").replace(/^≈\s*/, "").replace(/ de (soja|milho)/, ""), colR[2], ty, font(700, 21), TH.gold, "right"); }
           }
           yy = ly + 20;
@@ -13354,9 +13395,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           /* unitário e total: três colunas com rótulo, unitário em destaque */
           const cU = NX + NW * 0.30;
           if (draw) {
-            T("QTDE", NX, ty - 14, font(800, 17), C.gray); T("VALOR UNITÁRIO", cU, ty - 14, font(800, 17), C.gray); T("TOTAL", X2, ty - 14, font(800, 17), C.gray, "right");
+            T("QTDE", NX, ty - 14, font(800, 17), C.gray); if (!spec.noUnit) T("VALOR UNITÁRIO", cU, ty - 14, font(800, 17), C.gray); T(spec.noUnit ? "SACAS" : "TOTAL", X2, ty - 14, font(800, 17), C.gray, "right");
             g.font = font(700, 29); T(fit(it.q2 || "-", NW * 0.28), NX, ty + 22, font(700, 29), C.ink);
-            g.font = font(800, 34); const pw = g.measureText(it.price).width; T(it.price, cU, ty + 22, font(800, 34), C.ink); if (it.per) T(it.per, cU + pw + 4, ty + 22, font(600, 22), C.gray);
+            if (!spec.noUnit) { g.font = font(800, 34); const pw = g.measureText(it.price).width; T(it.price, cU, ty + 22, font(800, 34), C.ink); if (it.per) T(it.per, cU + pw + 4, ty + 22, font(600, 22), C.gray); }
             T(it.total, X2, ty + 22, font(800, 36), TH.hdr, "right");
             if (it.pg) T(it.pg.charAt(0).toUpperCase() + it.pg.slice(1), NX, ty + 60, font(500, 23), C.gray);
           }
@@ -13380,6 +13421,15 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       y += 6; spec.subtotals.forEach(([k, v]) => { y += 42; T(k, IX, y, font(500, 27), C.gray); T(v, IX + IW, y, font(700, 27), C.ink, "right"); }); y += 24;
     }
 
+    /* ---- sacas por segmento (barter) ---- */
+    if (spec.segs && spec.segs.length) {
+      const sgh = 100 + spec.segs.length * 60;
+      shadowCard(P2, y, CW, sgh, 30, C.white, 22);
+      spaced("SACAS POR SEGMENTO", IX, y + 62, 22, TH.gold, 3);
+      let yy = y + 68;
+      spec.segs.forEach(([n2, v2], i) => { yy += 58; T(n2, IX, yy, font(700, 29), C.ink); T(v2, IX + IW, yy, font(800, 31), TH.hdr, "right"); if (i < spec.segs.length - 1) { g.fillStyle = "#ECE7DC"; g.fillRect(IX, yy + 22, IW, 2); } });
+      y += sgh + 28;
+    }
     /* ---- total ---- */
     if (spec.total) {
       const th = spec.totalSub ? 150 : 124;
