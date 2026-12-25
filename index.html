@@ -2026,6 +2026,18 @@ html,body{background:var(--ag-deep)!important}
 
 /* painel sem gráfico: meta e quanto falta logo abaixo do valor */
 .ag-home .h6-sp-x{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* ===== barter ===== */
+.bt-line{display:flex;align-items:center;gap:8px;margin-top:8px;padding:9px 12px;border-radius:14px;background:#FFF6D6;color:#5E4A00;font-size:.84rem;text-decoration:none}
+.bt-line b{color:#3D3000}.bt-line svg{width:16px;height:16px;flex:none}
+.bt-cpr{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.86rem;margin:6px 0 10px}
+.bt-cpr dt{font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.bt-cpr dd{margin:0;font-weight:700}
+.bt-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.bt-acts .btn{flex:1 1 auto}
+.ag-bchk{display:flex;align-items:flex-start;gap:10px;margin:4px 0 10px;padding:12px 14px;border-radius:16px;background:#FFF6D6;border:1px solid #F1DE9A;font-size:.86rem;color:#4A3B00}
+.ag-bchk input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:#1A472B}
+.ag-bchk b{display:block}.ag-bchk small{display:block;color:#6B5A1C;font-size:.76rem;margin-top:2px}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
@@ -5300,6 +5312,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   /* Proposta comercial no layout da Calculadora de Preço GFB AGRO (A4, medidas em mm como no original). */
   Docs.gfbPdf = async (q, o = {}) => {
+    if (o.barter && window.App && App.barterQuote) q = App.barterQuote(q) || q;
     const { PDFDocument, StandardFonts, rgb } = PDFLib;
     const st = B.settings(), g = q.gfb, AV = B.GFB.AV;
     const semQtd = (q.items || []).some((it) => it.quantity === null || it.quantity === undefined || it.quantity === "");
@@ -5313,7 +5326,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const nf = (d) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
     const fmtQ = (v) => { const n = Number(v); return nf(Number.isInteger(n) ? 0 : 2).format(n); };
     const fmtN = (v, d = 2) => (v === null || v === undefined ? "-" : nf(d).format(Number(v)));
-    const money = (c) => B.fmtBrl(c);
+    const money = q.__barter ? q.__fmt : (c) => B.fmtBrl(c);
     const br = (s) => (s ? B.br(s) : "-");
     const T = (s) => clean(String(s == null ? "" : s).replace(/[–—]/g, "-"));
     const width = (s, size, bold) => (bold ? fb : f).widthOfTextAtSize(T(s), size) / k;
@@ -5392,12 +5405,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     /* resumo (cartão que sobe sobre o topo) */
     let y = BH - 12;
     const info = [];
-    if (total) info.push(["Pagamento", pag]);
+    if (total) info.push([q.__payLabel || "Pagamento", pag]);
+    (q.__info || []).forEach((x) => info.push([x[1], x[2]]));
     if (condT) info.push(["Condição", condT]);
     if (q.delivery_forecast) info.push(["Entrega", q.delivery_forecast]);
     if (sacUnit) info.push([`Saca de ${cultura}`, money(saca)]);
-    const heroL = total ? "INVESTIMENTO TOTAL" : "DATA DE PAGAMENTO", heroV = total ? money(q.total_cents) : pag;
-    const heroS = total ? `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}` : subPag;
+    const heroL = (total ? q.__heroLabel || "Investimento total" : q.__payLabel || "Data de pagamento").toUpperCase(), heroV = total ? money(q.total_cents) : pag;
+    const heroS = total ? q.__heroSub || `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}` : q.__paySub || subPag;
     const sH = 27 + (info.length ? 16 : 0);
     roundRect(M - 0.3, y - 0.3, TW + 0.6, sH + 0.6, 4.2, cLine); roundRect(M, y, TW, sH, 4, branco);
     spaced(heroL, IX, y + 8, 7, cGold, 0.45);
@@ -5469,8 +5483,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       y += 5; if (y + 15 > HH - 22) { newPage(); y = 20; }
       roundRect(M, y, TW, 15, 4, cDeep);
       rect(M, y + 2.5, 1.6, 10, cAcc);
-      spaced(q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : "TOTAL DA PROPOSTA", M + 6, y + 6.6, 7.5, cAcc, 0.45);
-      text(g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`, M + 6, y + 11.4, { size: 7.8, color: [205, 222, 212] });
+      spaced(q.__totalLabel || (q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : "TOTAL DA PROPOSTA"), M + 6, y + 6.6, 7.5, cAcc, 0.45);
+      text(q.__totalSub || (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`), M + 6, y + 11.4, { size: 7.8, color: [205, 222, 212] });
       text(money(q.total_cents), W - M - 5, y + 9.9, { size: 15, bold: true, color: branco, align: "right" });
       y += 15;
     }
@@ -5486,11 +5500,23 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       let ny = y + 11.6; nl.forEach((l) => { if (ny > HH - 22) { newPage(); ny = 20; } text(l, M + 6, ny, { size: 9.3, color: ink }); ny += 4.5; });
       y = Math.max(y + nh, ny - 4.5);
     }
+    /* resumo para CPR (barter) */
+    if (q.__cpr && q.__cpr.length) {
+      const rows = q.__cpr.map(([k, v]) => [String(k).toUpperCase(), wrap(String(v), 9.4, true, TW - 58).slice(0, 2)]);
+      const ch = 12 + rows.reduce((a, r2) => a + 5.4 + (r2[1].length - 1) * 4.3, 0);
+      y += 6; if (y + ch > HH - 22) { newPage(); y = 20; }
+      roundRect(M, y, TW, ch, 4, [246, 248, 245]);
+      rect(M, y + 2, 1.4, ch - 4, cHdr);
+      spaced("RESUMO PARA CPR", M + 6, y + 6.5, 7.2, cGold, 0.45);
+      let cy = y + 12.5;
+      rows.forEach(([k, ls]) => { text(k, M + 6, cy, { size: 6.6, bold: true, color: cGray }); ls.forEach((l, n) => text(l, M + 52, cy + n * 4.3, { size: 9.4, bold: true, color: ink })); cy += 5.4 + (ls.length - 1) * 4.3; });
+      y += ch;
+    }
     y += 15;
     if (y > HH - 26) { newPage(); y = 30; }
     text("Obrigado pela confiança!", W / 2, y, { size: 13, bold: true, color: cHdr, align: "center" });
     rect(W / 2 - 7, y + 3, 14, 1.2, cAcc);
-    text(`${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`, W / 2, y + 9, { size: 7.6, color: cGray, align: "center" });
+    text(q.__foot || `${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`, W / 2, y + 9, { size: 7.6, color: cGray, align: "center" });
     const pages = doc.getPages();
     pages.forEach((pg, i) => {
       page = pg;
@@ -8627,7 +8653,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       </div>
       <div class="h6-tiles">
         ${tile("#/cotacoes/nova", "plus", "Cotação", { hi: true })}${tile("#/pedido-anterior", "truck", "Pedido")}${tile("#/preco", "tag", "Calcular preço")}${tile("#/calculadora", "percent", "Juros")}
-        ${tile("#/penhor", "field", "Penhor")}${tile("#/visita-tecnica", "scout", "Visita técnica")}${tile("#/solo", "soil", "Solo")}${tile("#/adubo", "bag", "Cotação adubo")}</div>
+        ${tile("#/penhor", "field", "Penhor")}${tile("#/visita-tecnica", "scout", "Visita técnica")}${tile("#/cotacoes/nova?barter=1", "coins", "Barter")}${tile("#/adubo", "bag", "Cotação adubo")}</div>
       <div class="h6-kpis">${kpi("#/cotacoes", "file", "Negociação", brl(s.open_quotes_cents).replace(/,\d\d$/, ""), `${s.open_quotes} ${s.open_quotes === 1 ? "cotação" : "cotações"}`)}
         ${kpi("#/vendas", "truck", "A entregar", toDeliver.length ? brl(delivCents).replace(/,\d\d$/, "") : "Nada", `${toDeliver.length} ${toDeliver.length === 1 ? "venda" : "vendas"}`)}
         ${kpi("#/tarefas", "calendar", "Agenda", `${dayOpen.length} hoje`, late.length ? `${late.length} atrasada${late.length === 1 ? "" : "s"}` : "em dia")}</div>
@@ -10759,7 +10785,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     if (!items.length) items.push({});
     view.innerHTML = html`
       ${App.backLink(id ? `#/cotacoes/${id}` : "#/cotacoes", "Voltar")}
-      <div class="page-head"><h1>${quote ? `Editar ${quote.number}` : "Nova cotação"}</h1><span class="chip green">Regra GFB</span></div>
+      <div class="page-head"><h1>${quote ? `Editar ${quote.number}` : q.barter ? "Nova cotação barter" : "Nova cotação"}</h1><span class="chip green">${q.barter ? "Barter" : "Regra GFB"}</span></div>
       <form id="sf" autocomplete="off" class="gfb">
         <div class="card form">
           <div class="q-h"><span class="n">1</span>Cliente e pagamento</div>
@@ -10792,6 +10818,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           ${field("delivery_forecast", "Previsão de entrega (opcional)", { value: H.delivery_forecast, placeholder: "Ex.: até 10 dias após o pedido ou 15/01/2027", maxlength: 120 })}
           <div class="pay-chips dlv-chips">${["Imediata", "Até 7 dias", "Até 15 dias", "Até 30 dias", "Conforme disponibilidade"].map((t) => html`<button type="button" data-dlv="${t}">${t}</button>`)}</div>
           ${field("notes", "Observação geral do pedido (opcional)", { type: "textarea", value: H.notes, placeholder: "Aparece no final da proposta. Ex.: frete por conta do cliente, entrega na sede da fazenda…" })}
+          <label class="ag-bchk"><input type="checkbox" name="barter_on" ${(quote ? ((quote.agro || {}).barter || {}).ativo : q.barter) ? raw("checked") : ""}><span><b>Pagamento em sacas (barter)</b><small>Ao salvar, abre o barter para informar o preço da saca, a data e o local de entrega. A proposta sai em sacas, com o resumo para a CPR.</small></span></label>
         </div>
         <div class="q-foot">
           <div class="q-foot-t"><span class="tiny" id="totl">Total</span><b id="tot">R$ 0,00</b></div>
@@ -10934,7 +10961,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         probability_pct: quote.probability_pct, internal_notes: quote.internal_notes, expected_close_date: quote.expected_close_date, next_contact_date: quote.next_contact_date });
       try {
         const r = await App.busy(view.querySelector("#save"), () => (id ? App.put(`/api/quotes/${id}`, body) : App.post("/api/quotes", body)));
-        App.toast("Cotação salva", "ok"); App.go(`#/cotacoes/${id || r.id}`, { replace: true });
+        const bOn = !!(form.querySelector("[name=barter_on]") || {}).checked, bOld = quote ? (quote.agro || {}).barter || null : null;
+        if (bOn || (bOld && bOld.ativo)) await App.put(`/api/quotes/${id || r.id}/agro`, { barter: { ...(bOld || {}), ativo: bOn } });
+        App.toast("Cotação salva", "ok"); App.go(bOn ? `#/cotacoes/${id || r.id}/barter` : `#/cotacoes/${id || r.id}`, { replace: true });
       } catch (err) { App.error(err); }
     };
   }
@@ -10957,6 +10986,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         ${q.items.some((it) => (it.quantity === null || it.quantity === undefined || it.quantity === "")) && !q.total_cents ? html`<div class="sum-total" style="font-size:1.4rem">Só preço unitário</div>` : html`<div class="sum-total" data-count="${q.total_cents}">${brl(q.total_cents)}</div>`}
         ${g ? html`<div class="row" style="gap:6px;align-items:center;margin-top:2px">${condChip(g.condicao)}<span class="small muted">Pagamento: ${P.pag}${P.colData ? "" : ` · ${P.subPag}`}</span></div>
           ${q.delivery_forecast ? html`<div class="small" style="margin-top:4px">${I("truck", "sm")} Previsão de entrega: <b>${q.delivery_forecast}</b></div>` : ""}
+          ${(() => { if (!App.calcBarter) return ""; const { b, r } = App.calcBarter(q); return r.liquido && (b.ativo || (q.agro || {}).barter) ? html`<a class="bt-line" href="#/cotacoes/${q.id}/barter">${I("coins", "sm")}<span>Barter: <b>${new Intl.NumberFormat("pt-BR").format(r.sacasEntrega)} sc de ${r.efetiva.toLowerCase()}</b> a ${App.brl(Math.round(r.bruto * 100))}/sc${b.entregaData ? " · entrega " + App.date(b.entregaData) : ""}</span></a>` : ""; })()}
           <div class="tiles mini" style="margin-top:10px">
             <div class="tile"><span class="k">Tabela</span><span class="v">${brl(g.tabela_cents)}</span></div>
             <div class="tile"><span class="k">Desconto · ${fmtN(g.pctDesconto * 100, 1)}%</span><span class="v">${brl(g.desconto_cents)}</span></div>
@@ -10984,6 +11014,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     if (q.is_current && q.status !== "cancelada") {
       add(main, "WhatsApp", "wa", "wa", async () => { App.waShare(q.client.phone, A.text(q), `Proposta ${q.number}`); await markSent(); });
       add(main, "PDF / Imagem", "download", "accent", async () => { if (q.pricing === "gfb") A.pdf(q, markSent); else { A.pdf(q); await markSent(); } });
+      if (q.pricing === "gfb" && App.calcBarter && ((q.agro || {}).barter || {}).ativo) add(main, "Proposta em sacas", "coins", "", () => App.barterProposal(q, markSent));
     }
     if (open) { add(main, "Ganhou", "check", "primary", () => A.win(q)); add(main, "Perdeu", "x", "danger", () => A.lose(q)); }
     if (q.editable) add(more, "Editar", "edit", "", () => App.go(`#/cotacoes/${q.id}/editar`));
@@ -11331,16 +11362,88 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   const getP = (o, p) => p.split(".").reduce((a, k) => (a == null ? undefined : a[k]), o);
   const setP = (o, p, v) => { const ks = p.split("."); let x = o; for (let i = 0; i < ks.length - 1; i++) { if (x[ks[i]] == null) x[ks[i]] = {}; x = x[ks[i]]; } x[ks[ks.length - 1]] = v; };
 
+
+  /* ===== Barter: cotação em sacas (preço da saca fixado + Funrural/Senar), proposta e resumo para CPR ===== */
+  const brBarter = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+  const safraDe = (iso) => { if (!/^\d{4}-\d{2}/.test(iso || "")) return ""; const y = Number(iso.slice(0, 4)), m = Number(iso.slice(5, 7)); return m <= 8 ? `${y - 1}/${String(y).slice(2)}` : `${y}/${String(y + 1).slice(2)}`; };
+  /* preço da saca: o do barter; se vazio, o "preço da saca" da própria cotação */
+  const barterOf = (q) => {
+    const b0 = (q.agro || {}).barter || {}, b = { cultura: "soja", precoSoja: "", precoMilho: "", tipo: "pf", recolhimento: "nota", outras: "", area: "", produtividade: "", ...b0 };
+    const bag = Number(q.bag_price_cents || (q.gfb && q.gfb.bag_price_cents) || 0), crop = String(q.bag_crop || (q.gfb && q.gfb.bag_crop) || "soja").toLowerCase();
+    if (bag > 0 && !N(b.precoSoja) && !N(b.precoMilho)) { if (crop === "milho") { b.precoMilho = String(bag / 100).replace(".", ","); b.cultura = "milho"; } else b.precoSoja = String(bag / 100).replace(".", ","); }
+    if (!b.entregaData && q.pay_date) b.entregaData = q.pay_date;
+    if (!b.safra) b.safra = safraDe(b.entregaData);
+    return b;
+  };
+  App.barterOf = barterOf;
+  App.calcBarter = (q) => { const b = barterOf(q); return { b, r: calcBarter(b, (q.total_cents || 0) / 100, q.area_ha, aliquotas(App.state.settings || B.settings())) }; };
+  const cprRows = (q, b, r) => {
+    const c = q.client || {}, doc = c.document || c.cpf_cnpj || c.doc || "", cult = r.efetiva;
+    const st = App.state.settings || B.settings();
+    return [
+      ["Emitente (produtor)", nm(c.name) + (doc ? ` · ${doc}` : "")],
+      ["Credor", st.img_company || st.company_name || "Coopercitrus"],
+      ["Produto", `${cult} em grão`],
+      ["Safra", b.safra || safraDe(b.entregaData) || "a definir"],
+      ["Quantidade", r.sacasEntrega ? `${nf(0).format(r.sacasEntrega)} sacas de 60 kg (${nf(0).format(r.sacasEntrega * 60)} kg)` : "–"],
+      ["Local de entrega", b.entregaLocal || "a definir"],
+      ["Data de entrega", b.entregaData ? brBarter(b.entregaData) : "a definir"],
+      ["Preço da saca", r.bruto ? `${brl(r.bruto)} (bruto) · Funrural/Senar ${pct(r.totalDesc)} incluídos` : "–"],
+      ["Referência", `Cotação ${q.number}`],
+    ];
+  };
+  App.cprText = (q) => { const { b, r } = App.calcBarter(q); return ["RESUMO PARA CPR", ...cprRows(q, b, r).map(([k, v]) => `${k}: ${v}`)].join("\n"); };
+  /* cotação "vestida" de barter para a imagem e o PDF: valores em centésimos de saca */
+  App.barterQuote = function (q0) {
+    const b = barterOf(q0), aliq = aliquotas(App.state.settings || B.settings());
+    const r = calcBarter(b, (q0.total_cents || 0) / 100, q0.area_ha, aliq);
+    if (!r.liquido) return null;
+    const liq = r.liquido, cult = r.efetiva.toLowerCase(), ent = b.entregaData || q0.pay_date || "";
+    const q = JSON.parse(JSON.stringify(q0));
+    q.__barter = true;
+    q.__fmt = (c) => (c === null || c === undefined || c === "" ? "" : `${nf(Number(c) % 100 === 0 ? 0 : 2).format(Number(c) / 100)} sc`);
+    q.items = q.items.map((it) => ({ ...it, final_unit_cents: it.final_unit_cents != null ? Math.round(it.final_unit_cents / liq) : null,
+      net_total_cents: it.net_total_cents != null ? Math.round(it.net_total_cents / liq) : null, eff_pay_date: ent || it.eff_pay_date, pay_cond: "A PRAZO" }));
+    q.total_cents = r.sacasEntrega * 100;
+    q.pay_date = ent;
+    q.gfb = { ...(q.gfb || {}), bag_price_cents: 0, sacas: null, variasDatas: false, datasProposta: ent ? [ent] : [], condicao: "", aVista: false, misto: false };
+    q.delivery_forecast = "";
+    q.doc_title = "Proposta barter"; q.doc_file = "Proposta_barter";
+    q.__heroLabel = `Total em sacas de ${cult}`;
+    q.__heroSub = `${nf(2).format(r.sacas)} sc arredondadas para entrega${ent ? " · até " + brBarter(ent) : ""}`;
+    q.__payLabel = "Entrega do grão"; q.__paySub = b.entregaLocal || "local a definir";
+    q.__totalLabel = `TOTAL EM SACAS DE ${cult.toUpperCase()}`;
+    q.__totalSub = `${nf(2).format(r.sacas)} sc, arredondado para cima`;
+    q.__info = [["coins", `Saca de ${cult}`, brl(r.bruto), "preço fixado"]];
+    q.__cpr = cprRows(q0, b, r);
+    q.__foot = `Proposta barter Nº ${q0.number} · sacas de 60 kg, já com Funrural e Senar (${pct(r.totalDesc)}).`;
+    return q;
+  };
+  /* janela da proposta em sacas */
+  App.barterProposal = function (q, after) {
+    const { r } = App.calcBarter(q);
+    if (!r.liquido) { App.toast("Informe o preço da saca no barter", "error"); App.go(`#/cotacoes/${q.id}/barter`); return; }
+    App.modal({
+      title: "Proposta barter (em sacas)",
+      body: html`<form class="form">${App.field("mode", "Exibir na proposta", { type: "select", value: "total", options: [["total", "Sacas por produto e total"], ["unitario", "Só sacas por unidade"]] })}
+        ${raw(App.logoField())}
+        <p class="hint">Total: <b>${nf(0).format(r.sacasEntrega)} sacas de ${r.efetiva.toLowerCase()}</b> (já com Funrural e Senar). A proposta vai com o resumo para a CPR.</p></form>`.s,
+      actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, { mode: v.mode, logo: v.logo, barter: true }, after); } },
+        { label: "Baixar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.pdf(null, "quote", q.id, { mode: v.mode, logo: v.logo, barter: true }); if (after) await after(); } }],
+      onOpen: (m) => App.bindLogoField(m),
+    });
+  };
+
   /* ================= Barter (dentro da cotação) ================= */
   const fresh = (view) => { view.innerHTML = ""; const el = document.createElement("div"); view.appendChild(el); return el; };
   App.route("/cotacoes/:id/barter", async (view0, { id }) => {
     const q = await App.get(`/api/quotes/${id}`);
     const st = App.state.settings || B.settings();
     let aliq = aliquotas(st);
-    const b = { cultura: "soja", precoSoja: "", precoMilho: "", tipo: "pf", recolhimento: "nota", outras: "", area: "", produtividade: "", ...((q.agro || {}).barter || {}) };
+    const b = barterOf(q);
     const valor = (q.total_cents || 0) / 100;
     const view = fresh(view0);
-    const salvar = App.debounce(async () => { try { await App.put(`/api/quotes/${q.id}/agro`, { barter: b }); mark("Salvo"); } catch (e) { mark("Não salvou: " + (e.message || e)); } }, 700);
+    const salvar = App.debounce(async () => { try { b.ativo = true; await App.put(`/api/quotes/${q.id}/agro`, { barter: b }); mark("Salvo"); } catch (e) { mark("Não salvou: " + (e.message || e)); } }, 700);
     const salvarAliq = App.debounce(async () => { try { App.state.settings = await App.put("/api/settings", { agro_aliquotas: JSON.stringify(aliq) }); mark("Alíquotas salvas"); } catch (e) { mark("Não salvou: " + (e.message || e)); } }, 700);
     const mark = (t) => { const el = view.querySelector("#sv"); if (el) el.textContent = t; };
     const shell = () => {
@@ -11348,6 +11451,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         <div class="row between"><div><div class="eyebrow">${q.number} · Barter</div><h1 style="margin:2px 0">${nm(q.client.name)}</h1>
           <div class="small muted">Pedido de ${App.brl(q.total_cents)}${q.gfb ? ` · ${q.gfb.condicao.toLowerCase()}` : ""} · pago em sacas</div></div><span class="saved" id="sv"></span></div>
         <div id="out"></div>
+        <div class="bt-acts"><button type="button" class="btn primary" id="btprop">${I("download", "sm")} Proposta em sacas</button><button type="button" class="btn" id="btcopy">${I("copy", "sm")} Copiar resumo CPR</button></div>
         <div class="card form"><h3>Dados do barter</h3><div class="kv">
           <label>Cultura do barter${sel("cultura", b.cultura, [["soja", "Soja"], ["milho", "Milho"]])}</label>
           <label>Preço bruto da saca de soja (R$)${inp("precoSoja", b.precoSoja, { cls: "r", dec: 1, ph: "0,00" })}</label>
@@ -11356,9 +11460,14 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           <label>Recolhimento do Funrural${sel("recolhimento", b.recolhimento, [["nota", "Funrural na nota"], ["folha", "Funrural na folha"]])}</label>
           <label>Outras deduções (%)${inp("outras", b.outras, { cls: "r", dec: 1, ph: "0" })}</label>
           <label>Área (ha)${inp("area", b.area, { cls: "r", dec: 1, ph: q.area_ha ? App.num(q.area_ha) + " (da cotação)" : "0" })}</label>
-          <label>Produtividade esperada (sc/ha)${inp("produtividade", b.produtividade, { cls: "r", dec: 1, ph: "0" })}</label></div>
+          <label>Produtividade esperada (sc/ha)${inp("produtividade", b.produtividade, { cls: "r", dec: 1, ph: "0" })}</label>
+          <label>Data de entrega do grão${inp("entregaData", b.entregaData, { type: "date" })}</label>
+          <label>Local de entrega (armazém/unidade)${inp("entregaLocal", b.entregaLocal, { ph: "Ex.: Coopercitrus Rio Verde" })}</label>
+          <label>Safra${inp("safra", b.safra, { ph: "Ex.: 2026/27" })}</label></div>
           <p class="hint">Se só um dos preços estiver preenchido, o simulador usa essa cultura. A área vem da cotação; digite outra para sobrepor.</p></div>
         <div id="cmp"></div>
+        <div id="btprod"></div>
+        <div id="btcpr"></div>
         <div class="card"><h3>Alíquotas descontadas na venda do grão</h3><div class="scroll-x"><table class="t"><tr><th>Produtor · recolhimento</th><th>INSS %</th><th>RAT %</th><th>Senar %</th></tr>
           ${REGIMES.map(([k, n]) => html`<tr><td>${n}</td>${["inss", "rat", "senar"].map((t) => html`<td style="width:90px">${inp(`aliq.${k}.${t}`, aliq[k][t], { cls: "r", dec: 1 })}</td>`)}</tr>`)}</table></div>
           <div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="resetaliq">Restaurar alíquotas da planilha</button></div>
@@ -11367,6 +11476,15 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     };
     const calc = () => {
       const r = calcBarter(b, valor, q.area_ha, aliq), cult = r.efetiva.toLowerCase();
+      // sacas por produto e resumo para CPR
+      const pe = view.querySelector("#btprod");
+      if (pe) pe.innerHTML = r.liquido ? html`<div class="card"><h3>Sacas por produto</h3><div class="scroll-x"><table class="t"><tr><th>Produto</th><th style="text-align:right">Qtde</th><th style="text-align:right">sc por unid.</th><th style="text-align:right">Sacas</th></tr>
+          ${q.items.map((it) => { const G = (it.final_unit_cents ?? it.unit_price_cents) / 100, H = (it.net_total_cents || 0) / 100, qt = it.quantity;
+            return html`<tr><td>${nm(it.product_name)}</td><td class="num" style="text-align:right">${qt === null || qt === undefined || qt === "" ? "–" : fmtQ(Number(qt)) + " " + (it.unit || "")}</td><td class="num" style="text-align:right">${G ? fmtN(G / r.liquido, 2) : "–"}</td><td class="num" style="text-align:right"><b>${H ? fmtN(H / r.liquido, 2) : "–"}</b></td></tr>`; })}
+          <tr style="font-weight:800"><td colspan="3">Total a entregar (arredondado)</td><td class="num" style="text-align:right">${fmtN(r.sacasEntrega, 0)} sc</td></tr></table></div></div>`.s : "";
+      const ce = view.querySelector("#btcpr");
+      if (ce) ce.innerHTML = r.liquido ? html`<div class="card"><h3>Resumo para CPR</h3><dl class="bt-cpr">${cprRows(q, b, r).map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
+          <p class="hint" style="margin:0">Confira com o jurídico/crédito antes de emitir a CPR.</p></div>`.s : "";
       const col = (x, k, money = true) => (x ? (money ? brl(x[k]) : fmtN(x[k], 2)) : "–");
       view.querySelector("#out").innerHTML = html`<div class="tiles" style="margin:10px 0">
           <div class="tile"><span class="k">Sacas de ${cult} – total</span><span class="v">${r.sacas === null ? "–" : fmtN(r.sacas, 2)}</span><span class="tiny muted">${r.liquido ? "a " + brl(r.liquido) + " líquido/sc" : "informe o preço"}</span></div>
@@ -11386,6 +11504,10 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       if (p.startsWith("aliq.")) { aliq = JSON.parse(JSON.stringify(aliq)); setP(aliq, p.slice(5), e.target.value); salvarAliq(); }
       else { b[p] = e.target.value; salvar(); }
       mark("Salvando…"); calc();
+    });
+    view.addEventListener("click", async (e) => {
+      if (e.target.closest("#btprop")) { const qq = await App.get(`/api/quotes/${q.id}`); return App.barterProposal(qq); }
+      if (e.target.closest("#btcopy")) { const qq = await App.get(`/api/quotes/${q.id}`); const t = App.cprText(qq); try { await navigator.clipboard.writeText(t); App.toast("Resumo copiado", "ok"); } catch (er) { App.waShare("", t, "Resumo para CPR"); } return; }
     });
     view.addEventListener("click", (e) => { if (e.target.closest("#resetaliq")) { aliq = JSON.parse(JSON.stringify(ALIQ_PADRAO)); salvarAliq(); shell(); App.toast("Alíquotas da planilha restauradas"); } });
   }, { tab: "cotacoes", when: always });
@@ -12948,7 +13070,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   const nm = (s) => String(s || "").replace("[DEMO] ", "");
   const nf = (d) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
   const fmtQ = (v) => { const n = Number(v); return nf(Number.isInteger(n) ? 0 : 2).format(n); };
-  const money = (c) => B().fmtBrl(c);
+  let MONEY_FMT = null;
+  const money = (c) => (MONEY_FMT ? MONEY_FMT(c) : B().fmtBrl(c));
   const br = (s) => (s ? B().br(s) : "-");
   const empty = (v) => v === null || v === undefined || v === "";
 
@@ -12956,7 +13079,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   /* spec: title, number, issued, issuedLabel, client, meta[], hero{label,value,sub}, badge{value,label,sub}|null,
      info[[icone, rótulo, valor, sub]], items[{name,note,meta,price,per,total}], total, totalSub, notes, foot, filename */
   function quoteSpec(id, o = {}) {
-    const q = id && typeof id === "object" ? id : B().loadQuote(id), st = B().settings();
+    const q0 = id && typeof id === "object" ? id : B().loadQuote(id), st = B().settings();
+    const q = o.barter && window.App && App.barterQuote ? App.barterQuote(q0) || q0 : q0;
+    MONEY_FMT = q.__barter ? q.__fmt : null;
     const consultor = q.consultant || st.seller_name || "";
     if (q.pricing === "gfb") {
       const g = q.gfb, AV = B().GFB.AV;
@@ -12968,7 +13093,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       else { const u = itens[0]; const av = u ? u.U === AV : g.condPadrao === AV; pag = av ? "À vista" : br(u ? u.S : q.pay_date); subPag = av ? "no fechamento" : "vencimento único"; }
       const cond = String(g.condicao || "").toLowerCase(); const condT = cond.charAt(0).toUpperCase() + cond.slice(1);
       const info = [];
-      if (total) info.push(["calendar", "Pagamento", pag, subPag]);
+      if (total) info.push(["calendar", q.__payLabel || "Pagamento", pag, q.__paySub || subPag]);
+      (q.__info || []).forEach((x) => info.push(x));
       if (condT) info.push(["tag", "Condição", condT, ""]);
       if (q.delivery_forecast) info.push(["truck", "Entrega", q.delivery_forecast, "previsão"]);
       /* sacas só aparecem quando o preço da saca foi informado na cotação */
@@ -12978,8 +13104,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       return {
         title: q.doc_title || "Proposta comercial", number: q.number, issued: q.issue_date, client: nm(q.client.name),
         meta: [consultor ? `Consultor ${consultor}` : ""],
-        hero: total ? { label: "Investimento total", value: money(q.total_cents), sub: `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}` }
-          : { label: "Data de pagamento", value: pag, sub: subPag },
+        hero: total ? { label: q.__heroLabel || "Investimento total", value: money(q.total_cents), sub: q.__heroSub || `${itens.length} ${itens.length === 1 ? "item" : "itens"} · ${g.aVista ? "pagamento à vista" : g.misto ? "pagamento misto" : "pagamento a prazo"}` }
+          : { label: q.__payLabel || "Data de pagamento", value: pag, sub: q.__paySub || subPag },
         badge: temSacas ? { value: nf(2).format(g.sacas), label: `sacas de ${String(g.bag_crop || "").toLowerCase()}`, sub: g.bag_price_cents ? `a ${money(g.bag_price_cents)} a saca` : "" } : null,
         info,
         itemsTitle: q.doc_word ? `Itens da ${q.doc_word.toLowerCase()}` : "Itens da proposta",
@@ -12990,9 +13116,10 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
             price: money(it.G), per: it.unid ? "/" + it.unid : "", total: total ? money(it.H) : "",
             sacas: !total && saca && it.G ? `≈ ${nf(2).format(it.G / saca)} sc de ${cultura}${it.unid ? "/" + it.unid : ""}` : "" };
         }),
-        totalLabel: q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : "", total: total ? money(q.total_cents) : "", totalSub: total ? (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`) : "",
+        totalLabel: q.__totalLabel || (q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : ""), total: total ? money(q.total_cents) : "", totalSub: total ? q.__totalSub || (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`) : "",
         notes: o.notes === false ? "" : q.notes || "",
-        foot: `${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`,
+        cpr: q.__cpr || null,
+        foot: q.__foot || `${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`,
         filename: `${q.doc_file || "Proposta"}_${q.number}_${slug(q.client.name)}.png`,
       };
     }
@@ -13013,6 +13140,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     };
   }
   function saleSpec(id) {
+    MONEY_FMT = null;
     const s = B().loadSale(id), st = B().settings();
     const consultor = st.seller_name || "";
     return {
@@ -13048,7 +13176,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const TH = window.Docs.theme();
     const logo = await loadImg(brand.logo);
     const icons = {}; for (const [ic] of spec.info) icons[ic] = await window.Docs.iconPng(ic, TH.hdr, 96);
-    const maxH = 2000 + spec.items.length * 300 + (spec.notes ? 800 : 0) + (spec.subtotals ? spec.subtotals.length * 60 : 0);
+    const maxH = 2000 + spec.items.length * 300 + (spec.notes ? 800 : 0) + (spec.cpr ? 900 : 0) + (spec.subtotals ? spec.subtotals.length * 60 : 0);
     const c = document.createElement("canvas"); c.width = W; c.height = Math.min(maxH, 16000);
     const g = c.getContext("2d"); g.textBaseline = "alphabetic";
     g.fillStyle = TH.bg; g.fillRect(0, 0, W, c.height);
@@ -13277,6 +13405,20 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       h = nb(false); shadowCard(P2, y, CW, h, 30, C.white, 22);
       g.save(); rr(g, P2, y, CW, h, 30); g.clip(); g.fillStyle = TH.acc; g.fillRect(P2, y, 10, h); g.restore();
       nb(true); y += h + 28;
+    }
+    /* ---- resumo para CPR (barter) ---- */
+    if (spec.cpr && spec.cpr.length) {
+      const cb = (draw) => {
+        let yy = y + 62; if (draw) spaced("RESUMO PARA CPR", IX, yy, 22, TH.gold, 3);
+        yy += 14; const kw = 300;
+        spec.cpr.forEach(([k, v]) => { g.font = font(700, 27); const ls = wrap(g, String(v), IW - kw).slice(0, 2); yy += 44;
+          if (draw) { T(String(k).toUpperCase(), IX, yy, font(700, 19), C.gray); ls.forEach((l, n) => T(l, IX + kw, yy + n * 36, font(700, 27), C.ink)); }
+          yy += (ls.length - 1) * 36; });
+        return yy + 40 - y;
+      };
+      h = cb(false); shadowCard(P2, y, CW, h, 30, C.white, 22);
+      g.save(); rr(g, P2, y, CW, h, 30); g.clip(); g.fillStyle = TH.hdr; g.fillRect(P2, y, 10, h); g.restore();
+      cb(true); y += h + 28;
     }
 
     /* ---- agradecimento (o nome do consultor já vai no topo) ---- */
