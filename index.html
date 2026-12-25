@@ -2023,6 +2023,9 @@ html,body{background:var(--ag-deep)!important}
 .splash::before{content:"";position:absolute;inset:0;background:var(--ag-topo) right top/400px 520px no-repeat;opacity:.9;pointer-events:none}
 .splash-in{position:relative}
 .splash-in::after{content:"CAMPOVENDAS";font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.36em;color:rgba(255,255,255,.5);margin-top:-8px}
+
+/* painel sem gráfico: meta e quanto falta logo abaixo do valor */
+.ag-home .h6-sp-x{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
@@ -8599,12 +8602,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const path = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
     const lp = pts[pts.length - 1];
     const spark = curTot > 0 ? html`<svg class="h6-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}L${lp[0].toFixed(1)},${H}L8,${H}Z" class="a"/><path d="${path}" class="l"/><circle cx="${lp[0].toFixed(1)}" cy="${lp[1].toFixed(1)}" r="4.5" class="c"/></svg>` : "";
-    // barras por semana do mês (a semana atual em dourado; as próximas tracejadas)
-    const dayAmt = Array.from({ length: dd }, () => 0); act.filter((x) => x.closed_date >= ms && x.closed_date <= todayIso).forEach((x) => { dayAmt[Number(x.closed_date.slice(8)) - 1] += x.net_cents; });
-    const wOff = (new Date(yy, mm - 1, 1).getDay() + 6) % 7, wDim = new Date(yy, mm, 0).getDate(), nW = Math.ceil((wOff + wDim) / 7), curW = Math.floor((wOff + dd - 1) / 7);
-    const wks = Array.from({ length: nW }, () => 0); dayAmt.forEach((v, i) => { wks[Math.floor((wOff + i) / 7)] += v; });
-    const wMax = Math.max(1, ...wks);
-    const wkBars = html`<div class="h6-wk" role="img" aria-label="Vendas por semana em ${mes}: ${wks.slice(0, curW + 1).map((v, i) => `semana ${i + 1} ${brl(v).replace(/,\d\d$/, "")}`).join(", ")}">${wks.map((v, i) => html`<div class="h6-wb ${i === curW ? "on" : i > curW ? "fut" : ""}"><i style="height:${i > curW ? 100 : Math.max(7, Math.round((v / wMax) * 100))}%"></i><span>S${i + 1}</span></div>`)}</div>`;
     const C = 2 * Math.PI * 27, dash = (C * pct) / 100;
     const ring = g ? html`<div class="h6-ring"><svg viewBox="0 0 64 64" role="img" aria-label="${Math.round(pct)}% da meta"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="7"/>
         ${dash >= 0.5 ? html`<circle cx="32" cy="32" r="27" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/>` : ""}</svg><b>${Math.round(pct)}%<small>da meta</small></b></div>` : "";
@@ -8625,7 +8622,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           <span class="h6-gsel" role="group" aria-label="Meta mostrada"><button type="button" data-gv="mes" class="${gv === "mes" ? "on" : ""}" aria-pressed="${gv === "mes"}">Mês</button><button type="button" data-gv="geral" class="${gv === "geral" ? "on" : ""}" aria-pressed="${gv === "geral"}">Geral</button></span></div>
         <div class="h6-val"><div class="grow"><div class="h6-big">${ci > 0 ? money.slice(0, ci) : money}${ci > 0 ? html`<small>${money.slice(ci)}</small>` : ""}</div>
           ${vsPrev !== null ? html`<div class="h6-trend ${vsPrev < 0 ? "down" : ""}">${I("trend", "sm")} ${g && gv !== "mes" ? html`<span>${mes}: ${brl(curTot).replace(/,\d\d$/, "")}</span>` : ""} <b>${vsPrev >= 0 ? "+" : ""}${vsPrev}%</b> ${g && gv !== "mes" ? `vs. ${prevName}` : `que ${prevName} no mesmo dia`}</div>` : html`<div class="h6-trend muted">${act.filter((x) => x.closed_date >= ms).length} ${act.filter((x) => x.closed_date >= ms).length === 1 ? "venda" : "vendas"} em ${mes}</div>`}</div>${ring}</div>
-        ${wkBars}
         ${g ? html`<div class="h6-sp-x"><span>meta ${brl(g.target_cents)}</span><span>${daysLeft === 0 ? "último dia" : `${daysLeft} ${daysLeft === 1 ? "dia" : "dias"}`} · faltam <b>${brl(Math.max(0, g.target_cents - g.achieved_cents))}</b></span></div>`
           : html`<button type="button" class="h6-setgoal" id="hm-setgoal">${I("plus", "sm")} Definir meta ${gv === "mes" ? "do mês" : ""}</button>`}
       </div>
