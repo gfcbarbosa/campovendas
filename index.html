@@ -1867,6 +1867,54 @@ html[data-pal="coopercitrus"],:root:not([data-pal]){--bg:#F3F1EB;--line:#E4DFD3}
 .ag-band>.row .btn:not(.primary),.ag-band .pn-head .btn:not(.primary){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important}
 .ag-band>.row .btn.primary{background:var(--cta)!important;color:var(--cta-ink)!important;border:0!important}
 .ag-band .muted,.ag-band .small,.ag-band .tiny,.ag-band .hint{color:rgba(255,255,255,.72)!important}
+/* ===== tela inicial compacta (mais informação na primeira tela) ===== */
+@media(max-width:899px){
+  .topbar{min-height:48px!important;padding-top:calc(4px + var(--sat))!important;padding-bottom:4px!important}
+  .topbar .brand .gfb-logo{height:34px!important}
+  .topbar .icon-btn{width:38px;height:38px;min-width:38px}
+  .ag-band.ag-home{padding:2px calc(var(--cpad) + 2px) 30px;border-radius:0 0 28px 28px}
+  .ag-home .h6-greet{margin-top:0;gap:8px;align-items:center}
+  .ag-home .h6-date{font-size:.6rem}
+  .ag-home .h6-hi{font-size:1.3rem;margin-top:1px}
+  .ag-home .fx{padding:5px 10px 6px!important;border-radius:13px}
+  .ag-home .fx b{font-size:.98rem}
+  .ag-home .fx em{font-size:.64rem}
+  .ag-home .h6-sw{margin-top:9px;padding:3px;border-radius:15px}
+  .ag-home .h6-sw button{height:32px;border-radius:12px;font-size:.78rem}
+  .ag-home .h6-hero{margin-top:9px;padding:11px 14px 10px;border-radius:20px}
+  .ag-home .h6-lbl{font-size:.6rem}
+  .ag-home .h6-gsel button{padding:3px 9px;font-size:.68rem}
+  .ag-home .h6-val{margin-top:4px;gap:10px}
+  .ag-home .h6-big{font-size:1.75rem}
+  .ag-home .h6-big small{font-size:.85rem}
+  .ag-home .h6-trend{margin-top:2px;font-size:.72rem}
+  .ag-home .h6-ring,.ag-home .h6-ring svg{width:52px;height:52px;flex-basis:52px}
+  .ag-home .h6-ring b{font-size:.8rem}
+  .ag-home .h6-spark{height:30px;margin-top:4px}
+  .ag-home .h6-sp-x{margin-top:3px;font-size:.7rem}
+  .ag-home .h6-setgoal{margin-top:8px;height:34px;border-radius:12px;font-size:.82rem}
+  .ag-home .h6-stats{margin-top:6px;gap:18px}
+  .ag-home .h6-stats b{font-size:1.55rem}
+  .ag-home .h6-bar{margin-top:9px;height:7px}
+  .ag-home .h6-leg{margin-top:5px}
+  .ag-home .h6-empty{margin-top:6px;font-size:.8rem}
+  .ag-home+.h6-tiles,.ag-home+*+.h6-tiles{margin-top:-22px}
+  .h6-tiles{gap:6px}
+  .h6-tile{gap:4px;padding:8px 3px 7px;border-radius:16px}
+  .h6-tile>span{width:34px;height:34px;border-radius:11px}
+  .h6-tile>span svg{width:17px;height:17px}
+  .h6-tile b{font-size:.68rem}
+  .h6-soon{top:4px;right:4px;font-size:.48rem}
+  .h6-badge{top:3px}
+  .h6-kpis{gap:6px;margin-top:7px}
+  .h6-kpi{padding:8px 10px;border-radius:15px}
+  .h6-kpi b{font-size:.92rem;margin-top:2px}
+  .h6-sec{margin:13px 2px 0}
+  .h6-sec h2{font-size:.98rem}
+  .h6-hs{margin-top:7px;gap:7px}
+  .h6-card{margin-top:9px;padding:4px 14px 4px;border-radius:20px}
+  .ag-band.ag-home+.dc-search{margin-top:-20px}
+}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
