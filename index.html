@@ -2270,10 +2270,9 @@ svg.i{--acc:currentColor}
 .v2-usq .v2-qs svg *{stroke:#E2C46E!important}
 .v2-usq .v2-qt{position:absolute;right:10px;top:9px;font:500 .5rem var(--mono);color:rgba(242,245,238,.55)}
 
-/* unidade dentro do campo de quantidade */
-.v2-qw{position:relative;display:block}
-.v2-qw input.pq:not(#v2){width:100%;padding-right:62px!important}
-.v2-qu{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:normal 700 .7rem var(--mono);letter-spacing:.02em;color:#14603F;background:rgba(62,158,106,.12);padding:3px 7px;border-radius:7px;pointer-events:none;max-width:54%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* unidade ao lado do rótulo da quantidade (o campo fica livre para o número inteiro) */
+.v2-ql{display:flex!important;align-items:center;gap:5px;white-space:nowrap}
+.v2-qu{font:normal 700 .62rem var(--mono);letter-spacing:.02em;text-transform:none;color:#14603F;background:rgba(62,158,106,.14);padding:1px 6px;border-radius:6px;max-width:70px;overflow:hidden;text-overflow:ellipsis}
 .v2-qu:empty{display:none}
 
 /* categoria do produto na cotação */
@@ -10201,7 +10200,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <button type="button" class="btn sm ghost" data-rm="${i}" aria-label="Remover adubo ${i + 1}">${I("xmark", "sm")}</button></div>
       <input class="pnote" value="${r.obs}" maxlength="300" placeholder="Observação do adubo (opcional) — ex.: entrega em big bag" aria-label="Observação do adubo ${i + 1}">
       <div class="sgrid g4">
-        <label class="field"><span>Qtde</span><span class="v2-qw"><input class="pq" inputmode="decimal" value="${r.qtd}" placeholder="0"><em class="v2-qu">${App.unitLbl ? App.unitLbl(r.unid) : ""}</em></span></label>
+        <label class="field"><span class="v2-ql">Qtde<em class="v2-qu">${App.unitLbl ? App.unitLbl(r.unid) : ""}</em></span><input class="pq" inputmode="decimal" value="${r.qtd}" placeholder="0"></label>
         <label class="field"><span>Unid.</span><input class="pu" list="ad-units" value="${r.unid}" placeholder="t" maxlength="20"></label>
         <label class="field"><span class="pp-lbl">Preço de partida</span><input class="pp" inputmode="decimal" value="${r.preco}" placeholder="0,00"></label>
         <label class="field"><span>Data pagto. (opcional)</span><input class="pdt" type="date" value="${r.data}"></label>
@@ -11216,7 +11215,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       <input class="pnote" value="${it.note || ""}" maxlength="300" placeholder="Observação do produto (opcional) — ex.: igual ao produto X" aria-label="Observação do produto ${i + 1}">
       <div class="v2-cats" role="group" aria-label="Categoria do produto ${i + 1}">${raw((App.v2CatList || []).map(([v, l]) => `<button type="button" class="${it.category === v ? "on" : ""}" data-cat="${v}">${l}</button>`).join(""))}</div>
       <div class="sgrid g4">
-        <label class="field"><span>Qtde</span><span class="v2-qw"><input class="pq" inputmode="decimal" value="${it.quantity || ""}" placeholder="0"><em class="v2-qu">${App.unitLbl ? App.unitLbl(it.unit) : ""}</em></span></label>
+        <label class="field"><span class="v2-ql">Qtde<em class="v2-qu">${App.unitLbl ? App.unitLbl(it.unit) : ""}</em></span><input class="pq" inputmode="decimal" value="${it.quantity || ""}" placeholder="0"></label>
         <label class="field"><span>Unid.</span><input class="pu" list="units" value="${it.unit || ""}" placeholder="—" maxlength="20"></label>
         <label class="field"><span>Preço de tabela</span><input class="pp" inputmode="decimal" value="${it.price || ""}" placeholder="0,00"></label>
         <label class="field"><span>Desconto %</span><input class="pd" inputmode="decimal" value="${it.disc || ""}" placeholder="0"></label>
@@ -11470,7 +11469,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         <input class="pname" list="pprods" placeholder="Digite o produto" value="${it.name || ""}" aria-label="Produto ${i + 1}" style="flex:1;min-width:0">
         <button type="button" class="btn sm ghost" data-rm="${i}" aria-label="Remover produto ${i + 1}">${I("x", "sm")}</button></div>
       <div class="sgrid" style="grid-template-columns:1fr .8fr 1.4fr">
-        <label class="field"><span>Qtde</span><span class="v2-qw"><input class="pq" inputmode="decimal" value="${it.quantity || ""}" placeholder="0"><em class="v2-qu">${App.unitLbl ? App.unitLbl(it.unit) : ""}</em></span></label>
+        <label class="field"><span class="v2-ql">Qtde<em class="v2-qu">${App.unitLbl ? App.unitLbl(it.unit) : ""}</em></span><input class="pq" inputmode="decimal" value="${it.quantity || ""}" placeholder="0"></label>
         <label class="field"><span>Unid.</span><input class="pu" list="punits" value="${it.unit || ""}" placeholder="—" maxlength="20"></label>
         <label class="field"><span>Preço final (R$/unid.)</span><input class="pp" inputmode="decimal" value="${it.price || ""}" placeholder="0,00"></label>
       </div>
