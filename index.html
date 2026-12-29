@@ -13990,14 +13990,15 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   async function draw(d, o) {
     const W = o.W || 1080, S = W / BASE;
     try { await Promise.all(["400 20px Inter", "500 20px Inter", "600 20px Inter", "500 12px 'JetBrains Mono'"].map((f) => document.fonts.load(f, "Ág1"))); } catch (e) { /* fonte do sistema */ }
-    const dense = d.items.length > 8, bz = !!d.barter, both = !!d.total, dark = o.dark !== false;
+    const dense = d.items.length > 8, tight = d.items.length > 16, bz = !!d.barter, both = !!d.total, dark = o.dark !== false;
+    const noQty = !bz && d.items.every((it) => !String(it.qtyN || "").trim());   // sem quantidade: some a coluna QTDE
     const seg = !!o.seg;
     // medição com um canvas auxiliar (altura variável)
     const mc = document.createElement("canvas").getContext("2d");
     const M = (f) => { mc.font = f; return mc; };
     const X0 = 14, CW = BASE - 28;                     // margens do conteúdo
     const PADX = dense ? 12 : 14;
-    const COLS = bz ? [80, 110] : both ? [60, 104, 104] : [64, 120];
+    const COLS = bz ? [80, 110] : both ? [noQty ? 0 : 60, 104, 104] : [noQty ? 0 : 64, 120];
     const GAP = 10, NAMEW = CW - 2 * PADX - COLS.reduce((a, b) => a + b, 0) - GAP * COLS.length;
     // ---- layout (em px base) ----
     const L = []; let y = 0;
@@ -14005,11 +14006,11 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const LGH = d.logo ? (dense ? 40 : 46) : 0;        // faixa da logo acima do cartão
     y = LGH ? top + 12 + LGH - 4 : top + (dense ? 24 : 30);   // título com respiro, sem encostar no cartão
     // cartão do topo
-    const cardPad = dense ? 16 : 20;
-    const nameF = FONT(500, dense ? 24 : 27);
+    const cardPad = tight ? 13 : dense ? 16 : 20;
+    const nameF = FONT(500, tight ? 22 : dense ? 24 : 27);
     const nameL = wrap(M(nameF), d.client, CW - 2 * 22, 2);
-    let cy = cardPad + 14 /*preparada*/ + 4 + nameL.length * (dense ? 28 : 31) + (dense ? 12 : 16) /*divisor*/ + (dense ? 12 : 16);
-    const heroH = 9 + 6 + (dense ? 32 : 38) + (bz && d.sha ? 34 : 0);
+    let cy = cardPad + 14 /*preparada*/ + 4 + nameL.length * (tight ? 26 : dense ? 28 : 31) + (tight ? 10 : dense ? 12 : 16) /*divisor*/ + (tight ? 10 : dense ? 12 : 16);
+    const heroH = 9 + 6 + (tight ? 28 : dense ? 32 : 38) + (bz && d.sha ? 34 : 0);
     const boxLines = d.box.slice(0, 3);
     const boxH = boxLines.length ? 18 + boxLines.length * 18 : 0;
     cy += Math.max(heroH, boxH) + cardPad;
@@ -14020,11 +14021,21 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const rows = []; let r0note = false;
     const groups = seg ? (o.cat ? d.catGroups : d.groups) : [{ name: null, items: d.items }];
     for (const gr of groups) {
-      if (gr.name) { rows.push({ type: "seg", y, h: dense ? 26 : 32, gr }); y += dense ? 26 : 32; }
+      if (gr.name) { const gh = tight ? 23 : dense ? 26 : 32; rows.push({ type: "seg", y, h: gh, gr }); y += gh; }
+      let first = true;
       for (const it of gr.items) {
-        const nf = FONT(500, dense ? 13.2 : 14.5);
+        const nf = FONT(500, tight ? 12.6 : dense ? 13.2 : 14.5);
         let lines, h;
         let nl = [];
+        if (tight) {
+          // tabela compacta: linhas coladas dentro de um cartão por grupo
+          lines = [fit(M(nf), it.name, NAMEW)]; const nw = M(nf).measureText(lines[0]).width;
+          const fitsNote = !it.note || (M(FONT(400, 10)).measureText(it.note).width <= NAMEW - nw - 6);
+          if (!fitsNote) nl = wrap(M(FONT(400, 10)), it.note, NAMEW, 12);
+          h = fitsNote ? 21 : 20 + nl.length * 11.5;
+          rows.push({ type: "row", y, h, it, lines, nl, below: !fitsNote, first }); first = false; y += h;
+          continue;
+        }
         if (dense) {
           lines = [fit(M(nf), it.name, NAMEW)]; const nw = M(nf).measureText(lines[0]).width;
           const fitsNote = !it.note || (M(FONT(400, 10.5)).measureText(it.note).width <= NAMEW - nw - 6);
@@ -14033,6 +14044,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         } else { lines = wrap(M(nf), it.name, NAMEW, 2); if (it.note) nl = wrap(M(FONT(400, 11.5)), it.note, NAMEW, 12); h = 20 + lines.length * 18 + nl.length * 14.5; }
         rows.push({ type: "row", y, h, it, lines, nl, below: dense && r0note }); r0note = false; y += h + (dense ? 3 : 5);
       }
+      if (tight && gr.items.length) y += 5;
     }
     // valor do pedido (barter) e observações
     let valorBox = null; if (bz && d.valor) { valorBox = { y: y + 4, h: 46 }; y += 54; }
@@ -14098,15 +14110,15 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     g.font = FONT(400, 13); g.fillStyle = tMut; g.fillText(d.prepared, CX + 22, yy);
     yy += 4;
     g.font = nameF; g.fillStyle = tIn;
-    for (const l of nameL) { yy += dense ? 28 : 31; g.fillText(l, CX + 22, yy - 6); }
-    yy += dense ? 6 : 8;
+    for (const l of nameL) { yy += tight ? 26 : dense ? 28 : 31; g.fillText(l, CX + 22, yy - 6); }
+    yy += tight ? 5 : dense ? 6 : 8;
     g.fillStyle = dark ? "rgba(255,255,255,.1)" : "rgba(11,36,22,.1)"; g.fillRect(CX + 22, yy, CWc - 44, 1);
-    yy += dense ? 16 : 20;
+    yy += tight ? 14 : dense ? 16 : 20;
     const blockTop = yy;
     g.font = MONO(9); g.fillStyle = tLbl; spaced(g, d.heroLabel.toUpperCase(), CX + 22, yy + 4, 2.2);
-    g.font = FONT(400, dense ? 32 : 38); g.fillStyle = tVal; g.fillText(d.heroValue, CX + 20, yy + 6 + (dense ? 30 : 36));
+    g.font = FONT(400, tight ? 28 : dense ? 32 : 38); g.fillStyle = tVal; g.fillText(d.heroValue, CX + 20, yy + 6 + (tight ? 26 : dense ? 30 : 36));
     if (bz && d.sha) {
-      const py = yy + 6 + (dense ? 30 : 36) + 10; g.font = FONT(600, 13.5); const t1 = d.sha; const w1 = g.measureText(t1).width; g.font = FONT(400, 11.5); const w2 = g.measureText(" " + d.shaSub).width;
+      const py = yy + 6 + (tight ? 26 : dense ? 30 : 36) + 10; g.font = FONT(600, 13.5); const t1 = d.sha; const w1 = g.measureText(t1).width; g.font = FONT(400, 11.5); const w2 = g.measureText(" " + d.shaSub).width;
       rr(g, CX + 22, py, w1 + w2 + 22, 24, 12); g.fillStyle = dark ? "rgba(226,196,110,.16)" : "rgba(201,164,74,.12)"; g.fill(); g.strokeStyle = dark ? "rgba(226,196,110,.45)" : "rgba(201,164,74,.5)"; g.lineWidth = 1; g.stroke();
       g.font = FONT(600, 13.5); g.fillStyle = dark ? GOLD2 : "#0E5A35"; g.fillText(t1, CX + 33, py + 16.5);
       g.font = FONT(400, 11.5); g.fillStyle = tMut; g.fillText(" " + d.shaSub, CX + 33 + w1, py + 16.5);
@@ -14127,12 +14139,18 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const colX = []; { let x = X0 + PADX + NAMEW + GAP; for (const w of COLS) { colX.push(x + w); x += w + GAP; } }
     g.font = MONO(8.6); g.fillStyle = "rgba(11,26,18,.45)"; spaced(g, "PRODUTO", X0 + PADX, thY + 6, 1.4);
     const heads = bz ? ["QTDE", "SACAS"] : both ? ["QTDE", "PREÇO UNIT.", "TOTAL"] : ["QTDE", "PREÇO UNIT."];
-    heads.forEach((h, i) => { g.fillStyle = (bz ? i === 1 : i === 1) ? GREEN : "rgba(11,26,18,.45)"; spaced(g, h, colX[i], thY + 6, 1.2, "right"); });
+    heads.forEach((h, i) => { if (i === 0 && noQty) return; g.fillStyle = (bz ? i === 1 : i === 1) ? GREEN : "rgba(11,26,18,.45)"; spaced(g, h, colX[i], thY + 6, 1.2, "right"); });
+    if (tight) {   // um cartão branco por grupo de linhas
+      let b0 = null;
+      const flush = (end) => { if (!b0) return; g.save(); g.shadowColor = "rgba(11,26,18,.06)"; g.shadowBlur = 8; g.shadowOffsetY = 1.5; rr(g, X0, b0, CW, end - b0, 12); g.fillStyle = "#FFFFFF"; g.fill(); g.restore(); b0 = null; };
+      for (const r of rows) { if (r.type === "row") { if (b0 === null) b0 = r.y; } else flush(r.y - 5); }
+      const last = [...rows].reverse().find((r) => r.type === "row"); if (last) flush(last.y + last.h);
+    }
     // linhas
     const breaks = [card.y + card.h + 4];
     for (const r of rows) {
       if (r.type === "seg") {
-        const gy = r.y + (dense ? 18 : 22);
+        const gy = r.y + (tight ? 16 : dense ? 18 : 22);
         const ic = SEGI[r.gr.name] || SEGI.Outros;
         g.save(); g.translate(X0 + 6, gy - 12); g.scale(14 / 24, 14 / 24); g.lineWidth = 1.7 * 24 / 14; g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = G14;
         ic.forEach(([pth, acc]) => { g.strokeStyle = acc ? "#C9A44A" : G14; g.stroke(new Path2D(pth)); }); g.restore();
@@ -14144,11 +14162,16 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         continue;
       }
       const it = r.it;
-      g.save(); g.shadowColor = "rgba(11,26,18,.06)"; g.shadowBlur = dense ? 6 : 10; g.shadowOffsetY = dense ? 1 : 2;
-      rr(g, X0, r.y, CW, r.h, dense ? 10 : 14); g.fillStyle = "#FFFFFF"; g.fill(); g.restore();
+      if (tight) { if (!r.first) { g.fillStyle = "rgba(11,26,18,.07)"; g.fillRect(X0 + PADX, r.y, CW - 2 * PADX, 1); } }
+      else { g.save(); g.shadowColor = "rgba(11,26,18,.06)"; g.shadowBlur = dense ? 6 : 10; g.shadowOffsetY = dense ? 1 : 2;
+      rr(g, X0, r.y, CW, r.h, dense ? 10 : 14); g.fillStyle = "#FFFFFF"; g.fill(); g.restore(); }
       const mid = r.y + r.h / 2;
       // nome e observação
-      if (dense) {
+      if (tight) {
+        g.font = FONT(500, 12.6); g.fillStyle = INK; const nmT = r.lines[0];
+        if (r.below) { g.fillText(nmT, X0 + PADX, r.y + 14.5); g.font = FONT(400, 10); g.fillStyle = BROWN; r.nl.forEach((l, k) => g.fillText(l, X0 + PADX, r.y + 26.5 + k * 11.5)); }
+        else { g.fillText(nmT, X0 + PADX, mid + 4.3); if (it.note) { const nw = g.measureText(nmT).width; g.font = FONT(400, 10); g.fillStyle = BROWN; g.fillText(it.note, X0 + PADX + nw + 6, mid + 4); } }
+      } else if (dense) {
         g.font = FONT(500, 13.2); g.fillStyle = INK; const nmT = r.lines[0];
         if (r.below) { g.fillText(nmT, X0 + PADX, r.y + 17.5); g.font = FONT(400, 10.5); g.fillStyle = BROWN; r.nl.forEach((l, k) => g.fillText(l, X0 + PADX, r.y + 30.5 + k * 12.5)); }
         else g.fillText(nmT, X0 + PADX, mid + 4.5);
@@ -14160,10 +14183,10 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       }
       const by2 = mid + 5;
       const sub = (main, small, x, fM, col) => { g.font = FONT(400, dense ? 10 : 11); const sw = small ? g.measureText(small).width : 0; g.fillStyle = col === GREEN ? "rgba(14,107,62,.65)" : "rgba(11,26,18,.55)"; g.textAlign = "right"; if (small) g.fillText(small, x, by2); g.font = fM; g.fillStyle = col; g.fillText(main, x - sw, by2); g.textAlign = "left"; };
-      sub(it.qtyN || "", it.qtyU ? " " + it.qtyU : "", colX[0], FONT(500, dense ? 13 : 14), INK);
+      if (!noQty) sub(it.qtyN || "", it.qtyU ? " " + it.qtyU : "", colX[0], FONT(500, tight ? 12.4 : dense ? 13 : 14), INK);
       if (bz) sub(it.total || "", "", colX[1], FONT(600, dense ? 13.5 : 15), GREEN);
-      else { sub(it.price || "", it.per || "", colX[1], FONT(600, dense ? 13 : 14), GREEN); if (both) sub(it.total || "", "", colX[2], FONT(500, dense ? 13 : 14), INK); }
-      breaks.push(r.y + r.h + (dense ? 1.5 : 2.5));
+      else { sub(it.price || "", it.per || "", colX[1], FONT(600, tight ? 12.4 : dense ? 13 : 14), GREEN); if (both) sub(it.total || "", "", colX[2], FONT(500, tight ? 12.4 : dense ? 13 : 14), INK); }
+      breaks.push(r.y + r.h + (tight ? 0 : dense ? 1.5 : 2.5));
     }
     if (valorBox) {
       g.save(); g.shadowColor = "rgba(11,26,18,.06)"; g.shadowBlur = 10; g.shadowOffsetY = 2; rr(g, X0, valorBox.y, CW, valorBox.h, 14); g.fillStyle = "#fff"; g.fill(); g.restore();
@@ -14269,7 +14292,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const PW = 1240, PH = 1754;
     const r = await draw(d, { ...prefs(o, d.barter), W: PW });
     const { PDFDocument } = PDFLib; const doc = await PDFDocument.create();
-    if (r.H <= PH * 1.45) {                // cabe numa página: reduz um pouco e centraliza
+    if (r.H <= PH * 1.9) {                 // cabe numa página: reduz e centraliza
       const k = Math.min(1, PH / r.H), w = PW * k, h = r.H * k;
       const pc = document.createElement("canvas"); pc.width = PW; pc.height = PH; const pg = pc.getContext("2d");
       pg.fillStyle = "#F5F6F2"; pg.fillRect(0, 0, PW, PH); pg.drawImage(r.canvas, (PW - w) / 2, 0, w, h);
