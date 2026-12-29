@@ -14003,7 +14003,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const L = []; let y = 0;
     const top = dense ? 14 : 18;
     const LGH = d.logo ? (dense ? 40 : 46) : 0;        // faixa da logo acima do cartão
-    y = top + 12 + (LGH ? LGH - 4 : 0);
+    y = LGH ? top + 12 + LGH - 4 : top + (dense ? 24 : 30);   // título com respiro, sem encostar no cartão
     // cartão do topo
     const cardPad = dense ? 16 : 20;
     const nameF = FONT(500, dense ? 24 : 27);
@@ -14024,9 +14024,14 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       for (const it of gr.items) {
         const nf = FONT(500, dense ? 13.2 : 14.5);
         let lines, h;
-        if (dense) { lines = [fit(M(nf), it.name, NAMEW)]; const nw = M(nf).measureText(lines[0]).width; const fitsNote = !it.note || (M(FONT(400, 10.5)).measureText(it.note).width <= NAMEW - nw - 6); h = fitsNote ? 26 : 38; r0note = !fitsNote; }
-        else { lines = wrap(M(nf), it.name, NAMEW, 2); h = 20 + lines.length * 18 + (it.note ? 15 : 0); }
-        rows.push({ type: "row", y, h, it, lines, below: dense && r0note }); r0note = false; y += h + (dense ? 3 : 5);
+        let nl = [];
+        if (dense) {
+          lines = [fit(M(nf), it.name, NAMEW)]; const nw = M(nf).measureText(lines[0]).width;
+          const fitsNote = !it.note || (M(FONT(400, 10.5)).measureText(it.note).width <= NAMEW - nw - 6);
+          if (!fitsNote) nl = wrap(M(FONT(400, 10.5)), it.note, NAMEW, 12);
+          h = fitsNote ? 26 : 26 + nl.length * 12.5; r0note = !fitsNote;
+        } else { lines = wrap(M(nf), it.name, NAMEW, 2); if (it.note) nl = wrap(M(FONT(400, 11.5)), it.note, NAMEW, 12); h = 20 + lines.length * 18 + nl.length * 14.5; }
+        rows.push({ type: "row", y, h, it, lines, nl, below: dense && r0note }); r0note = false; y += h + (dense ? 3 : 5);
       }
     }
     // valor do pedido (barter) e observações
@@ -14055,11 +14060,12 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       rr(g, px + .5, py + .5, pw - 1, ph - 1, 14); g.strokeStyle = "rgba(201,164,74,.45)"; g.lineWidth = 1; g.stroke();
       g.drawImage(d.logo, px + (pw - lw) / 2, py + (ph - lh) / 2, lw, lh);
       ty = py + ph / 2 + 3.5;
-      g.font = MONO(9.5); g.fillStyle = BROWN; spaced(g, d.title.toUpperCase(), BASE - 26, ty - 7, 2.4, "right");
-      g.fillStyle = "rgba(11,26,18,.5)"; spaced(g, `Nº ${d.number} · ${d.issued}`, BASE - 26, ty + 8, .7, "right");
+      g.font = MONO(11, 600); g.fillStyle = BROWN; spaced(g, d.title.toUpperCase(), BASE - 26, ty - 6, 2.4, "right");
+      g.font = MONO(10); g.fillStyle = "rgba(11,26,18,.55)"; spaced(g, `Nº ${d.number} · ${d.issued}`, BASE - 26, ty + 10, .7, "right");
     } else {
-      spaced(g, d.title.toUpperCase(), 26, ty, 2.4);
-      g.fillStyle = "rgba(11,26,18,.5)"; g.font = MONO(9.5); spaced(g, `Nº ${d.number} · ${d.issued}`, BASE - 26, ty, .7, "right");
+      ty = top + (dense ? 8 : 10);
+      g.font = MONO(11, 600); g.fillStyle = BROWN; spaced(g, d.title.toUpperCase(), 26, ty, 2.4);
+      g.fillStyle = "rgba(11,26,18,.55)"; g.font = MONO(10); spaced(g, `Nº ${d.number} · ${d.issued}`, BASE - 26, ty, .7, "right");
     }
     // cartão
     const CX = X0, CY = card.y, CWc = CW, CH = card.h;
@@ -14144,13 +14150,13 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       // nome e observação
       if (dense) {
         g.font = FONT(500, 13.2); g.fillStyle = INK; const nmT = r.lines[0];
-        if (r.below) { g.fillText(nmT, X0 + PADX, mid - 1); g.font = FONT(400, 10.5); g.fillStyle = BROWN; g.fillText(fit(g, it.note, NAMEW), X0 + PADX, mid + 12); }
+        if (r.below) { g.fillText(nmT, X0 + PADX, r.y + 17.5); g.font = FONT(400, 10.5); g.fillStyle = BROWN; r.nl.forEach((l, k) => g.fillText(l, X0 + PADX, r.y + 30.5 + k * 12.5)); }
         else g.fillText(nmT, X0 + PADX, mid + 4.5);
         if (it.note && !r.below) { const nw = g.measureText(nmT).width; g.font = FONT(400, 10.5); g.fillStyle = BROWN; g.fillText(fit(g, it.note, Math.max(0, NAMEW - nw - 6)), X0 + PADX + nw + 6, mid + 4.5); }
       } else {
         let ny = r.y + 10 + 14;
         g.font = FONT(500, 14.5); g.fillStyle = INK; for (const l of r.lines) { g.fillText(l, X0 + PADX, ny); ny += 18; }
-        if (it.note) { g.font = FONT(400, 11.5); g.fillStyle = BROWN; g.fillText(fit(g, it.note, NAMEW), X0 + PADX, ny - 2); }
+        if (r.nl.length) { g.font = FONT(400, 11.5); g.fillStyle = BROWN; r.nl.forEach((l, k) => g.fillText(l, X0 + PADX, ny - 2 + k * 14.5)); }
       }
       const by2 = mid + 5;
       const sub = (main, small, x, fM, col) => { g.font = FONT(400, dense ? 10 : 11); const sw = small ? g.measureText(small).width : 0; g.fillStyle = col === GREEN ? "rgba(14,107,62,.65)" : "rgba(11,26,18,.55)"; g.textAlign = "right"; if (small) g.fillText(small, x, by2); g.font = fM; g.fillStyle = col; g.fillText(main, x - sw, by2); g.textAlign = "left"; };
@@ -14206,7 +14212,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     });
     const groupBy = (k) => { const gs = []; items.forEach((it, i) => { let gr = gs.find((x) => x.name === it[k]); if (!gr) { gr = { name: it[k], items: [], cents: 0 }; gs.push(gr); } gr.items.push(it); gr.cents += (v.cents && v.cents[i]) || 0; }); return gs; };
     const groups = groupBy("seg"), catGroups = groupBy("cat");
-    [...groups, ...catGroups].forEach((gr) => { gr.sub = v.money ? v.money(gr.cents) : ""; gr.sha = v.area && v.barter ? (gr.cents / 100 / v.area).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " sc/ha" : ""; });
+    [...groups, ...catGroups].forEach((gr) => { gr.sub = v.barter && v.money ? v.money(gr.cents) : ""; gr.sha = v.area && v.barter ? (gr.cents / 100 / v.area).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " sc/ha" : ""; });
     const box = [];
     (spec.info || []).forEach(([ic, lab, val]) => {
       if (v.barter && /valor total/i.test(lab)) return;
@@ -14263,7 +14269,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const PW = 1240, PH = 1754;
     const r = await draw(d, { ...prefs(o, d.barter), W: PW });
     const { PDFDocument } = PDFLib; const doc = await PDFDocument.create();
-    if (r.H <= PH * 1.32) {                // cabe numa página: reduz um pouco e centraliza
+    if (r.H <= PH * 1.45) {                // cabe numa página: reduz um pouco e centraliza
       const k = Math.min(1, PH / r.H), w = PW * k, h = r.H * k;
       const pc = document.createElement("canvas"); pc.width = PW; pc.height = PH; const pg = pc.getContext("2d");
       pg.fillStyle = "#F5F6F2"; pg.fillRect(0, 0, PW, PH); pg.drawImage(r.canvas, (PW - w) / 2, 0, w, h);
