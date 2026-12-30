@@ -9,5 +9,12 @@ Novidades: **Barter** em cada cotação (sacas de soja/milho com Funrural e Sena
 - **Instalar:** abra https://gfcbarbosa.github.io/campovendas/?instalar=1 — o app mostra o passo a passo do seu aparelho (iPhone, iPad, Mac, Android/PC), com QR code para abrir no celular. Também em Mais → Instalar o app, ou no botão "Instalar o app neste aparelho" da tela de login.
   - iPhone/iPad (Safari): Compartilhar → "Adicionar à Tela de Início" → deixe ligado "Abrir como App Web" → Adicionar.
   - Mac (Safari, macOS 14+): Arquivo → "Adicionar ao Dock". Chrome/Edge: ícone de instalar no fim da barra de endereço.
-- Os dados (clientes, cotações, vendas) ficam salvos **somente no aparelho**, não neste repositório.
-- Faça backup em Mais → Backup e Excel.
+- **Onde ficam os dados:** em cada aparelho (funciona sem internet) e na sua conta na nuvem (Supabase), que mantém todos os aparelhos iguais. Nada de cliente ou venda fica neste repositório.
+- **Backup:** Mais → Backup e Excel. O arquivo inclui cadastros, fotos, análises de solo, documentos e notas fiscais, e o app avisa se faltou algum.
+- **Números de cotação e venda:** o primeiro aparelho segue 0001, 0002…; os outros usam uma letra (B0001, C0001…), para nunca repetir.
+
+## Para quem mexe no código
+
+- Ao mudar o `index.html`, atualize o `CACHE` no `sw.js` com `node tests/versao.js`. É isso que faz os aparelhos receberem a versão nova.
+- Testes (nuvem simulada, dados fictícios): `node tests/dados.js` e `node tests/abertura.js`. Precisam do Playwright.
+- `supabase/conferir-acesso.sql` mostra se cada conta só enxerga os próprios dados. Só lê, não altera nada.
