@@ -2832,12 +2832,26 @@ form.per-ha .v2-hrow{margin:0 0 6px}
   const BY_FIELD = new Set(["clients", "farms", "fields", "crop_cycles", "products", "needs", "visits", "photos", "tasks", "notes", "goals", "settings", "documents"]);
   const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /* listas guardadas dentro das configurações: o que cada aparelho incluiu ou tirou vale para os dois */
+  const LISTS = { doc_clients: (x) => String(x), adubo_hist: (x) => (x && x.num) || JSON.stringify(x) }, MAPS = new Set(["doc_na"]);
+  const unjson = (v, d) => { try { const x = JSON.parse(v || ""); return x && typeof x === "object" ? x : d; } catch (e) { return d; } };
+  function mergeList(mine, base, theirs, key) {
+    const M = unjson(mine, []), T = unjson(theirs, []); if (!Array.isArray(M) || !Array.isArray(T)) return mine;
+    const b = new Map([].concat(unjson(base, [])).map((x) => [key(x), x])), m = new Map(M.map((x) => [key(x), x])), t = new Map(T.map((x) => [key(x), x]));
+    const out = [], seen = new Set();
+    [...M, ...T].forEach((x) => { const k = key(x); if (seen.has(k)) return; seen.add(k);
+      if (b.has(k) && (!m.has(k) || !t.has(k))) return;                       // apagado em um dos aparelhos
+      out.push(m.has(k) && (!t.has(k) || !same(m.get(k), b.get(k))) ? m.get(k) : t.get(k)); });
+    return JSON.stringify(out);
+  }
   function mergeRow(mine, base, theirs) {
     const out = clone(theirs);
     new Set([...Object.keys(base), ...Object.keys(mine)]).forEach((k) => {
       if (same(mine[k], base[k])) return;
       if (k === "updated_at" && String(theirs[k] || "") > String(mine[k] || "")) return;
       if (k === "values" && isObj(mine[k]) && isObj(base[k]) && isObj(theirs[k])) { out[k] = mergeRow(mine[k], base[k], theirs[k]); return; }
+      if (LISTS[k] && typeof mine[k] === "string") { out[k] = mergeList(mine[k], base[k], theirs[k], LISTS[k]); return; }
+      if (MAPS.has(k) && typeof mine[k] === "string") { out[k] = JSON.stringify(mergeRow(unjson(mine[k], {}), unjson(base[k], {}), unjson(theirs[k], {}))); return; }
       if (mine[k] === undefined) delete out[k]; else out[k] = clone(mine[k]);
     });
     return out;
@@ -10525,11 +10539,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     };
     /* dá o número (AD-1, AD-2…) e guarda na lista de cotações de adubo (sincroniza entre aparelhos) */
     const record = async () => {
-      if (!st.num) { const n = (Number((App.state.settings || {}).adubo_n) || 0) + 1; st.num = "AD-" + n; App.state.settings = await App.put("/api/settings", { adubo_n: String(n) }); $("#ad-num").textContent = "Nº " + st.num; }
+      if (!st.num) { const n = (Number((App.state.settings || {}).adubo_n) || 0) + 1; st.num = "AD-" + (Number(window.CV_ID_SLOT) ? "ABCDEFGHIJ"[window.CV_ID_SLOT] : "") + n; App.state.settings = await App.put("/api/settings", { adubo_n: String(n) }); $("#ad-num").textContent = "Nº " + st.num; }
       const q = buildQuote(), c = clientOf();
       const e = { num: st.num, date: App.todayISO(), client_id: st.client_id, cliente: c ? c.name.replace("[DEMO] ", "") : "", rows: st.rows, partida: st.partida, pay: st.pay, acresc: st.acresc, acMin: st.acMin, juros: st.juros, tipo: st.tipo, obs: st.obs, mode: st.mode, consultor: st.consultor,
         total: q.items.reduce((a, it) => a + (it.net_total_cents || 0), 0), first: q.items[0] ? q.items[0].final_unit_cents : 0, unid: q.items[0] ? q.items[0].unit : "t" };
-      const h = [e, ...hist().filter((x) => x.num !== st.num)].slice(0, 40);
+      const h = [e, ...hist().filter((x) => x.num !== st.num)].slice(0, 400);
       App.state.settings = await App.put("/api/settings", { adubo_hist: JSON.stringify(h) }); save(); drawHist();
     };
     function drawHist() {
@@ -10872,6 +10886,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     } finally { syncing = null; }
   })());
   window.addEventListener("online", () => App.docsSync());
+  /* documento que não subiu na hora: tenta de novo sozinho a cada minuto, com o app aberto */
+  setInterval(() => { try { if (!document.hidden && window.Backend.all("documents").some((d) => d.sync !== "ok")) App.docsSync(); } catch (e) { /* tenta depois */ } }, 60000);
   setTimeout(() => { try { App.docsSync(); } catch (e) { /* tenta de novo depois */ } }, 9000);
 
   /* ---------- preparar o arquivo: foto reduzida (leve, mas legível) ou PDF como está ---------- */

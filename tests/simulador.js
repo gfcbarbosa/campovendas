@@ -16,7 +16,7 @@ exports.mk=async()=>{
    const J=(o,s=200)=>rt.fulfill({status:s,headers:h,contentType:'application/json',body:JSON.stringify(o)});
    if(u.pathname.includes('/auth/'))return J({access_token:'x',refresh_token:'y',expires_in:360000,user:{id:'u1',email:'teste@example.com',user_metadata:{name:'Teste'}}});
    if(st.sb!=200)return J({message:'erro simulado'},st.sb);
-   if(u.pathname.includes('/storage/')){const k=decodeURIComponent(u.pathname.split('/documentos/')[1]);
+   if(u.pathname.includes('/storage/')){if(st.semPasta)return J({message:'Bucket not found'},404);const k=decodeURIComponent(u.pathname.split('/documentos/')[1]);
      if(q.method()=='POST'){st.files.set(k,q.postDataBuffer());return J({Key:k})}
      if(q.method()=='DELETE'){st.files.delete(k);return J({})}
      return st.files.has(k)?rt.fulfill({status:200,headers:h,contentType:q.headers()['x-t']||'application/pdf',body:st.files.get(k)}):J({message:'not found'},404)}

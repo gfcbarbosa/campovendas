@@ -89,4 +89,37 @@ async function backup() {
   confere("restaurar devolve cadastros, solo e documentos", r[0] === 4 && r[1] === 6 && r[2] && r[2].nome === "Talhao solo" && m2.st.files.get("u1/c1/nf-1.pdf")?.toString() === "%PDF-nota fiscal" && r[3][0] === "ok", r);
   await m.close(); await m2.close();
 }
-Promise.all([doisAparelhos, semEspaco, primeiroAcesso, fotos, backup].map((f) => f().catch((e) => confere(f.name, false, String(e.message).slice(0, 400))))).then(fim);
+/* tudo que é feito em um aparelho aparece no outro, sozinho, nos dois sentidos */
+async function espelho() {
+  const m = await mk(); const A = await novo(m); await A.p.evaluate(() => App.post("/api/demo/load")); await sync(A.p); const B = await novo(m);
+  const fazer = async (x, n) => {
+    const cid = await x.p.evaluate(async (n) => {
+      const r = await App.post("/api/clients", { name: "Cliente " + n }); const id = r.id, pr = Backend.all("products")[0].id, hoje = Backend.todayIso();
+      const q = await App.post("/api/quotes", { client_id: id, issue_date: hoje, area_ha: "10", items: [{ product_id: pr, dose: "2", dose_unit: "L/ha" }] });
+      await App.post(`/api/quotes/${q.id}/status`, { status: "enviada" }); await App.post(`/api/quotes/${q.id}/win`, { closed_date: hoje });
+      await App.post("/api/tasks", { title: "Tarefa " + n, due_date: hoje });
+      const v = await App.post("/api/tec-visits", { client_id: id, crop: "Soja" }); const f = Backend.insert("photos", { visit_id: v.id, client_id: id, created_at: Backend.nowIso() }); await Backend.putMedia("photo-" + f.id, "data:image/jpeg;base64,FOTO" + n); await Backend.flush();
+      await (await claude.use("db")).doc("data/users/u1/solo/talhoes/t" + n).set({ nome: "Solo " + n });
+      return id; }, n);
+    await x.p.evaluate((c) => { App.docAdd(c, "outro"); }, cid); const [fc] = await Promise.all([x.p.waitForEvent("filechooser"), x.p.click("[data-src=file]")]);
+    await fc.setFiles({ name: "doc.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF documento " + n) });
+  };
+  const ver = (x, n) => x.p.evaluate(async (n) => {
+    const B = Backend, c = B.all("clients").find((c) => c.name === "Cliente " + n); if (!c) return { cliente: false };
+    const f = B.by("photos", "client_id", c.id)[0], d = B.all("documents").find((d) => d.client_id === c.id);
+    let doc = ""; if (d) { try { doc = await (await CV_FILES.get(d.file)).text(); } catch (e) { doc = "erro " + e.code; } }
+    return { cliente: true, cotacao: B.by("quotes", "client_id", c.id).length === 1, venda: B.by("sales", "client_id", c.id).length === 1, tarefa: B.all("tasks").some((t) => t.title === "Tarefa " + n), visita: B.by("visits", "client_id", c.id).length === 1,
+      foto: !!f && (await B.getMedia("photo-" + f.id)) === "data:image/jpeg;base64,FOTO" + n, solo: ((await (await claude.use("db")).doc("data/users/u1/solo/talhoes/t" + n).get()).data() || {}).nome === "Solo " + n,
+      documento: doc === "%PDF documento " + n, na_area_documentos: JSON.parse(B.settings().doc_clients || "[]").includes(c.id) }; }, n);
+  await Promise.all([fazer(A, "A"), fazer(B, "B")]);           // os dois ao mesmo tempo
+  await W(20000);                                               // sem tocar em nada: só a sincronização automática
+  for (const [x, n, t] of [[B, "A", "A → B"], [A, "B", "B → A"], [A, "A", "A continua com o seu"], [B, "B", "B continua com o seu"]]) { const r = await ver(x, n); confere("espelho " + t + " (" + Object.keys(r).join(", ") + ")", Object.values(r).every(Boolean), r); }
+  const cid = await A.p.evaluate(() => Backend.all("clients").find((c) => c.name === "Cliente A").id);
+  m.st.semPasta = true; await A.p.evaluate((c) => { App.docAdd(c, "outro"); }, cid); const [fc] = await Promise.all([A.p.waitForEvent("filechooser"), A.p.click("[data-src=file]")]);
+  await fc.setFiles({ name: "x.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF antes de ativar") }); await W(1500);
+  confere("sem a pasta na nuvem, fica pendente e não some", (await A.p.evaluate(() => Backend.all("documents").filter((d) => d.sync !== "ok").length)) === 1);
+  m.st.semPasta = false; await A.p.reload(); await A.p.waitForSelector("#view"); await W(12000);
+  confere("depois de ativar, sobe sozinho", [...m.st.files.values()].some((b) => b.toString() === "%PDF antes de ativar"));
+  await m.close();
+}
+Promise.all([espelho, doisAparelhos, semEspaco, primeiroAcesso, fotos, backup].map((f) => f().catch((e) => confere(f.name, false, String(e.message).slice(0, 400))))).then(fim);
