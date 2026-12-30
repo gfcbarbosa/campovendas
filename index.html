@@ -2653,7 +2653,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
   async function authCall(path, body, token) {
     let r;
     try {
-      r = await fetch(API + "/auth/v1/" + path, { method: body === undefined ? "GET" : (path === "user" ? "PUT" : "POST"),
+      r = await tfetch(API + "/auth/v1/" + path, { method: body === undefined ? "GET" : (path === "user" ? "PUT" : "POST"),
         headers: { apikey: KEY, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
         body: body === undefined ? undefined : JSON.stringify(body) });
     } catch (e) { throw { code: "offline", message: "Sem internet. Para entrar pela primeira vez neste aparelho, conecte-se." }; }
@@ -2661,12 +2661,17 @@ form.per-ha .v2-hrow{margin:0 0 6px}
     if (!r.ok) throw { code: "auth", status: r.status, message: authErr(d, r.status) };
     return d;
   }
+  /* toda chamada à nuvem tem limite de tempo: sinal fraco não pode travar a sincronização */
+  async function tfetch(url, opt, ms) {
+    const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 45000);
+    try { return await fetch(url, { ...opt, signal: c.signal }); } finally { clearTimeout(t); }
+  }
   let refreshing = null;
   async function refresh() {
     if (!sess) throw { code: "revoked" };
     if (!refreshing) refreshing = (async () => {
       try { const d = await authCall("token?grant_type=refresh_token", { refresh_token: sess.refresh_token }); setSess(d); }
-      catch (e) { if (e.code === "auth" && e.status >= 400 && e.status < 500) { state.needLogin = true; changed(); } throw e; }
+      catch (e) { if (e.code === "auth" && e.status >= 400 && e.status < 500 && e.status !== 429) { state.needLogin = true; changed(); } throw e; }
       finally { refreshing = null; }
     })();
     return refreshing;
@@ -2674,8 +2679,8 @@ form.per-ha .v2-hrow{margin:0 0 6px}
   async function rest(method, path, body, prefer) {
     if (!sess) throw { code: "revoked" };
     if (sess.expires_at - 60 < Date.now() / 1000) await refresh();
-    const go = () => fetch(API + "/rest/v1/" + path, { method, headers: { apikey: KEY, Authorization: "Bearer " + sess.access_token,
-      "Content-Type": "application/json", ...(prefer ? { Prefer: prefer } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
+    const go = () => tfetch(API + "/rest/v1/" + path, { method, headers: { apikey: KEY, Authorization: "Bearer " + sess.access_token,
+      "Content-Type": "application/json", ...(prefer ? { Prefer: prefer } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) }, 120000);
     let r;
     try { r = await go(); } catch (e) { throw { code: "offline" }; }
     if (r.status === 401) { await refresh(); try { r = await go(); } catch (e) { throw { code: "offline" }; } }
@@ -2698,29 +2703,60 @@ form.per-ha .v2-hrow{margin:0 0 6px}
       } catch (e) { res(null); }
     });
   }
-  const idbAll = (store) => new Promise((res) => {
-    if (!idb) return res([]);
-    try { const q = idb.transaction(store).objectStore(store).getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); } catch (e) { res([]); }
-  });
+  /* Fotos das visitas ficam só no banco do aparelho (e na nuvem), fora da memória; cada uma é lida quando aparece na tela. */
+  const isPhoto = (p) => /\/media\/files\/photo-/.test(p);
+  const LOCAL_ERR = { code: "local", message: "gravação local falhou" };
+  const reqP = (q) => new Promise((res, rej) => { q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+  /* lê tudo menos as fotos; das fotos, só as que ainda não foram enviadas. null = o banco não pôde ser lido */
+  async function loadDocs(uid) {
+    if (!idb) return null;
+    const lo = "data/users/" + uid + "/media/files/photo-", hi = lo + "\uffff";
+    try {
+      const a = await reqP(idb.transaction("docs").objectStore("docs").getAll(IDBKeyRange.upperBound(lo, true)));
+      const b = await reqP(idb.transaction("docs").objectStore("docs").getAll(IDBKeyRange.lowerBound(hi, true)));
+      const list = await reqP(idb.transaction("meta").objectStore("meta").get("photosDirty"));
+      const c = [];
+      if (list) { for (const p of list) { const e = await reqP(idb.transaction("docs").objectStore("docs").get(p)); if (e && e.dirty) c.push(e); } }
+      else await new Promise((res, rej) => {      // primeira vez nesta versão: procura uma a uma
+        const q = idb.transaction("docs").objectStore("docs").openCursor(IDBKeyRange.bound(lo, hi));
+        q.onsuccess = () => { const k = q.result; if (!k) return res(); if (k.value.dirty) c.push(k.value); k.continue(); };
+        q.onerror = () => rej(q.error);
+      });
+      return a.concat(b, c);
+    } catch (e) { console.error("leitura local", e); return null; }
+  }
   const idbGet = (store, key) => new Promise((res) => {
     if (!idb) return res(undefined);
     try { const q = idb.transaction(store).objectStore(store).get(key); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); }
   });
-  const saveEntries = (entries) => new Promise((res) => {
-    if (!idb || !entries.length) return res();
+  /* grava no aparelho; se falhar (sem espaço, bloqueio), avisa quem chamou em vez de fingir que salvou */
+  const unsaved = new Set();     // o que ainda não coube no aparelho
+  const saveEntries = async (entries) => {
+    if (!entries.length) return;
+    try { await putEntries(entries); entries.forEach((e) => unsaved.delete(e.path)); }
+    catch (er) { entries.forEach((e) => unsaved.add(e.path)); throw er; }
+    finally { state.localError = unsaved.size > 0; }
+  };
+  const putEntries = (entries) => new Promise((res, rej) => {
+    if (!idb) return rej(LOCAL_ERR);
     try {
-      const t = idb.transaction("docs", "readwrite"); const st = t.objectStore("docs");
+      const photos = entries.some((e) => isPhoto(e.path));
+      const t = idb.transaction(photos ? ["docs", "meta"] : ["docs"], "readwrite"); const st = t.objectStore("docs");
+      t.oncomplete = () => res();
+      t.onerror = () => rej(LOCAL_ERR); t.onabort = () => rej(LOCAL_ERR);
       entries.forEach((e) => { const { remote, ...rest } = e; st.put(clone(rest)); });
-      t.oncomplete = () => res(); t.onerror = () => res(); t.onabort = () => res();
-    } catch (e) { res(); }
+      if (photos) { const l = []; map.forEach((e, p) => { if (e.dirty && isPhoto(p)) l.push(p); }); t.objectStore("meta").put(l, "photosDirty"); }
+    } catch (e) { rej(LOCAL_ERR); }
   });
+  /* depois que a nuvem já confirmou: falha local não perde dado, só fica o aviso */
+  const saveSoft = async (entries) => { try { await saveEntries(entries); return true; } catch (e) { changed(); return false; } };
   const saveMeta = () => new Promise((res) => {
     if (!idb) return res();
     try { const t = idb.transaction("meta", "readwrite"); t.objectStore("meta").put(clone(meta), "meta"); t.oncomplete = () => res(); t.onerror = () => res(); } catch (e) { res(); }
   });
 
   /* ---------- estado e avisos ---------- */
-  const state = { online: navigator.onLine, syncing: false, error: null, needLogin: false, lastSync: null };
+  const state = { online: navigator.onLine, syncing: false, error: null, needLogin: false, lastSync: null, localError: false };
   const pendingCount = () => { let n = 0; map.forEach((e) => { if (e.dirty) n++; }); return n; };
   function changed() { try { if (window.App && window.App.updateSync) window.App.updateSync(); } catch (e) {} }
   window.CV_CLOUD = {
@@ -2728,6 +2764,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
     pending: pendingCount,
     label() {
       const n = pendingCount();
+      if (state.localError) return { cls: "error", txt: n ? "Não gravou no aparelho · não feche" : "Aparelho sem espaço · salvo na nuvem" };
       if (state.needLogin) return { cls: "error", txt: "Entre de novo para sincronizar" };
       if (!state.online) return { cls: "offline", txt: n ? `Sem internet · ${n} para enviar` : "Sem internet · salvo no aparelho" };
       if (state.error) return { cls: "error", txt: "Erro ao sincronizar" };
@@ -2738,7 +2775,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
   };
 
   /* ---------- assinaturas (o app e o módulo de solo escutam mudanças) ---------- */
-  const subs = new Set();
+  const subs = new Set(); const early = new Map();   // mudanças que chegam antes de a tela começar a escutar
   const parentOf = (p) => p.slice(0, p.lastIndexOf("/"));
   const exists = (e) => !!e && !e.deleted && e.data != null;
   const snapOf = (e, path, pending) => ({ id: path.split("/").pop(), exists: exists(e), data: () => (exists(e) ? clone(e.data) : undefined),
@@ -2751,6 +2788,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
   }
   function emit(paths, pending) {
     if (!paths.length) return;
+    paths.forEach((p) => { const c = parentOf(p); for (const s of subs) if (s.col === c) return; if (!isPhoto(p)) { if (!early.has(c)) early.set(c, new Set()); early.get(c).add(p); } });
     subs.forEach((s) => {
       const mine = paths.filter((p) => parentOf(p) === s.col);
       if (!mine.length) return;
@@ -2761,26 +2799,62 @@ form.per-ha .v2-hrow{margin:0 0 6px}
   }
 
   /* ---------- escrita local ---------- */
+  async function readPhoto(path) {
+    const e = map.get(path) || await idbGet("docs", path);
+    if (e && exists(e)) return e;
+    if (e && e.dirty) return null;
+    let row; try { row = await fetchRow(path); } catch (er) { return null; }
+    if (!row || row.deleted) return null;
+    const n = { path, data: row.data, deleted: false, rev: row.updated_at, base: null, baseDeleted: false, dirty: false, lv: 0 };
+    await saveSoft([n]); return n;
+  }
   async function writeLocal(path, data, deleted) {
     let e = map.get(path);
+    if (!e && isPhoto(path)) { e = await idbGet("docs", path); if (e) map.set(path, e); }
     if (!e) { e = { path, data: null, deleted: true, rev: null, base: null, baseDeleted: true, dirty: false, lv: 0 }; map.set(path, e); }
     e.data = deleted ? null : clone(data); e.deleted = !!deleted; e.dirty = true; e.lv = (e.lv || 0) + 1;
-    await saveEntries([e]);
+    let saved = true;
+    try { await saveEntries([e]); } catch (er) { saved = false; }
     emit([path], true);
-    changed(); schedule(600);
+    changed();
+    if (!saved) {          // o aparelho não gravou: só vale se a nuvem confirmar agora
+      if (navigator.onLine) { await cycle(); if (e.dirty) await cycle(); }
+      if (e.dirty) throw LOCAL_ERR;
+      return;
+    }
+    schedule(600);
   }
 
   /* ---------- mescla linha a linha ---------- */
   const isChunk = (o) => o && typeof o === "object" && o.rows && typeof o.rows === "object" && !Array.isArray(o.rows);
+  /* Nestas tabelas dois aparelhos podem mudar campos diferentes da mesma ficha e os dois valem.
+     Cotações e vendas ficam de fora: total e itens precisam vir juntos do mesmo aparelho. */
+  const BY_FIELD = new Set(["clients", "farms", "fields", "crop_cycles", "products", "needs", "visits", "photos", "tasks", "notes", "goals", "settings", "documents"]);
+  const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function mergeRow(mine, base, theirs) {
+    const out = clone(theirs);
+    new Set([...Object.keys(base), ...Object.keys(mine)]).forEach((k) => {
+      if (same(mine[k], base[k])) return;
+      if (k === "updated_at" && String(theirs[k] || "") > String(mine[k] || "")) return;
+      if (k === "values" && isObj(mine[k]) && isObj(base[k]) && isObj(theirs[k])) { out[k] = mergeRow(mine[k], base[k], theirs[k]); return; }
+      if (mine[k] === undefined) delete out[k]; else out[k] = clone(mine[k]);
+    });
+    return out;
+  }
   function merge(e, theirs, theirsDel) {
     if (e.deleted) return e.baseDeleted ? { data: theirs, deleted: theirsDel } : { data: null, deleted: true };
     if (theirsDel || theirs == null) return { data: e.data, deleted: false };
     if (isChunk(e.data) && isChunk(theirs)) {
-      const out = clone(theirs); const base = (isChunk(e.base) && e.base.rows) || {};
+      const out = clone(theirs); const base = (isChunk(e.base) && e.base.rows) || {}; const t = e.data.t;
       const ids = new Set([...Object.keys(base), ...Object.keys(e.data.rows)]);
       ids.forEach((id) => {
-        const m = e.data.rows[id];
-        if (JSON.stringify(m) !== JSON.stringify(base[id])) { if (m === undefined) delete out.rows[id]; else out.rows[id] = clone(m); }
+        const m = e.data.rows[id], b = base[id], o = out.rows[id];
+        if (same(m, b)) return;
+        if (m === undefined) delete out.rows[id];
+        else if (t === "counters" && o) out.rows[id] = { ...clone(m), value: Math.max(Number(m.value) || 0, Number(o.value) || 0) };
+        else if (BY_FIELD.has(t) && isObj(b) && isObj(o)) out.rows[id] = mergeRow(m, b, o);
+        else out.rows[id] = clone(m);
       });
       Object.keys(e.data).forEach((k) => { if (k !== "rows") out[k] = clone(e.data[k]); });
       return { data: out, deleted: false };
@@ -2806,6 +2880,11 @@ form.per-ha .v2-hrow{margin:0 0 6px}
           row = r && r[0];
           if (!row) { const cur = await fetchRow(e.path); e.remote = cur ? { data: cur.data, deleted: cur.deleted, rev: cur.updated_at } : { data: null, deleted: true, rev: null }; continue; }
         } else {
+          if (m.deleted && isPhoto(e.path) && !e.checked) {   // foto que nunca foi baixada aqui: descobre a versão da nuvem antes de apagar
+            const cur = await fetchRow(e.path); e.checked = true;
+            if (cur && !cur.deleted) { e.base = cur.data; e.baseDeleted = false; e.rev = cur.updated_at; e.remote = null; }
+            continue;
+          }
           if (m.deleted) { row = { data: null, deleted: true, updated_at: null }; }
           else {
             try {
@@ -2821,21 +2900,31 @@ form.per-ha .v2-hrow{margin:0 0 6px}
       const incorporated = JSON.stringify(m.data) !== JSON.stringify(e.data) || m.deleted !== e.deleted;
       e.base = clone(m.data); e.baseDeleted = m.deleted; e.rev = row.updated_at || null; e.remote = null;
       if (e.lv === lv) { e.data = clone(m.data); e.deleted = m.deleted; e.dirty = false; }
-      await saveEntries([e]);
+      delete e.checked;
+      if (isPhoto(e.path)) e.base = null;                    // não guarda a foto duas vezes
+      await saveSoft([e]);
       if (incorporated && e.lv === lv) emit([e.path], false);
+      if (isPhoto(e.path) && !e.dirty) map.delete(e.path);
       return;
     }
     throw { code: "server", message: "Conflito persistente ao sincronizar" };
   }
   async function push() {
     const list = []; map.forEach((e) => { if (e.dirty) list.push(e); });
-    for (const e of list) await pushOne(e);
+    let fail = null;
+    for (const e of list) {
+      try { await pushOne(e); }
+      catch (er) { if (er && (er.code === "offline" || er.code === "revoked")) throw er; fail = er; console.error("envio", e.path, er); }   // um registro com erro não segura os outros
+    }
+    return fail;
   }
+  let cursor = null, gap = false;      // gap: algo não coube no aparelho; o ponto salvo não avança, para baixar de novo ao reabrir
   async function pull() {
-    const since = meta.cursor ? new Date(Date.parse(meta.cursor) - 15000).toISOString() : null;
-    let offset = 0, maxTs = meta.cursor; const touched = []; const save = [];
+    const from = cursor || meta.cursor;
+    let since = from ? new Date(Date.parse(from) - 15000).toISOString() : null;
+    let offset = 0, maxTs = from; const touched = new Set(); const save = [];
     for (;;) {
-      const q = `cv_docs?${ROWSEL}${since ? "&updated_at=gte." + enc(since) : ""}&order=updated_at.asc,path.asc&limit=500&offset=${offset}`;
+      const q = `cv_docs?${ROWSEL}&path=not.like.${enc("data/users/" + sess.user.id + "/media/files/photo-*")}${since ? "&updated_at=gte." + enc(since) : ""}&order=updated_at.asc,path.asc&limit=500&offset=${offset}`;
       const rows = await rest("GET", q) || [];
       rows.forEach((r) => {
         if (!maxTs || r.updated_at > maxTs) maxTs = r.updated_at;
@@ -2844,15 +2933,18 @@ form.per-ha .v2-hrow{margin:0 0 6px}
         if (!e) { e = { path: r.path, lv: 0 }; map.set(r.path, e); }
         if (e.dirty) { e.remote = { data: r.data, deleted: r.deleted, rev: r.updated_at }; return; }
         Object.assign(e, { data: r.deleted ? null : r.data, deleted: !!r.deleted, rev: r.updated_at, base: r.deleted ? null : r.data, baseDeleted: !!r.deleted, dirty: false, remote: null });
-        touched.push(r.path); save.push(e);
+        touched.add(r.path); save.push(e);
       });
       if (rows.length < 500) break;
-      offset += rows.length;
+      // continua a partir da última linha lida: se algo mudar no meio, nenhuma linha é pulada
+      const last = rows[rows.length - 1].updated_at;
+      if (last === since) offset += rows.length; else { since = last; offset = rows.filter((r) => r.updated_at === last).length; }
     }
-    await saveEntries(save);
-    if (maxTs !== meta.cursor) { meta.cursor = maxTs; await saveMeta(); }
-    emit(touched, false);
-    return touched.length;
+    if (!(await saveSoft(save))) gap = true;
+    cursor = maxTs;
+    if (!gap && maxTs !== meta.cursor) { meta.cursor = maxTs; await saveMeta(); }
+    emit([...touched], false);
+    return touched.size;
   }
   let running = null, timer = null;
   async function cycle(force) {
@@ -2860,7 +2952,8 @@ form.per-ha .v2-hrow{margin:0 0 6px}
     if (!sess || state.needLogin) return;
     running = (async () => {
       state.syncing = true; changed();
-      try { await push(); await pull(); if (pendingCount()) await push(); state.error = null; state.online = true; state.lastSync = Date.now(); }
+      try { let bad = await push(); await pull(); if (pendingCount()) bad = await push(); state.online = true; if (bad) throw bad; state.error = null; state.lastSync = Date.now();
+        if (unsaved.size) { const l = [...unsaved].map((p) => map.get(p)).filter(Boolean); if (l.length) await saveSoft(l); else { unsaved.clear(); state.localError = false; } } }
       catch (e) {
         if (e && e.code === "offline") state.online = false;
         else if (e && e.code === "revoked") state.needLogin = true;
@@ -2872,6 +2965,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(() => cycle(), ms); }
   setInterval(() => { if (!document.hidden) cycle(); }, 15000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) cycle(); });
+  window.addEventListener("beforeunload", (ev) => { if (state.localError && pendingCount()) { ev.preventDefault(); ev.returnValue = ""; } });
   window.addEventListener("online", () => { state.online = true; cycle(); });
   window.addEventListener("offline", () => { state.online = false; changed(); });
 
@@ -2913,30 +3007,51 @@ form.per-ha .v2-hrow{margin:0 0 6px}
       if (!e) { e = { path: p, data: null, deleted: true, rev: null, base: null, baseDeleted: true, lv: 0 }; map.set(p, e); }
       e.data = clone(body); e.deleted = false; e.dirty = true; e.lv = (e.lv || 0) + 1;
     }
-    await saveEntries(add.map(([p]) => map.get(p)));
+    if (!(await saveSoft(add.map(([p]) => map.get(p))))) return;
     meta.migrated = true; meta.migratedCount = add.length; await saveMeta();
   }
 
   /* ---------- faixa de numeração deste aparelho ---------- */
+  const devName = () => { const ua = navigator.userAgent;
+    return /iPad/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "Mac" : "Computador"; };
+  /* grava direto na nuvem só se ninguém mudou antes (rev) ou se a linha não existe */
+  async function cas(path, data, rev) {
+    let row = null;
+    try {
+      const r = rev ? await rest("PATCH", `cv_docs?path=eq.${enc(path)}&updated_at=eq.${enc(rev)}&${ROWSEL}`, { data, deleted: false }, "return=representation")
+        : await rest("POST", `cv_docs?${ROWSEL}`, { path, data, deleted: false }, "return=representation");
+      row = r && r[0];
+    } catch (e) { if (e.code !== "conflict") throw e; }
+    if (!row) return false;
+    const e = { path, data: row.data, deleted: false, rev: row.updated_at, base: row.data, baseDeleted: false, dirty: false, remote: null, lv: 0 };
+    map.set(path, e); await saveSoft([e]); return true;
+  }
+  /* Cada aparelho tem uma faixa só dele (0–9), confirmada na nuvem: dois aparelhos nunca criam o mesmo número. */
   async function claimSlot(uid) {
-    if (meta.slot == null) {
-      const col = "data/users/" + uid + "/devices";
-      const used = new Set(listCol(col).map((d) => Number(String(d.id).replace("s", ""))));
-      let k = 0; while (used.has(k) && k < 10) k++;
-      if (k >= 10) k = Math.floor(Math.random() * 10);
-      const ua = navigator.userAgent;
-      const nome = /iPad/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "Mac" : "Computador";
-      await writeLocal(col + "/s" + k, { slot: k, aparelho: nome, desde: new Date().toISOString() }, false);
-      meta.slot = k; await saveMeta();
+    const col = "data/users/" + uid + "/devices", nowIso = new Date().toISOString();
+    if (!meta.dev) { meta.dev = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); await saveMeta(); }
+    const mine = (k, old) => ({ slot: k, aparelho: devName(), desde: (old && old.desde) || nowIso, visto: nowIso, dev: meta.dev });
+    const take = async (k) => { meta.slot = k; window.CV_ID_SLOT = k; await saveMeta(); };
+    for (let tries = 0; tries < 6; tries++) {
+      if (meta.slot != null) {
+        const row = await fetchRow(col + "/s" + meta.slot); const d = row && !row.deleted ? row.data : null;
+        if (d && d.dev === meta.dev && Date.now() - Date.parse(d.visto || 0) < 864e5) return;
+        if (!d || !d.dev || d.dev === meta.dev) { if (await cas(col + "/s" + meta.slot, mine(meta.slot, d), row && row.updated_at)) return; continue; }
+      }
+      const rows = await rest("GET", `cv_docs?${ROWSEL}&path=like.${enc(col + "/s*")}`) || [];
+      const by = new Map(rows.map((r) => [Number(r.path.split("/s").pop()), r]));
+      let k = 0; while (k < 10 && by.has(k) && !by.get(k).deleted) k++;
+      if (k > 9) k = [...by.keys()].filter((x) => x >= 0 && x < 10).sort((a, b) => { const v = (x) => { const d = by.get(x).data || {}; return d.visto || d.desde || ""; }; return v(a) < v(b) ? -1 : 1; })[0];   // reaproveita o aparelho parado há mais tempo
+      if (await cas(col + "/s" + k, mine(k), by.has(k) ? by.get(k).updated_at : null)) { await take(k); return; }
     }
-    window.CV_ID_SLOT = meta.slot;
+    if (meta.slot == null) throw { code: "server", message: "Não foi possível registrar este aparelho. Tente de novo." };
   }
 
   /* ---------- contrato de dados usado pelo app (mesmo do Claude) ---------- */
   function docRef(path) {
     return {
       id: path.split("/").pop(), path,
-      async get() { return snapOf(map.get(path), path); },
+      async get() { return snapOf(isPhoto(path) ? await readPhoto(path) : map.get(path), path); },
       async set(body) { await writeLocal(path, body, false); },
       async update(body) { const cur = map.get(path); await writeLocal(path, { ...(exists(cur) ? cur.data : {}), ...body }, false); },
       async delete() { await writeLocal(path, null, true); },
@@ -2952,8 +3067,9 @@ form.per-ha .v2-hrow{margin:0 0 6px}
       async get() { const docs = listCol(col, filter); return { docs, size: docs.length, empty: !docs.length, docChanges: () => [], metadata: { fromCache: false, hasPendingWrites: false } }; },
       onSnapshot(next, error) {
         const s = { col, filter, next, error }; subs.add(s);
-        const docs = listCol(col, filter);
-        setTimeout(() => { if (subs.has(s)) next({ docs, size: docs.length, empty: !docs.length, docChanges: () => [], metadata: { fromCache: false, hasPendingWrites: false } }); }, 0);
+        const seen = [...(early.get(col) || [])]; early.delete(col);
+        setTimeout(() => { if (!subs.has(s)) return; const docs = listCol(col, filter); next({ docs, size: docs.length, empty: !docs.length,
+          docChanges: () => seen.map((p) => ({ type: exists(map.get(p)) ? "modified" : "removed", doc: snapOf(map.get(p), p), oldIndex: -1, newIndex: -1 })), metadata: { fromCache: false, hasPendingWrites: false } }); }, 0);
         return () => subs.delete(s);
       },
     };
@@ -2983,7 +3099,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
     if (!sess) throw { code: "offline" };
     if (sess.expires_at - 60 < Date.now() / 1000) { try { await refresh(); } catch (e) { throw { code: "offline" }; } }
     const url = API + "/storage/v1/object/" + (method === "GET" ? "authenticated/" : "") + BUCKET + "/" + path.split("/").map(enc).join("/");
-    const go = () => fetch(url, { method, headers: { apikey: KEY, Authorization: "Bearer " + sess.access_token, ...(ctype ? { "Content-Type": ctype, "x-upsert": "true", "cache-control": "max-age=31536000" } : {}) }, body });
+    const go = () => tfetch(url, { method, headers: { apikey: KEY, Authorization: "Bearer " + sess.access_token, ...(ctype ? { "Content-Type": ctype, "x-upsert": "true", "cache-control": "max-age=31536000" } : {}) }, body }, 180000);
     let r;
     try { r = await go(); } catch (e) { throw { code: "offline" }; }
     if (r.status === 401) { try { await refresh(); r = await go(); } catch (e) { throw { code: "offline" }; } }
@@ -3023,20 +3139,43 @@ form.per-ha .v2-hrow{margin:0 0 6px}
 
   /* ---------- abertura ---------- */
   async function start() {
-    idb = await openIdb(sess.user.id);
-    (await idbAll("docs")).forEach((e) => map.set(e.path, e));
+    if (!idb) idb = await openIdb(sess.user.id);
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}   // pede para o aparelho não limpar os dados
+    const local = await loadDocs(sess.user.id);
+    (local || []).forEach((e) => { if (!map.has(e.path)) map.set(e.path, e); });
     meta = (await idbGet("meta", "meta")) || { cursor: null, migrated: false };
+    if (!local) { meta.cursor = null; state.localError = true; }          // não deu para ler o aparelho: baixa tudo da nuvem
     window.CV_SERVER.email = sess.user.email; window.CV_SERVER.name = sess.user.name;
+    const first = !meta.cursor && !map.size;
+    if (first && !navigator.onLine) throw { code: "offline", message: "Sem internet. Conecte-se para carregar seus dados neste aparelho." };
     if (navigator.onLine) {
-      const first = !meta.cursor;
-      const work = (async () => { try { await pull(); state.online = true; } catch (e) { if (e && e.code === "offline") state.online = false; } })();
-      if (first) await work; else await Promise.race([work, new Promise((r) => setTimeout(r, 4000))]);
+      const work = pull().then(() => { state.online = true; return null; }, (e) => { if (e && e.code === "offline") state.online = false; return e || { code: "server" }; });
+      if (first) {        // nunca abre vazio por causa de uma falha: pareceria que os dados sumiram
+        const er = await work;
+        if (er) throw { code: er.code, message: er.code === "offline" ? "A internet falhou ao carregar seus dados. Tente de novo." : "A nuvem não respondeu agora. Seus dados não foram alterados. Tente de novo em instantes." };
+      } else await Promise.race([work, new Promise((r) => setTimeout(r, 4000))]);
     } else state.online = false;
     await migrate(sess.user.id);
-    await claimSlot(sess.user.id);
+    window.CV_ID_SLOT = meta.slot == null ? undefined : meta.slot;
+    if (meta.slot == null) await claimSlot(sess.user.id); else claimSlot(sess.user.id).catch(() => {});
     resolveReady();
     schedule(1500);
   }
+  function retryScreen(er) {
+    document.getElementById("root").innerHTML = `<div class="auth"><div class="card"><h2>Não foi possível carregar seus dados</h2><p>${esc((er && er.message) || "Tente de novo.")}</p><button type="button" class="btn primary" id="cv-retry">Tentar de novo</button></div></div>`;
+    document.getElementById("cv-retry").onclick = () => location.reload();
+  }
+  /* fotos recentes: baixa aos poucos, com internet, para abrir a visita no campo sem sinal (não ocupa memória) */
+  async function prefetchPhotos() {
+    const B = window.Backend; if (!B || !B.store || !idb || !navigator.onLine || state.localError || !sess) return;
+    const lim = new Date(Date.now() - 60 * 864e5).toISOString(), pre = "data/users/" + sess.user.id + "/media/files/photo-";
+    for (const p of B.filter("photos", (x) => (x.created_at || "") >= lim)) {
+      if (!navigator.onLine || state.localError) return;
+      if (document.hidden) return;
+      try { if (!(await reqP(idb.transaction("docs").objectStore("docs").count(pre + p.id)))) await readPhoto(pre + p.id); } catch (e) { return; }
+    }
+  }
+  setTimeout(prefetchPhotos, 20000); setInterval(prefetchPhotos, 10 * 60000);
   function loginScreen() {
     let mode = "login";
     const render = (err, keep = {}) => {
@@ -3079,7 +3218,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
     };
     render();
   }
-  function boot() { if (sess && sess.user) start(); else loginScreen(); }
+  function boot() { if (sess && sess.user) start().catch((e) => { console.error(e); retryScreen(e); }); else loginScreen(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
@@ -3474,8 +3613,18 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const S = (B.store = { t: {}, maxId: {}, dirty: new Set(), dirtyRows: new Map(), journal: null, db: null, base: null, media: null, pendingWrites: 0, mem: false, lastError: null });
   TABLES.forEach((t) => { S.t[t] = new Map(); S.maxId[t] = 0; });
   const ck = (table, id) => `${table}~${Math.floor(id / CHUNK)}`;
-  const mark = (table, id) => { const k = ck(table, id); S.dirty.add(k); if (!S.dirtyRows.has(k)) S.dirtyRows.set(k, new Set()); S.dirtyRows.get(k).add(id); };
-  B.markDirty = mark;
+  const mark = (table, id) => { touch(table); const k = ck(table, id); S.dirty.add(k); if (!S.dirtyRows.has(k)) S.dirtyRows.set(k, new Set()); S.dirtyRows.get(k).add(id); };
+  B.markDirty = (table, id) => { mark(table, id); };
+  /* índice por campo (ex.: itens de uma venda): evita varrer a tabela inteira a cada consulta */
+  const ver = {}, idx = {}; const touch = (t) => { ver[t] = (ver[t] || 0) + 1; };
+  B.by = (table, field, value) => {
+    const k = table + "." + field, m = S.t[table]; let i = idx[k];
+    if (!i || i.v !== ver[table] || i.m !== m) {
+      i = idx[k] = { v: ver[table], m, g: new Map() };
+      for (const r of m.values()) { const g = i.g.get(r[field]); if (g) g.push(r); else i.g.set(r[field], [r]); }
+    }
+    return (i.g.get(value) || []).slice();
+  };
 
   B.all = (table) => Array.from(S.t[table].values());
   B.get = (table, id) => S.t[table].get(Number(id)) || null;
@@ -3521,6 +3670,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const notify = () => { try { B.onSync && B.onSync(); } catch (e) { /* ignora */ } };
   window.addEventListener("online", notify); window.addEventListener("offline", notify);
   function applyRemote(table, n, rows) {
+    touch(table);
     const lo = n * CHUNK, hi = lo + CHUNK;
     const pending = S.dirtyRows.get(`${table}~${n}`) || new Set();
     for (const id of Array.from(S.t[table].keys())) if (id >= lo && id < hi && !pending.has(id) && !(id in rows)) S.t[table].delete(id);
@@ -3576,11 +3726,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   };
 
   B.loadFromDb = async function (db, uid) {
-    S.db = db;
+    S.db = db; S.uid = uid;
     S.base = db.doc("data/users/" + uid + "/store").collection("chunks");
     S.media = db.doc("data/users/" + uid + "/media").collection("files");
     const add = (d) => {
       const body = d.data(); if (!body || !body.t || !S.t[body.t]) return;
+      touch(body.t);
       Object.values(body.rows || {}).forEach((r) => { S.t[body.t].set(r.id, r); if (r.id > S.maxId[body.t]) S.maxId[body.t] = r.id; });
       lastWritten[d.id] = JSON.stringify(body.rows || {});
     };
@@ -3597,14 +3748,16 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   B.putMedia = async (key, dataUrl) => {
     if (S.mem || !S.media) { (S.memMedia = S.memMedia || {})[key] = dataUrl; return; }
     await retry(() => S.media.doc(key).set({ data: dataUrl }));
+    delete mediaCache[key];
   };
-  const mediaCache = {};
+  const mediaCache = {}, mediaKeep = [];
+  const remember = (key, v) => { if (!(key in mediaCache)) mediaKeep.push(key); mediaCache[key] = v; while (mediaKeep.length > 24) delete mediaCache[mediaKeep.shift()]; };
   B.getMedia = async (key) => {
     if (mediaCache[key]) return mediaCache[key];
     if (S.mem || !S.media) return (S.memMedia || {})[key] || null;
     const snap = await retry(() => S.media.doc(key).get());
     const v = snap.exists ? snap.data().data : null;
-    if (v) mediaCache[key] = v;
+    if (v) remember(key, v);
     return v;
   };
   B.delMedia = async (key) => { delete mediaCache[key]; if (S.mem || !S.media) { if (S.memMedia) delete S.memMedia[key]; return; } await retry(() => S.media.doc(key).delete()); };
@@ -3648,7 +3801,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       S.journal = null;
       if (S.dirty.size) {
         try { await B.flush(); }
-        catch (e) { console.error(e); throw new ApiError(503, e.code === "quota_exceeded" ? "Espaço de armazenamento cheio. Exporte um backup e remova dados antigos." : "A alteração ficou neste aparelho, mas não foi salva na nuvem ainda. Verifique a internet: o sistema tenta de novo sozinho."); }
+        catch (e) { console.error(e); throw new ApiError(503, e.code === "local" ? "ATENÇÃO: este aparelho não conseguiu gravar (memória cheia ou bloqueada). O registro está só na tela: não feche o app nem cadastre de novo. Conecte à internet para ele ir para a nuvem e libere espaço no aparelho." : e.code === "quota_exceeded" ? "Espaço de armazenamento cheio. Exporte um backup e remova dados antigos." : "A alteração ficou neste aparelho, mas não foi salva na nuvem ainda. Verifique a internet: o sistema tenta de novo sozinho."); }
       }
       return out === undefined ? null : JSON.parse(JSON.stringify(out));
     }
@@ -3678,10 +3831,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   B.audit = (entity, entityId, action, details) => B.insert("audit_log", { entity, entity_id: entityId ?? null, action, details: details === undefined || details === null ? null : JSON.stringify(details), created_at: B.nowIso() });
   B.nextNumber = (name, prefix) => {
     const year = Number(B.todayIso().slice(0, 4));
-    const c = B.find("counters", (r) => r.name === name && r.year === year);
-    let value;
-    if (c) { value = c.value + 1; B.update("counters", c.id, { value }); } else { value = 1; B.insert("counters", { name, year, value }); }
-    return `${prefix}-${year}-${String(value).padStart(4, "0")}`;
+    /* cada aparelho tem a própria sequência: o primeiro segue 0001, 0002…; os outros usam uma letra (B0001, C0001…) */
+    const slot = Number(window.CV_ID_SLOT) || 0, letter = slot ? "ABCDEFGHIJ"[slot] : "", key = slot ? name + "@" + slot : name;
+    const c = B.find("counters", (r) => r.name === key && r.year === year);
+    const table = name === "sale" ? "sales" : "quotes"; let value = c ? c.value : 0, number;
+    do { value++; number = `${prefix}-${year}-${letter}${String(value).padStart(4, "0")}`; } while (B.by(table, "number", number).length);
+    if (c) B.update("counters", c.id, { value }); else B.insert("counters", { name: key, year, value });
+    return number;
   };
   B.owned = (table, id, what = "Registro", allowDeleted = false) => {
     const r = id === null || id === undefined ? null : B.get(table, id);
@@ -3879,16 +4035,16 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   function timeline(clientId) {
     const ev = [];
-    B.filter("visits", (v) => v.client_id === clientId).forEach((v) => ev.push({ type: "visita", date: v.done_date || v.planned_date, id: v.id,
+    B.by("visits", "client_id", clientId).forEach((v) => ev.push({ type: "visita", date: v.done_date || v.planned_date, id: v.id,
       title: v.status === "realizada" ? "Visita realizada" : v.status === "cancelada" ? "Visita cancelada" : "Visita agendada" + (v.date_is_estimate ? " (estimada)" : ""),
       text: v.observations || v.objective, status: v.status }));
-    B.filter("quotes", (q) => q.client_id === clientId).forEach((q) => ev.push({ type: "cotacao", date: q.issue_date, id: q.id, title: `Cotação ${q.number} v${q.version}`, status: q.status, amount_cents: q.total_cents, text: q.notes }));
-    B.filter("sales", (s) => s.client_id === clientId).forEach((s) => {
+    B.by("quotes", "client_id", clientId).forEach((q) => ev.push({ type: "cotacao", date: q.issue_date, id: q.id, title: `Cotação ${q.number} v${q.version}`, status: q.status, amount_cents: q.total_cents, text: q.notes }));
+    B.by("sales", "client_id", clientId).forEach((s) => {
       ev.push({ type: "venda", date: s.closed_date, id: s.id, title: `Venda ${s.number}`, status: s.status, amount_cents: s.total_cents });
       if (s.post_sale_date) ev.push({ type: "pos_venda", date: s.post_sale_date, id: s.id, title: `Pós-venda ${s.number}`, text: s.post_sale_notes });
     });
     B.filter("tasks", (t) => t.client_id === clientId).forEach((t) => ev.push({ type: "tarefa", date: t.due_date || t.created_at.slice(0, 10), id: t.id, title: t.title, status: t.done_at ? "concluída" : "pendente", text: t.notes }));
-    B.filter("photos", (p) => p.client_id === clientId).forEach((p) => ev.push({ type: "foto", date: p.created_at.slice(0, 10), id: p.id, visit_id: p.visit_id, title: "Foto", text: p.caption }));
+    B.by("photos", "client_id", clientId).forEach((p) => ev.push({ type: "foto", date: p.created_at.slice(0, 10), id: p.id, visit_id: p.visit_id, title: "Foto", text: p.caption }));
     B.filter("notes", (n) => n.client_id === clientId).forEach((n) => ev.push({ type: n.kind, date: n.date, id: n.id, title: { contato: "Contato", pos_venda: "Pós-venda" }[n.kind] || "Observação", text: n.text }));
     B.filter("needs", (n) => n.client_id === clientId).forEach((n) => ev.push({ type: "necessidade", date: n.created_at.slice(0, 10), id: n.id, title: "Necessidade identificada", text: n.description, status: n.status }));
     ev.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
@@ -3904,11 +4060,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (q) items = items.filter((c) => B.likeMatch(q, c.name, c.property_name, c.phone, c.city, c.document));
     if (city) items = items.filter((c) => c.city === city);
     items = items.sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" })).slice(0, 500).map((c) => ({
-      ...c, open_quotes: B.filter("quotes", (x) => x.client_id === c.id && x.is_current && OPEN.includes(x.status)).length,
-      last_visit: B.filter("visits", (v) => v.client_id === c.id && v.status === "realizada").map((v) => v.done_date || "").sort().pop() || null,
-      next_visit: B.filter("visits", (v) => v.client_id === c.id && v.status === "agendada" && v.planned_date >= B.todayIso()).map((v) => v.planned_date).sort()[0] || null,
-      sales_cents: B.filter("sales", (x) => x.client_id === c.id && x.status === "ativa").reduce((a, x) => a + B.saleNet(x), 0),
-      open_cents: B.filter("quotes", (x) => x.client_id === c.id && x.is_current && OPEN.includes(x.status)).reduce((a, x) => a + x.total_cents, 0) }));
+      ...c, open_quotes: B.by("quotes", "client_id", c.id).filter((x) => x.is_current && OPEN.includes(x.status)).length,
+      last_visit: B.by("visits", "client_id", c.id).filter((v) => v.status === "realizada").map((v) => v.done_date || "").sort().pop() || null,
+      next_visit: B.by("visits", "client_id", c.id).filter((v) => v.status === "agendada" && v.planned_date >= B.todayIso()).map((v) => v.planned_date).sort()[0] || null,
+      sales_cents: B.by("sales", "client_id", c.id).filter((x) => x.status === "ativa").reduce((a, x) => a + B.saleNet(x), 0),
+      open_cents: B.by("quotes", "client_id", c.id).filter((x) => x.is_current && OPEN.includes(x.status)).reduce((a, x) => a + x.total_cents, 0) }));
     const cities = [...new Set(B.filter("clients", (c) => !c.deleted_at && c.city).map((c) => c.city))].sort();
     return { items, cities };
   });
@@ -3923,9 +4079,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const c = { ...B.owned("clients", B.param(req, "id"), "Cliente") };
     const [farms, physical, seasons] = B.areaSummary(c.id);
     Object.assign(c, { farms, physical_area_ha: physical, seasons, timeline: timeline(c.id) });
-    c.open_quotes = B.filter("quotes", (q) => q.client_id === c.id && q.is_current && OPEN.includes(q.status)).sort((a, b) => b.issue_date.localeCompare(a.issue_date));
+    c.open_quotes = B.by("quotes", "client_id", c.id).filter((q) => q.is_current && OPEN.includes(q.status)).sort((a, b) => b.issue_date.localeCompare(a.issue_date));
     c.needs = B.filter("needs", (n) => n.client_id === c.id && n.status === "aberta").sort((a, b) => b.created_at.localeCompare(a.created_at));
-    const sales = B.filter("sales", (s) => s.client_id === c.id && s.status === "ativa");
+    const sales = B.by("sales", "client_id", c.id).filter((s) => s.status === "ativa");
     c.sales_count = sales.length; c.sales_total_cents = sales.reduce((a, s) => a + s.total_cents, 0);
     return c;
   });
@@ -3984,7 +4140,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const cc = { ...B.owned("crop_cycles", B.param(req, "id"), "Safra") };
     const fl = B.get("fields", cc.field_id), fa = B.get("farms", fl.farm_id), c = B.get("clients", fa.client_id);
     Object.assign(cc, { field_name: fl.name, field_area: fl.area_ha, farm_id: fa.id, farm_name: fa.name, client_id: c.id, client_name: c.name });
-    cc.visits = B.filter("visits", (v) => v.crop_cycle_id === cc.id).sort((a, b) => (a.done_date || a.planned_date || "").localeCompare(b.done_date || b.planned_date || ""));
+    cc.visits = B.by("visits", "crop_cycle_id", cc.id).sort((a, b) => (a.done_date || a.planned_date || "").localeCompare(b.done_date || b.planned_date || ""));
     return cc;
   });
   route("PUT", "/api/cycles/{id}", (req) => {
@@ -4171,7 +4327,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return g.items;
   }
   const insertItems = (quoteId, items) => items.forEach((it, i) => { const row = { quote_id: quoteId }; ITEM_COLS.forEach((c) => (row[c] = it[c] === undefined ? null : it[c])); row.position = i + 1; B.insert("quote_items", row); });
-  const qItems = (qid) => B.filter("quote_items", (i) => i.quote_id === qid).sort((a, b) => a.position - b.position);
+  const qItems = (qid) => B.by("quote_items", "quote_id", qid).sort((a, b) => a.position - b.position);
 
   function headerValues(d, existing) {
     const clientId = B.intOrNone(d.client_id) || (existing && existing.client_id);
@@ -4222,7 +4378,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     q.client = { id: c.id, name: c.name, property_name: c.property_name, phone: c.phone, city: c.city, document: c.document };
     if (q.farm_id) { const f = B.get("farms", q.farm_id); q.farm = f ? { id: f.id, name: f.name, city: f.city } : null; }
     if (q.crop_cycle_id) { const cc = B.get("crop_cycles", q.crop_cycle_id); if (cc) { const fl = B.get("fields", cc.field_id); q.cycle = { id: cc.id, season: cc.season, crop: cc.crop, cultivar: cc.cultivar, planted_area_ha: cc.planted_area_ha, field_name: fl ? fl.name : "" }; } }
-    q.versions = B.filter("quotes", (x) => x.number === q.number).sort((a, b) => a.version - b.version)
+    q.versions = B.by("quotes", "number", q.number).sort((a, b) => a.version - b.version)
       .map((v) => ({ id: v.id, version: v.version, status: v.status, total_cents: v.total_cents, issue_date: v.issue_date, is_current: v.is_current, origin: v.origin, created_at: v.created_at }));
     const vids = new Set(q.versions.map((v) => v.id));
     q.sales = B.filter("sales", (s) => vids.has(s.quote_id)).sort((a, b) => a.id - b.id)
@@ -4356,7 +4512,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (qy.q) items = items.filter((q) => { const c = B.get("clients", q.client_id) || {}; return B.likeMatch(qy.q, q.number, c.name, c.property_name); });
     items.sort((a, b) => b.issue_date.localeCompare(a.issue_date) || b.id - a.id);
     const fdays = parseInt(B.settings().followup_days || 5, 10); const t = B.todayIso();
-    const out = items.slice(0, 500).map((q) => {
+    const out = items.map((q) => {
       const c = B.get("clients", q.client_id) || {};
       const flags = [];
       if (OPEN.includes(q.status)) {
@@ -4422,7 +4578,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (d.delivered) {
       const dl = B.insert("deliveries", { sale_id: w.sale_id, planned_date: null, done_date: B.dateIso(d.delivered_date, "Data da entrega") || closed, status: "realizada",
         notes: "Entregue antes do lançamento no sistema", occurrence: null, created_at: now() });
-      B.filter("sale_items", (si) => si.sale_id === w.sale_id).forEach((si) => B.insert("delivery_items", { delivery_id: dl.id, sale_item_id: si.id, quantity: si.quantity }));
+      B.by("sale_items", "sale_id", w.sale_id).forEach((si) => B.insert("delivery_items", { delivery_id: dl.id, sale_item_id: si.id, quantity: si.quantity }));
     }
     return { sale_id: w.sale_id, sale_number: w.sale_number, quote_id: r.id, total_cents: tot.total_cents };
   });
@@ -4505,24 +4661,25 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const B = window.Backend;
   const { ApiError, D, dstr, route } = B;
   const now = () => B.nowIso();
-  const sItems = (sid) => B.filter("sale_items", (i) => i.sale_id === sid).sort((a, b) => a.id - b.id);
+  const sItems = (sid) => B.by("sale_items", "sale_id", sid).sort((a, b) => a.id - b.id);
 
   B.itemBalances = (si) => {
     const qty = D(si.quantity);
     let delivered = 0n, planned = 0n;
-    B.filter("delivery_items", (di) => di.sale_item_id === si.id).forEach((di) => {
+    B.by("delivery_items", "sale_item_id", si.id).forEach((di) => {
       const d = B.get("deliveries", di.delivery_id); if (!d) return;
       if (d.status === "realizada") delivered += D(di.quantity); else if (d.status === "prevista") planned += D(di.quantity);
     });
     let rd = 0n, ru = 0n, amt = 0;
-    B.filter("sale_return_items", (r) => r.sale_item_id === si.id).forEach((r) => { if (r.was_delivered) rd += D(r.quantity); else ru += D(r.quantity); amt += r.amount_cents; });
+    B.by("sale_return_items", "sale_item_id", si.id).forEach((r) => { if (r.was_delivered) rd += D(r.quantity); else ru += D(r.quantity); amt += r.amount_cents; });
     const netQty = qty - rd - ru, deliveredNet = delivered - rd;
     return { quantity: dstr(qty), delivered: dstr(delivered), planned: dstr(planned), returned: dstr(rd + ru), returned_delivered: dstr(rd), net_quantity: dstr(netQty),
       delivered_net: dstr(deliveredNet), pending: dstr(netQty - deliveredNet), returned_cents: amt, net_total_cents: si.net_total_cents - amt };
   };
   B.saleNet = (s) => {
     if (s.status === "cancelada") return 0;
-    const rids = new Set(B.filter("sale_returns", (r) => r.sale_id === s.id).map((r) => r.id));
+    const rids = new Set(B.by("sale_returns", "sale_id", s.id).map((r) => r.id));
+    if (!rids.size) return s.total_cents;
     return s.total_cents - B.filter("sale_return_items", (ri) => rids.has(ri.return_id)).reduce((a, r) => a + r.amount_cents, 0);
   };
   const deliveryStatus = (s, items) => {
@@ -4542,11 +4699,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     s.returned_cents = s.status !== "cancelada" ? s.total_cents - s.net_cents : 0;
     const c = B.get("clients", s.client_id); s.client = { id: c.id, name: c.name, property_name: c.property_name, phone: c.phone, city: c.city, document: c.document };
     const names = Object.fromEntries(s.items.map((i) => [i.id, i]));
-    s.deliveries = B.filter("deliveries", (d) => d.sale_id === sid).sort((a, b) => (a.done_date || a.planned_date || "").localeCompare(b.done_date || b.planned_date || ""))
-      .map((d) => ({ ...d, items: B.filter("delivery_items", (di) => di.delivery_id === d.id).map((di) => ({ ...di, product_name: names[di.sale_item_id]?.product_name, unit: names[di.sale_item_id]?.unit })) }));
-    s.returns = B.filter("sale_returns", (r) => r.sale_id === sid).sort((a, b) => a.date.localeCompare(b.date))
-      .map((r) => ({ ...r, items: B.filter("sale_return_items", (x) => x.return_id === r.id).map((x) => ({ ...x, product_name: names[x.sale_item_id]?.product_name, unit: names[x.sale_item_id]?.unit })) }));
-    s.receipts = B.filter("receipts", (r) => r.sale_id === sid).sort((a, b) => a.date.localeCompare(b.date));
+    s.deliveries = B.by("deliveries", "sale_id", sid).sort((a, b) => (a.done_date || a.planned_date || "").localeCompare(b.done_date || b.planned_date || ""))
+      .map((d) => ({ ...d, items: B.by("delivery_items", "delivery_id", d.id).map((di) => ({ ...di, product_name: names[di.sale_item_id]?.product_name, unit: names[di.sale_item_id]?.unit })) }));
+    s.returns = B.by("sale_returns", "sale_id", sid).sort((a, b) => a.date.localeCompare(b.date))
+      .map((r) => ({ ...r, items: B.by("sale_return_items", "return_id", r.id).map((x) => ({ ...x, product_name: names[x.sale_item_id]?.product_name, unit: names[x.sale_item_id]?.unit })) }));
+    s.receipts = B.by("receipts", "sale_id", sid).sort((a, b) => a.date.localeCompare(b.date));
     s.received_cents = s.receipts.reduce((a, r) => a + r.amount_cents, 0);
     s.delivery_status = deliveryStatus(s, s.items);
     const q = B.get("quotes", s.quote_id); s.quote = q ? { id: q.id, number: q.number, version: q.version, status: q.status } : { id: s.quote_id, number: s.quote_number, version: s.quote_version };
@@ -4572,11 +4729,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (qy.to) items = items.filter((s) => s.closed_date <= B.dateIso(qy.to));
     if (qy.q) items = items.filter((s) => B.likeMatch(qy.q, s.number, (B.get("clients", s.client_id) || {}).name, s.quote_number));
     items.sort((a, b) => b.closed_date.localeCompare(a.closed_date) || b.id - a.id);
-    let out = items.slice(0, 500).map((s) => {
+    let out = items.map((s) => {
       const c = B.get("clients", s.client_id) || {};
       const its = sItems(s.id).map((i) => ({ balance: B.itemBalances(i) }));
       return { ...s, client_name: c.name, client_phone: c.phone || "", city: c.city, net_cents: B.saleNet(s), delivery_status: deliveryStatus(s, its),
-        received_cents: B.filter("receipts", (r) => r.sale_id === s.id).reduce((a, r) => a + r.amount_cents, 0) };
+        received_cents: B.by("receipts", "sale_id", s.id).reduce((a, r) => a + r.amount_cents, 0) };
     });
     if (qy.delivery) out = out.filter((x) => x.delivery_status === qy.delivery);
     return { items: out };
@@ -4662,7 +4819,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (s.status === "cancelada") return { ok: true, already: true };
     if (sItems(s.id).some((i) => D(B.itemBalances(i).delivered_net) > 0n)) throw new ApiError(409, "Há produtos entregues. Registre a devolução dos itens entregues antes de cancelar.");
     B.update("sales", s.id, { status: "cancelada", cancel_reason: reason, cancelled_at: B.dateIso(d.date) || B.todayIso() });
-    B.filter("deliveries", (x) => x.sale_id === s.id && x.status === "prevista").forEach((x) => B.update("deliveries", x.id, { status: "cancelada" }));
+    B.by("deliveries", "sale_id", s.id).filter((x) => x.status === "prevista").forEach((x) => B.update("deliveries", x.id, { status: "cancelada" }));
     B.audit("sale", s.id, "cancelada", { motivo: reason, total_cents: s.total_cents });
     return { ok: true };
   });
@@ -4720,7 +4877,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const d = req.body; const dl = B.owned("deliveries", B.param(req, "id"), "Entrega");
     if (dl.status !== "prevista") throw new ApiError(409, "Entrega não está prevista");
     const doneDate = B.dateIso(d.done_date, "Data da entrega", false);
-    const dis = B.filter("delivery_items", (di) => di.delivery_id === dl.id);
+    const dis = B.by("delivery_items", "delivery_id", dl.id);
     // parcial: quantidades realmente entregues por item; o restante pode continuar previsto
     const got = {};
     if (Array.isArray(d.items)) d.items.forEach((x) => { const id = B.intOrNone(x.delivery_item_id); if (id) got[id] = x.quantity; });
@@ -4802,7 +4959,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       vs.sort((a, b) => a.version - b.version);
       const cur = vs.find((v) => v.is_current) || vs[vs.length - 1];
       const ids = new Set(vs.map((v) => v.id));
-      const sales = B.filter("sales", (s) => ids.has(s.quote_id));
+      const sales = [...ids].flatMap((id) => B.by("sales", "quote_id", id));
       const active = sales.filter((s) => s.status === "ativa");
       if (active.length) {
         const d = active.map((s) => s.closed_date).sort()[0];
@@ -4949,7 +5106,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const s = B.get("sales", d.sale_id); if (!s || s.status !== "ativa") return; const c = clients[s.client_id] || {}; const late = d.planned_date < t;
       push("entregas", `delivery:${d.id}`, `${c.name || ""} · ${s.number}`, late ? `Entrega prevista atrasada (${B.br(d.planned_date)})` : `Entrega prevista para ${B.br(d.planned_date)}`, late ? "alta" : "normal", `#/vendas/${s.id}`);
     });
-    B.filter("sales", (s) => s.status === "ativa" && !B.find("deliveries", (d) => d.sale_id === s.id && d.status === "prevista")).forEach((s) => {
+    B.filter("sales", (s) => s.status === "ativa" && !B.by("deliveries", "sale_id", s.id).some((d) => d.status === "prevista")).forEach((s) => {
       const pend = sItems(s.id).reduce((a, it) => a + D(B.itemBalances(it).pending), 0n);
       if (pend > 0n) push("entregas", `sale-pend:${s.id}`, `${(clients[s.client_id] || {}).name || ""} · ${s.number}`, "Saldo a entregar sem previsão de entrega registrada", "normal", `#/vendas/${s.id}`);
     });
@@ -5015,7 +5172,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   /* ---------------- agenda ---------------- */
   B.replanCycle = (cycleId, planting) => {
     let moved = 0, kept = 0; const conflicts = [];
-    B.filter("visits", (v) => v.crop_cycle_id === cycleId && v.status === "agendada" && v.plan_step_id).forEach((v) => {
+    B.by("visits", "crop_cycle_id", cycleId).filter((v) => v.status === "agendada" && v.plan_step_id).forEach((v) => {
       const st = B.get("plan_steps", v.plan_step_id); if (!st) return;
       const nd = B.addDays(planting, st.days_after_planting);
       if (v.date_manually_set) {
@@ -5026,7 +5183,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       if (nd < B.todayIso()) { note = `Pelo novo plantio, '${st.name}' cairia em ${B.br(nd)}, data que já passou. Reagende ou cancele.`; conflicts.push({ visit_id: v.id, step: st.name, note }); }
       B.update("visits", v.id, { planned_date: nd, conflict_note: note, updated_at: now() }); moved++;
     });
-    const done = B.filter("visits", (v) => v.crop_cycle_id === cycleId && v.status === "realizada").length;
+    const done = B.by("visits", "crop_cycle_id", cycleId).filter((v) => v.status === "realizada").length;
     B.audit("crop_cycle", cycleId, "planejamento recalculado", { movidas: moved, mantidas: kept });
     return { moved, kept_manual: kept, preserved_done: done, conflicts };
   };
@@ -5062,7 +5219,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   });
   route("GET", "/api/visits/{id}", (req) => {
     const v = visitRow(B.owned("visits", B.param(req, "id"), "Visita"));
-    v.photos = B.filter("photos", (p) => p.visit_id === v.id).map((p) => ({ id: p.id, caption: p.caption, created_at: p.created_at }));
+    v.photos = B.by("photos", "visit_id", v.id).map((p) => ({ id: p.id, caption: p.caption, created_at: p.created_at }));
     v.tasks = B.filter("tasks", (t) => t.visit_id === v.id); v.needs = B.filter("needs", (n) => n.visit_id === v.id);
     if (v.crop_cycle_id) { const cc = B.get("crop_cycles", v.crop_cycle_id); v.cycle = cc; if (cc && cc.planting_date) v.dap = B.daysBetween(cc.planting_date, v.done_date || v.planned_date); }
     return v;
@@ -5089,7 +5246,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         observations: null, observed_stage: null, conclusion: null, next_followup_date: null, conflict_note: null, created_at: now(), updated_at: now() }).id;
     }
     const shift = parseInt(d.shift_days, 10);
-    if (shift && v.crop_cycle_id) B.filter("visits", (x) => x.crop_cycle_id === v.crop_cycle_id && x.status === "agendada" && x.plan_step_id && x.planned_date > done).forEach((x) => {
+    if (shift && v.crop_cycle_id) B.by("visits", "crop_cycle_id", v.crop_cycle_id).filter((x) => x.status === "agendada" && x.plan_step_id && x.planned_date > done).forEach((x) => {
       B.update("visits", x.id, { planned_date: B.addDays(x.planned_date, shift), date_manually_set: 1, conflict_note: `Deslocada ${shift > 0 ? "+" : ""}${shift} dia(s) após estádio observado em ${B.br(done)}`, updated_at: now() }); out.shifted++;
     });
     B.audit("visit", v.id, "realizada", { estadio_observado: B.s(d, "observed_stage", 100) });
@@ -5396,11 +5553,15 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   };
 
   /* ---------------- backup e restauração ---------------- */
+  B.soloCol = () => (B.store.db && B.store.uid ? B.store.db.collection("data/users/" + B.store.uid + "/solo/talhoes") : null);
   B.backupData = async (withPhotos = true) => {
     const tables = {}; Object.keys(B.store.t).forEach((t) => (tables[t] = B.all(t)));
     const media = {};
     if (withPhotos) { for (const p of B.all("photos")) { const d = await B.getMedia("photo-" + p.id); if (d) media["photo-" + p.id] = d; } const lg = B.settings().logo_file ? await B.getMedia("logo") : null; if (lg) media.logo = lg; const il = B.settings().img_logo ? await B.getMedia("img-logo") : null; if (il) media["img-logo"] = il; }
-    return { format: "campovendas-backup", version: 1, created_at: now(), tables, media };
+    /* análises de solo ficam numa coleção própria */
+    const solo = {}; const sc = B.soloCol(); if (sc) (await sc.get()).docs.forEach((d) => { solo[d.id] = d.data(); });
+    const photos_missing = withPhotos ? B.all("photos").filter((p) => !media["photo-" + p.id]).length : 0;
+    return { format: "campovendas-backup", version: 2, created_at: now(), tables, media, solo, photos_missing };
   };
   route("POST", "/api/backup/restore", async (req) => {
     const data = req.body;
@@ -5412,6 +5573,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       (data.tables[t] || []).forEach((r) => { if (r && typeof r.id === "number") { S.t[t].set(r.id, r); B.markDirty(t, r.id); if (r.id > S.maxId[t]) S.maxId[t] = r.id; } });
     });
     for (const [k, v] of Object.entries(data.media || {})) await B.putMedia(k, v);
+    const sc = B.soloCol(); if (sc) for (const [k, v] of Object.entries(data.solo || {})) await sc.doc(k).set(v);
     B.audit("backup", null, "backup restaurado", { de: data.created_at });
     return { ok: true };
   });
@@ -6013,9 +6175,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const [, physical, seasons] = B.areaSummary(c.id);
     d.kv([["Propriedade", c.property_name], ["Município", c.city], ["Telefone", c.phone], ["Contato", c.contact_name], ["Área física cadastrada", B.D(physical) > 0n ? `${num(physical)} ha` : null], ["Perfil", internal ? c.profile : null]]);
     if (seasons.length) { d.h2("Área cultivada por safra (não somada entre safras)"); d.table(["Safra", "Área cultivada", "Culturas"], seasons.map((x) => [x.season, `${num(x.area_ha)} ha`, x.crops.map((y) => `${y.crop} ${num(y.area_ha)} ha`).join(", ")]), [40, 40, 100], ["l", "r", "l"]); }
-    const sales = B.filter("sales", (s) => s.client_id === c.id).sort((a, b) => b.closed_date.localeCompare(a.closed_date)).slice(0, 30);
+    const sales = B.by("sales", "client_id", c.id).sort((a, b) => b.closed_date.localeCompare(a.closed_date)).slice(0, 30);
     if (sales.length) { d.h2("Vendas"); d.table(["Venda", "Fechamento", "Safra", "Situação", "Valor líquido"], sales.map((s) => [s.number, brd(s.closed_date), s.season || "—", s.status, brl(B.saleNet(s))]), [32, 28, 30, 30, 60], ["l", "l", "l", "l", "r"]); }
-    const qs = B.filter("quotes", (q) => q.client_id === c.id && q.is_current).sort((a, b) => b.issue_date.localeCompare(a.issue_date)).slice(0, 30);
+    const qs = B.by("quotes", "client_id", c.id).filter((q) => q.is_current).sort((a, b) => b.issue_date.localeCompare(a.issue_date)).slice(0, 30);
     if (qs.length) {
       d.h2("Cotações (versão atual)");
       d.table(["Cotação", "Emissão", "Status", "Total"].concat(internal ? ["Motivo de perda"] : []), qs.map((q) => [`${q.number} v${q.version}`, brd(q.issue_date), B.STATUS_LABEL[q.status], brl(q.total_cents)].concat(internal ? [B.LOSS_REASONS[q.loss_reason] || ""] : [])),
@@ -6140,7 +6302,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   }
 
   B.saleCommission = (s, cfg = B.commissionCfg(), M = maps()) => {
-    const items = B.filter("sale_items", (it) => it.sale_id === s.id);
+    const items = B.by("sale_items", "sale_id", s.id);
     const nets = items.map((it) => B.itemBalances(it).net_total_cents);
     const itemsTotal = nets.reduce((a, v) => a + v, 0);
     const billed = s.billed_date ? (s.billed_cents != null ? s.billed_cents : B.saleNet(s)) : null;
@@ -6264,7 +6426,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const occOf = (v) => Array.isArray(v.tec_occ) ? v.tec_occ : (Array.isArray(v.tec_tags) ? v.tec_tags : []).map((t, i) => ({ id: "t" + i, tipo: /bom desenv/i.test(t) ? "positivo" : /daninha/i.test(t) ? "daninha" : /defici/i.test(t) ? "nutricao" : /estresse|fitotox/i.test(t) ? "ambiente" : /percevejo|lagarta|mosca|cigarrinha|nematoide/i.test(t) ? "praga" : "doenca", nome: t, nivel: "", incid: "", onde: "", nota: "", photo: null }));
   function tecRow(v) {
     const c = B.get("clients", v.client_id) || {};
-    const photos = B.filter("photos", (p) => p.visit_id === v.id).sort((a, b) => a.id - b.id)
+    const photos = B.by("photos", "visit_id", v.id).sort((a, b) => a.id - b.id)
       .map((p) => ({ id: p.id, caption: p.caption, created_at: p.created_at }));
     return { id: v.id, client_id: v.client_id, client_name: c.name || "", client_phone: c.phone || "", client_city: c.city || "", status: v.status, kind: v.kind || null,
       date: v.done_date || v.planned_date, crop: v.tec_crop || "", stage: v.observed_stage || "", place: v.tec_place || "", area_ha: v.tec_area || "",
@@ -6274,7 +6436,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       loc: v.tec_loc || null, geom: Array.isArray(v.tec_geom) ? v.tec_geom : null, geom_ha: Array.isArray(v.tec_geom) ? Math.round(B.geoAreaHa(v.tec_geom) * 100) / 100 : null };
   }
   route("GET", "/api/tec-visits", (req) => {
-    let vs = B.filter("visits", (v) => v.kind === "tecnica" || (v.status === "realizada" && B.find("photos", (p) => p.visit_id === v.id)));
+    let vs = B.filter("visits", (v) => v.kind === "tecnica" || (v.status === "realizada" && B.by("photos", "visit_id", v.id)[0]));
     if (req.query.client_id) vs = vs.filter((v) => v.client_id === Number(req.query.client_id));
     return { items: vs.map(tecRow).sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id - a.id).slice(0, 300) };
   });
@@ -6297,7 +6459,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("PUT", "/api/tec-visits/{id}", (req) => {
     const v = B.owned("visits", B.param(req, "id"), "Visita"); const d = req.body || {}; const ch = { updated_at: now() };
     if (d.client_id !== undefined) { const cid = B.intOrNone(d.client_id); if (!cid) throw new ApiError(400, "Escolha o cliente"); B.owned("clients", cid, "Cliente"); ch.client_id = cid;
-      B.filter("photos", (p) => p.visit_id === v.id).forEach((p) => B.update("photos", p.id, { client_id: cid })); }
+      B.by("photos", "visit_id", v.id).forEach((p) => B.update("photos", p.id, { client_id: cid })); }
     if (d.date !== undefined) { const dt = B.dateIso(d.date, "Data", true) || B.todayIso(); ch.done_date = dt; if (v.kind === "tecnica") ch.planned_date = dt; }
     if (d.crop !== undefined) ch.tec_crop = B.s(d, "crop", 80);
     if (d.stage !== undefined) ch.observed_stage = B.s(d, "stage", 100);
@@ -6334,7 +6496,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   });
   route("DELETE", "/api/tec-visits/{id}", async (req) => {
     const v = B.owned("visits", B.param(req, "id"), "Visita");
-    for (const p of B.filter("photos", (x) => x.visit_id === v.id)) { B.remove("photos", p.id); await B.delMedia("photo-" + p.id); }
+    for (const p of B.by("photos", "visit_id", v.id)) { B.remove("photos", p.id); await B.delMedia("photo-" + p.id); }
     B.remove("visits", v.id); B.audit("visit", v.id, "visita técnica excluída"); return { ok: true };
   });
   route("PUT", "/api/photos/{id}", (req) => {
@@ -6665,6 +6827,15 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (z && z.src) App.modal({ title: z.alt && z.alt !== "foto" ? z.alt : "Foto", body: `<img src="${z.src}" style="width:100%;border-radius:10px">`, wide: true });
   });
   /* fotos e logomarca vêm do armazenamento (não há URLs de servidor) */
+  /* listas longas: mostra 60 e acrescenta conforme a pessoa rola */
+  App.chunkList = (view, sel, items, card, size = 60) => {
+    const box = view.querySelector(sel); if (!box || items.length <= size) return;
+    let n = size; const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.style.cssText = "width:100%;margin:8px 0";
+    const label = () => { b.textContent = `Mostrar mais (${items.length - n})`; };
+    const more = () => { const t = document.createElement("template"); t.innerHTML = items.slice(n, n + size).map((x) => card(x).s).join(""); box.appendChild(t.content); n += size; if (n >= items.length) { io && io.disconnect(); b.remove(); } else label(); };
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { more(); if (b.isConnected) { io.unobserve(b); io.observe(b); } } }, { rootMargin: "600px" }) : null;
+    b.onclick = more; label(); box.after(b); if (io) io.observe(b);
+  };
   App.hydrate = (root) => {
     (root || document).querySelectorAll("img[data-photo]:not([src])").forEach(async (img) => {
       try { const r = await App.get(`/api/photos/${img.dataset.photo}`); if (r && r.data) img.src = r.data; } catch (e) { /* ignora */ }
@@ -7311,6 +7482,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("/clientes", async (view, p, q) => {
     const params = new URLSearchParams({ q: q.q || "", city: q.city || "" });
     const d = await App.get("/api/clients?" + params);
+    const card = (c) => html`
+        <a class="item" href="#/clientes/${c.id}">${App.avatar(c.name, c.city)}<div class="grow">
+          <div class="title">${c.name.replace("[DEMO] ", "")} ${c.is_demo ? html`<span class="demo-badge">DEMO</span>` : ""}</div>
+          <div class="meta">${[c.property_name, c.city].filter(Boolean).join(" · ") || "Cadastro incompleto"}</div>
+          <div class="meta">${c.next_visit ? `Próxima visita ${App.date(c.next_visit)}` : c.last_visit ? `Última visita ${App.date(c.last_visit)}` : "Sem visita registrada"}${c.open_quotes ? ` · ${c.open_quotes} cotação(ões) aberta(s)` : ""}</div></div>
+          <div class="right">${c.sales_cents ? html`<div class="amount small">${App.brl(c.sales_cents)}</div><div class="tiny muted">comprado</div>` : ""}${c.open_cents ? html`<div class="tiny" style="color:var(--accent-ink)">${App.brl(c.open_cents)} aberto</div>` : ""}</div></a>`;
     view.innerHTML = html`
       <div class="row between"><h1>Clientes</h1><button class="btn primary" id="new">${App.icon("plus","sm")} Cliente rápido</button></div>
       <form class="row" id="flt" style="margin-bottom:10px">
@@ -7318,13 +7495,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <select name="city" style="flex:1;min-width:120px"><option value="">Todos os municípios</option>${d.cities.map((c) => html`<option ${c === q.city ? App.raw("selected") : ""}>${c}</option>`)}</select>
       </form>
       ${d.items.length ? html`<p class="small muted" style="margin:0 0 8px">${d.items.length} cliente(s) · comprado ${App.brl(d.items.reduce((a, c) => a + c.sales_cents, 0))} · em negociação ${App.brl(d.items.reduce((a, c) => a + c.open_cents, 0))}</p>
-        <div class="list">${d.items.map((c) => html`
-        <a class="item" href="#/clientes/${c.id}">${App.avatar(c.name, c.city)}<div class="grow">
-          <div class="title">${c.name.replace("[DEMO] ", "")} ${c.is_demo ? html`<span class="demo-badge">DEMO</span>` : ""}</div>
-          <div class="meta">${[c.property_name, c.city].filter(Boolean).join(" · ") || "Cadastro incompleto"}</div>
-          <div class="meta">${c.next_visit ? `Próxima visita ${App.date(c.next_visit)}` : c.last_visit ? `Última visita ${App.date(c.last_visit)}` : "Sem visita registrada"}${c.open_quotes ? ` · ${c.open_quotes} cotação(ões) aberta(s)` : ""}</div></div>
-          <div class="right">${c.sales_cents ? html`<div class="amount small">${App.brl(c.sales_cents)}</div><div class="tiny muted">comprado</div>` : ""}${c.open_cents ? html`<div class="tiny" style="color:var(--accent-ink)">${App.brl(c.open_cents)} aberto</div>` : ""}</div></a>`)}</div>`
+        <div class="list" id="cl-list">${d.items.slice(0, 60).map(card)}</div>`
         : html`<div class="card empty">Nenhum cliente encontrado.</div>`}`.s;
+    App.chunkList(view, "#cl-list", d.items, card);
     view.querySelector("#new").onclick = () => App.quickClient();
     const f = view.querySelector("#flt");
     const apply = () => { const v = App.readForm(f); App.go("#/clientes?" + new URLSearchParams(v)); };
@@ -8861,19 +9034,30 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <button class="btn primary" id="xlsx">${App.icon("download","sm")} Baixar Excel (.xlsx)</button></div>
       <div class="card"><h3>CSV por tabela</h3><div class="btn-bar">${Object.keys(sheets).map((s) => html`<button class="btn sm" data-csv="${s}">${s}</button>`)}</div>
         <p class="hint">CSV com separador ponto e vírgula (padrão do Excel em português).</p></div>
-      <div class="card"><h3>Backup completo</h3><p class="small muted">Arquivo com todos os seus registros e fotos. Guarde em local seguro (ex.: Arquivos do iPhone, Google Drive) — contém dados pessoais e comerciais. Recomendo fazer toda semana.</p>
-        <button class="btn" id="bk">${App.icon("download","sm")} Baixar backup</button></div>
-      <div class="card"><h3>Restaurar backup</h3><p class="small muted">Substitui <b>todos</b> os dados atuais pelos do arquivo de backup.</p>
+      <div class="card"><h3>Backup completo</h3><p class="small muted">Arquivo com todos os seus registros, fotos, análises de solo, documentos e notas fiscais. Guarde em local seguro (ex.: Arquivos do iPhone, Google Drive) — contém dados pessoais e comerciais. Recomendo fazer toda semana.</p>
+        <button class="btn" id="bk">${App.icon("download","sm")} Baixar backup</button><p class="small" id="bk-msg" role="status"></p></div>
+      <div class="card"><h3>Restaurar backup</h3><p class="small muted">Substitui <b>todos</b> os cadastros, cotações e vendas atuais pelos do arquivo. Análises de solo que não estiverem no arquivo continuam no app.</p>
         <input type="file" id="rs" accept=".json,application/json"></div>`.s;
     const today = App.todayISO();
     view.querySelector("#xlsx").onclick = (e) => App.busy(e.target, () => App.save(`campovendas-${today}.xlsx`, window.Docs.xlsx(B.exportTables())), "Gerando…");
     App.on(view, "[data-csv]", "click", (e, b) => App.save(`${B.norm(b.dataset.csv).replace(/[^a-z0-9]+/g, "-")}-${today}.csv`, B.toCsv(B.exportTables()[b.dataset.csv])));
-    view.querySelector("#bk").onclick = (e) => App.busy(e.target, async () => App.save(`campovendas-backup-${today}.json`, new Blob([JSON.stringify(await B.backupData(true))])), "Preparando…");
+    view.querySelector("#bk").onclick = (e) => App.busy(e.target, async () => {
+      const msg = view.querySelector("#bk-msg"); msg.textContent = "Juntando registros e fotos…";
+      const { photos_missing: pm, ...base } = await B.backupData(true);
+      const f = await App.docFilesBackup((i, n) => { msg.textContent = `Juntando documentos: ${i} de ${n}…`; });
+      const ok = await App.save(`campovendas-backup-${today}.json`, new Blob([JSON.stringify(base).slice(0, -1), ',"files":{', ...f.parts, "}}"], { type: "application/json" }));
+      if (!ok) { msg.textContent = "O backup não foi salvo."; return; }
+      const miss = [pm ? `${pm} foto(s)` : "", f.faltam.length ? `${f.faltam.length} documento(s)` : ""].filter(Boolean).join(" e ");
+      msg.textContent = miss ? `Backup salvo, mas incompleto: faltou ${miss}. Conecte à internet, abra o app no aparelho em que foram adicionados e faça o backup de novo.` : `Backup completo: ${f.total} documento(s), ${Object.keys(base.solo).length} análise(s) de solo e todas as fotos.`;
+    }, "Preparando…");
     view.querySelector("#rs").onchange = async (e) => {
       const file = e.target.files[0]; if (!file) return;
       let data; try { data = JSON.parse(await file.text()); } catch (err) { return App.toast("Arquivo inválido", "error"); }
       if (!(await App.confirm("Restaurar backup", `Substituir todos os dados atuais pelo backup de ${data.created_at ? App.dateTime(data.created_at) : "data desconhecida"}? Faça um backup dos dados atuais antes, se precisar.`, "Restaurar"))) return;
-      try { await App.post("/api/backup/restore", data); App.state.settings = B.settings(); await App.loadMeta(); await App.loadLogo(); App.applyTheme(App.state.settings); App.shell(); App.toast("Backup restaurado", "ok"); App.go("#/"); }
+      try {
+        const { files, ...body } = data;
+        if (files) { await App.docFilesRestore(files); ((body.tables || {}).documents || []).forEach((d) => { if (files[d.file]) d.sync = "pendente"; }); }
+        await App.post("/api/backup/restore", body); if (files) App.docsSync(); App.state.settings = B.settings(); await App.loadMeta(); await App.loadLogo(); App.applyTheme(App.state.settings); App.shell(); App.toast("Backup restaurado", "ok"); App.go("#/"); }
       catch (err) { App.error(err); }
     };
   }, { tab: "mais" });
@@ -9091,17 +9275,19 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const status = { abertas: "rascunho,enviada,em_negociacao", ganhas: "ganha,parcialmente_ganha", perdidas: "perdida,expirada,cancelada", todas: "" }[f];
     const d = await App.get("/api/quotes?" + new URLSearchParams({ status, q: q.q || "" }));
     const total = d.items.reduce((a, x) => a + x.total_cents, 0);
+    const card = (x) => { const open = ["rascunho", "enviada", "em_negociacao"].includes(x.status); const age = open ? App.agDays(x.issue_date) : null; const late = x.flags.includes("contato atrasado");
+          return html`<a class="item" href="#/cotacoes/${x.id}">${App.avIni(x.client_name)}<div class="grow">
+          <div class="title">${nm(x.client_name)}</div><div class="meta"><span class="qx-num">${x.number}</span><span>· ${App.date(x.issue_date)}</span>${late ? html`<span class="qx-age late">${I("bell", "sm")} retorno atrasado</span>` : age !== null && age >= 1 ? html`<span class="qx-age ${age >= 7 ? "warn" : ""}">${I("clock", "sm")} parada há ${age} ${age === 1 ? "dia" : "dias"}</span>` : ""}</div></div>
+          <div class="right"><div class="amount">${brl(x.total_cents)}</div>${App.chip(x.status, SIMPLE_Q)}</div></a>`; };
     view.innerHTML = html`
       <div class="page-head"><h1>Cotações</h1><a class="btn accent sm" href="#/cotacoes/nova">${I("plus", "sm")} Nova</a></div>
       <div class="seg" style="margin-bottom:8px">${[["abertas", "Abertas"], ["ganhas", "Ganhas"], ["perdidas", "Perdidas"], ["todas", "Todas"]].map(([k, l]) =>
         html`<button data-f="${k}" class="${f === k ? "on" : ""}">${l}</button>`)}</div>
       <input id="qs" type="search" placeholder="Buscar cliente ou número" value="${q.q || ""}" style="margin-bottom:8px" aria-label="Buscar">
       <div class="qx-sum"><div><span>${{ abertas: "Abertas", ganhas: "Ganhas", perdidas: "Perdidas", todas: "Cotações" }[f]}</span><b>${d.items.length}</b></div><div class="hi"><span>${f === "abertas" ? "Em negociação" : "Valor"}</span><b>${brl(total).replace(/,\d\d$/, "")}</b></div></div>
-      ${d.items.length ? html`<div class="list qx">${d.items.map((x) => { const open = ["rascunho", "enviada", "em_negociacao"].includes(x.status); const age = open ? App.agDays(x.issue_date) : null; const late = x.flags.includes("contato atrasado");
-          return html`<a class="item" href="#/cotacoes/${x.id}">${App.avIni(x.client_name)}<div class="grow">
-          <div class="title">${nm(x.client_name)}</div><div class="meta"><span class="qx-num">${x.number}</span><span>· ${App.date(x.issue_date)}</span>${late ? html`<span class="qx-age late">${I("bell", "sm")} retorno atrasado</span>` : age !== null && age >= 1 ? html`<span class="qx-age ${age >= 7 ? "warn" : ""}">${I("clock", "sm")} parada há ${age} ${age === 1 ? "dia" : "dias"}</span>` : ""}</div></div>
-          <div class="right"><div class="amount">${brl(x.total_cents)}</div>${App.chip(x.status, SIMPLE_Q)}</div></a>`; })}</div>`
+      ${d.items.length ? html`<div class="list qx" id="ct-list">${d.items.slice(0, 60).map(card)}</div>`
         : html`<div class="card empty">Nenhuma cotação aqui. <a href="#/cotacoes/nova">Criar cotação</a></div>`}`.s;
+    App.chunkList(view, "#ct-list", d.items, card);
     App.on(view, "[data-f]", "click", (e, b) => App.go("#/cotacoes?" + new URLSearchParams({ f: b.dataset.f, q: view.querySelector("#qs").value }), { replace: true }));
     const qs = view.querySelector("#qs");
     qs.addEventListener("input", App.debounce(() => App.go("#/cotacoes?" + new URLSearchParams({ f, q: qs.value }), { replace: true }), 450));
@@ -9115,14 +9301,16 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const f = q.f || "entregar";
     const d = await App.get("/api/sales?status=ativa");
     const items = d.items.filter((x) => (f === "entregar" ? x.delivery_status !== "entregue" : f === "entregues" ? x.delivery_status === "entregue" : true));
+    const card = (x) => html`<a class="item" href="#/vendas/${x.id}">${App.avIni(x.client_name)}<div class="grow">
+          <div class="title">${nm(x.client_name)}</div><div class="meta"><span class="qx-num">${x.number}</span><span>· ${App.date(x.closed_date)}</span>${x.delivery_forecast && x.delivery_status !== "entregue" ? html`<span class="qx-age ${/^\d{4}-\d{2}-\d{2}$/.test(x.delivery_forecast) && x.delivery_forecast < App.todayISO() ? "late" : ""}">${I("truck", "sm")} entrega ${/^\d{4}-\d{2}-\d{2}$/.test(x.delivery_forecast) ? App.date(x.delivery_forecast).slice(0, 5) : String(x.delivery_forecast).slice(0, 18)}</span>` : ""}${x.received_cents ? html`<span>· recebido ${brl(x.received_cents)}</span>` : ""}</div></div>
+          <div class="right"><div class="amount">${brl(x.net_cents)}</div>${App.chip(x.delivery_status, DST)}</div></a>`;
     view.innerHTML = html`
       <div class="row between" style="flex-wrap:nowrap"><h1>Vendas</h1><a class="btn sm" href="#/pedido-anterior">${I("plus", "sm")} Pedido já fechado</a></div>
       <div class="seg" style="margin-bottom:8px">${[["entregar", "A entregar"], ["entregues", "Entregues"], ["todas", "Todas"]].map(([k, l]) => html`<button data-f="${k}" class="${f === k ? "on" : ""}">${l}</button>`)}</div>
       <div class="qx-sum"><div><span>${{ entregar: "A entregar", entregues: "Entregues", todas: "Pedidos" }[f]}</span><b>${items.length}</b></div><div class="hi"><span>Valor</span><b>${brl(items.reduce((a, x) => a + x.net_cents, 0)).replace(/,\d\d$/, "")}</b></div></div>
-      ${items.length ? html`<div class="list qx">${items.map((x) => html`<a class="item" href="#/vendas/${x.id}">${App.avIni(x.client_name)}<div class="grow">
-          <div class="title">${nm(x.client_name)}</div><div class="meta"><span class="qx-num">${x.number}</span><span>· ${App.date(x.closed_date)}</span>${x.delivery_forecast && x.delivery_status !== "entregue" ? html`<span class="qx-age ${/^\d{4}-\d{2}-\d{2}$/.test(x.delivery_forecast) && x.delivery_forecast < App.todayISO() ? "late" : ""}">${I("truck", "sm")} entrega ${/^\d{4}-\d{2}-\d{2}$/.test(x.delivery_forecast) ? App.date(x.delivery_forecast).slice(0, 5) : String(x.delivery_forecast).slice(0, 18)}</span>` : ""}${x.received_cents ? html`<span>· recebido ${brl(x.received_cents)}</span>` : ""}</div></div>
-          <div class="right"><div class="amount">${brl(x.net_cents)}</div>${App.chip(x.delivery_status, DST)}</div></a>`)}</div>`
+      ${items.length ? html`<div class="list qx" id="sl-list">${items.slice(0, 60).map(card)}</div>`
         : html`<div class="card empty">${f === "entregar" ? "Nenhuma entrega pendente." : "Nenhuma venda aqui."} Vendas aparecem quando você marca uma cotação como "Ganhou" ou lança um pedido já fechado.</div>`}`.s;
+    App.chunkList(view, "#sl-list", items, card);
     App.on(view, "[data-f]", "click", (e, b) => App.go("#/vendas?f=" + b.dataset.f, { replace: true }));
   }, { tab: "vendas", when });
 
@@ -10638,7 +10826,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   /* ---------- arquivos no aparelho (IndexedDB) ---------- */
   let dbp = null;
   const idb = () => dbp || (dbp = new Promise((ok) => { try { const r = indexedDB.open("cv-docs", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } }));
-  const lput = async (k, blob) => { const d = await idb(); if (!d) return; await new Promise((ok) => { const t = d.transaction("files", "readwrite"); t.objectStore("files").put(blob, k); t.oncomplete = ok; t.onerror = ok; }); };
+  const lput = async (k, blob) => { const d = await idb(); if (!d) throw new Error("Este aparelho bloqueou o armazenamento de arquivos."); await new Promise((ok, no) => { const t = d.transaction("files", "readwrite"); t.objectStore("files").put(blob, k); t.oncomplete = ok; t.onerror = t.onabort = () => no(new Error("Este aparelho não conseguiu guardar o arquivo (memória cheia ou bloqueada).")); }); };
   const lget = async (k) => { const d = await idb(); if (!d) return null; return new Promise((ok) => { try { const q = d.transaction("files").objectStore("files").get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); } catch (e) { ok(null); } }); };
   const ldel = async (k) => { const d = await idb(); if (!d) return; await new Promise((ok) => { const t = d.transaction("files", "readwrite"); t.objectStore("files").delete(k); t.oncomplete = ok; t.onerror = ok; }); };
   const cloud = () => window.CV_FILES && window.CV_FILES.uid && window.CV_FILES.uid() ? window.CV_FILES : null;
@@ -10648,8 +10836,28 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     let b = await lget(d.file);
     if (b) return b;
     const c = cloud(); if (!c) return null;
-    b = await c.get(d.file); await lput(d.file, b); return b;
+    b = await c.get(d.file); await lput(d.file, b).catch(() => {}); return b;
   }
+  /* backup: todos os arquivos dos clientes em base64; "faltam" = os que não estão aqui nem na nuvem agora */
+  App.docFilesBackup = async (onStep) => {
+    const { items } = await App.get("/api/documents"); const parts = [], faltam = []; let i = 0;
+    for (const d of items) {
+      if (onStep) onStep(++i, items.length);
+      let b = null; try { b = await getBlob(d); } catch (e) { /* sem internet ou ainda em outro aparelho */ }
+      if (!b) { faltam.push(d); continue; }
+      const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(b); });
+      parts.push(new Blob([(parts.length ? "," : "") + JSON.stringify(d.file) + ":" + JSON.stringify(url)]));
+    }
+    return { parts, total: items.length, faltam };
+  };
+  App.docFilesRestore = async (files) => {
+    for (const [k, url] of Object.entries(files || {})) {
+      const m = /^data:([^;,]*)[^,]*,(.*)$/s.exec(url); if (!m) continue;
+      const bin = atob(m[2]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      await lput(k, new Blob([u8], { type: m[1] || "application/octet-stream" }));
+    }
+    App.docsSync();
+  };
   /* envia para a nuvem o que ainda está só no aparelho */
   let syncing = null;
   App.docsSync = () => syncing || (syncing = (async () => {
@@ -14431,7 +14639,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   const stepDate = (t, s) => s.d || (t.plant_date && s.off != null ? addDays(t.plant_date, s.off) : null);
 
   /* ---------- visitas técnicas ---------- */
-  const tecVisits = (cid) => B.filter("visits", (v) => v.client_id === cid && (v.kind === "tecnica" || (v.status === "realizada" && B.find("photos", (p) => p.visit_id === v.id))));
+  const tecVisits = (cid) => B.by("visits", "client_id", cid).filter((v) => (v.kind === "tecnica" || (v.status === "realizada" && B.by("photos", "visit_id", v.id)[0])));
   const vDate = (v) => v.done_date || v.planned_date || "";
 
   const talRow = (t) => {
@@ -14456,8 +14664,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const prods = new Map(B.all("products").map((p) => [p.id, p]));
     const pByName = new Map(B.all("products").map((p) => [N(p.name), p]));
     const guessG = (name) => /\b\d{1,2}-\d{1,2}-\d{1,2}\b|\b(kcl|map|ureia|cloreto|superfosfato|formula|fosfato|calcario|gesso|sulfato de amonio)\b/.test(N(name)) ? "Fertilizantes" : "Outros";
-    B.filter("sales", (s) => s.client_id === cid && s.status !== "cancelada" && !s.deleted_at && (s.closed_date || (s.created_at || "").slice(0, 10)) >= a && (s.closed_date || (s.created_at || "").slice(0, 10)) <= b)
-      .forEach((s) => B.filter("sale_items", (it) => it.sale_id === s.id).forEach((it) => {
+    B.by("sales", "client_id", cid).filter((s) => s.status !== "cancelada" && !s.deleted_at && (s.closed_date || (s.created_at || "").slice(0, 10)) >= a && (s.closed_date || (s.created_at || "").slice(0, 10)) <= b)
+      .forEach((s) => B.by("sale_items", "sale_id", s.id).forEach((it) => {
         const p = (it.product_id ? prods.get(it.product_id) : null) || pByName.get(N(it.product_name));
         const g = it.category || (p && p.category) || guessG(it.product_name);
         const r = get(it.product_name || (p && p.name) || "Produto", it.unit || (p && p.unit), GROUPS.includes(g) ? g : "Outros");
@@ -14568,7 +14776,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const nt = N(t.name);
     const vs = tecVisits(t.client_id).filter((v) => !nt || N(v.tec_place || "").includes(nt) || (v.field_id && v.field_id === t.id));
     const tl = [];
-    vs.forEach((v) => tl.push({ date: vDate(v), k: "vis", t: "Visita técnica", s: [v.observed_stage, (v.observations || "").replace(/\s+/g, " ").slice(0, 120), (() => { const n = B.filter("photos", (p) => p.visit_id === v.id).length; return n ? n + (n === 1 ? " foto" : " fotos") : ""; })()].filter(Boolean).join(" · "), href: "#/visita-tecnica/" + v.id }));
+    vs.forEach((v) => tl.push({ date: vDate(v), k: "vis", t: "Visita técnica", s: [v.observed_stage, (v.observations || "").replace(/\s+/g, " ").slice(0, 120), (() => { const n = B.by("photos", "visit_id", v.id).length; return n ? n + (n === 1 ? " foto" : " fotos") : ""; })()].filter(Boolean).join(" · "), href: "#/visita-tecnica/" + v.id }));
     recs.forEach((r) => tl.push({ date: r.date, k: "rec", t: "Receita de aplicação" + (r.applied ? " · aplicada" : ""), s: [r.alvo, (r.items || []).filter((i) => i.name).map((i) => i.name).join(" + ")].filter(Boolean).join(" · "), href: "#/consultoria/r/" + r.id }));
     usos.forEach((u) => tl.push({ date: u.date, k: u.group === "Sementes" ? "plant" : "uso", t: u.group === "Sementes" ? "Plantio" : u.label || "Aplicação", s: [u.name, u.dose ? String(u.dose).replace(".", ",") + " " + (u.unit || "") + "/ha" : "", u.pop ? Math.round(u.pop / 1000) + " mil plantas/ha" : ""].filter(Boolean).join(" · ") }));
     (t.plan || []).filter((s) => s.done && s.dd).forEach((s) => tl.push({ date: s.dd, k: "plan", t: s.n, s: "Etapa do plano concluída" }));
