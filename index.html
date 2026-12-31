@@ -2995,6 +2995,38 @@ html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3
 :is(html,#a1#a2#a3#a4#a5#a6) .sr-sum .sr-o{display:block!important;font-size:.86rem!important;color:#6B5212!important;margin-top:2px!important;overflow-wrap:anywhere!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .sr-sum .sr-o:empty{display:none!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-cats{margin:0!important;padding:0!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-v, :is(html,#a1#a2#a3#a4#a5#a6) .qi-v{display:grid!important;grid-template-columns:minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1.1fr)!important;gap:8px!important;align-items:end!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-v>span, :is(html,#a1#a2#a3#a4#a5#a6) .qi-v>span{display:block!important;min-width:0!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-v>span:not(:first-child), :is(html,#a1#a2#a3#a4#a5#a6) .qi-v>span:not(:first-child){text-align:right!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-v>span>small, :is(html,#a1#a2#a3#a4#a5#a6) .qi-v>span>small{display:block!important;font-size:.78rem!important;color:#55635A!important;margin:0 0 1px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-v b, :is(html,#a1#a2#a3#a4#a5#a6) .qi-v b{font-size:.94rem!important;font-weight:600!important;color:#10231A!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-v .u b, :is(html,#a1#a2#a3#a4#a5#a6) .qi-v .u b{font-size:1.06rem!important;color:var(--b4)!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-v b small, :is(html,#a1#a2#a3#a4#a5#a6) .qi-v b small{display:inline!important;font-size:.78rem!important;font-weight:400!important;color:#55635A!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qi-v{grid-column:1/-1!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qi-r>.qi-t{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qi-r .d.u{color:var(--b4)!important;font-weight:600!important;font-size:1rem!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sum{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px 10px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sum .sr-v{grid-column:1/-1!important;grid-row:2!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sum .sr-m:empty{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .srow.bad .sr-v{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res{display:grid!important;grid-template-columns:1fr auto!important;gap:4px 12px!important;align-items:end!important;position:sticky!important;top:calc(66px + env(safe-area-inset-top,0px))!important;z-index:3!important;margin:2px 0 4px!important;padding:10px 12px!important;background:#EFF3EE!important;border:1px solid #C9D6CA!important;border-left:3px solid #C9A858!important;border-radius:8px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res small{display:block!important;font-size:.8rem!important;color:#55635A!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res>div:nth-child(2){text-align:right!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res .lunit b{font-size:1.45rem!important;font-weight:600!important;color:var(--b4)!important;line-height:1.2!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res .lunit .tiny{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res .lunit small{display:inline!important;font-size:.86rem!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res .ltot{font-size:1.12rem!important;font-weight:600!important;color:#10231A!important;white-space:nowrap!important;line-height:1.35!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res .lunit:empty::before, :is(html,#a1#a2#a3#a4#a5#a6) .sr-res .ltot:empty::before{content:"–";font-size:1.2rem;color:#55635A}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-rc{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;gap:4px 10px!important;align-items:center!important;font-size:.84rem!important;color:#33443A!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-rc>:empty{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-rc .lsacas{margin-left:auto!important}
+@media(min-width:1100px){
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-res{top:84px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sum{grid-template-columns:auto minmax(0,1fr) 340px auto!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sum .sr-v{grid-column:auto!important;grid-row:auto!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qi-v{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qi-r>.qi-t{display:block!important}
+}
 /* fim v5 */
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
@@ -12073,7 +12105,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       body: html`<div class="ps"><div class="ci-prev ps-prev"><img alt="Prévia da proposta"></div>
         <form class="form ps-opt">${bt ? raw('<input type="hidden" name="mode" value="total">') : field("mode", "Exibir na proposta", { type: "select", value: q.proposal_mode || "unitario", options: [["unitario", "Somente unitário"], ["total", "Unitário e total"]] })}
         ${raw(App.logoField())}${raw(App.v2Opts ? App.v2Opts(!!bt) : "")}
-        <p class="hint">${bt ? "O cliente vê o valor total do pedido e as sacas de cada produto, já com Funrural e Senar, mais o resumo para a CPR. Nada de reais por produto." : "A imagem abre no WhatsApp como foto. O PDF sai em folha A4, pronto para imprimir."}</p></form></div>`.s,
+        <p class="hint">${bt ? "O cliente vê o valor total do pedido e as sacas de cada produto, já com Funrural e Senar, mais o resumo para a CPR. Nada de reais por produto. Total: " + sacasBt() : "A imagem abre no WhatsApp como foto. O PDF sai em folha A4, pronto para imprimir. Só entram itens com produto, quantidade e preço."}</p></form></div>`.s,
       actions: [{ label: "Baixar PDF", cls: "", onClick: async (close, m) => { const o = opts(m); close(1); await App.pdf(null, "quote", q.id, o); if (after) await after(); } },
         { label: "Enviar imagem", cls: "primary", onClick: async (close) => { if (!cur) return App.toast("Aguarde a prévia ficar pronta"); if (await App.shareFile(new File([cur.blob], cur.filename, { type: "image/png" }))) { close(1); if (after) await after(); } } }],
       onOpen: (m) => {
@@ -12090,15 +12122,17 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         redo();
       },
     }).then(() => { turn++; if (url) URL.revokeObjectURL(url); });
+    function sacasBt() { const { r } = App.calcBarter(q); return `${fmtN(r.sacasEntrega, 0)} sacas de ${r.efetiva.toLowerCase()}.`; }
     function opts(m) { const v = App.readForm(m); return { mode: v.mode, logo: v.logo, ...(bt ? { barter: true } : {}) }; }
   };
   const gfbPdfModal = (q, after) => App.proposalSheet(q, after);
   /* formação do preço: tabela − desconto + juros = total */
-  const linhasPreco = (c) => html`<div class="fp"><div><span>Preço de tabela</span><b>${brl(c.tabela_cents)}</b></div>
+  const linhasPreco = (c, falta) => html`<div class="fp"><div><span>Preço de tabela <small>${c.nItens} ${c.nItens === 1 ? "item" : "itens"}</small></span><b>${brl(c.tabela_cents)}</b></div>
       <div><span>Desconto <small>${fmtN(c.pctDesconto * 100, 1)}%</small></span><b>${c.desconto_cents ? "− " : ""}${brl(c.desconto_cents)}</b></div>
+      ${c.itensDataPropria ? html`<div><span>Itens com data própria</span><b>${c.itensDataPropria}</b></div>` : ""}
       <div><span>Juros <small>${fmtN(c.pctJuros * 100, 2)}%</small></span><b>${c.juros_cents ? "+ " : ""}${brl(c.juros_cents)}</b></div>
       <div class="t"><span>${rotulos(c.condicao).tot}</span><b>${brl(c.total_cents)}</b></div>
-      ${c.sacas != null && Number(c.bag_price_cents) > 0 ? html`<div><span>Sacas de ${c.bag_crop} <small>a ${brl(c.bag_price_cents)}</small></span><b>${fmtN(c.sacas, 2)}</b></div>` : ""}
+      ${c.sacas != null && Number(c.bag_price_cents) > 0 ? html`<div><span>Sacas de ${c.bag_crop} <small>a ${brl(c.bag_price_cents)}</small></span><b>${fmtN(c.sacas, 2)}</b></div>` : falta ? html`<div><span>Sacas de ${c.bag_crop} <small>informe o preço da saca</small></span><b>–</b></div>` : ""}
       <div><span>Penhor <small>${fmtN(c.penhor_pct, 0)}%</small></span><b>${brl(c.penhor_cents)}</b></div></div>`;
   // WhatsApp e PDF seguem a proposta da calculadora quando a cotação é do padrão GFB
   const A0 = App.quoteActions;
@@ -12182,7 +12216,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const form = view.querySelector("#sf"), rowsEl = view.querySelector("#rows");
     /* produto pronto fica recolhido em uma linha; tocar abre os campos */
     const rowHtml = (it, i) => html`<div class="srow ${it._fold ? "fold" : ""}" data-i="${i}">
-      <button type="button" class="sr-sum" data-fold="0" aria-expanded="false"><span class="idx">${String(i + 1).padStart(2, "0")}</span><span class="grow"><b class="sr-n"></b><small class="sr-o"></small><small class="sr-m"></small></span><b class="sr-t"></b>${I("edit", "sm")}</button>
+      <button type="button" class="sr-sum" data-fold="0" aria-expanded="false"><span class="idx">${String(i + 1).padStart(2, "0")}</span><span class="grow"><b class="sr-n"></b><small class="sr-o"></small><small class="sr-m"></small></span><span class="sr-v"><span><small>Volume</small><b class="sr-q"></b></span><span class="u"><small>Preço unitário</small><b class="sr-u"></b></span><span><small>Total</small><b class="sr-t"></b></span></span>${I("edit", "sm")}</button>
       <div class="row sr-hd" style="flex-wrap:nowrap;gap:6px"><span class="idx">${String(i + 1).padStart(2, "0")}</span>
         <input class="pname" placeholder="Digite o produto" value="${it.name || ""}" aria-label="Produto ${i + 1}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug${i}" style="flex:1;min-width:0">
         <button type="button" class="btn sm ghost" data-rm="${i}" aria-label="Remover produto ${i + 1}">${I("x", "sm")}</button></div>
@@ -12191,6 +12225,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       <div class="v2-cats" role="group" aria-label="Categoria do produto ${i + 1}">${raw((App.v2CatList || []).map(([v, l]) => `<button type="button" class="${it.category === v ? "on" : ""}" data-cat="${v}">${l}</button>`).join(""))}</div>
       <div class="v2-hrow"><label class="field"><span class="v2-ql">Dose por hectare<em class="v2-qu v2-du">${App.unitLbl ? App.unitLbl(it.unit) : ""}</em></span><input class="ph" inputmode="decimal" value="${it.dose || ""}" placeholder="0"></label>
         <div class="v2-hcost"><small>CUSTO/HA</small><b class="lha">–</b></div></div>
+      <div class="sr-res"><div><small>Preço unitário final</small><span class="lunit"></span></div><div><small>Total</small><b class="ltot"></b></div>
+        <div class="sr-rc"><span class="lcond"></span><span class="hintline"></span><span class="lsacas"></span></div></div>
       <div class="sgrid g5">
         <label class="field"><span class="v2-ql">Qtde<em class="v2-qu">${App.unitLbl ? App.unitLbl(it.unit) : ""}</em></span><input class="pq" inputmode="decimal" value="${it.quantity || ""}" placeholder="0"></label>
         <label class="field"><span>Unidade</span><input class="pu" list="units" value="${it.unit || ""}" placeholder="—" maxlength="20"></label>
@@ -12199,8 +12235,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         <label class="field"><span class="pc-lbl">Preço do pedido</span><input class="pc" inputmode="decimal" value="${it.cash || ""}" placeholder="0,00"></label>
         <label class="field"><span>Data pagto. (opcional)</span><input class="pdt" type="date" value="${it.pay_date || ""}"></label>
       </div>
-      <div class="sline"><span class="lcond"></span><span class="lunit"></span></div>
-      <div class="sline"><span class="hintline"></span><span><span class="lsacas tiny muted"></span> <b class="ltot"></b></span></div></div>`;
+      </div>`;
     /* o nome é livre; se parecer com um produto cadastrado, ele aparece como sugestão */
     const semAc = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const busca = (el) => {
@@ -12219,9 +12254,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       inp.addEventListener("input", (e) => { if (e.isTrusted) abre(); }); inp.addEventListener("blur", fecha);
       inp.addEventListener("keydown", (e) => {
         const bs = [...box.querySelectorAll("button")];
-        if (box.hidden) { if (e.key === "Enter") e.preventDefault(); return; }
+        if (box.hidden) return;
         if (e.key === "Escape") return fecha();
-        if (e.key === "Enter") { e.preventDefault(); if (sel >= 0) escolhe(bs[sel]); else fecha(); return; }
+        if (e.key === "Enter") { if (sel >= 0) { e.preventDefault(); escolhe(bs[sel]); } else fecha(); return; }
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
         e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : bs.length + (sel < 0 ? 0 : -1))) % bs.length;
         bs.forEach((b, k) => { b.classList.toggle("on", k === sel); b.setAttribute("aria-selected", k === sel); }); inp.setAttribute("aria-activedescendant", bs[sel].id);
@@ -12308,9 +12343,12 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         el.querySelector(".lcond").innerHTML = named ? condChip(x.U, ` · ${x.T} dia${x.T === 1 ? "" : "s"}`).s : "";
         el.querySelector(".lunit").innerHTML = named && x.G !== null ? html`<span class="q-pill ${x.U === AV ? "av" : "ap"}"><span class="tiny">${x.U === AV ? "À vista" : "A prazo"}</span> <b>${brl(x.G)}</b>${x.unit ? html`<small>/${x.unit}</small>` : ""}</span>`.s : "";
         el.querySelector(".ltot").textContent = named && x.net_cents !== null ? brl(x.net_cents) : "";
-        el.querySelector(".lsacas").textContent = named && x.sacas !== null ? `${fmtN(x.sacas, 2)} sc ·` : "";
+        el.querySelector(".lsacas").textContent = named && x.sacas !== null ? `${fmtN(x.sacas, 2)} sc` : "";
         el.querySelector(".sr-n").textContent = x.nome || "Produto sem nome";
-        el.querySelector(".sr-m").textContent = !named ? "" : x.erro || (x.incompleto ? `falta ${x.qt === null ? "quantidade" : "preço"}` : `${x.qt === null ? "preço unitário " : `${fmtQ(x.qt)}${x.unit ? " " + x.unit : ""} × `}${brl(x.G)}${x.dataPropria ? ` · ${x.U === AV ? "à vista" : "até " + App.date(x.S)}` : ""}`);
+        const ok = named && !x.erro && !x.incompleto;
+        el.querySelector(".sr-m").textContent = !named || (ok && !x.dataPropria) ? "" : x.erro || (x.incompleto ? `falta ${x.qt === null ? "quantidade" : "preço"}` : x.U === AV ? "À vista" : "A prazo até " + App.date(x.S));
+        el.querySelector(".sr-q").textContent = ok && x.qt !== null ? `${fmtQ(x.qt)}${x.unit ? " " + x.unit : ""}` : "–";
+        el.querySelector(".sr-u").innerHTML = ok ? html`${brl(x.G)}${x.unit ? html`<small>/${x.unit}</small>` : ""}`.s : "–";
         el.querySelector(".sr-o").textContent = it.note || "";
         el.querySelector(".sr-t").textContent = named && x.net_cents !== null ? brl(x.net_cents) : "";
         el.classList.toggle("bad", !!(named && (x.erro || x.incompleto)));
@@ -12330,7 +12368,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         <span><i class="sw own"></i>Data pagto. em branco = usa a data padrão; preenchida = vale só para aquele produto</span>
         <span><i class="sw av"></i>Até ${fmtN(c.limite, 0)} dias da cotação = À VISTA, sem juros</span>
         <span><i class="sw ap"></i>Acima de ${fmtN(c.limite, 0)} dias = A PRAZO: à vista × (1 + juros)^(dias ÷ 30)</span>`.s;
-      view.querySelector("#tiles").innerHTML = linhasPreco(c).s;
+      view.querySelector("#tiles").innerHTML = linhasPreco(c, true).s;
       view.querySelector("#qsum").innerHTML = html`${condChip(c.condicao)}<span>${c.prazo} dias</span>${c.condPadrao !== AV ? html`<span>${fmtN(c.taxaPct, 2)}% a.m.</span>` : ""}`.s;
       view.querySelector("#totl").textContent = rot.tot;
       view.querySelector("#tot").textContent = brl(c.total_cents);
@@ -12345,7 +12383,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         const v = on && d && x && x.G !== null && x.G !== undefined ? Math.round(d * x.G) : null;
         if (v !== null) { haSum += v; haAny = true; }
         el.querySelector(".lha").textContent = v !== null ? brl(v) + "/ha" : "–";
-        if (v !== null) el.querySelector(".sr-m").textContent += ` · ${brl(v)}/ha`;
+        if (v !== null) { const mm = el.querySelector(".sr-m"); mm.textContent = [mm.textContent, `Custo por hectare ${brl(v)}/ha`].filter(Boolean).join(" · "); }
       });
       view.querySelector("#haTot").textContent = haAny ? brl(haSum) + "/ha" : "–";
       let ht = view.querySelector("#totha");
@@ -12407,7 +12445,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const sale = q.sales.find((x) => x.quote_id === q.id) || q.sales[q.sales.length - 1];
     const g = q.gfb, P = g ? proposta(q) : null;
     const semQ = (it) => it.quantity === null || it.quantity === undefined || it.quantity === "";
-    const soUnit = q.items.some(semQ) && !q.total_cents, datas = !!(g && g.variasDatas);
+    const soUnit = q.items.some(semQ) && !q.total_cents;
     const cab = [["Pagamento", g ? P.pag : q.payment_terms, g && !P.colData ? P.subPag : q.due_dates], ["Condição", g ? g.condicao.charAt(0) + g.condicao.slice(1).toLowerCase() : "", ""], ["Entrega", q.delivery_forecast, ""]].filter((x) => x[1]);
     view.innerHTML = html`
       ${App.backLink("#/cotacoes", "Cotações")}
@@ -12428,15 +12466,16 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       <div class="card qd-i"><div class="qi-r qi-h"><span>Produto</span><span>Quantidade</span><span>Tabela</span><span>Desc.</span><span>Preço</span><span>Total</span></div>
         ${q.items.map((it) => { const u = it.unit ? "/" + it.unit : "", pr = brl(it.final_unit_cents ?? it.unit_price_cents), qt = semQ(it) ? "" : `${fmtQ(it.quantity)}${it.unit ? " " + it.unit : ""}`, tb = it.table_price != null ? brl(it.unit_price_cents) : "", ds = it.table_price != null && Number(it.discount_input) ? `${fmtN(it.discount_input, Number.isInteger(Number(it.discount_input)) ? 0 : 2)}%` : "";
           return html`<div class="qi-r"><div class="qi-n"><b>${nm(it.product_name)}</b>
-            <small class="qi-m">${qt ? `${qt} × ` : "preço unitário "}<em>${pr}${u}</em></small>${tb ? html`<small class="qi-m">Tabela ${tb}${ds ? ` − ${ds}` : ""}</small>` : ""}
-            ${(datas || it.pay_date) && it.pay_cond ? html`<small>${it.pay_cond === AP ? `A prazo até ${App.date(it.eff_pay_date)} (${it.term_days} dias)` : "À vista"}${it.pay_date ? " · data própria" : ""}</small>` : ""}
+            ${tb ? html`<small class="qi-m">Tabela ${tb}${ds ? ` − ${ds}` : ""}</small>` : ""}
+            ${it.pay_cond ? html`<small>${it.pay_cond === AP ? `A prazo até ${App.date(it.eff_pay_date)} (${it.term_days} dias)` : "À vista"}${it.pay_date ? " · data própria" : ""}</small>` : ""}
             ${it.notes ? html`<small class="ob">${it.notes}</small>` : ""}</div>
-            <span class="d">${qt || "–"}</span><span class="d">${tb || "–"}</span><span class="d">${ds || "–"}</span><span class="d">${pr}<small>${u}</small></span><b class="qi-t">${qt ? brl(it.net_total_cents) : ""}</b></div>`; })}</div>
+            <div class="qi-v"><span><small>Volume</small><b>${qt || "–"}</b></span><span class="u"><small>Preço unitário</small><b>${pr}<small>${u}</small></b></span><span><small>Total</small><b>${qt ? brl(it.net_total_cents) : "–"}</b></span></div>
+            <span class="d">${qt || "–"}</span><span class="d">${tb || "–"}</span><span class="d">${ds || "–"}</span><span class="d u">${pr}<small>${u}</small></span><b class="qi-t">${qt ? brl(it.net_total_cents) : ""}</b></div>`; })}</div>
       ${q.notes ? html`<div class="card qd-o"><h3>Observações</h3><div style="white-space:pre-wrap">${q.notes}</div></div>` : ""}
       </div>
       <aside class="qd-r">
-        ${g && !soUnit ? html`<div class="card qd-p"><h3>Formação do preço <small>só você vê</small></h3>${linhasPreco(g)}
-          <p class="tiny muted">Juros de ${fmtN(g.taxaPct, 2)}% ao mês · à vista até ${fmtN(g.limite, 0)} dias${q.area_ha ? ` · área de ${App.num(q.area_ha)} ha` : ""}</p></div>` : ""}
+        ${g ? html`<div class="card qd-p"><h3>Formação do preço <small>só você vê</small></h3>${linhasPreco(g)}
+          <p class="tiny muted">Juros de ${fmtN(g.taxaPct, 2)}% ao mês · à vista até ${fmtN(g.limite, 0)} dias${g.bag_price_cents ? ` · saca de ${g.bag_crop} a ${brl(g.bag_price_cents)}` : ""}${q.area_ha ? ` · área de ${App.num(q.area_ha)} ha` : ""}</p></div>` : ""}
         <div class="btn-bar" id="more-acts"></div></aside></div>`.s;
     { const mq = matchMedia("(min-width:1100px)"), put = () => { const a = view.querySelector("#main-acts"), r = view.querySelector(".qd-r"), i = view.querySelector(".qd-i"); if (!a || !r) return; if (mq.matches) r.prepend(a); else i.before(a); }; put(); mq.onchange = put; }   // no computador, os botões ficam na coluna da direita
     const main = view.querySelector("#main-acts"), more = view.querySelector("#more-acts");
@@ -15065,38 +15104,38 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     y += (pdf ? 20 : 22) * k1;
 
     /* tabela: as colunas têm a largura do maior valor */
-    const bz = d.barter, ha = d.perHa && !bz, noQty = !bz && !ha && d.items.every((it) => !String(it.qtyN || "").trim());
+    const bz = d.barter, ha = d.perHa && !bz, noQty = !bz && d.items.every((it) => !String(it.qtyN || "").trim());
     const cols = [];
-    if (ha) cols.push({ h: "Dose", v: (it) => [it.doseN || "–", it.doseN ? " " + it.doseU : ""] });
-    else if (!noQty) cols.push({ h: "Quantidade", v: (it) => [it.qtyN || "–", it.qtyU ? " " + it.qtyU : ""] });
-    if (!bz) cols.push({ h: "Preço unit.", v: (it) => [it.price || "–", it.per || ""], b: !d.total && !ha });
-    if (ha) cols.push({ h: "Custo/ha", v: (it) => [it.cha || "–", ""], b: 1 });
-    else if (bz || d.total) cols.push({ h: bz ? "Sacas" : "Total", v: (it) => [it.total || "–", ""], b: 1 });
-    const gap = pdf ? 18 : 13; let rx = R - 6;
-    cols.slice().reverse().forEach((c) => { c.x = rx; const w = Math.max(mw(c.h, lab, 600), ...d.items.map((it) => { const [a, b] = c.v(it); return mw(a, fs, c.b ? 600 : 400) + (b ? mw(b, small, 400) : 0); })); rx -= w + gap; });
+    if (ha && noQty) cols.push({ h: "Dose", v: (it) => [it.doseN || "–", it.doseN ? " " + it.doseU : ""] });
+    if (!noQty) cols.push({ h: "Quantidade", v: (it) => [it.qtyN || "–", it.qtyU ? " " + it.qtyU : ""], sub: ha ? (it) => (it.doseN ? `${it.doseN} ${it.doseU}` : "") : null });
+    if (!bz) cols.push({ h: "Preço unit.", v: (it) => [it.price || "–", it.per || ""], b: 1, c: COR.mid, s: fs + (pdf ? .7 : 1) });   // o preço unitário é o número principal
+    if (ha) cols.push({ h: "Custo/ha", v: (it) => [it.cha || "–", ""] });
+    if (bz || d.total) cols.push({ h: bz ? "Sacas" : "Total", v: (it) => [it.total || "–", ""], b: 1 });
+    const gap = pdf ? (ha ? 14 : 18) : 13; let rx = R - 6;
+    cols.slice().reverse().forEach((c) => { c.x = rx; const w = Math.max(mw(c.h, lab, 600), ...d.items.map((it) => { const [a, b] = c.v(it); return Math.max(mw(a, c.s || fs, c.b ? 600 : 400) + (b ? mw(b, small, 400) : 0), c.sub ? mw(c.sub(it), small, 400) : 0); })); rx -= w + gap; });
     const NW = rx - X - 6;
-    head = () => { T("Produto", X + 6, y + lab, lab, 600, COR.mut); cols.forEach((c) => T(c.h, c.x, y + lab, lab, 600, COR.mut, "right")); y += lab + 7; S.rect(X, y, CW, 1.4, COR.green); y += 1.4; };
+    head = () => { T("Produto", X + 6, y + lab, lab, 600, COR.mut); cols.forEach((c) => T(c.h, c.x, y + lab, lab, 600, c.c || COR.mut, "right")); y += lab + 7; S.rect(X, y, CW, 1.4, COR.green); y += 1.4; };
     need(60); head();
     const groups = o.seg ? (o.cat ? d.catGroups : d.groups) : [{ items: d.items }];
     const totH = d.total ? (pdf ? (tight ? 24 : 30) : 42) : 0; let falta = d.items.length;
     groups.forEach((gr, gi) => {
       cont = null;
       if (gr.name) {
-        /* faixa da categoria: verde cheio, borda dourada e letra maior, para o cliente achar cada parte de relance */
-        const gs = pdf ? Math.max(fs, 9) : fs + 1, gh = pdf ? Math.min(22, fs + pad * 2 + 2) : Math.min(32, fs + pad * 2 + 3), by = gh / 2 + gs * .35, ar = gi && !tight ? (pdf ? 5 : 8) : 0;
-        const faixa = (t) => { S.rect(X, y, CW, gh, COR.mid); S.rect(X, y, 4, gh, COR.gold); T(t, X + 13, y + by, gs, 600, "#FFFFFF"); };
+        /* título da categoria: sem faixa, letra maior em verde escuro, respiro em cima e um traço dourado sob o nome */
+        const gs = fs + (pdf ? (tight ? 1.2 : 2) : 2.5), ar = gi ? (pdf ? (tight ? 3 : 7) : 10) : (tight ? 1 : pdf ? 3 : 5), gh = gs + (tight ? 5 : pdf ? 8 : 11), by = gs * .98;
+        const faixa = (t) => { T(t, X + 6, y + by, gs, 600, COR.green); S.rect(X, y + gh - 1, CW, .9, "#B9C6BB"); S.rect(X, y + gh - 1.6, mw(t, gs, 600) + 12, tight ? 1.6 : 2.2, COR.gold); };
         need(ar + gh + 34, true); y += ar; faixa(gr.name);
-        const rt = [gr.sha, gr.sub].filter(Boolean).join("  ·  "); if (rt) T(rt, R - 6, y + by, small + .8, 600, "#FFFFFF", "right"); y += gh;
-        cont = () => { faixa(`${gr.name} (continuação)`); y += gh; };
+        const rt = [gr.sha, gr.sub].filter(Boolean).join("  ·  "); if (rt) T(rt, R - 6, y + by, small + .8, 600, COR.mid, "right"); y += gh;
+        cont = () => { y += 3; faixa(`${gr.name} (continuação)`); y += gh; };
       }
       gr.items.forEach((it, i) => {
         const nl = wrap(it.name, fs, 500, NW), ob = [...(it.note ? wrap(it.note, small, 400, NW).map((l) => [l, COR.brown]) : []), ...(it.pg ? [[it.pg, COR.mut]] : [])];
-        const h = pad * 2 + nl.length * lh + ob.length * small * 1.3 - (lh - fs);
+        const h0 = pad * 2 + nl.length * lh + ob.length * small * 1.3 - (lh - fs), sb = cols.some((c) => c.sub && c.sub(it)), h = Math.max(h0, sb ? pad * 2 + fs + small * 1.3 : 0);
         need(falta === 3 ? h * 3 + totH * (d.barter && d.valor ? 2 : 1) + (o.seg ? 24 : 0) : h, true); falta--;   // as últimas linhas nunca se separam do total
         if (i) S.rect(X, y, CW, .6, COR.line);
         let ty = y + pad + fs * .84; const b0 = ty;
         nl.forEach((l) => { T(l, X + 6, ty, fs, 500, COR.ink); ty += lh; }); ty += small * 1.3 - lh; ob.forEach(([l, c]) => { T(l, X + 6, ty, small, 400, c); ty += small * 1.3; });
-        cols.forEach((c) => { const [a, b] = c.v(it), bw = b ? mw(b, small, 400) : 0; if (b) T(b, c.x, b0, small, 400, COR.mut, "right"); T(a, c.x - bw, b0, fs, c.b ? 600 : 400, COR.ink, "right"); });
+        cols.forEach((c) => { const [a, b] = c.v(it), bw = b ? mw(b, small, 400) : 0; if (b) T(b, c.x, b0, small, 400, COR.mut, "right"); T(a, c.x - bw, b0, c.s || fs, c.b ? 600 : 400, c.c || COR.ink, "right"); if (c.sub) T(c.sub(it), c.x, b0 + small * 1.3, small, 400, COR.mut, "right"); });
         y += h;
       });
     });
@@ -15165,7 +15204,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     try { await Promise.all(["400", "500", "600"].map((w) => document.fonts.load(`${w} 20px Inter`, "Ág1"))); } catch (e) { /* fonte do sistema */ }
     /* cotação longa: letras um pouco menores e folha mais larga, para a imagem não virar uma tira */
     let U = IMG_U, H = 0;
-    for (const [u, nivel] of [[540, 0], [540, 1], [600, 1], [660, 2], [720, 2], [800, 2], [880, 2]]) { U = u; o = { ...o, nivel }; H = compose(canvasSurface(null, U), d, o); if (H / U <= 1.75) break; }
+    for (const [u, nivel] of [[540, 0], [540, 1], [600, 1], [660, 2], [720, 2], [800, 2], [880, 2]].map(([u, n]) => [d.total ? Math.max(u, d.perHa ? 640 : 580) : u, n])) {   /* com custo por hectare há uma coluna a mais */ U = u; o = { ...o, nivel }; H = compose(canvasSurface(null, U), d, o); if (H / U <= 1.75) break; }
     const c = document.createElement("canvas"), k = Math.min((W / IMG_U) * Math.min(1, 1600 / (U * W / IMG_U)), 16000 / H);   // limite de tamanho de imagem do Safari
     c.width = Math.round(U * k); c.height = Math.ceil(H * k);
     const g = c.getContext("2d"); g.scale(k, k); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, U, H); compose(canvasSurface(g, U), d, o);
@@ -15201,7 +15240,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       perHa: !!v.ha && !v.barter,
       sha: v.barter && v.area && v.sacas ? (v.sacas / v.area).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " sc/ha" : v.ha && !v.barter && !v.ha.soProduto && haTot && v.money ? v.money(haTot) + "/ha" : "",
       shaSub: v.ha && !v.barter ? "custo por hectare" + (v.ha.area ? " · " + Number(v.ha.area).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " ha" : "") : v.area ? "em " + Number(v.area).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " ha" : "",
-      valor: v.valor || "", notes: spec.notes || "", cpr: spec.cpr || null, consultant: v.consultant || "", phone: v.phone || "", foot: spec.foot || "", logo: logo || null,
+      valor: v.valor || "", notes: spec.notes || "", cpr: spec.cpr ? spec.cpr.slice(0, 7) : null, consultant: v.consultant || "", phone: v.phone || "", foot: spec.foot || "", logo: logo || null,
     };
   };
   const prefs = (o, barter) => ({
