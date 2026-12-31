@@ -5923,8 +5923,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       .forEach((x) => res.push({ type: "Cotação", title: `${x.number} v${x.version}`, subtitle: (B.get("clients", x.client_id) || {}).name, link: `#/cotacoes/${x.id}` }));
     B.filter("sales", (s) => B.likeMatch(q, s.number, (B.get("clients", s.client_id) || {}).name)).slice(0, 8)
       .forEach((s) => res.push({ type: "Venda", title: s.number, subtitle: (B.get("clients", s.client_id) || {}).name, link: `#/vendas/${s.id}` }));
-    B.filter("products", (p) => B.likeMatch(q, p.name, p.manufacturer, p.active_ingredient)).slice(0, 8)
-      .forEach((p) => res.push({ type: "Produto", title: p.name, subtitle: [p.manufacturer, p.category].filter(Boolean).join(" · "), link: `#/produtos/${p.id}` }));
     return { results: res };
   });
 })();
@@ -7711,13 +7709,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   const SIDE = [
     ["#/", "Início", "home", "inicio"], ["#/clientes", "Clientes", "users", "clientes"], ["#/cotacoes", "Cotações", "file", "cotacoes"],
-    ["#/vendas", "Vendas", "sale", "vendas"], ["#/agenda", "Agenda", "calendar", "agenda"], ["#/produtos", "Produtos", "box", "produtos"],
+    ["#/vendas", "Vendas", "sale", "vendas"], ["#/agenda", "Agenda", "calendar", "agenda"],
     ["#/painel", "Painel", "chart", "painel"], ["#/mais", "Mais", "menu", "mais"],
   ];
 
   const SIMPLE_SIDE = [
     ["#/", "Início", "home", "inicio"], ["#/cotacoes", "Cotações", "file", "cotacoes"], ["#/vendas", "Vendas", "truck", "vendas"],
-    ["#/painel", "Painel", "chart", "painel"], ["#/clientes", "Clientes", "users", "clientes"], ["#/produtos", "Produtos", "box", "produtos"], ["#/mais", "Mais", "menu", "mais"],
+    ["#/painel", "Painel", "chart", "painel"], ["#/clientes", "Clientes", "users", "clientes"], ["#/mais", "Mais", "menu", "mais"],
   ];
   App.shell = function () {
     /* iPhone (iOS 26+): sem um elemento fixo e opaco no topo, o sistema desenha um "vidro" embaçado claro sobre a barra de status
@@ -7737,7 +7735,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
         <div class="main">
           <header class="topbar">
             <a class="brand" href="#/">${mark}<span>${name}</span></a>
-            <div class="search-desk">${I("search", "sm")}<input id="gsearch" type="search" placeholder="Buscar cliente, cotação, venda ou produto" autocomplete="off" aria-label="Busca global">
+            <div class="search-desk">${I("search", "sm")}<input id="gsearch" type="search" placeholder="Buscar cliente, cotação ou venda" autocomplete="off" aria-label="Busca global">
               <div class="search-results hidden" id="gresults"></div></div>
             <span class="spacer"></span>
             <span class="sync" id="sync" aria-live="polite"><span class="dot"></span><span class="txt">Salvo</span></span>
@@ -7789,7 +7787,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const p = document.createElement("div");
     p.className = "search-panel";
     p.innerHTML = html`<div class="bar"><button class="icon-btn" style="background:var(--surface-2);color:var(--ink)" id="sclose" aria-label="Fechar">${I("left")}</button>
-      <input type="search" id="sq" placeholder="Cliente, cotação, venda, produto" autocomplete="off" aria-label="Buscar"></div><div class="res" id="sres"><p class="muted small">Digite pelo menos 2 letras. A busca ignora acentos.</p></div>`.s;
+      <input type="search" id="sq" placeholder="Cliente, cotação ou venda" autocomplete="off" aria-label="Buscar"></div><div class="res" id="sres"><p class="muted small">Digite pelo menos 2 letras. A busca ignora acentos.</p></div>`.s;
     document.body.appendChild(p);
     const q = p.querySelector("#sq"); q.focus();
     const close = () => p.remove();
@@ -9403,64 +9401,13 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 })();
 
 /* ---- products.js ---- */
-/* Produtos e calculadoras */
+/* Calculadoras */
 (function () {
   const { html, route, brl, field } = App;
 
-  route("/produtos", async (view, p, q) => {
-    const params = new URLSearchParams({ q: q.q || "", category: q.category || "", all: q.all || "" });
-    const d = await App.get("/api/products?" + params);
-    const cats = App.state.meta.categories;
-    view.innerHTML = html`
-      <div class="row between"><h1>Produtos</h1><div class="row"><a class="btn sm" href="#/calculadoras">${App.icon("calc","sm")} Calculadoras</a><a class="btn primary" href="#/produtos/novo">${App.icon("plus","sm")} Produto</a></div></div>
-      <form class="row" id="flt" style="margin-bottom:10px">
-        <input name="q" type="search" placeholder="Nome, fabricante, ingrediente…" value="${q.q || ""}" style="flex:2;min-width:160px">
-        <select name="category" style="flex:1;min-width:130px"><option value="">Todas as categorias</option>${cats.map((c) => html`<option ${q.category === c ? App.raw("selected") : ""}>${c}</option>`)}</select>
-        <label class="check small"><input type="checkbox" name="all" ${q.all ? App.raw("checked") : ""}> inativos</label>
-      </form>
-      ${d.items.length ? html`<div class="list">${d.items.map((x) => html`<a class="item" href="#/produtos/${x.id}"><div class="grow">
-        <div class="title">${x.name} ${x.active ? "" : html`<span class="chip gray">inativo</span>`}</div>
-        <div class="meta">${[x.manufacturer, x.category, x.package_size ? `${x.package_label || "emb."} ${App.num(x.package_size)} ${x.unit}` : `vendido em ${x.unit}`].filter(Boolean).join(" · ")}</div></div>
-        <div class="right"><b class="nowrap">${x.ref_price_cents != null ? brl(x.ref_price_cents) + "/" + x.unit : "sem preço"}</b>
-        <div class="tiny muted">${x.cost_cents != null ? "custo " + brl(x.cost_cents) : "sem custo"}</div></div></a>`)}</div>`
-        : html`<div class="card empty">Nenhum produto. Cadastre ou importe em Mais → Importar.</div>`}`.s;
-    const f = view.querySelector("#flt");
-    const apply = () => { const v = App.readForm(f); v.all = v.all ? "1" : ""; App.go("#/produtos?" + new URLSearchParams(v)); };
-    f.querySelectorAll("select,input[type=checkbox]").forEach((el) => (el.onchange = apply));
-    f.querySelector("[name=q]").addEventListener("input", App.debounce(apply, 450));
-    f.onsubmit = (e) => { e.preventDefault(); apply(); };
-  }, { tab: "produtos" });
-
-  route("/produtos/:id", async (view, { id }) => {
-    const p = id === "novo" ? { active: 1, unit: "L" } : await App.get(`/api/products/${id}`);
-    const meta = App.state.meta;
-    view.innerHTML = html`${App.backLink("#/produtos", "Produtos")}<h1>${p.id ? "Editar produto" : "Novo produto"}</h1>
-      <form class="card form" id="pf">
-        ${field("name", "Nome comercial", { value: p.name, required: true })}
-        <div class="f2">${field("manufacturer", "Fabricante", { value: p.manufacturer })}${field("category", "Categoria", { value: p.category, required: true, attrs: 'list="cat-dl"' })}</div>
-        <datalist id="cat-dl">${meta.categories.map((c) => html`<option>${c}</option>`)}</datalist>
-        <div class="f3">${field("unit", "Unidade de venda", { type: "select", options: meta.units.map((u) => [u, u]), value: p.unit })}
-          ${field("package_size", "Conteúdo da embalagem", { value: App.decInput(p.package_size), inputmode: "decimal", hint: "na unidade de venda (ex.: 20 L)" })}
-          ${field("package_label", "Tipo de embalagem", { value: p.package_label, placeholder: "galão, saco, big bag" })}</div>
-        <div class="f2">${App.money("ref_price", "Preço de referência (R$ por unidade)", p.ref_price_cents)}${App.money("cost", "Custo de aquisição (R$, opcional)", p.cost_cents, { hint: "Interno — nunca aparece para o cliente" })}</div>
-        ${field("max_discount_pct", "Desconto máximo permitido (%)", { value: App.decInput(p.max_discount_pct), inputmode: "decimal", hint: "Usado na comissão: com esse desconto você recebe a comissão mínima. Em branco = padrão do segmento." })}
-        ${field("active_ingredient", "Ingrediente ativo / composição", { value: p.active_ingredient })}
-        ${field("seeds_per_package", "Sementes por embalagem (sementes)", { value: App.decInput(p.seeds_per_package), inputmode: "decimal" })}
-        ${field("notes", "Observações", { type: "textarea", value: p.notes })}
-        ${field("active", "Produto ativo", { type: "checkbox", value: p.active })}
-        <div class="infobox small">Alterar preço ou dados aqui não muda cotações e vendas já registradas — elas guardam uma cópia dos dados do momento.</div>
-        <div class="row"><button class="btn primary" type="submit" style="flex:1">Salvar</button></div>
-      </form>`.s;
-    view.querySelector("#pf").onsubmit = async (e) => {
-      e.preventDefault();
-      const d = App.readForm(e.target);
-      try {
-        await App.busy(e.target.querySelector("button[type=submit]"), () => p.id ? App.put(`/api/products/${p.id}`, d) : App.post("/api/products", d));
-        await App.loadMeta();
-        App.toast("Produto salvo", "ok"); App.go("#/produtos");
-      } catch (err) { App.error(err); }
-    };
-  }, { tab: "produtos" });
+  /* sem tela de produtos: o nome é digitado direto na cotação. Link antigo volta ao Início; os dados continuam guardados. */
+  const semTela = async () => App.go("#/", { replace: true });
+  route("/produtos", semTela); route("/produtos/:id", semTela);
 
   route("/calculadoras", async (view) => {
     view.innerHTML = html`<h1>Calculadoras</h1>
@@ -9509,7 +9456,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     });
     dose.addEventListener("input", runDose); dose.addEventListener("change", runDose);
     seed.addEventListener("input", runSeed); soy.addEventListener("input", runSoy);
-  }, { tab: "produtos" });
+  }, { tab: "mais" });
 })();
 
 /* ---- dashboard.js ---- */
@@ -9609,11 +9556,11 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="card tight"><div class="row between"><div><b>Modo simples</b><div class="tiny muted">Só cotação, vendas/entregas e painel.</div></div><button class="btn sm primary" id="tosimple">Voltar ao simples</button></div></div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Vale só para este aparelho. "Compacto" mostra mais informação sem rolar.</div></div>${App.densityControl()}</div></div><div class="list menu-list">${L("#/agenda", "calendar", "Agenda", "visitas e tarefas")}</div>
-      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório")}${L("#/produtos", "box", "Produtos")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
+      <div class="list menu-list">${L("#/vendas", "sale", "Vendas", "entregas, devoluções, recebimentos")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}${L("#/painel", "chart", "Painel de vendas")}
         ${L("#/calculadoras", "calc", "Calculadoras", "dose × área, sementes, sacas de soja")}</div>
       <div class="list menu-list">${L("#/metas", "target", "Metas")}
         ${L("#/planejamentos", "sprout", "Planejamentos de visitas", "dias após o plantio")}</div>
-      <div class="list menu-list">${L("#/comissao", "coins", "Comissão por nota fiscal")}${L("#/preco", "tag", "Calculadora de preço")}${L("#/margem", "percent", "Calculadora de margem")}${L("#/calculadora", "calc", "Calculadora financeira")}${L("#/solo", "sprout", "Análise de solo")}${L("#/importar", "upload", "Importar clientes e produtos")}${L("#/exportar", "download", "Exportar e backup")}
+      <div class="list menu-list">${L("#/comissao", "coins", "Comissão por nota fiscal")}${L("#/preco", "tag", "Calculadora de preço")}${L("#/margem", "percent", "Calculadora de margem")}${L("#/calculadora", "calc", "Calculadora financeira")}${L("#/solo", "sprout", "Análise de solo")}${L("#/importar", "upload", "Importar clientes")}${L("#/exportar", "download", "Exportar e backup")}
         ${L("#/auditoria", "history", "Histórico de alterações")}${L("#/lixeira", "trash", "Lixeira", "clientes excluídos")}</div>
       <div class="list menu-list">${L("#/config", "settings", "Configurações e identidade visual")}</div>
       <div class="card"><h3>Dados de demonstração</h3>
@@ -9785,17 +9732,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
 
   /* ---------- importação ---------- */
   route("/importar", async (view) => {
-    view.innerHTML = html`${App.backLink("#/mais", "Mais")}<h1>Importar</h1>
-      <div class="card form"><div class="seg"><button class="on" data-e="clientes">Clientes</button><button data-e="produtos">Produtos</button></div>
-        <p class="small">1. Baixe o modelo, preencha no Excel, Numbers ou Google Planilhas e salve como <b>CSV</b>.<br>2. Escolha o arquivo e confira a prévia. Nada é gravado antes de confirmar.</p>
+    view.innerHTML = html`${App.backLink("#/mais", "Mais")}<h1>Importar clientes</h1>
+      <div class="card form"><p class="small">1. Baixe o modelo, preencha no Excel, Numbers ou Google Planilhas e salve como <b>CSV</b>.<br>2. Escolha o arquivo e confira a prévia. Nada é gravado antes de confirmar.</p>
         <button class="btn sm" id="tpl">${App.icon("download","sm")} Baixar modelo</button>
         <input type="file" id="file" accept=".csv,text/csv,text/plain">
         <div id="prev"></div></div>`.s;
-    let entity = "clientes", payload = null;
-    App.on(view, "[data-e]", "click", (e, b) => {
-      entity = b.dataset.e; view.querySelectorAll("[data-e]").forEach((x) => x.classList.toggle("on", x === b));
-      view.querySelector("#prev").innerHTML = ""; view.querySelector("#file").value = "";
-    });
+    const entity = "clientes"; let payload = null;
     view.querySelector("#tpl").onclick = () => App.save(`modelo-${entity}.csv`, window.Backend.importTemplate(entity));
     view.querySelector("#file").onchange = async (e) => {
       const file = e.target.files[0]; if (!file) return;
@@ -9816,7 +9758,6 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
           const action = box.querySelector("[name=duplicate_action]").value;
           const res = await App.busy(ev.target, () => App.post(`/api/import/${entity}`, { ...payload, confirm: true, duplicate_action: action }), "Importando…");
           box.innerHTML = html`<div class="infobox">Importação concluída: ${res.result.created} criado(s), ${res.result.updated} atualizado(s), ${res.result.skipped} ignorado(s).</div>`.s;
-          if (entity === "produtos") App.loadMeta();
         };
       } catch (err) { box.innerHTML = html`<div class="errbox">${err.message}</div>`.s; }
     };
@@ -10278,8 +10219,8 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     view.innerHTML = html`<h1>Mais</h1>
       <div class="list menu-list">${L("#/painel", "chart", "Painel", "vendas, metas e comissão")}${L("#/regras-cotacao", "percent", "Regras da cotação", "juros, preço à vista, safra e penhor")}${L("#/aparencia", "image", "Aparência", "cores do app")}${L("#/visita-tecnica", "camera", "Visita técnica", "fotos, recomendações e relatório para o produtor")}
         ${L("#/tarefas", "calendar", "Minha agenda", "compromissos com lembrete")}${L("#/penhor", "farm", "Penhor de área", "hectares para garantir o pedido")}
-        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/instalar", "download", "Instalar o app", "iPhone, iPad, Mac e computador · QR code e link")}${L("#/idade-lavoura", "calendar", "Idade da lavoura", "com quantos dias a soja está, data de plantio e nascimento")}${L("#/adubo", "layers", "Cotação de adubo", "partida + acréscimo + juros, com imagem e PDF para o cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/produtos", "box", "Produtos e preços", "seu catálogo para as cotações")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
-        ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes e produtos")}</div>
+        ${L("#/comissao", "coins", "Comissão", "por nota fiscal · regras por segmento")}${L("#/documentos", "file", "Documentos dos clientes", "checklist de cadastro, busca e envio")}${L("#/instalar", "download", "Instalar o app", "iPhone, iPad, Mac e computador · QR code e link")}${L("#/idade-lavoura", "calendar", "Idade da lavoura", "com quantos dias a soja está, data de plantio e nascimento")}${L("#/adubo", "layers", "Cotação de adubo", "partida + acréscimo + juros, com imagem e PDF para o cliente")}${L("#/preco", "tag", "Calculadora de preço", "preço à vista e a prazo, com desconto, sem criar cotação")}${L("#/margem/custo", "percent", "Preço pelo custo", "custo do fornecedor + margem = preço à vista ou a prazo")}${L("#/margem", "percent", "Calculadora de margem", "preço de venda para cada margem e margem de cada desconto")}${L("#/calculadora", "calc", "Calculadora financeira", "juros compostos: levar ao futuro ou trazer para hoje")}${L("#/solo", "sprout", "Análise de solo", "laudo, interpretação e recomendação (Fertilidade do Solo Cerrado)")}${L("#/clientes", "users", "Clientes", "telefone, cidade, histórico")}${L("#/calculadoras", "calc", "Calculadora de dose", "dose × área, sementes e sacas de soja")}${L("#/receitas", "sprout", "Receitas agronômicas", "plano por operação e PDF da receita")}
+        ${L("#/metas", "target", "Metas")}${L("#/config", "settings", "Padrão de preço, seu nome e PDF")}${L("#/exportar", "download", "Backup e Excel")}${L("#/importar", "upload", "Importar clientes")}</div>
       <div class="card tight"><div class="row between"><div><b>Tamanho da tela</b><div class="tiny muted">Só neste aparelho</div></div>${App.densityControl()}</div></div>
       ${demo.demo_clients ? html`<div class="card tight"><div class="row between"><div class="small">Há dados de exemplo [DEMO].</div><button class="btn sm danger" id="cleardemo">Apagar exemplos</button></div></div>` : ""}
       ${window.CV_SERVER ? html`<div class="btn-bar"><button class="btn danger" id="logout">Sair</button></div>` : ""}`.s;
@@ -13262,7 +13203,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           <label>CREA / registro${inp("tech_reg", r.tech_reg)}</label>
           <label>ART (opcional)${inp("art", r.art)}</label></div>
           <datalist id="agro-cult">${["Soja", "Milho", "Milho safrinha", "Sorgo", "Feijão", "Algodão", "Trigo", "Café", "Cana-de-açúcar"].map((c) => html`<option value="${c}"></option>`)}</datalist>
-          <p class="hint">Preço de cada produto: da cotação vinculada (preço final) ou, se não houver, do seu catálogo de Produtos. Informe a dose por hectare na mesma unidade em que o produto é vendido.</p></div>
+          <p class="hint">Preço de cada produto: da cotação vinculada (preço final) ou, se não houver, de um produto já salvo no app. Informe a dose por hectare na mesma unidade em que o produto é vendido.</p></div>
         <datalist id="agro-prods">${nomes.map((n) => html`<option value="${n}"></option>`)}</datalist>
         <div class="card">${OPS.map((op) => html`<div class="op-h"><h3>${op.nome}</h3><span class="grow"></span><button class="btn sm" data-add="${op.key}">+ Linha</button></div>
           <div class="scroll-x"><table class="t">${op.tipo === "semente"
@@ -13287,7 +13228,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     };
     const calc = () => {
       const src = fontes(quote, products), c = calcReceita(r, src);
-      const custoTxt = (x) => (x === null ? "" : x === "fora" ? '<span class="fora" title="Produto não está na cotação nem no catálogo">sem preço</span>' : x === "sem" ? '<span class="sem">sem preço no catálogo</span>' : App.esc(brl(x)));
+      const custoTxt = (x) => (x === null ? "" : x === "fora" ? '<span class="fora" title="Produto sem preço na cotação">sem preço</span>' : x === "sem" ? '<span class="sem">sem preço</span>' : App.esc(brl(x)));
       c.ops.forEach((op) => {
         op.linhas.forEach((l, i) => {
           const set = (k, v, isHtml) => { const el = view.querySelector(`#c-${op.key}-${i}-${k}`); if (el) { if (isHtml) el.innerHTML = v; else el.textContent = v; } };
@@ -14464,7 +14405,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       App.modal({
         title: idx == null ? "Recomendar produto" : "Recomendação",
         body: html`<form class="form" autocomplete="off">
-          <label class="field"><span>Produto <span class="req">*</span></span><input name="product_name" list="vt-prods" value="${r.product_name || ""}" placeholder="Digite ou escolha do catálogo"></label>
+          <label class="field"><span>Produto <span class="req">*</span></span><input name="product_name" list="vt-prods" value="${r.product_name || ""}" placeholder="Digite o produto"></label>
           <datalist id="vt-prods">${P.map((p) => html`<option value="${p.name}">${p.category}</option>`)}</datalist>
           <div class="f2">${App.field("dose", "Dose", { value: r.dose || "", inputmode: "decimal", placeholder: "Ex.: 0,5" })}${App.field("dose_unit", "Unidade", { type: "select", options: DOSE_U, value: r.dose_unit || "L/ha" })}</div>
           ${App.field("target", "Alvo / objetivo", { value: r.target || "", placeholder: "Ex.: ferrugem asiática, percevejo, correção de K" })}
