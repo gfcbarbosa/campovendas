@@ -1,0 +1,65 @@
+/* Cotação: editor com produtos recolhidos, detalhe, prévia da proposta, imagem e PDF. */
+const { mk, confere, fim, W } = require("./simulador.js");
+(async () => {
+  const m = await mk(); const c = await m.dev({ serviceWorkers: "block", viewport: { width: 390, height: 844 } });
+  const p = await c.newPage(); p.on("pageerror", (e) => confere("sem erro na página", false, e.message));
+  await m.login(p); await p.waitForSelector("#view"); const foto = async (n) => process.env.FOTOS && p.screenshot({ path: `${process.env.FOTOS}/${n}.png` });
+  const abre = async (h) => { await p.evaluate(async (h) => { document.querySelectorAll(".overlay").forEach((o) => o.remove()); App.go(h); await App.render(); }, h); await W(700); };
+  const txt = async (s) => (await p.locator(s).first().innerText()).replace(/\u00a0/g, " ");
+  const cli = await p.evaluate(async () => (await App.post("/api/clients", { name: "Cliente Fictício", phone: "(64) 90000-0001" })).id);
+
+  // cotação nova pela tela
+  await abre("#/cotacoes/nova?client=" + cli);
+  const linha = (i) => p.locator(`.srow[data-i="${i}"]`);
+  const preenche = async (i, n, q, u, pr, d) => { const r = linha(i); await r.locator(".pname").fill(n); await r.locator(".pq").fill(q); await r.locator(".pu").fill(u); await r.locator(".pp").fill(pr); await r.locator(".pd").fill(d); };
+  await linha(0).locator(".pname").fill("Herbicida A"); await linha(0).locator(".sr-ok").click();
+  confere("produto incompleto não recolhe", !/fold/.test(await linha(0).getAttribute("class")));
+  await preenche(0, "Herbicida A", "100", "L", "50,00", "10"); await p.click("#add");
+  confere("adicionar recolhe o produto pronto", /fold/.test(await linha(0).getAttribute("class")) && !/fold/.test(await linha(1).getAttribute("class")));
+  confere("linha recolhida mostra conta e total", /100 L × R\$ 45,00/.test(await txt('.srow[data-i="0"] .sr-sum')) && /4\.500,00/.test(await txt('.srow[data-i="0"] .sr-sum')), await txt('.srow[data-i="0"] .sr-sum'));
+  await linha(1).locator(".pname").fill("Adubo B"); await p.evaluate(() => { const e = document.querySelector('.srow[data-i="1"]'); e.classList.add("fold"); });
+  await p.click("#save"); await W(300); confere("salvar com erro reabre o produto", !/fold/.test(await linha(1).getAttribute("class")) && /nova/.test((await p.evaluate(() => App.current))));
+  await preenche(1, "Adubo B", "2", "t", "3000,00", "0"); await linha(1).locator(".sr-more summary").click(); await linha(1).locator(".pnote").fill("Entrega em big bag");
+  await linha(1).locator(".sr-ok").click(); confere("Concluir recolhe", /fold/.test(await linha(1).getAttribute("class"))); await foto("editor");
+  await p.click("#save"); await W(1200);
+  const id = Number((/cotacoes\/(\d+)$/.exec((await p.evaluate(() => App.current))) || [])[1]); confere("salva e abre a cotação", id > 0, (await p.evaluate(() => App.current)));
+  const q = await p.evaluate((id) => App.get("/api/quotes/" + id), id);
+  confere("valores salvos certos", q.total_cents === 1050000 && q.items[1].notes === "Entrega em big bag" && q.items[0].discount_input == 10, [q.total_cents, q.items[1].notes]);
+  const det = await txt("#view"); confere("detalhe mostra total, itens e formação do preço", /10\.500,00/.test(det) && /Herbicida A/.test(det) && /Formação do preço/.test(det) && /− R\$ 500,00/.test(det), det.slice(0, 300)); await foto("detalhe");
+  await p.click("text=Editar"); await W(900); confere("editar abre com tudo recolhido", await p.locator(".srow.fold").count() === 2);
+  await p.click("#save"); await W(1000); confere("salvar sem mexer não muda o total", (await p.evaluate((id) => App.get("/api/quotes/" + id), id)).total_cents === 1050000);
+
+  // prévia e envio
+  await abre("#/cotacoes/" + id); await p.click("text=Imagem ou PDF"); const pv = () => p.evaluate(() => document.querySelector(".ps-prev img").src);
+  await p.waitForFunction(() => document.querySelector(".ps-prev img").naturalWidth === 1080); const a = await pv();
+  await p.selectOption(".ps-opt [name=mode]", "total"); await p.waitForFunction((a) => { const i = document.querySelector(".ps-prev img"); return i.src !== a && i.naturalWidth === 1080; }, a); confere("prévia muda com a opção", true);
+  await p.evaluate(() => { App.shareFile = async (f) => { window.__f = [f.name, f.type, f.size]; return true; }; App.save = async (n, d) => { window.__p = [n, d.length]; return true; }; });
+  await p.getByRole("button", { name: "Enviar imagem" }).click(); await W(900);
+  confere("envia a imagem e marca como enviada", /^Proposta_.*\.png$/.test((await p.evaluate(() => window.__f))[0]) && (await p.evaluate((id) => App.get("/api/quotes/" + id), id)).status === "enviada");
+  await p.click("text=Imagem ou PDF"); await W(600); await p.getByRole("button", { name: "Baixar PDF" }).click(); await p.waitForFunction(() => window.__p); confere("baixa o PDF", /^Proposta_.*\.pdf$/.test((await p.evaluate(() => window.__p))[0]));
+
+  // imagem e PDF em casos variados: páginas, datas por item, sem quantidade, por hectare, barter, caracteres fora do padrão
+  const r = await p.evaluate(async (cli) => {
+    const t = App.todayISO(), out = {}, it = (n, x = {}) => ({ product_name: n, unit: "L", quantity: "10", table_price: "50,00", discount_input: "0", category: "Herbicidas", ...x });
+    const mk = async (items, x = {}) => (await App.post("/api/quotes", { pricing: "gfb", client_id: cli, issue_date: t, pay_date: App.addDays(t, 120), rate_pct: "1,5", cash_limit_days: "30", bag_crop: "soja", bag_price: "128,00", proposal_mode: "total", freight_cents: 0, other_cents: 0, items, ...x })).id;
+    const gera = async (k, id, o = {}) => { const pdf = await Docs.quotePdf(id, o), im = await createImageBitmap((await App.docImageBlob("quote", id, o)).blob); out[k] = { pg: (await PDFLib.PDFDocument.load(pdf.data)).getPageCount(), w: im.width, h: im.height }; };
+    await gera("um", await mk([it("Produto ≥ 1 🌱 com nome bem comprido para quebrar em mais de uma linha na tabela", { notes: "Observação do produto" })]));
+    await gera("sessenta", await mk(Array.from({ length: 60 }, (_, i) => it("Produto " + i))), { seg: true, cat: true });
+    const dt = await mk([it("A"), it("B", { pay_date: App.addDays(t, 60) })]); await gera("datas", dt);
+    out.pg = App.v2Data(App.v2QuoteSpec(await App.get("/api/quotes/" + dt), {}), null).items.map((x) => x.pg);
+    await gera("semQtd", await mk([it("A", { quantity: "" })], { proposal_mode: "unitario" }));
+    await gera("hectare", await mk([it("A", { dose: "2" })], { per_ha: true, area_ha: "5" }));
+    await gera("notas", await mk([it("A")], { notes: Array.from({ length: 90 }, (_, i) => "Linha " + i).join("\n") }), { logo: "none", tema: "claro" });
+    const b = await mk([it("A")]); await App.put(`/api/quotes/${b}/agro`, { barter: { ativo: true, bruto: 128, preco: "128,00", cultura: "soja" } }); await gera("barter", b, { barter: true, mode: "total" });
+    return out;
+  }, cli);
+  confere("todos os casos geram imagem de 1080 e PDF", ["um", "sessenta", "datas", "semQtd", "hectare", "notas", "barter"].every((k) => r[k].w === 1080 && r[k].pg >= 1), r);
+  confere("lista longa e observação longa passam de página", r.sessenta.pg > 1 && r.notas.pg > 1 && r.um.pg === 1, r);
+  confere("data de cada produto aparece para o cliente", r.pg.length === 2 && r.pg.every((x) => /^Pagamento em \d\d\/\d\d\/\d{4}$/.test(x)), r.pg);
+
+  // computador
+  await p.setViewportSize({ width: 1366, height: 860 }); await abre("#/cotacoes/" + id);
+  confere("computador: ações na coluna da direita", await p.locator(".qd-r #main-acts").count() === 1 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await abre(`#/cotacoes/${id}`); await p.setViewportSize({ width: 390, height: 844 }); await W(300); confere("celular: ações acima dos itens e sem sobra na largura", await p.locator(".qd-l #main-acts").count() === 1 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await m.close(); fim();
+})().catch((e) => { confere("cotacao", false, e.message); fim(); });
