@@ -60,6 +60,19 @@ const { mk, confere, fim, W } = require("./simulador.js");
     const spec = App.v2QuoteSpec(q, { barter: true, mode: "total" }); return { img: a, ord: App.v2Data(spec, null).catGroups.map((g) => g.name).join(), zap: App.barterText(q) }; }, N1.id);
   confere("produtos por categoria, na ordem", gr.ord === "Sementes,Fertilizantes,Herbicidas,Fungicidas,Inseticidas,Foliares e biológicos" && gr.ord.split(",").every((n) => gr.img.includes(n)), gr);
   confere("WhatsApp por categoria", /\*Sementes\*\n• Sementes teste — 1 un\n\n\*Fertilizantes\*[\s\S]*\*Herbicidas\*\n• Herbicidas teste — 1 un\n\n\*Fungicidas\*[\s\S]*\*Inseticidas\*[\s\S]*\*Foliares e biológicos\*/.test(gr.zap), gr.zap);
+  // proposta longa: uma página, sem perder nenhum produto
+  const longa = await p.evaluate(async (cl) => { const K = ["Sementes", "Fertilizantes", "Herbicidas", "Fungicidas", "Inseticidas", "Nutrição foliar"], out = {};
+    for (const [n, nome] of [[45, "Produto"], [30, "Produto de nome comprido 480 SC embalagem 20 L"], [130, "Produto"]]) {
+      const items = Array.from({ length: n }, (_, i) => ({ product_name: `${nome} n${i + 1}.`, category: K[Math.floor(i * 6 / n)], unit: "L", quantity: "1250", unit_price_cents: 100000 }));
+      const r = await App.post("/api/quotes", { pricing: "gfb", client_id: cl, area_ha: "500", issue_date: window.Backend.todayIso(), pay_date: "2028-04-30", rate_pct: "0", items }); await App.put(`/api/quotes/${r.id}/agro`, { barter: { regra: 2, ativo: true, precoSoja: "116", tipo: "pf", recolhimento: "nota", entregaData: "2028-04-30" } });
+      const F = CanvasRenderingContext2D.prototype.fillText, D = PDFLib.PDFPage.prototype.drawText, x = [], y = [], o = { mode: "total", barter: true, haSeg: true };
+      CanvasRenderingContext2D.prototype.fillText = function (t, ...z) { x.push(t); return F.call(this, t, ...z); }; PDFLib.PDFPage.prototype.drawText = function (t, z) { y.push([t, z.x, z.y]); return D.call(this, t, z); };
+      await App.docImageBlob("quote", r.id, o); const pdf = await Docs.quotePdf(r.id, o); CanvasRenderingContext2D.prototype.fillText = F; PDFLib.PDFPage.prototype.drawText = D;
+      const tem = (l) => items.every((_, i) => (" " + l.join(" ")).includes(` n${i + 1}.`)) && ["Valor do pedido", "Resumo para CPR", "Custo por hectare, em sacas"].every((k) => l.includes(k));
+      out[n] = { pg: (await PDFLib.PDFDocument.load(pdf.data)).getPageCount(), img: tem(x), pdf: tem(y.map((e) => e[0])), dentro: y.every((e) => e[2] > 10 && e[1] > 20) };
+    } return out; }, N1.cl);
+  confere("45 produtos, e 30 de nome comprido, em uma página", longa[45].pg === 1 && longa[30].pg === 1, longa);
+  confere("nenhum produto some na proposta longa", Object.values(longa).every((v) => v.img && v.pdf && v.dentro), longa);
   if (process.env.FOTO) { const dl = p.waitForEvent("download", { timeout: 20000 }).catch(() => null); await p.evaluate((id) => App.pdf(null, "quote", id, { mode: "total", barter: true }), N1.id); const x = await dl; if (x) await x.saveAs(process.env.FOTO + "/p.pdf"); await W(500); await p.evaluate((id) => App.docImage("quote", id, { mode: "total", barter: true }), N1.id); await W(3500); const im = p.locator(".overlay img, .overlay canvas").first(); if (await im.count()) { const src = await im.evaluate(async (e) => { const b = await (await fetch(e.src || e.toDataURL())).arrayBuffer(); let s = ""; new Uint8Array(b).forEach((c) => (s += String.fromCharCode(c))); return btoa(s); }); require("fs").writeFileSync(process.env.FOTO + "/p.png", Buffer.from(src, "base64")); } await abre(`#/cotacoes/${N1.id}/barter`); }
   confere("cabe na largura do celular", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.fill('[data-p="entregaData"]', "2027-02-20"); await W(1200); r = await calc(N1.id);

@@ -15199,8 +15199,40 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     cols.slice().reverse().forEach((c) => { c.x = rx; const w = Math.max(mw(c.h, lab, 600), ...d.items.map((it) => { const [a, b] = c.v(it); return Math.max(mw(a, c.s || fs, c.b ? 600 : 400) + (b ? mw(b, small, 400) : 0), c.sub ? mw(c.sub(it), small, 400) : 0); })); rx -= w + gap; });
     const NW = rx - X - 6;
     head = () => { T("Produto", X + 6, y + lab, lab, 600, COR.mut); cols.forEach((c) => T(c.h, c.x, y + lab, lab, 600, c.c || COR.mut, "right")); y += lab + 7; S.rect(X, y, CW, 1.4, COR.green); y += 1.4; };
-    need(60); head();
-    const groups = o.seg ? (o.cat ? d.catGroups : d.groups) : [{ items: d.items }];
+    /* barter longo: produtos em duas colunas, fechamento em uma faixa e quadros de baixo lado a lado */
+    const duo = bz && o.duo, meio = 22, dw = (CW - meio) / 2;
+    if (duo) {
+      const gs = fs + (tight ? 1 : 1.6), gh = gs + (tight ? 5 : 8), ent = [], ghTop = tight ? 4 : pdf ? 8 : 11;
+      d.catGroups.forEach((gr) => gr.items.forEach((it, i) => {
+        const [a, b] = [it.qtyN || "–", it.qtyU ? " " + it.qtyU : ""], qw = mw(a, fs, 400) + mw(b, small, 400), nl = wrap(it.name, fs, 500, dw - qw - 18);
+        const ob = [...(it.note ? wrap(it.note, small, 400, dw - 12).map((l) => [l, COR.brown]) : []), ...(it.pg ? [[it.pg, COR.mut]] : [])];
+        ent.push({ g: gr.name, first: !i, a, b, nl, ob, h: pad * 2 + nl.length * lh + ob.length * small * 1.3 - (lh - fs) });
+      }));
+      const altura = (l) => l.reduce((t, e, i) => t + e.h + (!i || l[i - 1].g !== e.g ? gh + (i ? ghTop : 0) : 0), 0);
+      const enche = (l, max) => { let n = 0; while (n < l.length && altura(l.slice(0, n + 1)) <= max) n++; return Math.max(1, n); };
+      const coluna = (l, x, y0) => { let yy = y0;
+        l.forEach((e, i) => {
+          if (!i || l[i - 1].g !== e.g) { if (i) yy += ghTop; const t = e.first ? e.g : `${e.g} (continuação)`; T(t, x + 6, yy + gs * .98, gs, 600, COR.green); S.rect(x, yy + gh - 1, dw, .9, "#B9C6BB"); S.rect(x, yy + gh - 1.6, mw(t, gs, 600) + 12, tight ? 1.6 : 2.2, COR.gold); yy += gh; }
+          else S.rect(x, yy, dw, .6, COR.line);
+          let ty = yy + pad + fs * .84; const b0 = ty; e.nl.forEach((t) => { T(t, x + 6, ty, fs, 500, COR.ink); ty += lh; }); ty += small * 1.3 - lh; e.ob.forEach(([t, c]) => { T(t, x + 6, ty, small, 400, c); ty += small * 1.3; });
+          if (e.b) T(e.b, x + dw - 6, b0, small, 400, COR.mut, "right"); T(e.a, x + dw - 6 - (e.b ? mw(e.b, small, 400) : 0), b0, fs, 400, COR.ink, "right"); yy += e.h;
+        }); return yy; };
+      S.rect(X, y, CW, 1.4, COR.green); y += tight ? 5 : 8;
+      let resto = ent;
+      while (resto.length) {
+        /* divide ao meio; se não couber na página, enche as duas colunas e segue na próxima */
+        let k = 1; while (k < resto.length && altura(resto.slice(0, k)) < altura(resto.slice(k))) k++;
+        if (y + Math.max(altura(resto.slice(0, k)), altura(resto.slice(k))) > bottom) { if (bottom - y < 90) { page(); continue; } k = enche(resto, bottom - y); }
+        const n = k + (resto.length > k ? enche(resto.slice(k), bottom - y) : 0), e = resto.slice(0, k), r = resto.slice(k, n);
+        y = Math.max(coluna(e, X, y), r.length ? coluna(r, X + dw + meio, y) : 0); resto = resto.slice(n); if (resto.length) page();
+      }
+      y += tight ? 7 : 12;
+      { const cs = [[d.heroLabel, d.heroValue], ...(d.sha ? [["Sacas por hectare", d.sha]] : []), ...(d.valor ? [["Valor do pedido", d.valor]] : [])], cw = CW / cs.length, h = pdf ? (tight ? 34 : 40) : 52; need(h);
+        S.rect(X, y, CW, h, COR.soft); S.rect(X, y, CW, 1.4, COR.green);
+        cs.forEach(([k, v], i) => { T(k, X + i * cw + 12, y + h * .38, lab, 400, COR.mut); T(v, X + i * cw + 12, y + h * .8, fitS(v, pdf ? 13 : 17, 600, cw - 18, 9), 600, COR.green); }); y += h; }
+    }
+    if (!duo) { need(60); head(); }
+    const groups = duo ? [] : o.seg ? (o.cat ? d.catGroups : d.groups) : [{ items: d.items }];
     const totH = d.total ? (pdf ? (tight ? 24 : 30) : 42) : 0; let falta = d.items.length;
     groups.forEach((gr, gi) => {
       cont = null;
@@ -15224,7 +15256,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       });
     });
     head = null;
-    if (d.total) {
+    if (duo) { /* fechamento já desenhado */ } else if (d.total) {
       const h = totH, ts = pdf ? 13.5 : 18; need(h + (d.barter ? (d.valor ? h : 0) + (d.sha ? h : 0) : 0)); S.rect(X, y, CW, 1.4, COR.green);
       T(d.heroLabel, X + 6, y + h / 2 + (pdf ? 5 : 6), pdf ? 10.5 : 14, 600, COR.green); T(d.heroValue, R - 6, y + h / 2 + (pdf ? 5.5 : 7), ts, 600, COR.green, "right"); y += h;
       if (d.barter && d.sha) { S.rect(X, y, CW, .6, COR.line); T("Sacas por hectare", X + 6, y + h / 2 + 4, small + 1, 400, COR.mut); T(d.sha, R - 6, y + h / 2 + 4, pdf ? 10.5 : 14, 600, COR.ink, "right"); y += h; }
@@ -15237,11 +15269,25 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       const s = pdf ? (tight ? 8.6 : 9.6) : 13, l = wrap(String(d.notes).trim(), s, 400, CW - 6); need(60); sec("Observações");
       l.forEach((t) => { need(s * 1.45); y += s * 1.45; T(t, X, y, s, 400, COR.ink); });
     }
-    if (o.haSeg && d.haSeg && d.haSeg.length) {
+    if (duo) {
+      const s = pdf ? (tight ? 8.2 : 9.2) : 12, kw = pdf ? 92 : 122, cpr = d.cpr || [], tab = o.haSeg && d.haSeg && d.haSeg.length ? [...d.haSeg, ["Total", d.sha]] : null, rh = s * 1.3 + (tight ? 2.4 : 5);
+      const linhas = (l) => l.map(([k, v]) => { const t = wrap(v, s, 600, dw - kw); return { k, t, h: t.length * s * 1.3 + (tight ? 2.4 : 5) }; }), meia = Math.ceil(cpr.length / 2);
+      const L = linhas(tab ? cpr : cpr.slice(0, meia)), D = tab ? [] : linhas(cpr.slice(meia)), alt = (l) => l.reduce((a, e) => a + e.h, 0), hh = Math.max(alt(L), tab ? tab.length * rh : alt(D));
+      const desce = (l, x) => { let yy = y; l.forEach((e) => { S.rect(x, yy, dw, .6, COR.line); T(e.k, x, yy + s + 2, s, 400, COR.mut); e.t.forEach((t, i) => T(t, x + kw, yy + s + 2 + i * s * 1.3, s, 600, COR.ink)); yy += e.h; }); };
+      if (cpr.length || tab) {
+        const dt = pdf ? (tight ? 16 : 22) : 28; need(dt + hh + 6); y += dt;
+        const x2 = X + dw + meio; if (cpr.length) T("Resumo para CPR", X, y, pdf ? 10 : 13, 600, COR.green);
+        if (tab) T("Custo por hectare, em sacas", x2, y, pdf ? 10 : 13, 600, COR.green); y += 6;
+        desce(L, X); if (D.length) desce(D, x2);
+        if (tab) tab.forEach(([k, v], i) => { const f = i === tab.length - 1, yy = y + i * rh; S.rect(x2, yy, dw, f ? 1.2 : .6, f ? COR.green : COR.line); T(k, x2, yy + s + 2, s, f ? 600 : 400, f ? COR.green : COR.ink); T(v, x2 + dw, yy + s + 2, s, 600, f ? COR.green : COR.ink, "right"); });
+        y += hh;
+      }
+    }
+    if (!duo && o.haSeg && d.haSeg && d.haSeg.length) {
       const s = pdf ? (tight ? 8.6 : 9.6) : 13, h = s + (pdf ? (tight ? 5 : 8) : 12); need(40 + h * (d.haSeg.length + 1)); sec("Custo por hectare, em sacas"); y += 4;
       [...d.haSeg, ["Total", d.sha]].forEach(([k, v], i, a) => { const f = i === a.length - 1; S.rect(X, y, CW, f ? 1.2 : .6, f ? COR.green : COR.line); T(k, X + 6, y + h / 2 + s * .35, s, f ? 600 : 400, f ? COR.green : COR.ink); T(v, R - 6, y + h / 2 + s * .35, s, 600, f ? COR.green : COR.ink, "right"); y += h; });
     }
-    if (d.cpr && d.cpr.length) {
+    if (!duo && d.cpr && d.cpr.length) {
       const s = pdf ? (tight ? 8.4 : 9.4) : 12.5, kw = pdf ? 150 : 160; need(80); sec("Resumo para CPR"); y += 4;
       d.cpr.forEach(([k, v]) => { const l = wrap(v, s, 600, CW - kw), kl = wrap(k, s, 400, kw - 12), h = Math.max(l.length, kl.length) * s * 1.3 + (pdf ? (tight ? 3 : 6) : 9); need(h); S.rect(X, y, CW, .6, COR.line); kl.forEach((t, i) => T(t, X, y + s + 3 + i * s * 1.3, s, 400, COR.mut)); l.forEach((t, i) => T(t, X + kw, y + s + 3 + i * s * 1.3, s, 600, COR.ink)); y += h; });
     }
@@ -15293,7 +15339,8 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     try { await Promise.all(["400", "500", "600"].map((w) => document.fonts.load(`${w} 20px Inter`, "Ág1"))); } catch (e) { /* fonte do sistema */ }
     /* cotação longa: letras um pouco menores e folha mais larga, para a imagem não virar uma tira */
     let U = IMG_U, H = 0;
-    for (const [u, nivel] of [[540, 0], [540, 1], [600, 1], [660, 2], [720, 2], [800, 2], [880, 2]].map(([u, n]) => [d.total ? Math.max(u, d.perHa ? 640 : 580) : u, n])) {   /* com custo por hectare há uma coluna a mais */ U = u; o = { ...o, nivel }; H = compose(canvasSurface(null, U), d, o); if (H / U <= 1.75) break; }
+    const passos = d.barter ? [[580, 0], [580, 1], [600, 1], [640, 0, 1], [640, 1, 1], [700, 1, 1], [760, 2, 1], [820, 2, 1], [880, 2, 1]] : null;
+    for (const [u, nivel, duo] of passos || [[540, 0], [540, 1], [600, 1], [660, 2], [720, 2], [800, 2], [880, 2]].map(([u, n]) => [d.total ? Math.max(u, d.perHa ? 640 : 580) : u, n])) {   /* com custo por hectare há uma coluna a mais */ U = u; o = { ...o, nivel, duo: !!duo }; H = compose(canvasSurface(null, U), d, o); if (H / U <= 1.75) break; }
     const c = document.createElement("canvas"), k = Math.min((W / IMG_U) * Math.min(1, 1600 / (U * W / IMG_U)), 16000 / H);   // limite de tamanho de imagem do Safari
     c.width = Math.round(U * k); c.height = Math.ceil(H * k);
     const g = c.getContext("2d"); g.scale(k, k); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, U, H); compose(canvasSurface(g, U), d, o);
@@ -15371,7 +15418,13 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     doc.setTitle(window.Docs.clean(`${d.title} ${d.number}`));
     const S = await pdfSurface(doc, d.logo), op = { ...prefs(o, d.barter), mode: "pdf" }, nada = () => {};
     /* a maior letra que cabe em uma página; se nem a menor couber, a maior entre as confortáveis que dá menos páginas */
-    const pgs = NIVEL_PDF.map((_, nivel) => { let pg = 1; compose({ ...S, text: nada, rect: nada, frame: nada, image: nada, pages: nada, newPage: () => { pg++; } }, d, { ...op, nivel }); return pg; });
+    const conta = (nivel, duo) => { let pg = 1; compose({ ...S, text: nada, rect: nada, frame: nada, image: nada, pages: nada, newPage: () => { pg++; } }, d, { ...op, nivel, duo }); return pg; };
+    /* barter: linhas largas enquanto couber; depois duas colunas */
+    if (d.barter) {
+      const tent = [[0], [1], [2], ...NIVEL_PDF.map((_, n) => [n, true])], ns = tent.map(([n, duo]) => conta(n, !!duo)), m = Math.min(...ns), i = m === 1 ? ns.indexOf(1) : 3 + ns.slice(3, 7).indexOf(Math.min(...ns.slice(3, 7)));
+      compose(S, d, { ...op, nivel: tent[i][0], duo: !!tent[i][1] }); return await doc.save();
+    }
+    const pgs = NIVEL_PDF.map((_, nivel) => conta(nivel, false));
     const um = pgs.indexOf(1), menos = pgs.slice(0, 4); compose(S, d, { ...op, nivel: um >= 0 ? um : menos.indexOf(Math.min(...menos)) });
     return await doc.save();
   };
