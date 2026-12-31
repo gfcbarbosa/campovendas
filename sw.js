@@ -1,5 +1,5 @@
 /* CampoVendas — funciona sem internet: guarda o app no aparelho */
-const CACHE = "campovendas-fb64e14c64";
+const CACHE = "campovendas-e83caecd19";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 const PAGE = "./index.html";
 /* só guarda resposta boa do próprio app: página de erro ou de login de Wi-Fi nunca substitui a cópia */
