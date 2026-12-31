@@ -41,13 +41,16 @@ const { mk, confere, fim, W } = require("./simulador.js");
 
   // custo por hectare: escolha de cada cotação
   const nova = async (ha) => {
-    await abre("#/cotacoes/nova?client=" + cli); confere("custo por hectare está na tela e começa desligado", await p.locator("[name=per_ha]").isVisible() && !await p.locator("[name=per_ha]").isChecked());
+    await abre("#/cotacoes/nova?client=" + cli); confere("custo por hectare está na tela e começa desligado", await p.locator(".v2-ha-op").isVisible() && await txt(".v2-ha-op .on") === "Não mostrar");
     await preenche(0, "Herbicida A", "100", "L", "50,00", "0");
-    if (ha) { await p.locator("[name=per_ha]").check(); await p.locator(".v2-ha-area").fill("320"); await linha(0).locator(".ph").fill("2"); confere("dose × área calcula a quantidade", await linha(0).locator(".pq").inputValue() === "640"); await p.click("#add"); await linha(1).locator("[data-rm]").click(); confere("linha recolhida mostra o custo por hectare", /100,00\/ha/.test(await txt(".sr-sum"))); await p.evaluate(() => document.querySelector(".v2-ha-on").scrollIntoView({ block: "center" })); await foto("hectare"); }
+    if (ha) { await p.click(`[data-ha="${ha}"]`); confere("total por hectare só aparece quando escolhido", await p.locator(".v2-ha-sum").isVisible() === (ha === 1)); await p.locator(".v2-ha-area").fill("320"); await linha(0).locator(".ph").fill("2"); confere("dose × área calcula a quantidade", await linha(0).locator(".pq").inputValue() === "640"); await p.click("#add"); await linha(1).locator("[data-rm]").click(); confere("linha recolhida mostra o custo por hectare", /100,00\/ha/.test(await txt(".sr-sum"))); await p.evaluate(() => document.querySelector(".v2-ha-on").scrollIntoView({ block: "center" })); await foto("hectare"); }
     await p.click("#save"); await W(1000); const k = Number((await p.evaluate(() => App.current)).split("/")[2]); return { k, q: await p.evaluate((k) => App.get("/api/quotes/" + k), k) };
   };
-  const com = await nova(true), sem = await nova(false); confere("cada cotação guarda a sua escolha", !!com.q.per_ha && !sem.q.per_ha && com.q.total_cents === 3200000 && sem.q.total_cents === 500000);
-  await abre(`#/cotacoes/${com.k}/editar`); confere("ao editar, continua ligado", await p.locator("[name=per_ha]").isChecked()); await p.locator("[name=per_ha]").uncheck(); await p.click("#save"); await W(1000);
+  const com = await nova(1), so = await nova(2), sem = await nova(0); confere("cada cotação guarda a sua escolha", com.q.per_ha === 1 && so.q.per_ha === 2 && !sem.q.per_ha && com.q.total_cents === 3200000 && sem.q.total_cents === 500000);
+  await abre(`#/cotacoes/${com.k}/editar`); confere("ao editar, continua ligado", await txt(".v2-ha-op .on") === "Produto e total");
+  const pr = await p.evaluate(async (ks) => { const o = []; for (const k of ks) { const d = App.v2Data(App.v2QuoteSpec(await App.get("/api/quotes/" + k), {}), null); o.push([d.perHa, d.items[0].cha, d.sha]); } return o; }, [com.k, so.k, sem.k]);
+  confere("proposta: produto e total, só produto, ou nada", pr[0][0] && /100,00/.test(pr[0][1]) && /100,00\/ha/.test(pr[0][2]) && pr[1][0] && /100,00/.test(pr[1][1]) && !pr[1][2] && !pr[2][0] && !pr[2][2], pr);
+  await p.click('[data-ha="0"]'); await p.click("#save"); await W(1000);
   confere("dá para desligar depois", !(await p.evaluate((k) => App.get("/api/quotes/" + k), com.k)).per_ha);
 
   // prévia e envio

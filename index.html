@@ -2973,9 +2973,15 @@ html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .pay-chips:not(.dlv-chips){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;overflow:visible!important;padding:0!important;margin:0!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .pay-chips:not(.dlv-chips) button{padding:8px 4px!important;font-size:.88rem!important;white-space:nowrap!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .dlv-chips{flex-wrap:wrap!important;overflow:visible!important}
-:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on{padding:10px 12px!important;align-items:center!important;min-height:44px!important;margin:4px 0 6px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on{display:block!important;padding:12px!important;margin:4px 0 8px!important;background:#fff!important;border:1px solid var(--l4)!important;border-radius:8px!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe.per-ha .v2-ha-on{border-color:var(--b4)!important;background:#EFF3EE!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on b,:is(html,#a1#a2#a3#a4#a5#a6) .qe .ag-bchk b{color:#10231A!important;font-weight:600!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on small{display:block!important;color:#55635A!important;font-size:.82rem!important;line-height:1.4!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-op{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:9px 0 8px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-op button{min-height:44px!important;padding:6px 4px!important;border:1px solid #B9C6BB!important;border-radius:6px!important;background:#fff!important;color:#10231A!important;font:500 .88rem/1.2 inherit!important;font-family:inherit!important;font-size:.88rem!important;font-weight:500!important;cursor:pointer}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-op button.on{background:var(--b4)!important;border-color:var(--b4)!important;color:#fff!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe.ha-prod .v2-ha-sum{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe.ha-prod .v2-ha-box{grid-template-columns:1fr!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .ag-bchk small{color:#55635A!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe input::placeholder,:is(html,#a1#a2#a3#a4#a5#a6) .qe textarea::placeholder{font-weight:400!important;color:#6F7D74!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .sr-sug[hidden]{display:none!important}
@@ -4881,7 +4887,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       bag_crop: d.bag_crop === "milho" ? "milho" : "soja", bag_price_cents: bag, penhor_pct: String(pen),
       proposal_mode: d.proposal_mode === "total" ? "total" : d.proposal_mode === "unitario" ? "unitario" : (st.gfb_proposal_mode === "total" ? "total" : "unitario"),
       consultant: B.s(d, "consultant", 120) || (existing && existing.consultant) || st.seller_name || "", valid_until: B.gaddDays(issue, lim),
-      per_ha: d.per_ha !== undefined ? (d.per_ha ? 1 : 0) : (existing && existing.per_ha) || 0 };
+      per_ha: d.per_ha !== undefined ? (Number(d.per_ha) === 2 ? 2 : Number(d.per_ha) ? 1 : 0) :   /* 1 = por produto e total · 2 = só por produto */ (existing && existing.per_ha) || 0 };
   }
   B.gfbSummary = (q) => {
     const c = B.gfbCalc(q, (q.items || []).map(gfbInputs));
@@ -12114,7 +12120,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       rate_pct: App.decInput(g ? quote.rate_pct : st.gfb_rate), cash_limit_days: App.decInput(g ? quote.cash_limit_days : st.gfb_cash_limit),
       bag_crop: g ? quote.bag_crop : st.gfb_bag_crop === "milho" ? "milho" : "soja", bag_price: g && quote.bag_price_cents != null ? App.centsInput(quote.bag_price_cents) : "",
       area_ha: quote && quote.area_ha ? App.decInput(quote.area_ha) : "", penhor_pct: g ? quote.penhor_pct : st.gfb_penhor,
-      proposal_mode: g ? quote.proposal_mode : st.gfb_proposal_mode || "unitario", per_ha: !!(quote && quote.per_ha), consultant: g ? quote.consultant || "" : st.seller_name || "", notes: quote ? quote.notes || "" : "", delivery_forecast: quote ? quote.delivery_forecast || "" : "",
+      proposal_mode: g ? quote.proposal_mode : st.gfb_proposal_mode || "unitario", per_ha: Number(quote && quote.per_ha) || 0, consultant: g ? quote.consultant || "" : st.seller_name || "", notes: quote ? quote.notes || "" : "", delivery_forecast: quote ? quote.delivery_forecast || "" : "",
     };
     let items = (quote ? quote.items : []).map((it) => {
       const legacyValor = it.discount_type === "valor" && it.discount_cents;
@@ -12148,7 +12154,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         </div>
         <div class="card" style="padding-bottom:6px">
           <div class="row between" style="margin-bottom:4px"><div class="q-h" style="margin:0"><span class="n">2</span>Produtos</div><span id="status"></span></div>
-          <label class="ag-bchk v2-ha-on"><input type="checkbox" name="per_ha" ${H.per_ha ? raw("checked") : ""}><span><b>Usar custo por hectare</b><small>Informe a área e a dose de cada produto: o app calcula a quantidade e o custo por hectare.</small></span></label>
+          <div class="v2-ha-on"><b id="haLbl">Custo por hectare na proposta</b><input type="hidden" name="per_ha" value="${H.per_ha}">
+            <div class="v2-ha-op" role="group" aria-labelledby="haLbl">${[[0, "Não mostrar"], [2, "Só por produto"], [1, "Produto e total"]].map(([v, l]) => html`<button type="button" data-ha="${v}">${l}</button>`)}</div>
+            <small id="haHint"></small></div>
           <div class="v2-ha-box"><label class="field"><span>Área (ha)</span><input class="v2-ha-area" inputmode="decimal" value="${H.area_ha}" placeholder="0"></label>
             <div class="v2-ha-sum"><small>CUSTO POR HECTARE</small><b id="haTot">–</b></div></div>
           <datalist id="units">${B.GFB_UNITS.map((u) => html`<option value="${u}"></option>`)}</datalist>
@@ -12230,7 +12238,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       it.dose = el.querySelector(".ph").value;
     };
     // custo por hectare: a quantidade sai da dose × área (dá para ajustar depois)
-    const haOn = () => form.querySelector("[name=per_ha]").checked;
+    const haOp = () => Number(form.querySelector("[name=per_ha]").value) || 0, haOn = () => haOp() > 0;   // 0 não mostra · 2 só por produto · 1 por produto e total
     const haArea = () => B.gnum(form.querySelector(".v2-ha-area").value) || 0;
     const fmtQ = (v) => String(Math.round(v * 1000) / 1000).replace(".", ",");
     const autoQty = (el, i) => {
@@ -12327,7 +12335,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       view.querySelector("#totl").textContent = rot.tot;
       view.querySelector("#tot").textContent = brl(c.total_cents);
       // custo por hectare: dose × preço final de cada produto (com juros, se a prazo)
-      const on = haOn(); form.classList.toggle("per-ha", on);
+      const on = haOn(); form.classList.toggle("per-ha", on); form.classList.toggle("ha-prod", haOp() === 2);
+      form.querySelectorAll("[data-ha]").forEach((b) => { const k = Number(b.dataset.ha) === haOp(); b.classList.toggle("on", k); b.setAttribute("aria-pressed", k); });
+      form.querySelector("#haHint").textContent = on ? `Informe a área e a dose: o app calcula a quantidade. ${haOp() === 2 ? "O cliente vê o custo por hectare de cada produto, sem a soma." : "O cliente vê o custo por hectare de cada produto e a soma no topo."}` : "Escolha para calcular pela dose e mostrar ao cliente.";
       let haSum = 0, haAny = false;
       items.forEach((it, i) => {
         const el = rowsEl.querySelector(`[data-i="${i}"]`); if (!el) return;
@@ -12340,7 +12350,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       view.querySelector("#haTot").textContent = haAny ? brl(haSum) + "/ha" : "–";
       let ht = view.querySelector("#totha");
       if (!ht) { view.querySelector(".q-foot-t").insertAdjacentHTML("beforeend", '<span class="tiny v2-totha" id="totha"></span>'); ht = view.querySelector("#totha"); }
-      ht.textContent = on && haAny ? brl(haSum) + "/ha" : "";
+      ht.textContent = haOp() === 1 && haAny ? brl(haSum) + "/ha" : "";
     }
     render();
     App.bindPayChips(form, form.querySelector("[name=issue_date]"), form.querySelector("[name=pay_date]"));
@@ -12352,7 +12362,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       const reQty = () => rowsEl.querySelectorAll(".srow").forEach((el) => { const i = Number(el.dataset.i); autoQty(el, i); read(el, i); });
       a1.addEventListener("input", () => { a2.value = a1.value; reQty(); recalc(); });
       a2.addEventListener("input", () => { a1.value = a2.value; reQty(); recalc(); });
-      form.querySelector("[name=per_ha]").addEventListener("change", () => { reQty(); recalc(); if (haOn() && !a1.value) a1.focus(); }); }
+      form.querySelectorAll("[data-ha]").forEach((b) => (b.onclick = () => { form.querySelector("[name=per_ha]").value = b.dataset.ha; reQty(); recalc(); if (haOn() && !a1.value) a1.focus(); })); }
     view.querySelector("#add").onclick = () => { dobraProntos(); items.push({}); render(); const ins = rowsEl.querySelectorAll(".pname"), ult = ins[ins.length - 1]; ult.focus({ preventScroll: true }); ult.closest(".srow").scrollIntoView({ block: "start" }); };
     const cli = form.querySelector("[name=client_id]");
     view.querySelector("#newcli").onclick = () => App.quickClient(async (newId) => {
@@ -12374,7 +12384,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       const bad = last && last.items.find((x) => x.nome && (x.incompleto || x.erro));
       if (bad) { const k = last.items.indexOf(bad); dobra(k, false); rowsEl.querySelector(`[data-i="${k}"]`).scrollIntoView({ block: "center" }); return App.toast(`${bad.nome}: ${bad.erro || "informe quantidade e preço"}`, "error"); }
       const body = { pricing: "gfb", client_id: hv.client_id, issue_date: hv.issue_date, pay_date: hv.pay_date || null, rate_pct: hv.rate_pct, cash_limit_days: hv.cash_limit_days,
-        bag_crop: hv.bag_crop, bag_price: hv.bag_price, area_ha: hv.area_ha, penhor_pct: H.penhor_pct, proposal_mode: hv.proposal_mode, consultant: hv.consultant, per_ha: !!hv.per_ha,
+        bag_crop: hv.bag_crop, bag_price: hv.bag_price, area_ha: hv.area_ha, penhor_pct: H.penhor_pct, proposal_mode: hv.proposal_mode, consultant: hv.consultant, per_ha: haOp(),
         notes: hv.notes, delivery_forecast: (hv.delivery_forecast || "").trim(), freight_cents: 0, other_cents: 0, items: pl };
       if (quote) Object.assign(body, { farm_id: quote.farm_id, crop_cycle_id: quote.crop_cycle_id, season: quote.season, crop: quote.crop, other_desc: quote.other_desc,
         probability_pct: quote.probability_pct, internal_notes: quote.internal_notes, expected_close_date: quote.expected_close_date, next_contact_date: quote.next_contact_date });
@@ -14558,7 +14568,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         }),
         totalLabel: q.__totalLabel || (q.doc_word ? `TOTAL DA ${q.doc_word.toUpperCase()}` : ""), total: total ? money(q.total_cents) : "", totalSub: total ? q.__totalSub || (g.variasDatas ? "pagamento conforme datas por item" : pag === "À vista" ? "pagamento à vista" : `pagamento em ${pag}`) : "",
         notes: o.notes === false ? "" : q.notes || "",
-        cpr: q.__cpr || null, noUnit: !!q.__noUnit, v2: { barter: !!q.__barter, segs: q.items.map((it) => (App.barterSegOf ? App.barterSegOf(it) : "Outros")), cats: q.items.map((it) => (App.v2CatOf ? App.v2CatOf(it) : it.category || "Outros")), cents: q.items.map((it) => Number(it.net_total_cents) || 0), money, ha: q.per_ha && !q.__barter ? { area: Number(q.area_ha) || 0, items: q.items.map((it) => { const d = Number(it.dose) || 0; const u = Number(it.final_unit_cents != null ? it.final_unit_cents : it.cash_unit_cents != null ? it.cash_unit_cents : it.unit_price_cents) || 0; return d ? { dose: d, unit: it.unit || "", cost: Math.round(d * u) } : null; }) } : null, issued: br(q.issue_date), consultant: consultor, phone: st.seller_phone || "", area: q.__v2 ? q.__v2.area : 0, sacas: q.__v2 ? q.__v2.sacas : 0, valor: q.__v2 ? q.__v2.valor : "", local: q.__v2 ? q.__v2.local : "" }, segs: q.__segs ? q.__segs.map(([n2, c2]) => [n2, money(c2)]) : null,
+        cpr: q.__cpr || null, noUnit: !!q.__noUnit, v2: { barter: !!q.__barter, segs: q.items.map((it) => (App.barterSegOf ? App.barterSegOf(it) : "Outros")), cats: q.items.map((it) => (App.v2CatOf ? App.v2CatOf(it) : it.category || "Outros")), cents: q.items.map((it) => Number(it.net_total_cents) || 0), money, ha: q.per_ha && !q.__barter ? { soProduto: Number(q.per_ha) === 2, area: Number(q.area_ha) || 0, items: q.items.map((it) => { const d = Number(it.dose) || 0; const u = Number(it.final_unit_cents != null ? it.final_unit_cents : it.cash_unit_cents != null ? it.cash_unit_cents : it.unit_price_cents) || 0; return d ? { dose: d, unit: it.unit || "", cost: Math.round(d * u) } : null; }) } : null, issued: br(q.issue_date), consultant: consultor, phone: st.seller_phone || "", area: q.__v2 ? q.__v2.area : 0, sacas: q.__v2 ? q.__v2.sacas : 0, valor: q.__v2 ? q.__v2.valor : "", local: q.__v2 ? q.__v2.local : "" }, segs: q.__segs ? q.__segs.map(([n2, c2]) => [n2, money(c2)]) : null,
         foot: q.__foot || `${q.doc_word || "Proposta"} Nº ${q.number} · valores sujeitos à confirmação no fechamento do pedido.`,
         filename: `${q.doc_file || "Proposta"}_${q.number}_${slug(q.client.name)}.png`,
       };
@@ -15069,12 +15079,15 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     need(60); head();
     const groups = o.seg ? (o.cat ? d.catGroups : d.groups) : [{ items: d.items }];
     const totH = d.total ? (pdf ? (tight ? 24 : 30) : 42) : 0; let falta = d.items.length;
-    groups.forEach((gr) => {
+    groups.forEach((gr, gi) => {
       cont = null;
       if (gr.name) {
-        const gh = pdf ? Math.min(19, fs + pad * 2 + 1.5) : Math.min(27, fs + pad * 2 - 2), by = gh / 2 + (pdf ? 3.2 : 4.3); need(gh + 34, true); S.rect(X, y, CW, gh, COR.soft); T(gr.name, X + 6, y + by, small + .8, 600, COR.mid);
-        const rt = [gr.sha, gr.sub].filter(Boolean).join("  ·  "); if (rt) T(rt, R - 6, y + by, small + .8, 600, COR.mid, "right"); y += gh;
-        cont = () => { S.rect(X, y, CW, gh, COR.soft); T(`${gr.name} (continuação)`, X + 6, y + by, small + .8, 600, COR.mid); y += gh; };
+        /* faixa da categoria: verde cheio, borda dourada e letra maior, para o cliente achar cada parte de relance */
+        const gs = pdf ? Math.max(fs, 9) : fs + 1, gh = pdf ? Math.min(22, fs + pad * 2 + 2) : Math.min(32, fs + pad * 2 + 3), by = gh / 2 + gs * .35, ar = gi && !tight ? (pdf ? 5 : 8) : 0;
+        const faixa = (t) => { S.rect(X, y, CW, gh, COR.mid); S.rect(X, y, 4, gh, COR.gold); T(t, X + 13, y + by, gs, 600, "#FFFFFF"); };
+        need(ar + gh + 34, true); y += ar; faixa(gr.name);
+        const rt = [gr.sha, gr.sub].filter(Boolean).join("  ·  "); if (rt) T(rt, R - 6, y + by, small + .8, 600, "#FFFFFF", "right"); y += gh;
+        cont = () => { faixa(`${gr.name} (continuação)`); y += gh; };
       }
       gr.items.forEach((it, i) => {
         const nl = wrap(it.name, fs, 500, NW), ob = [...(it.note ? wrap(it.note, small, 400, NW).map((l) => [l, COR.brown]) : []), ...(it.pg ? [[it.pg, COR.mut]] : [])];
@@ -15186,7 +15199,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       heroLabel: spec.hero ? spec.hero.label : "", heroValue: spec.hero ? spec.hero.value : "",
       box: box.slice(0, 3), items, groups, catGroups, total: !!spec.total || !!v.barter, barter: !!v.barter,
       perHa: !!v.ha && !v.barter,
-      sha: v.barter && v.area && v.sacas ? (v.sacas / v.area).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " sc/ha" : v.ha && !v.barter && haTot && v.money ? v.money(haTot) + "/ha" : "",
+      sha: v.barter && v.area && v.sacas ? (v.sacas / v.area).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " sc/ha" : v.ha && !v.barter && !v.ha.soProduto && haTot && v.money ? v.money(haTot) + "/ha" : "",
       shaSub: v.ha && !v.barter ? "custo por hectare" + (v.ha.area ? " · " + Number(v.ha.area).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " ha" : "") : v.area ? "em " + Number(v.area).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " ha" : "",
       valor: v.valor || "", notes: spec.notes || "", cpr: spec.cpr || null, consultant: v.consultant || "", phone: v.phone || "", foot: spec.foot || "", logo: logo || null,
     };
