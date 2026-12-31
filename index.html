@@ -2962,6 +2962,11 @@ html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3
 :is(html,#a1#a2#a3#a4#a5#a6) .qe-r .q-foot{position:static!important;margin:0!important;flex-direction:column!important;align-items:stretch!important;padding:14px 16px!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe-r .q-foot .btn{width:100%!important;min-height:46px!important}
 }
+@media(max-width:899px){
+:is(html,#a1#a2#a3#a4#a5#a6) .ps-m{padding-bottom:0!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .ps-m .actions{bottom:0!important;margin-top:4px!important;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px))!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .ps-prev{max-height:38vh!important}
+}
 /* fim v5 */
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
