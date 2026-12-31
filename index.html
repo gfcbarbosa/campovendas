@@ -15204,9 +15204,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     if (duo) {
       const gs = fs + (tight ? 1 : 1.6), gh = gs + (tight ? 5 : 8), ent = [], ghTop = tight ? 4 : pdf ? 8 : 11;
       d.catGroups.forEach((gr) => gr.items.forEach((it, i) => {
-        const [a, b] = [it.qtyN || "–", it.qtyU ? " " + it.qtyU : ""], qw = mw(a, fs, 400) + mw(b, small, 400), nl = wrap(it.name, fs, 500, dw - qw - 18);
+        const [a, b] = [it.qtyN || "–", it.qtyU ? " " + it.qtyU : ""], qw = mw(a, fs, 400) + mw(b, small, 400), nw = dw - qw - 18, n1 = fitS(it.name, fs, 500, nw, fs * .84), um = mw(it.name, n1, 500) <= nw, ns = um ? n1 : fs, nl = um ? [it.name] : wrap(it.name, fs, 500, nw);   // nome comprido: letra um pouco menor antes de quebrar a linha
         const ob = [...(it.note ? wrap(it.note, small, 400, dw - 12).map((l) => [l, COR.brown]) : []), ...(it.pg ? [[it.pg, COR.mut]] : [])];
-        ent.push({ g: gr.name, first: !i, a, b, nl, ob, h: pad * 2 + nl.length * lh + ob.length * small * 1.3 - (lh - fs) });
+        ent.push({ g: gr.name, first: !i, a, b, ns, nl, ob, h: pad * 2 + nl.length * lh + ob.length * small * 1.3 - (lh - fs) });
       }));
       const altura = (l) => l.reduce((t, e, i) => t + e.h + (!i || l[i - 1].g !== e.g ? gh + (i ? ghTop : 0) : 0), 0);
       const enche = (l, max) => { let n = 0; while (n < l.length && altura(l.slice(0, n + 1)) <= max) n++; return Math.max(1, n); };
@@ -15214,7 +15214,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         l.forEach((e, i) => {
           if (!i || l[i - 1].g !== e.g) { if (i) yy += ghTop; const t = e.first ? e.g : `${e.g} (continuação)`; T(t, x + 6, yy + gs * .98, gs, 600, COR.green); S.rect(x, yy + gh - 1, dw, .9, "#B9C6BB"); S.rect(x, yy + gh - 1.6, mw(t, gs, 600) + 12, tight ? 1.6 : 2.2, COR.gold); yy += gh; }
           else S.rect(x, yy, dw, .6, COR.line);
-          let ty = yy + pad + fs * .84; const b0 = ty; e.nl.forEach((t) => { T(t, x + 6, ty, fs, 500, COR.ink); ty += lh; }); ty += small * 1.3 - lh; e.ob.forEach(([t, c]) => { T(t, x + 6, ty, small, 400, c); ty += small * 1.3; });
+          let ty = yy + pad + fs * .84; const b0 = ty; e.nl.forEach((t) => { T(t, x + 6, ty, e.ns, 500, COR.ink); ty += lh; }); ty += small * 1.3 - lh; e.ob.forEach(([t, c]) => { T(t, x + 6, ty, small, 400, c); ty += small * 1.3; });
           if (e.b) T(e.b, x + dw - 6, b0, small, 400, COR.mut, "right"); T(e.a, x + dw - 6 - (e.b ? mw(e.b, small, 400) : 0), b0, fs, 400, COR.ink, "right"); yy += e.h;
         }); return yy; };
       S.rect(X, y, CW, 1.4, COR.green); y += tight ? 5 : 8;
