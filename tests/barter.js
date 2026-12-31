@@ -38,11 +38,23 @@ const { mk, confere, fim, W } = require("./simulador.js");
   await abre(`#/cotacoes/${N1.id}/barter`); await p.fill('[data-p="precoSoja"]', "116"); await W(1200);
   r = await calc(N1.id); confere("barter novo: 1,76% e trava", perto(r.d, 0.0176, 1e-9) && !!r.b.taxa, r);
   const fe = await t("#btfech"), ha = await t("#btha");
-  confere("folha e nota lado a lado", fe.includes("14.291,97") && fe.includes("28,58") && fe.includes("R$ 3.309,11") && /Folha/i.test(fe) && /Nota/i.test(fe), fe);
-  confere("custo por hectare por categoria (folha da planilha)", /Semente\s+3,68/.test(ha) && /Herbicida\s+0,17/.test(ha) && /Total\s+28,58/.test(ha), ha);
+  confere("na nota não aparece folha", fe.includes("14.518,92") && fe.includes("29,04") && fe.includes("R$ 3.309,11") && !/folha/i.test(fe + ha), fe);
+  confere("tabela de taxas só do escolhido", await p.locator("#btaliq tr[data-reg]:visible").count() === 1);
+  await p.click('[data-bset="recolhimento:folha"]'); await W(1200); const ff = await t("#btfech"), hf = await t("#btha"), tudo = (await t("#view")).replace(/Na nota|Funrural na nota/g, "");
+  confere("na folha não aparece nota", ff.includes("14.291,97") && ff.includes("28,58") && ff.includes("R$ 115,77") && !/\bnota\b/i.test(tudo), (tudo.match(/.{30}\bnota\b.{20}/i) || [ff])[0]);
+  confere("custo por hectare por categoria (folha da planilha)", /Semente\s+3,68/.test(hf) && /Herbicida\s+0,17/.test(hf) && /Total\s+28,58/.test(hf), hf); await p.click('[data-bset="recolhimento:nota"]'); await W(1200);
   confere("sem aviso quando está tudo certo", (await t("#bttaxa")).trim() === "");
   if (process.env.FOTO) { await p.locator("#bttaxa").scrollIntoViewIfNeeded(); await p.screenshot({ path: process.env.FOTO + "/celular.png", fullPage: true }); }
   confere("proposta mostra a saca bruta e a com desconto", await p.evaluate(async (id) => { const q = App.barterQuote(await App.get("/api/quotes/" + id)); const v = q.__info.map((x) => x[2].replace(/\u00a0/g, " ")); return v.includes("R$ 116,00") && v.includes("R$ 113,96"); }, N1.id));
+  // o cliente vê só o fechamento; a tabela por hectare só vai quando escolhida
+  const ve = (o) => p.evaluate(async ([id, o]) => { const F = CanvasRenderingContext2D.prototype.fillText, D = PDFLib.PDFPage.prototype.drawText, a = [], b = [];
+    CanvasRenderingContext2D.prototype.fillText = function (t, ...z) { a.push(t); return F.call(this, t, ...z); }; PDFLib.PDFPage.prototype.drawText = function (t, ...z) { b.push(t); return D.call(this, t, ...z); };
+    await App.docImageBlob("quote", id, o); await Docs.quotePdf(id, o); CanvasRenderingContext2D.prototype.fillText = F; PDFLib.PDFPage.prototype.drawText = D; return [a, b].map((x) => x.join("|").replace(/\u00a0/g, " ")); }, [N1.id, { mode: "total", barter: true, seg: true, cat: true, ...o }]);
+  const porItem = /1\.867,35|7\.970,85|86,87|212\.800|3,73/, sem = await ve({}), com = await ve({ haSeg: true });
+  confere("imagem e PDF: só o fechamento", sem.every((x) => x.includes("14.519 sc") && x.includes("29,04 sc/ha") && x.includes("1.654.553,00") && x.includes("Sementes teste") && !porItem.test(x)), sem);
+  confere("tabela por hectare só quando escolhida", com.every((x) => /Custo por hectare/.test(x) && x.includes("3,73 sc/ha")) && sem.every((x) => !/Custo por hectare/.test(x)), com);
+  const zap = nb(await p.evaluate(async (id) => App.quoteActions.text(await App.get("/api/quotes/" + id)), N1.id));
+  confere("WhatsApp do barter sem preço por produto", zap.includes("14.519 sacas") && zap.includes("R$ 113,96") && !porItem.test(zap), zap);
   if (process.env.FOTO) { const dl = p.waitForEvent("download", { timeout: 20000 }).catch(() => null); await p.evaluate((id) => App.pdf(null, "quote", id, { mode: "total", barter: true }), N1.id); const x = await dl; if (x) await x.saveAs(process.env.FOTO + "/p.pdf"); await W(500); await p.evaluate((id) => App.docImage("quote", id, { mode: "total", barter: true }), N1.id); await W(3500); const im = p.locator(".overlay img, .overlay canvas").first(); if (await im.count()) { const src = await im.evaluate(async (e) => { const b = await (await fetch(e.src || e.toDataURL())).arrayBuffer(); let s = ""; new Uint8Array(b).forEach((c) => (s += String.fromCharCode(c))); return btoa(s); }); require("fs").writeFileSync(process.env.FOTO + "/p.png", Buffer.from(src, "base64")); } await abre(`#/cotacoes/${N1.id}/barter`); }
   confere("cabe na largura do celular", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.fill('[data-p="entregaData"]', "2027-02-20"); await W(1200); r = await calc(N1.id);
