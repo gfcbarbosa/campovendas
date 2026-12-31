@@ -2040,6 +2040,8 @@ html,body{background:var(--ag-deep)!important}
 .bt-quick .bt-q{display:flex;flex-direction:column;gap:5px;margin:8px 0}
 .bt-quick .bt-q>span{font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .bt-quick .seg{display:flex}.bt-quick .seg button{flex:1}
+.bt-fn td.num,.bt-fn th.num{text-align:right;white-space:nowrap}.bt-fn .on{background:color-mix(in srgb,#E3B505 16%,transparent)}.bt-fn th.on::after{content:" ✓"}.bt-fn .tot td{font-weight:800}
+.agro .bt-av{background:#FFF6D6;color:#5E4A00}.bt-av .btn{margin-left:6px}
 .bt-segr td{color:var(--muted);font-size:.84rem}
 .ag-bchk b{display:block}.ag-bchk small{display:block;color:#6B5A1C;font-size:.76rem;margin-top:2px}
 
@@ -4432,7 +4434,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   const now = () => B.nowIso();
 
   /* ---------------- clientes ---------------- */
-  const CLIENT_FIELDS = ["name", "property_name", "phone", "contact_name", "document", "city", "address", "latitude", "longitude", "profile", "preferences", "notes", "next_steps"];
+  const CLIENT_FIELDS = ["name", "property_name", "phone", "contact_name", "document", "city", "address", "latitude", "longitude", "profile", "preferences", "notes", "next_steps", "produtor_tipo", "produtor_funrural"];
   function clientValues(d, partial) {
     const v = {};
     CLIENT_FIELDS.forEach((f) => { if (partial && !(f in d)) return; v[f] = B.s(d, f, ["notes", "preferences", "profile", "next_steps"].includes(f) ? 4000 : 300); });
@@ -12187,7 +12189,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       try {
         const r = await App.busy(view.querySelector("#save"), () => (id ? App.put(`/api/quotes/${id}`, body) : App.post("/api/quotes", body)));
         const bOn = !!(form.querySelector("[name=barter_on]") || {}).checked, bOld = quote ? (quote.agro || {}).barter || null : null;
-        if (bOn || (bOld && bOld.ativo)) await App.put(`/api/quotes/${id || r.id}/agro`, { barter: { ...(bOld || {}), ativo: bOn } });
+        if (bOn || (bOld && bOld.ativo)) await App.put(`/api/quotes/${id || r.id}/agro`, { barter: { ...(bOld || { regra: 2 }), ativo: bOn } });
         App.toast("Cotação salva", "ok"); App.go(bOn ? `#/cotacoes/${id || r.id}/barter` : `#/cotacoes/${id || r.id}`, { replace: true });
       } catch (err) { App.error(err); }
     };
@@ -12404,7 +12406,10 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   };
   const REGIMES = [["pf_nota", "Pessoa física · Funrural na nota"], ["pf_folha", "Pessoa física · Funrural na folha"], ["pj_nota", "Pessoa jurídica · Funrural na nota"], ["pj_folha", "Pessoa jurídica · Funrural na folha"]];
   const MODALIDADES = ["Terrestre", "Aérea", "Drone"];
+  /* a partir de 01/03/2027 (LC 239/2026, art. 15): INSS e RAT sobem, Senar não muda */
+  const ALIQ_2027 = { ...ALIQ_PADRAO, pf_nota: { inss: "1,44", rat: "0,12", senar: "0,20" }, pj_nota: { inss: "2,04", rat: "0,12", senar: "0,25" } };
   B.DEFAULT_SETTINGS.agro_aliquotas = "";
+  B.DEFAULT_SETTINGS.agro_aliquotas_2027 = "";
 
   const N = (s) => B.gnum(s) ?? 0;
   const num = (s) => B.gnum(s);
@@ -12417,6 +12422,17 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   const pct = (v, d = 2) => (v === null || v === undefined || !isFinite(v) ? "–" : nf(d).format(v * 100) + "%");
   const brl = (v) => (v === null || v === undefined || !isFinite(v) ? "–" : App.brl(Math.round(v * 100)));
   const aliquotas = (st) => { try { const a = JSON.parse(st.agro_aliquotas || ""); return { ...ALIQ_PADRAO, ...a }; } catch (e) { return ALIQ_PADRAO; } };
+  const aliquotas27 = (st) => { try { const a = JSON.parse(st.agro_aliquotas_2027 || ""); return { ...ALIQ_2027, ...a }; } catch (e) { return ALIQ_2027; } };
+  /* taxas do barter: todo barter novo usa as de 01/03/2027 (as entregas são de 2028) e elas ficam travadas em b.taxa quando o barter é salvo.
+     Barter de antes desta regra (sem b.regra) segue na tabela antiga até tocar em Atualizar taxa. */
+  const taxasAtuais = (b, st) => { const t = b.tipo === "pj" ? "pj" : "pf", a = aliquotas27(st); return { tipo: t, nota: { ...a[t + "_nota"] }, folha: { ...a[t + "_folha"] } }; };
+  const taxasDe = (b, st) => {
+    const at = taxasAtuais(b, st);
+    if (!b.regra) { const a = aliquotas(st); return { tipo: at.tipo, nota: a[at.tipo + "_nota"], folha: a[at.tipo + "_folha"] }; }
+    return b.taxa && b.taxa.tipo === at.tipo ? b.taxa : at;
+  };
+  const tabelaDe = (b, st) => { const x = taxasDe(b, st); return { [x.tipo + "_nota"]: x.nota, [x.tipo + "_folha"]: x.folha }; };
+  const somaAliq = (a) => N(a.inss) + N(a.rat) + N(a.senar);
 
   function calcBarter(b, valor, areaCot, aliq) {
     b = b || {};
@@ -12532,7 +12548,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     if (d.quote_id) {
       const q = B.owned("quotes", Number(d.quote_id), "Cotação");
       base = { ...base, quote_id: q.id, client_id: q.client_id, area_ha: q.area_ha || "", crop: q.crop || "", season: q.season || "" };
-      const lb = q.agro && q.agro.barter ? calcBarter(q.agro.barter, (q.total_cents || 0) / 100, q.area_ha, aliquotas(B.settings())) : null;
+      const lb = q.agro && q.agro.barter ? App.calcBarter(q).r : null;
       if (lb && lb.liquido) base.bag_price = nf(2).format(lb.liquido);
     }
     const st = B.settings();
@@ -12593,7 +12609,10 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   const safraDe = (iso) => { if (!/^\d{4}-\d{2}/.test(iso || "")) return ""; const y = Number(iso.slice(0, 4)), m = Number(iso.slice(5, 7)); return m <= 8 ? `${y - 1}/${String(y).slice(2)}` : `${y}/${String(y + 1).slice(2)}`; };
   /* preço da saca: o do barter; se vazio, o "preço da saca" da própria cotação */
   const barterOf = (q) => {
-    const b0 = (q.agro || {}).barter || {}, b = { cultura: "soja", precoSoja: "", precoMilho: "", tipo: "pf", recolhimento: "nota", outras: "", area: "", produtividade: "", ...b0 };
+    const b0 = (q.agro || {}).barter || {}, novo = !Object.keys(b0).length || !!b0.regra;
+    const cli = (novo && q.client_id && B.get("clients", q.client_id)) || {};
+    const b = { cultura: "soja", precoSoja: "", precoMilho: "", tipo: cli.produtor_tipo === "pj" ? "pj" : "pf", recolhimento: cli.produtor_funrural === "folha" ? "folha" : "nota", outras: "", area: "", produtividade: "", ...b0 };
+    if (novo) b.regra = 2;
     const bag = Number(q.bag_price_cents || (q.gfb && q.gfb.bag_price_cents) || 0), crop = String(q.bag_crop || (q.gfb && q.gfb.bag_crop) || "soja").toLowerCase();
     if (bag > 0 && !N(b.precoSoja) && !N(b.precoMilho)) { if (crop === "milho") { b.precoMilho = String(bag / 100).replace(".", ","); b.cultura = "milho"; } else b.precoSoja = String(bag / 100).replace(".", ","); }
     if (!b.entregaData && q.pay_date) b.entregaData = q.pay_date;
@@ -12618,7 +12637,17 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   };
   const segTotals = (items, liq) => { const m = new Map(); items.forEach((it) => { const k = segOf(it); m.set(k, (m.get(k) || 0) + (it.net_total_cents || 0) / 100 / liq); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
   App.barterSegOf = segOf;
-  App.calcBarter = (q) => { const b = barterOf(q); return { b, r: calcBarter(b, (q.total_cents || 0) / 100, q.area_ha, aliquotas(App.state.settings || B.settings())) }; };
+  /* categorias do custo por hectare, na ordem da planilha */
+  const CATS_BT = ["Semente", "Adubo", "Herbicida", "Fungicida", "Inseticida", "Foliar e biológicos"];
+  const CAT_NOME = { Sementes: "Semente", Fertilizantes: "Adubo", Herbicidas: "Herbicida", Fungicidas: "Fungicida", Inseticidas: "Inseticida", "Biológicos": "Foliar e biológicos", "Nutrição foliar": "Foliar e biológicos" };
+  const catBt = (it) => {
+    const key = String(it.product_name || "").trim().toLowerCase(), pr = B.all("products").find((x) => (it.product_id && x.id === it.product_id) || String(x.name || "").trim().toLowerCase() === key);
+    const c = it.category || (pr && pr.category) || (FERT_RX.test(it.product_name || "") ? "Fertilizantes" : "Outros");
+    return CAT_NOME[c] || c;
+  };
+  App.calcBarter = (q) => { const b = barterOf(q); return { b, r: calcBarter(b, (q.total_cents || 0) / 100, q.area_ha, tabelaDe(b, App.state.settings || B.settings())) }; };
+  const nomeImp = (r) => { const n = [r.inss + r.rat > 0 ? "Funrural" : "", r.senar > 0 ? "Senar" : "", r.outras > 0 ? "outras deduções" : ""].filter(Boolean); return n.length > 1 ? n.slice(0, -1).join(", ") + " e " + n[n.length - 1] : n[0] || ""; };
+  const comImp = (r) => (nomeImp(r) ? `já com ${nomeImp(r)} (${pct(r.totalDesc)})` : "sem desconto de impostos");
   const cprRows = (q, b, r) => {
     const c = q.client || {}, doc = c.document || c.cpf_cnpj || c.doc || "", cult = r.efetiva;
     const st = App.state.settings || B.settings();
@@ -12630,14 +12659,15 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       ["Quantidade", r.sacasEntrega ? `${nf(0).format(r.sacasEntrega)} sacas de 60 kg (${nf(0).format(r.sacasEntrega * 60)} kg)` : "–"],
       ["Local de entrega", b.entregaLocal || "a definir"],
       ["Data de entrega", b.entregaData ? brBarter(b.entregaData) : "a definir"],
-      ["Preço da saca", r.bruto ? `${brl(r.bruto)} (bruto) · Funrural/Senar ${pct(r.totalDesc)} incluídos` : "–"],
+      ["Preço bruto da saca", r.bruto ? brl(r.bruto) : "–"],
+      ["Preço líquido da saca", r.liquido ? `${brl(r.liquido)}${nomeImp(r) ? ` (menos ${nomeImp(r)}, ${pct(r.totalDesc)})` : " (sem desconto de impostos)"}` : "–"],
       ["Referência", `Cotação ${q.number}`],
     ];
   };
   App.cprText = (q) => { const { b, r } = App.calcBarter(q); return ["RESUMO PARA CPR", ...cprRows(q, b, r).map(([k, v]) => `${k}: ${v}`)].join("\n"); };
   /* cotação "vestida" de barter para a imagem e o PDF: valores em centésimos de saca */
   App.barterQuote = function (q0) {
-    const b = barterOf(q0), aliq = aliquotas(App.state.settings || B.settings());
+    const b = barterOf(q0), aliq = tabelaDe(b, App.state.settings || B.settings());
     const r = calcBarter(b, (q0.total_cents || 0) / 100, q0.area_ha, aliq);
     if (!r.liquido) return null;
     const liq = r.liquido, cult = r.efetiva.toLowerCase(), ent = b.entregaData || q0.pay_date || "";
@@ -12658,9 +12688,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     q.__totalSub = `${nf(2).format(r.sacas)} sc, arredondado para cima`;
     q.__noUnit = true;
     q.__segs = segTotals(q0.items, liq).map(([k, v]) => [k, Math.round(v * 100)]);
-    q.__info = [["file", "Valor total do pedido", App.brl(q0.total_cents), `${q0.items.length} ${q0.items.length === 1 ? "produto" : "produtos"}`], ["coins", `Saca de ${cult}`, brl(r.bruto), "preço fixado"]];
+    q.__info = [["file", "Valor total do pedido", App.brl(q0.total_cents), `${q0.items.length} ${q0.items.length === 1 ? "produto" : "produtos"}`], ["coins", `Saca de ${cult}, bruta`, brl(r.bruto), "preço fixado"], ["coins", "Saca com desconto", brl(r.liquido), nomeImp(r) ? `menos ${nomeImp(r)} (${pct(r.totalDesc)})` : "sem desconto de impostos"]];
     q.__cpr = cprRows(q0, b, r); q.__v2 = { area: r.area || 0, sacas: r.sacasEntrega || 0, valor: App.brl(q0.total_cents), local: b.entregaLocal || "" };
-    q.__foot = `Proposta barter Nº ${q0.number} · sacas de 60 kg, já com Funrural e Senar (${pct(r.totalDesc)}).`;
+    q.__foot = `Proposta barter Nº ${q0.number} · sacas de 60 kg, ${comImp(r)}.`;
     return q;
   };
   /* janela da proposta em sacas */
@@ -12672,7 +12702,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       title: "Proposta barter (em sacas)",
       body: html`<form class="form"><input type="hidden" name="mode" value="total">
         ${raw(App.logoField())}${raw(App.v2Opts ? App.v2Opts(true) : "")}
-        <p class="hint">O cliente vê o <b>valor total do pedido</b>, as <b>sacas de cada produto e de cada segmento</b> e o <b>total: ${nf(0).format(r.sacasEntrega)} sacas de ${r.efetiva.toLowerCase()}</b> (já com Funrural e Senar), mais o resumo para a CPR. Nada de reais por produto.</p></form>`.s,
+        <p class="hint">O cliente vê o <b>valor total do pedido</b>, as <b>sacas de cada produto e de cada segmento</b> e o <b>total: ${nf(0).format(r.sacasEntrega)} sacas de ${r.efetiva.toLowerCase()}</b> (${comImp(r)}), mais o resumo para a CPR. Nada de reais por produto.</p></form>`.s,
       actions: [{ label: "Gerar imagem", cls: "accent", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.docImage("quote", q.id, { mode: v.mode, logo: v.logo, barter: true }, after); } },
         { label: "Baixar PDF", cls: "primary", onClick: async (close, m) => { const v = App.readForm(m); close(1); await App.pdf(null, "quote", q.id, { mode: v.mode, logo: v.logo, barter: true }); if (after) await after(); } }],
       onOpen: (m) => { App.bindLogoField(m); if (App.v2BindOpts) App.v2BindOpts(m); },
@@ -12684,18 +12714,22 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   App.route("/cotacoes/:id/barter", async (view0, { id }) => {
     const q = await App.get(`/api/quotes/${id}`);
     const st = App.state.settings || B.settings();
-    let aliq = aliquotas(st);
+    let aliq27 = aliquotas27(st);
+    const cfg = () => App.state.settings || st;
     const b = barterOf(q);
     const valor = (q.total_cents || 0) / 100;
     const view = fresh(view0);
-    const salvar = App.debounce(async () => { try { b.ativo = true; await App.put(`/api/quotes/${q.id}/agro`, { barter: b }); mark("Salvo"); } catch (e) { mark("Não salvou: " + (e.message || e)); } }, 700);
-    const salvarAliq = App.debounce(async () => { try { App.state.settings = await App.put("/api/settings", { agro_aliquotas: JSON.stringify(aliq) }); mark("Alíquotas salvas"); } catch (e) { mark("Não salvou: " + (e.message || e)); } }, 700);
+    const travar = () => { if (b.regra && (N(b.precoSoja) || N(b.precoMilho))) b.taxa = taxasDe(b, cfg()); };
+    const salvar = App.debounce(async () => { try { b.ativo = true; travar(); await App.put(`/api/quotes/${q.id}/agro`, { barter: b }); mark("Salvo"); } catch (e) { mark("Não salvou: " + (e.message || e)); } }, 700);
+    const salvarAliq = App.debounce(async () => { try { App.state.settings = await App.put("/api/settings", { agro_aliquotas_2027: JSON.stringify(aliq27) }); mark("Alíquotas salvas"); calc(); } catch (e) { mark("Não salvou: " + (e.message || e)); } }, 700);
     const mark = (t) => { const el = view.querySelector("#sv"); if (el) el.textContent = t; };
     const shell = () => {
       view.innerHTML = html`<div class="agro">${App.backLink(`#/cotacoes/${q.id}`, "Cotação")}
         <div class="row between"><div><div class="eyebrow">${q.number} · Barter</div><h1 style="margin:2px 0">${nm(q.client.name)}</h1>
           <div class="small muted">Pedido de ${App.brl(q.total_cents)}${q.gfb ? ` · ${q.gfb.condicao.toLowerCase()}` : ""} · pago em sacas</div></div><span class="saved" id="sv"></span></div>
+        <div id="bttaxa"></div>
         <div id="out"></div>
+        <div id="btfech"></div>
         <div class="bt-acts"><button type="button" class="btn primary" id="btprop">${I("download", "sm")} Proposta em sacas</button><button type="button" class="btn" id="btcopy">${I("copy", "sm")} Copiar resumo CPR</button></div>
         <div class="card bt-quick"><h3>Produtor e Funrural</h3>
           <div class="bt-q"><span>Tipo de produtor</span><div class="seg">${[["pf", "Pessoa física"], ["pj", "Pessoa jurídica"]].map(([v, l]) => html`<button type="button" data-bset="tipo:${v}" class="${b.tipo === v || (!b.tipo && v === "pf") ? "on" : ""}">${l}</button>`)}</div></div>
@@ -12714,17 +12748,38 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           <label>Local de entrega (armazém/unidade)${inp("entregaLocal", b.entregaLocal, { ph: "Ex.: Coopercitrus Rio Verde" })}</label>
           <label>Safra${inp("safra", b.safra, { ph: "Ex.: 2026/27" })}</label></div>
           <p class="hint">Se só um dos preços estiver preenchido, o simulador usa essa cultura. A área vem da cotação; digite outra para sobrepor.</p></div>
+        <div id="btha"></div>
         <div id="cmp"></div>
         <div id="btprod"></div>
         <div id="btcpr"></div>
-        <div class="card"><h3>Alíquotas descontadas na venda do grão</h3><div class="scroll-x"><table class="t"><tr><th>Produtor · recolhimento</th><th>INSS %</th><th>RAT %</th><th>Senar %</th></tr>
-          ${REGIMES.map(([k, n]) => html`<tr><td>${n}</td>${["inss", "rat", "senar"].map((t) => html`<td style="width:90px">${inp(`aliq.${k}.${t}`, aliq[k][t], { cls: "r", dec: 1 })}</td>`)}</tr>`)}</table></div>
-          <div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="resetaliq">Restaurar alíquotas da planilha</button></div>
-          <p class="hint">Vigentes desde 01/04/2026 (LC 224/2025 e IN RFB 2.321/2026): PF na nota 1,32% + 0,11% + 0,20% = 1,63%; PJ na nota 1,87% + 0,11% + 0,25% = 2,23%. ICMS do grão não considerado. Confira com seu contador.</p></div></div>`.s;
+        <div class="card"><h3>Alíquotas descontadas na venda do grão</h3>
+          <div class="scroll-x"><table class="t"><tr><th>Produtor · recolhimento</th><th>INSS %</th><th>RAT %</th><th>Senar %</th></tr>
+          ${REGIMES.map(([k, n]) => html`<tr><td>${n}</td>${["inss", "rat", "senar"].map((c) => html`<td style="width:90px">${inp(`aliq27.${k}.${c}`, aliq27[k][c], { cls: "r", dec: 1 })}</td>`)}</tr>`)}</table></div>
+          <div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="resetaliq">Restaurar alíquotas padrão</button></div>
+          <p class="hint">Regras que valem a partir de 01/03/2027 (LC 239/2026), usadas em todo barter novo: PF na nota 1,76%; PJ na nota 2,41%. A taxa fica travada em cada barter: mudar a tabela não mexe nos já salvos. ICMS do grão não considerado. Confira com seu contador.</p></div></div>`.s;
       calc();
     };
     const calc = () => {
-      const r = calcBarter(b, valor, q.area_ha, aliq), cult = r.efetiva.toLowerCase();
+      const r = calcBarter(b, valor, q.area_ha, tabelaDe(b, cfg())), cult = r.efetiva.toLowerCase();
+      /* taxa travada diferente da tabela de hoje para a data de entrega */
+      const emUso = taxasDe(b, cfg()), hoje = taxasAtuais(b, cfg()), rec = b.recolhimento === "folha" ? "folha" : "nota", tx = (a) => fmtN(somaAliq(a), 2) + "%";
+      const avisos = [];
+      if (tx(emUso[rec]) !== tx(hoje[rec])) avisos.push(html`<div class="note bt-av">Este barter foi salvo com <b>${tx(emUso[rec])}</b> de desconto. A taxa dos barters novos é <b>${tx(hoje[rec])}</b>. <button type="button" class="btn sm" id="btatual">Atualizar taxa</button></div>`);
+      if (q.pay_date && b.entregaData && b.entregaData !== q.pay_date) avisos.push(html`<div class="note bt-av">A entrega é em <b>${brBarter(b.entregaData)}</b>, mas os preços do pedido foram calculados para <b>${brBarter(q.pay_date)}</b>. Se os juros mudam junto, ajuste a data na cotação.</div>`);
+      view.querySelector("#bttaxa").innerHTML = html`${avisos}`.s;
+      /* fechamento na folha e na nota, lado a lado (como na planilha) */
+      const tab = tabelaDe(b, cfg()), F = calcBarter({ ...b, recolhimento: "folha" }, valor, q.area_ha, tab), T = calcBarter({ ...b, recolhimento: "nota" }, valor, q.area_ha, tab);
+      const on = (k) => raw(rec === k ? ' class="num on"' : ' class="num"');
+      const lin = (n, f, forte) => html`<tr${raw(forte ? ' class="tot"' : "")}><td>${n}</td><td${on("folha")}>${f(F)}</td><td${on("nota")}>${f(T)}</td></tr>`;
+      const cab = (n) => html`<tr><th>${n}</th><th${on("folha")}>Folha</th><th${on("nota")}>Nota</th></tr>`;
+      view.querySelector("#btfech").innerHTML = r.liquido ? html`<div class="card"><h3>Fechamento: folha × nota</h3><table class="t bt-fn">${cab("Funrural")}
+          ${lin(`Preço da saca de ${cult}`, (x) => brl(x.bruto))}${F.inss + F.rat + T.inss + T.rat ? lin("(–) Funrural", (x) => pct(x.inss + x.rat)) : ""}${lin("(–) Senar", (x) => pct(x.senar))}${r.outras ? lin("(–) Outras deduções", (x) => pct(x.outras)) : ""}
+          ${lin("Preço líquido", (x) => brl(x.liquido), 1)}${lin("Sacas do pedido", (x) => fmtN(x.sacas, 2), 1)}${lin("Sacas por hectare", (x) => fmtN(x.sacasHa, 2))}${lin("Custo por hectare", (x) => brl(x.custoHa))}${lin("Valor do contrato", (x) => brl(x.sacas * x.bruto), 1)}</table>
+          <p class="hint">Na nota são ${fmtN(T.sacas - F.sacas, 2)} sacas a mais. Valor do contrato = sacas do pedido × preço bruto da saca.</p></div>`.s : "";
+      const cat = new Map(); q.items.forEach((it) => { const k = catBt(it); cat.set(k, (cat.get(k) || 0) + (it.net_total_cents || 0) / 100); });
+      const cats = [...CATS_BT, ...[...cat.keys()].filter((k) => !CATS_BT.includes(k))].filter((k) => cat.get(k));
+      view.querySelector("#btha").innerHTML = r.liquido && r.area > 0 && cats.length ? html`<div class="card"><h3>Custo por hectare, em sacas de ${cult}</h3><table class="t bt-fn">${cab("sc/ha")}
+          ${cats.map((k) => lin(k, (x) => fmtN(cat.get(k) / r.area / x.liquido, 2)))}${lin("Total", (x) => fmtN([...cat.values()].reduce((a, v) => a + v, 0) / r.area / x.liquido, 2), 1)}</table></div>`.s : "";
       // sacas por produto e resumo para CPR
       const dd = view.querySelector("#btdesc"); if (dd) dd.textContent = `Descontos no preço da saca: ${pct(r.totalDesc)} (INSS ${pct(r.inss)} + RAT ${pct(r.rat)} + Senar ${pct(r.senar)}) · ${r.regime}`;
       const pe = view.querySelector("#btprod");
@@ -12750,19 +12805,23 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           .map(([n, k, m]) => html`<tr${raw(k === "liquido" ? ' style="font-weight:700"' : "")}><td>${n}</td><td class="num" style="text-align:right">${col(r.soja, k, m !== 0)}</td><td class="num" style="text-align:right">${col(r.milho, k, m !== 0)}</td></tr>`)}</table></div></div>`.s;
     };
     shell();
+    if (b.ativo && b.regra && !b.taxa) salvar(); // barter novo: trava a taxa já na primeira abertura
+    const usarTabela = () => { App.state.settings = { ...cfg(), agro_aliquotas_2027: JSON.stringify(aliq27) }; };
+    const lembraCliente = App.debounce(() => { if (b.regra && q.client_id) App.put(`/api/clients/${q.client_id}`, { produtor_tipo: b.tipo, produtor_funrural: b.recolhimento }).catch(() => {}); }, 700);
     view.addEventListener("input", (e) => {
       const p = e.target.dataset && e.target.dataset.p; if (!p) return;
-      if (p.startsWith("aliq.")) { aliq = JSON.parse(JSON.stringify(aliq)); setP(aliq, p.slice(5), e.target.value); salvarAliq(); }
-      else { b[p] = e.target.value; salvar(); }
+      if (p.startsWith("aliq27.")) { aliq27 = JSON.parse(JSON.stringify(aliq27)); setP(aliq27, p.slice(7), e.target.value); usarTabela(); salvarAliq(); }
+      else { b[p] = e.target.value; salvar(); if (p === "tipo" || p === "recolhimento") lembraCliente(); }
       mark("Salvando…"); calc();
     });
     view.addEventListener("click", async (e) => {
       const bs = e.target.closest("[data-bset]");
-      if (bs) { const [k, v] = bs.dataset.bset.split(":"); b[k] = v; view.querySelectorAll(`[data-bset^="${k}:"]`).forEach((x) => x.classList.toggle("on", x === bs)); const se = view.querySelector(`[data-p="${k}"]`); if (se) se.value = v; mark("Salvando…"); salvar(); calc(); return; }
+      if (bs) { const [k, v] = bs.dataset.bset.split(":"); b[k] = v; view.querySelectorAll(`[data-bset^="${k}:"]`).forEach((x) => x.classList.toggle("on", x === bs)); const se = view.querySelector(`[data-p="${k}"]`); if (se) se.value = v; mark("Salvando…"); salvar(); lembraCliente(); calc(); return; }
+      if (e.target.closest("#btatual")) { b.regra = 2; b.taxa = taxasAtuais(b, cfg()); mark("Salvando…"); salvar(); calc(); return; }
       if (e.target.closest("#btprop")) { const qq = await App.get(`/api/quotes/${q.id}`); return App.barterProposal(qq); }
       if (e.target.closest("#btcopy")) { const qq = await App.get(`/api/quotes/${q.id}`); const t = App.cprText(qq); try { await navigator.clipboard.writeText(t); App.toast("Resumo copiado", "ok"); } catch (er) { App.waShare("", t, "Resumo para CPR"); } return; }
     });
-    view.addEventListener("click", (e) => { if (e.target.closest("#resetaliq")) { aliq = JSON.parse(JSON.stringify(ALIQ_PADRAO)); salvarAliq(); shell(); App.toast("Alíquotas da planilha restauradas"); } });
+    view.addEventListener("click", (e) => { if (e.target.closest("#resetaliq")) { aliq27 = JSON.parse(JSON.stringify(ALIQ_2027)); usarTabela(); salvarAliq(); shell(); App.toast("Alíquotas padrão restauradas"); } });
   }, { tab: "cotacoes", when: always });
 
   /* ================= Receitas agronômicas (módulo próprio) ================= */
