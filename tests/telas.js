@@ -36,6 +36,15 @@ const { mk, confere, fim, W } = require("./simulador.js");
   await abre("#/"); await abre("#/painel"); await p.locator("#view .back").first().click(); await W(900); confere("Voltar leva à tela anterior", await p.locator("#view .ag-home").count() === 1);
   await abre("#/cotacoes"); confere("aba do menu não ganha voltar", await p.locator("#view .back").count() === 0);
 
+  // topo do Início no celular: cidade, tempo e dólar inteiros, sem um cobrir o outro
+  await c.route(/open-meteo/, (r) => r.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { current: { temperature_2m: 32, wind_speed_10m: 28 }, daily: { precipitation_sum: [0, 118] } } }));
+  for (const w of [320, 375, 390, 430]) for (const d of ["normal", "compact", "mini"]) {
+    await p.setViewportSize({ width: w, height: 844 }); await p.evaluate((d) => { localStorage.removeItem("cv_wx_v1"); App.setDensity(d); }, d); await abre("#/");
+    const t = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), s = [...document.querySelectorAll(".v2-tele>span")].map((x) => x.getBoundingClientRect()); return { n: s.length, dolar: r(".v2-usq").bottom, topo: Math.min(...s.map((x) => x.top)), dir: Math.max(...s.map((x) => x.right)), base: Math.max(...s.map((x) => x.bottom)), abas: r(".h6-sw").top, larg: document.documentElement.scrollWidth }; });
+    confere(`tempo e dólar sem sobrepor (${w}, ${d})`, t.n === 4 && t.dolar + 4 <= t.topo && t.dir <= w && t.base <= t.abas && t.larg <= w, t);
+  }
+  await p.evaluate(() => App.setDensity("compact")); await p.setViewportSize({ width: 390, height: 844 });
+
   // computador: o Início mostra os quadros extras; no celular, não
   await abre("#/"); confere("celular sem os quadros do computador", await p.locator(".hx").count() === 0);
   await p.setViewportSize({ width: 1366, height: 860 }); await abre("#/");
