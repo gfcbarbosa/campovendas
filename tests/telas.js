@@ -30,11 +30,21 @@ const { mk, confere, fim, W } = require("./simulador.js");
   const h = await cor(); await abre("#/cotacoes"); confere("cor do topo muda só no Início", h !== await cor(), h);
 
   // toda tela fora do menu à vista tem o botão de voltar, e ele volta
-  const rotas = ["/clientes", "/produtos", "/painel", "/mais", "/agenda", "/calculadora", "/calculadoras", "/preco", "/margem", "/margem/custo", "/penhor", "/comissao", "/receitas", "/visita-tecnica", "/consultoria", "/solo", "/config", "/metas", "/entregas", "/documentos", "/adubo", "/idade-lavoura", "/aparencia"];
+  const rotas = ["/clientes", "/painel", "/mais", "/agenda", "/calculadora", "/calculadoras", "/preco", "/margem", "/margem/custo", "/penhor", "/comissao", "/receitas", "/visita-tecnica", "/consultoria", "/solo", "/config", "/metas", "/entregas", "/documentos", "/adubo", "/idade-lavoura", "/aparencia"];
   const semVoltar = []; for (const r of rotas) { await abre("#/"); await abre("#" + r); if (await p.locator("#view .back:visible").count() !== 1) semVoltar.push(r); }
   confere("botão de voltar em todas as telas", !semVoltar.length, semVoltar.join());
   await abre("#/"); await abre("#/painel"); await p.locator("#view .back").first().click(); await W(900); confere("Voltar leva à tela anterior", await p.locator("#view .ag-home").count() === 1);
   await abre("#/cotacoes"); confere("aba do menu não ganha voltar", await p.locator("#view .back").count() === 0);
+
+  // sem tela de produtos: nenhum atalho leva a ela, link antigo volta ao Início e os produtos salvos continuam guardados
+  for (const simples of [true, false]) for (const w of [390, 1366]) {
+    await p.setViewportSize({ width: w, height: 844 }); await p.evaluate((s) => { App.simple = () => s; App.shell(); }, simples); await abre("#/mais");
+    confere(`sem atalho de Produtos (${simples ? "simples" : "completo"}, ${w})`, await p.locator('a[href^="#/produtos"]').count() === 0 && await p.locator('#view a[href="#/calculadoras"]').count() === 1);
+  }
+  await p.evaluate(() => { App.simple = () => true; App.shell(); }); await p.setViewportSize({ width: 390, height: 844 });
+  await abre("#/produtos"); confere("link antigo de Produtos volta ao Início", await p.evaluate(() => App.current) === "#/" && await p.locator("#view .ag-home").count() === 1);
+  const pr = await p.evaluate(async () => { const a = (await App.get("/api/products")).items; return { n: a.length, busca: (await App.get("/api/search?q=" + encodeURIComponent(a[0].name.slice(0, 12)))).results.filter((x) => x.type === "Produto").length }; });
+  confere("produtos salvos continuam guardados, fora da busca", pr.n > 0 && pr.busca === 0, pr);
 
   // topo do Início no celular: cidade, tempo e dólar inteiros, sem um cobrir o outro
   await c.route(/open-meteo/, (r) => r.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { current: { temperature_2m: 32, wind_speed_10m: 28 }, daily: { precipitation_sum: [0, 118] } } }));
