@@ -12108,7 +12108,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         <form class="form ps-opt">${bt ? raw('<input type="hidden" name="mode" value="total">') : field("mode", "Exibir na proposta", { type: "select", value: q.proposal_mode || "unitario", options: [["unitario", "Somente unitário"], ["total", "Unitário e total"]] })}
         ${raw(App.logoField())}${raw(App.v2Opts ? App.v2Opts(!!bt) : "")}
         ${bt ? field("ha_seg", "Tabela de custo por hectare", { type: "select", value: "0", options: [["0", "Não enviar ao cliente"], ["1", "Enviar ao cliente"]] }) : ""}
-        <p class="hint">${bt ? "O cliente vê os produtos com a quantidade e só o fechamento: total de sacas, sacas por hectare, valor do pedido e o preço da saca, bruto e com desconto. Sem preço nem sacas por produto. Total: " + sacasBt() : "A imagem abre no WhatsApp como foto. O PDF sai em folha A4, pronto para imprimir. Só entram itens com produto, quantidade e preço."}</p></form></div>`.s,
+        <p class="hint">${bt ? "O cliente vê os produtos por categoria, com a quantidade, e só o fechamento: total de sacas, sacas por hectare, valor do pedido e o preço da saca, bruto e com desconto. Sem preço nem sacas por produto. Total: " + sacasBt() : "A imagem abre no WhatsApp como foto. O PDF sai em folha A4, pronto para imprimir. Só entram itens com produto, quantidade e preço."}</p></form></div>`.s,
       actions: [{ label: "Baixar PDF", cls: "", onClick: async (close, m) => { const o = opts(m); close(1); await App.pdf(null, "quote", q.id, o); if (after) await after(); } },
         { label: "Enviar imagem", cls: "primary", onClick: async (close) => { if (!cur) return App.toast("Aguarde a prévia ficar pronta"); if (await App.shareFile(new File([cur.blob], cur.filename, { type: "image/png" }))) { close(1); if (after) await after(); } } }],
       onOpen: (m) => {
@@ -12945,12 +12945,16 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     return q;
   };
   /* janela da proposta em sacas */
+  const ORDEM_BT = [/semente/i, /fertiliz|adubo/i, /defensiv/i, /herbicida/i, /fungicida/i, /inseticida/i, /folia/i, /biol/i, /adjuvante/i];
+  const posBt = (n) => { const i = ORDEM_BT.findIndex((x) => x.test(n)); return i < 0 ? 99 : i; };
+  App.barterOrdem = (a, b) => posBt(a.name) - posBt(b.name);
   App.barterAtivo = (q) => q.pricing === "gfb" && !!((q.agro || {}).barter || {}).ativo;
   /* texto do WhatsApp do barter: o mesmo que o cliente vê na imagem, sem preço por produto */
   App.barterText = (q) => {
     const { b, r } = App.calcBarter(q), cult = r.efetiva.toLowerCase(), st = App.state.settings || B.settings();
-    const L = [`*PROPOSTA BARTER — Nº ${q.number}*`, st.gfb_company || "GFB AGRO", "", `Preparada para: *${nm(q.client.name)}*`, "", "*Produtos*"];
-    q.items.forEach((it) => L.push(`• ${nm(it.product_name)}${it.quantity === null || it.quantity === undefined || it.quantity === "" ? "" : ` — ${fmtQ(Number(it.quantity))} ${it.unit || ""}`.trimEnd()}`));
+    const L = [`*PROPOSTA BARTER — Nº ${q.number}*`, st.gfb_company || "GFB AGRO", "", `Preparada para: *${nm(q.client.name)}*`, ""];
+    const gs = []; q.items.forEach((it) => { const n = App.ls("cv_prop_seg_bt") === "2" && App.v2CatOf ? App.v2CatOf(it) : segOf(it); let g = gs.find((x) => x.name === n); if (!g) gs.push((g = { name: n, items: [] })); g.items.push(it); });
+    gs.sort(App.barterOrdem).forEach((g, i) => { if (i) L.push(""); L.push(`*${g.name}*`); g.items.forEach((it) => L.push(`• ${nm(it.product_name)}${it.quantity === null || it.quantity === undefined || it.quantity === "" ? "" : ` — ${fmtQ(Number(it.quantity))} ${it.unit || ""}`.trimEnd()}`)); });
     L.push("");
     if (r.liquido) { L.push(`*Total: ${nf(0).format(r.sacasEntrega)} sacas de ${cult}*`); if (r.sacasHa) L.push(`Sacas por hectare: ${nf(2).format(r.sacasHa)}`); }
     L.push(`Valor do pedido: ${App.brl(q.total_cents)}`);
@@ -15308,6 +15312,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const haTot = v.ha && v.ha.items ? v.ha.items.reduce((a, x) => a + (x ? x.cost : 0), 0) : 0;
     const groupBy = (k) => { const gs = []; items.forEach((it, i) => { let gr = gs.find((x) => x.name === it[k]); if (!gr) { gr = { name: it[k], items: [], cents: 0 }; gs.push(gr); } gr.items.push(it); gr.cents += (v.cents && v.cents[i]) || 0; }); return gs; };
     const groups = groupBy("seg"), catGroups = groupBy("cat");
+    if (v.barter) [groups, catGroups].forEach((gs) => gs.sort(App.barterOrdem));   // barter: sempre semente, adubo, defensivos, foliares e biológicos
         const box = [];
     (spec.info || []).forEach(([ic, lab, val]) => {
       if (v.barter && /valor total/i.test(lab)) return;
@@ -15327,7 +15332,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   };
   const prefs = (o, barter) => ({
     dark: (o.tema || App.ls("cv_prop_tema") || "escuro") !== "claro",
-    seg: o.seg !== undefined ? !!o.seg : barter ? App.ls("cv_prop_seg_bt") !== "0" : ["1", "2"].includes(App.ls("cv_prop_seg")),
+    seg: o.seg !== undefined ? !!o.seg : barter ? true : ["1", "2"].includes(App.ls("cv_prop_seg")),
     haSeg: !!o.haSeg,
     cat: o.cat !== undefined ? !!o.cat : (barter ? App.ls("cv_prop_seg_bt") : App.ls("cv_prop_seg")) === "2",
   });
@@ -15373,7 +15378,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
 (function () {
   "use strict";
   App.v2Opts = (barter) => `<div class="v2-po"><span>Cartão do topo</span><div class="seg" data-v2o="tema"><button type="button" data-v="escuro">Escuro</button><button type="button" data-v="claro">Claro</button></div>
-    <span>Separar produtos</span><div class="seg" data-v2o="${barter ? "seg_bt" : "seg"}"><button type="button" data-v="0">Não</button><button type="button" data-v="1">Segmento</button><button type="button" data-v="2">Categoria</button></div></div>`;
+    <span>Separar produtos</span><div class="seg" data-v2o="${barter ? "seg_bt" : "seg"}">${barter ? "" : `<button type="button" data-v="0">Não</button>`}<button type="button" data-v="1">Segmento</button><button type="button" data-v="2">Categoria</button></div></div>`;
   /* categoria do produto: a marcada na cotação, a do cadastro ou, para adubos, Fertilizantes */
   const FERT = /\b\d{1,2}-\d{1,2}-\d{1,2}\b|kcl|cloreto|ur[eé]ia|\bmap\b|\bdap\b|superfosfato|sulfato de am|nitrato|fosfato|calc[aá]rio|gesso|adubo|fertiliz|npk|pot[aá]ssio/i;
   App.v2CatOf = (it) => {
@@ -15384,7 +15389,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   App.v2BindOpts = (m, cb) => {
     m.querySelectorAll("[data-v2o]").forEach((grp) => {
       const k = "cv_prop_" + grp.dataset.v2o;
-      const cur = () => App.ls(k) || (grp.dataset.v2o === "tema" ? "escuro" : grp.dataset.v2o === "seg_bt" ? "1" : "0");
+      const cur = () => (grp.dataset.v2o === "seg_bt" && App.ls(k) === "0" ? "" : App.ls(k)) || (grp.dataset.v2o === "tema" ? "escuro" : grp.dataset.v2o === "seg_bt" ? "1" : "0");
       const paint = () => grp.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === cur()));
       paint();
       grp.querySelectorAll("button").forEach((b) => (b.onclick = () => { App.ls(k, b.dataset.v); paint(); if (cb) cb(); }));
