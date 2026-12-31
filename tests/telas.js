@@ -28,5 +28,21 @@ const { mk, confere, fim, W } = require("./simulador.js");
 
   await abre("#/"); const cor = () => p.evaluate(() => document.querySelector('meta[name="theme-color"]').content);
   const h = await cor(); await abre("#/cotacoes"); confere("cor do topo muda só no Início", h !== await cor(), h);
+
+  // toda tela fora do menu à vista tem o botão de voltar, e ele volta
+  const rotas = ["/clientes", "/produtos", "/painel", "/mais", "/agenda", "/calculadora", "/calculadoras", "/preco", "/margem", "/margem/custo", "/penhor", "/comissao", "/receitas", "/visita-tecnica", "/consultoria", "/solo", "/config", "/metas", "/entregas", "/documentos", "/adubo", "/idade-lavoura", "/aparencia"];
+  const semVoltar = []; for (const r of rotas) { await abre("#/"); await abre("#" + r); if (await p.locator("#view .back:visible").count() !== 1) semVoltar.push(r); }
+  confere("botão de voltar em todas as telas", !semVoltar.length, semVoltar.join());
+  await abre("#/"); await abre("#/painel"); await p.locator("#view .back").first().click(); await W(900); confere("Voltar leva à tela anterior", await p.locator("#view .ag-home").count() === 1);
+  await abre("#/cotacoes"); confere("aba do menu não ganha voltar", await p.locator("#view .back").count() === 0);
+
+  // computador: o Início mostra os quadros extras; no celular, não
+  await abre("#/"); confere("celular sem os quadros do computador", await p.locator(".hx").count() === 0);
+  await p.setViewportSize({ width: 1366, height: 860 }); await abre("#/");
+  confere("computador mostra os quatro quadros", await p.locator(".hx:visible").count() === 4);
+  confere("tabela traz as cotações abertas", await p.locator(".hx-q a.hx-t").count() === await p.evaluate(async () => Math.min(5, (await App.get("/api/quotes?status=rascunho,enviada,em_negociacao")).items.length)));
+  confere("cabe na largura", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  confere("quadros visíveis sem rolar", await p.evaluate(() => Math.max(...[...document.querySelectorAll(".hx")].map((x) => x.getBoundingClientRect().bottom)) <= innerHeight));
+  await p.locator(".hx-q a.hx-t").first().click(); await W(900); confere("linha da tabela abre a cotação", await p.locator("#view .back").count() === 1);
   await m.close(); fim();
 })().catch((e) => { confere("telas", false, e.message); fim(); });
