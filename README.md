@@ -2,7 +2,7 @@
 
 App de cotações (padrão Calculadora GFB AGRO), vendas, entregas e metas.
 
-Novidades: **Barter** em cada cotação (sacas de soja/milho com Funrural e Senar) e **Receitas agronômicas** (Mais → Receitas agronômicas), com plano por operação, conferência com a cotação e PDF da receita. **Análise de solo** (Início ou Mais; software Fertilidade do Solo Cerrado). **Comissão por nota fiscal** (Painel ou Mais): regras por segmento editáveis. **Calculadora de preço** (Início ou Mais): preço à vista e a prazo pela regra GFB, sem criar cotação. **Calculadora financeira** (Início ou Mais): juros compostos para levar um valor ao futuro ou trazer para hoje.
+Novidades: **Barter** em cada cotação (sacas de soja/milho com Funrural e Senar, folha × nota lado a lado e custo por hectare) e **Receitas agronômicas** (Mais → Receitas agronômicas), com plano por operação, conferência com a cotação e PDF da receita. **Análise de solo** (Início ou Mais; software Fertilidade do Solo Cerrado). **Comissão por nota fiscal** (Painel ou Mais): regras por segmento editáveis. **Calculadora de preço** (Início ou Mais): preço à vista e a prazo pela regra GFB, sem criar cotação. **Calculadora financeira** (Início ou Mais): juros compostos para levar um valor ao futuro ou trazer para hoje.
 
 **Abrir o app:** https://gfcbarbosa.github.io/campovendas/
 
@@ -16,5 +16,5 @@ Novidades: **Barter** em cada cotação (sacas de soja/milho com Funrural e Sena
 ## Para quem mexe no código
 
 - Ao mudar o `index.html`, atualize o `CACHE` no `sw.js` com `node tests/versao.js`. É isso que faz os aparelhos receberem a versão nova.
-- Testes (nuvem simulada, dados fictícios): `node tests/dados.js`, `node tests/abertura.js`, `node tests/arrastar.js`, `node tests/telas.js` e `node tests/cotacao.js`. Precisam do Playwright.
+- Testes (nuvem simulada, dados fictícios): `node tests/dados.js`, `node tests/abertura.js`, `node tests/arrastar.js`, `node tests/telas.js`, `node tests/cotacao.js` e `node tests/barter.js`. Precisam do Playwright.
 - `supabase/conferir-acesso.sql` mostra se cada conta só enxerga os próprios dados. Só lê, não altera nada.
