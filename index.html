@@ -2967,6 +2967,29 @@ html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3
 :is(html,#a1#a2#a3#a4#a5#a6) .ps-m .actions{bottom:0!important;margin-top:4px!important;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px))!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .ps-prev{max-height:38vh!important}
 }
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .q-more#qmore{border-top:1px solid #E8EDE7!important;margin-top:2px!important;padding-top:4px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe #qmore summary{min-height:40px!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:4px 10px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe #qmore .q-sum{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important;padding:0!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe #qmore .q-sum>span{background:none!important;border:0!important;padding:0!important;font-size:.88rem!important;font-weight:500!important;color:#33443A!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe #qmore .q-sum>span.chip{padding:3px 8px!important;background:#E9EFE9!important;color:var(--tp1)!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe #qmore .q-sum>span.chip.gold{background:#F5EACB!important;color:#6B5212!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe #qmore u{font-size:.88rem!important;font-weight:600!important;color:var(--tp1)!important;text-underline-offset:4px!important;text-decoration-color:#B9C6BB!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .pay-chips:not(.dlv-chips){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;overflow:visible!important;padding:0!important;margin:0!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .pay-chips:not(.dlv-chips) button{padding:8px 4px!important;font-size:.88rem!important;white-space:nowrap!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .dlv-chips{flex-wrap:wrap!important;overflow:visible!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on{padding:10px 12px!important;align-items:center!important;min-height:44px!important;margin:4px 0 6px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on small{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on b,:is(html,#a1#a2#a3#a4#a5#a6) .qe .ag-bchk b{color:#10231A!important;font-weight:600!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .ag-bchk small{color:#55635A!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe input::placeholder,:is(html,#a1#a2#a3#a4#a5#a6) .qe textarea::placeholder{font-weight:400!important;color:#6F7D74!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sug[hidden]{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sug{display:block!important;background:#fff!important;border:1px solid #B9C6BB!important;border-radius:8px!important;overflow:hidden!important;margin-top:-2px!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sug button{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:46px!important;padding:8px 12px!important;border:0!important;border-top:1px solid #E8EDE7!important;background:#fff!important;font:inherit!important;font-size:.94rem!important;text-align:left!important;color:#10231A!important;cursor:pointer!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sug button:first-child{border-top:0!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sug button:hover,:is(html,#a1#a2#a3#a4#a5#a6) .sr-sug button.on{background:#EFF3EE!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .sr-sug small{font-size:.88rem!important;font-weight:600!important;color:var(--tp1)!important;white-space:nowrap!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe .srow.fold>.sr-sug{display:none!important}
+@media(min-width:900px){:is(html,#a1#a2#a3#a4#a5#a6) .qe .pay-chips:not(.dlv-chips){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 /* fim v5 */
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
@@ -12117,20 +12140,18 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
             <button type="button" class="btn sm" id="newcli">${I("plus", "sm")} Novo</button></div>
           <div class="f2">${field("issue_date", "Data da cotação", { type: "date", value: H.issue_date })}${field("pay_date", "Data de pagamento", { type: "date", value: H.pay_date })}</div>
           ${App.payChipsHtml()}
-          <details class="q-more" id="qmore"><summary>${I("calc", "sm")} Juros, limite à vista, área e saca</summary>
+          <details class="q-more" id="qmore"><summary aria-label="Ajustar juros, limite à vista, área e saca"><span class="q-sum" id="qsum"></span><u>Juros, área e saca</u></summary>
             <div class="f3" style="margin-top:8px">${field("rate_pct", "Juros ao mês (%)", { value: H.rate_pct, inputmode: "decimal" })}${field("cash_limit_days", "Limite à vista (dias)", { value: H.cash_limit_days, inputmode: "decimal" })}
               ${field("area_ha", "Área total (ha)", { value: H.area_ha, inputmode: "decimal", placeholder: "0" })}</div>
             <div class="f2">${field("bag_crop", "Cultura da saca", { type: "select", value: H.bag_crop, options: [["soja", "Soja"], ["milho", "Milho"]] })}
               ${field("bag_price", "Preço da saca (R$/sc)", { value: H.bag_price, inputmode: "decimal", placeholder: "0,00" })}</div>
             <div class="gfb-cond" id="cond"></div></details>
-          <div class="q-sum" id="qsum"></div>
         </div>
         <div class="card" style="padding-bottom:6px">
           <div class="row between" style="margin-bottom:4px"><div class="q-h" style="margin:0"><span class="n">2</span>Produtos</div><span id="status"></span></div>
           <label class="ag-bchk v2-ha-on"><input type="checkbox" name="per_ha" ${H.per_ha ? raw("checked") : ""}><span><b>Usar custo por hectare</b><small>Informe a área e a dose de cada produto: o app calcula a quantidade e o custo por hectare.</small></span></label>
           <div class="v2-ha-box"><label class="field"><span>Área (ha)</span><input class="v2-ha-area" inputmode="decimal" value="${H.area_ha}" placeholder="0"></label>
             <div class="v2-ha-sum"><small>CUSTO POR HECTARE</small><b id="haTot">–</b></div></div>
-          <datalist id="prods">${products.map((p) => html`<option value="${p.name}">${p.unit} · ${p.ref_price_cents != null ? App.brl(p.ref_price_cents) : "sem preço"}</option>`)}</datalist>
           <datalist id="units">${B.GFB_UNITS.map((u) => html`<option value="${u}"></option>`)}</datalist>
           <div id="rows"></div>
           <button type="button" class="btn" id="add" style="width:100%;margin:6px 0">${I("plus", "sm")} Adicionar produto</button>
@@ -12156,8 +12177,9 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
     const rowHtml = (it, i) => html`<div class="srow ${it._fold ? "fold" : ""}" data-i="${i}">
       <button type="button" class="sr-sum" data-fold="0" aria-expanded="false"><span class="idx">${String(i + 1).padStart(2, "0")}</span><span class="grow"><b class="sr-n"></b><small class="sr-m"></small></span><b class="sr-t"></b>${I("edit", "sm")}</button>
       <div class="row sr-hd" style="flex-wrap:nowrap;gap:6px"><span class="idx">${String(i + 1).padStart(2, "0")}</span>
-        <input class="pname" list="prods" placeholder="Digite o produto" value="${it.name || ""}" aria-label="Produto ${i + 1}" style="flex:1;min-width:0">
+        <input class="pname" placeholder="Buscar produto" value="${it.name || ""}" aria-label="Produto ${i + 1}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug${i}" style="flex:1;min-width:0">
         <button type="button" class="btn sm ghost" data-rm="${i}" aria-label="Remover produto ${i + 1}">${I("x", "sm")}</button></div>
+      <div class="sr-sug" id="sug${i}" role="listbox" hidden></div>
       <div class="v2-hrow"><label class="field"><span class="v2-ql">Dose por hectare<em class="v2-qu v2-du">${App.unitLbl ? App.unitLbl(it.unit) : ""}</em></span><input class="ph" inputmode="decimal" value="${it.dose || ""}" placeholder="0"></label>
         <div class="v2-hcost"><small>CUSTO/HA</small><b class="lha">–</b></div></div>
       <div class="sgrid g5">
@@ -12174,6 +12196,31 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
       <div class="sline"><span class="lcond"></span><span class="lunit"></span></div>
       <div class="sline"><span class="hintline"></span><span><span class="lsacas tiny muted"></span> <b class="ltot"></b></span></div>
       <button type="button" class="btn sm sr-ok" data-fold="1">${I("check", "sm")} Concluir produto</button></div>`;
+    /* busca de produto: lista com preço e unidade; escolher preenche o resto e vai para a quantidade */
+    const semAc = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const busca = (el) => {
+      const inp = el.querySelector(".pname"), box = el.querySelector(".sr-sug"); let sel = -1;
+      const fecha = () => { box.hidden = true; sel = -1; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); };
+      const escolhe = (b) => { inp.value = b.dataset.n; fecha(); inp.dispatchEvent(new Event("input")); inp.dispatchEvent(new Event("change")); };
+      const abre = () => {
+        const w = semAc(inp.value).split(/\s+/).filter(Boolean);
+        const f = products.filter((x) => { const h = semAc(x.name); return w.every((k) => h.includes(k)); }).sort((a, b) => !semAc(a.name).startsWith(w[0] || "") - !semAc(b.name).startsWith(w[0] || "")).slice(0, 6);
+        if (!f.length || (f.length === 1 && f[0].name === inp.value)) return fecha();
+        sel = -1; box.innerHTML = f.map((x, k) => html`<button type="button" role="option" id="${box.id}o${k}" tabindex="-1" data-n="${x.name}"><span>${x.name}</span><small>${x.ref_price_cents != null ? brl(x.ref_price_cents) + (x.unit ? "/" + x.unit : "") : "sem preço"}</small></button>`.s).join("");
+        box.hidden = false; inp.setAttribute("aria-expanded", "true");
+        box.querySelectorAll("button").forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => escolhe(b); });
+      };
+      inp.addEventListener("focus", abre); inp.addEventListener("input", (e) => { if (e.isTrusted) abre(); }); inp.addEventListener("blur", fecha);
+      inp.addEventListener("keydown", (e) => {
+        const bs = [...box.querySelectorAll("button")];
+        if (box.hidden) { if (e.key === "Enter") e.preventDefault(); return; }
+        if (e.key === "Escape") return fecha();
+        if (e.key === "Enter") { e.preventDefault(); if (sel >= 0) escolhe(bs[sel]); else fecha(); return; }
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : bs.length + (sel < 0 ? 0 : -1))) % bs.length;
+        bs.forEach((b, k) => { b.classList.toggle("on", k === sel); b.setAttribute("aria-selected", k === sel); }); inp.setAttribute("aria-activedescendant", bs[sel].id);
+      });
+    };
     const pronto = (x) => !!(x && x.nome && !x.incompleto && !x.erro);
     const dobra = (i, v) => { items[i]._fold = v; const el = rowsEl.querySelector(`[data-i="${i}"]`); if (el) el.classList.toggle("fold", v); };
     const dobraProntos = () => { if (last) items.forEach((it, i) => { if (pronto(last.items[i])) it._fold = true; }); };
@@ -12221,6 +12268,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
           el.querySelectorAll("[data-cat]").forEach((x) => x.classList.toggle("on", on && x === b));
         }));
         el.querySelector("[data-rm]").onclick = () => { items.splice(i, 1); if (!items.length) items.push({}); render(); };
+        busca(el);
         el.querySelector(".sr-more").addEventListener("toggle", (e) => { items[i]._more = e.target.open; });
         el.querySelectorAll("[data-fold]").forEach((b) => (b.onclick = () => {
           if (b.dataset.fold === "0") { dobra(i, false); return; }

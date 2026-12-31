@@ -29,6 +29,14 @@ const { mk, confere, fim, W } = require("./simulador.js");
   await p.click("text=Editar"); await W(900); confere("editar abre com tudo recolhido", await p.locator(".srow.fold").count() === 2);
   await p.click("#save"); await W(1000); confere("salvar sem mexer não muda o total", (await p.evaluate((id) => App.get("/api/quotes/" + id), id)).total_cents === 1050000);
 
+  // busca de produto cadastrado
+  await p.evaluate(async () => { await App.post("/api/products", { name: "Fungicida Épico", unit: "L", ref_price: "142,00", category: "Fungicidas" }); await App.post("/api/products", { name: "Semente X", unit: "sc", ref_price: "420,00", category: "Sementes" }); });
+  await abre("#/cotacoes/nova?client=" + cli); await linha(0).locator(".pname").click(); confere("tocar no produto mostra a lista com preço", await linha(0).locator(".sr-sug button").count() === 2 && /420,00\/sc/.test(await txt(".sr-sug")));
+  await linha(0).locator(".pname").pressSequentially("epico"); confere("busca sem acento filtra", await linha(0).locator(".sr-sug button").count() === 1); await foto("busca");
+  await linha(0).locator(".sr-sug button").click(); await W(300);
+  confere("escolher preenche preço, unidade e vai para a quantidade", await linha(0).locator(".pp").inputValue() === "142,00" && await linha(0).locator(".pu").inputValue() === "L" && await p.evaluate(() => document.activeElement.className === "pq" && !document.querySelector(".sr-sug:not([hidden])")));
+  await p.click("#add"); await linha(1).locator(".pname").pressSequentially("sem"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await W(300); confere("teclado também escolhe, sem salvar a cotação", await linha(1).locator(".pp").inputValue() === "420,00" && /nova/.test(await p.evaluate(() => App.current)));
+
   // prévia e envio
   await abre("#/cotacoes/" + id); await p.click("text=Imagem ou PDF"); const pv = () => p.evaluate(() => document.querySelector(".ps-prev img").src);
   await p.waitForFunction(() => document.querySelector(".ps-prev img").naturalWidth === 1080); const a = await pv();
