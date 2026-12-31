@@ -2639,6 +2639,14 @@ html[data-pal="coopercitrus"] .pn-hero:not(#v3):not(#v2),html[data-pal="cooperci
 .warnbox:not(#v3),.infobox:not(#v3),.errbox:not(#v3){border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .grid.g3:not(#v3)+.card:not(#v3){margin-top:12px}
 .bars .bar:not(#v3) .lbl{white-space:normal;overflow:visible;line-height:1.2}
+/* cotação que responde ao arrastar */
+#ct-list{position:relative;overflow:hidden}#ct-list .item{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#ct-list .item.sw-on:not(#v3):not(#v2):not(#v1){position:relative;z-index:1;background:#fff!important;box-shadow:-18px 0 #fff,18px 0 #fff!important;animation:none!important;transition:none}
+#ct-list .item.sw-back:not(#v3):not(#v2):not(#v1){transition:transform .24s cubic-bezier(.2,.8,.2,1)!important}
+.sw-bg{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:700;font-size:.95rem}
+.sw-bg span{display:inline-flex;align-items:center;gap:7px;transition:transform .15s}.sw-bg.wa{background:#1B8F4E;color:#fff}.sw-bg.wa span:last-child,.sw-bg.ok span:first-child{visibility:hidden}
+.sw-bg.ok{background:#E2C46E;color:#0E2A1A}.sw-bg.go span{transform:scale(1.1)}
+.sw-hint{margin:12px 6px 0;font-size:.84rem;color:var(--muted);text-align:center}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
@@ -9502,6 +9510,64 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   }, { tab: "inicio", when });
 
   /* ================= Lista de cotações ================= */
+  /* Arrastar uma cotação aberta: para a direita, WhatsApp; para a esquerda, Ganhou.
+     Só abre as mesmas janelas do detalhe: nada é enviado nem vira venda sem confirmar. */
+  function dragQuotes(list, items) {
+    const OPEN = ["rascunho", "enviada", "em_negociacao"], GO = 96, MAX = 170, KEY = "cv_arrastar_ok";
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let it = null, x0 = 0, y0 = 0, dx = 0, on = false, bg = null, block = false, busy = false;
+    const quoteOf = (a) => { const id = (a.getAttribute("href") || "").split("/").pop(); return items.find((x) => String(x.id) === id && OPEN.includes(x.status)); };
+    const layer = (a) => {
+      const el = document.createElement("div"); el.className = "sw-bg"; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = html`<span>${I("wa", "sm")} WhatsApp</span><span>Ganhou ${I("check", "sm")}</span>`.s;
+      el.style.top = a.offsetTop + "px"; el.style.height = a.offsetHeight + "px"; list.prepend(el); a.classList.add("sw-on"); return el;
+    };
+    const move = (a, el, x) => { a.style.transform = `translateX(${x}px)`; el.className = "sw-bg " + (x > 0 ? "wa" : "ok") + (Math.abs(x) >= GO ? " go" : ""); };
+    const settle = (a, el) => { a.classList.add("sw-back"); a.style.transform = ""; setTimeout(() => { a.classList.remove("sw-back", "sw-on"); el.remove(); }, calm ? 0 : 260); };
+    const act = async (row, right, a) => {
+      if (busy) return; busy = true;
+      try {
+        const q = await App.get(`/api/quotes/${row.id}`);
+        if (!list.isConnected) return;
+        if (!right) App.quoteActions.win(q);
+        else {
+          App.waShare(q.client.phone, App.quoteActions.text(q), `${q.pricing === "gfb" ? "Proposta" : "Cotação"} ${q.number}`);
+          if (q.is_current && q.status === "rascunho") {
+            await App.post(`/api/quotes/${q.id}/status`, { status: "enviada" }); row.status = "enviada";
+            const c = a.querySelector(".right .chip"); if (c) c.outerHTML = App.chip("enviada", SIMPLE_Q).s;
+          }
+        }
+        App.ls(KEY, "1"); const h = list.parentNode.querySelector(".sw-hint"); if (h) h.remove();
+      } catch (err) { App.error(err); } finally { busy = false; }
+    };
+    list.addEventListener("dragstart", (e) => e.preventDefault());
+    list.addEventListener("pointerdown", (e) => {
+      const a = e.target.closest("a.item"); block = false;
+      if (it || busy || !e.isPrimary || e.button || e.clientX <= 24 || !a || a.classList.contains("sw-on") || !quoteOf(a)) return;
+      it = a; x0 = e.clientX; y0 = e.clientY; dx = 0; on = false;
+    });
+    list.addEventListener("pointermove", (e) => {
+      if (!it || !e.isPrimary) return;
+      const mx = e.clientX - x0, my = e.clientY - y0;
+      if (!on) {
+        if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { it = null; return; }
+        if (Math.abs(mx) < 10) return;
+        on = true; block = true; bg = layer(it); try { list.setPointerCapture(e.pointerId); } catch (er) { /* ok */ }
+      }
+      const was = Math.abs(dx) >= GO; dx = Math.max(-MAX, Math.min(MAX, mx)); move(it, bg, dx);
+      if (!was && Math.abs(dx) >= GO && App.buzz) App.buzz(8);
+    });
+    const end = (ok) => {
+      const a = it, el = bg, was = on, x = dx; it = null; bg = null; on = false; if (!a || !was) return;
+      settle(a, el); if (ok && Math.abs(x) >= GO) act(quoteOf(a), x > 0, a);
+    };
+    list.addEventListener("pointerup", () => end(true)); list.addEventListener("pointercancel", () => end(false));
+    list.addEventListener("click", (e) => { if (block) { e.preventDefault(); e.stopPropagation(); block = false; } }, true);
+    // dica até a primeira vez que usar
+    const first = [...list.querySelectorAll("a.item")].find(quoteOf);
+    if (first && !App.ls(KEY)) list.insertAdjacentHTML("afterend", html`<p class="sw-hint">Arraste uma cotação: para a direita, WhatsApp; para a esquerda, Ganhou.</p>`.s);
+  }
+
   route("/cotacoes", async (view, p, q) => {
     const f = q.f || "abertas";
     const status = { abertas: "rascunho,enviada,em_negociacao", ganhas: "ganha,parcialmente_ganha", perdidas: "perdida,expirada,cancelada", todas: "" }[f];
@@ -9520,6 +9586,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       ${d.items.length ? html`<div class="list qx" id="ct-list">${d.items.slice(0, 60).map(card)}</div>`
         : html`<div class="card empty">Nenhuma cotação aqui. <a href="#/cotacoes/nova">Criar cotação</a></div>`}`.s;
     App.chunkList(view, "#ct-list", d.items, card);
+    const ctl = view.querySelector("#ct-list"); if (ctl) dragQuotes(ctl, d.items);
     App.on(view, "[data-f]", "click", (e, b) => App.go("#/cotacoes?" + new URLSearchParams({ f: b.dataset.f, q: view.querySelector("#qs").value }), { replace: true }));
     const qs = view.querySelector("#qs");
     qs.addEventListener("input", App.debounce(() => App.go("#/cotacoes?" + new URLSearchParams({ f, q: qs.value }), { replace: true }), 450));

@@ -16,5 +16,5 @@ Novidades: **Barter** em cada cotação (sacas de soja/milho com Funrural e Sena
 ## Para quem mexe no código
 
 - Ao mudar o `index.html`, atualize o `CACHE` no `sw.js` com `node tests/versao.js`. É isso que faz os aparelhos receberem a versão nova.
-- Testes (nuvem simulada, dados fictícios): `node tests/dados.js` e `node tests/abertura.js`. Precisam do Playwright.
+- Testes (nuvem simulada, dados fictícios): `node tests/dados.js`, `node tests/abertura.js` e `node tests/arrastar.js`. Precisam do Playwright.
 - `supabase/conferir-acesso.sql` mostra se cada conta só enxerga os próprios dados. Só lê, não altera nada.
