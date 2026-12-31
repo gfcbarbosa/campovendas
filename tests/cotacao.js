@@ -37,6 +37,17 @@ const { mk, confere, fim, W } = require("./simulador.js");
   confere("escolher preenche preço, unidade e vai para a quantidade", await linha(0).locator(".pp").inputValue() === "142,00" && await linha(0).locator(".pu").inputValue() === "L" && await p.evaluate(() => document.activeElement.className === "pq" && !document.querySelector(".sr-sug:not([hidden])")));
   await p.click("#add"); await linha(1).locator(".pname").pressSequentially("sem"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await W(300); confere("teclado também escolhe, sem salvar a cotação", await linha(1).locator(".pp").inputValue() === "420,00" && /nova/.test(await p.evaluate(() => App.current)));
 
+  // custo por hectare: escolha de cada cotação
+  const nova = async (ha) => {
+    await abre("#/cotacoes/nova?client=" + cli); confere("custo por hectare está na tela e começa desligado", await p.locator("[name=per_ha]").isVisible() && !await p.locator("[name=per_ha]").isChecked());
+    await preenche(0, "Herbicida A", "100", "L", "50,00", "0");
+    if (ha) { await p.locator("[name=per_ha]").check(); await p.locator(".v2-ha-area").fill("320"); await linha(0).locator(".ph").fill("2"); confere("dose × área calcula a quantidade", await linha(0).locator(".pq").inputValue() === "640"); await linha(0).locator(".sr-ok").click(); confere("linha recolhida mostra o custo por hectare", /100,00\/ha/.test(await txt(".sr-sum"))); await p.evaluate(() => document.querySelector(".v2-ha-on").scrollIntoView({ block: "center" })); await foto("hectare"); }
+    await p.click("#save"); await W(1000); const k = Number((await p.evaluate(() => App.current)).split("/")[2]); return { k, q: await p.evaluate((k) => App.get("/api/quotes/" + k), k) };
+  };
+  const com = await nova(true), sem = await nova(false); confere("cada cotação guarda a sua escolha", !!com.q.per_ha && !sem.q.per_ha && com.q.total_cents === 3200000 && sem.q.total_cents === 500000);
+  await abre(`#/cotacoes/${com.k}/editar`); confere("ao editar, continua ligado", await p.locator("[name=per_ha]").isChecked()); await p.locator("[name=per_ha]").uncheck(); await p.click("#save"); await W(1000);
+  confere("dá para desligar depois", !(await p.evaluate((k) => App.get("/api/quotes/" + k), com.k)).per_ha);
+
   // prévia e envio
   await abre("#/cotacoes/" + id); await p.click("text=Imagem ou PDF"); const pv = () => p.evaluate(() => document.querySelector(".ps-prev img").src);
   await p.waitForFunction(() => document.querySelector(".ps-prev img").naturalWidth === 1080); const a = await pv();

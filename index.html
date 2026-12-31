@@ -2978,7 +2978,7 @@ html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .pay-chips:not(.dlv-chips) button{padding:8px 4px!important;font-size:.88rem!important;white-space:nowrap!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .dlv-chips{flex-wrap:wrap!important;overflow:visible!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on{padding:10px 12px!important;align-items:center!important;min-height:44px!important;margin:4px 0 6px!important}
-:is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on small{display:none!important}
+:is(html,#a1#a2#a3#a4#a5#a6) .qe.per-ha .v2-ha-on{border-color:var(--b4)!important;background:#EFF3EE!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .v2-ha-on b,:is(html,#a1#a2#a3#a4#a5#a6) .qe .ag-bchk b{color:#10231A!important;font-weight:600!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe .ag-bchk small{color:#55635A!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qe input::placeholder,:is(html,#a1#a2#a3#a4#a5#a6) .qe textarea::placeholder{font-weight:400!important;color:#6F7D74!important}
@@ -12338,6 +12338,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
         const v = on && d && x && x.G !== null && x.G !== undefined ? Math.round(d * x.G) : null;
         if (v !== null) { haSum += v; haAny = true; }
         el.querySelector(".lha").textContent = v !== null ? brl(v) + "/ha" : "–";
+        if (v !== null) el.querySelector(".sr-m").textContent += ` · ${brl(v)}/ha`;
       });
       view.querySelector("#haTot").textContent = haAny ? brl(haSum) + "/ha" : "–";
       let ht = view.querySelector("#totha");
