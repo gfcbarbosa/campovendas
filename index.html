@@ -1319,17 +1319,7 @@ html[data-nav="same"] .view-enter>*,html[data-nav="swipe"] .view-enter>*{animati
 /* janelas: entrada mais suave e alça */
 @media(max-width:699px){.modal{animation:sheetUp .3s cubic-bezier(.2,.9,.25,1)}.overlay{transition:background .15s}}
 @keyframes sheetUp{from{transform:translateY(100%)}}
-/* tela de abertura */
-.splash{position:fixed;inset:0;z-index:400;background:var(--hdr);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease,transform .35s ease}
-.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
-.splash-in{display:flex;flex-direction:column;align-items:center;gap:26px;animation:splIn .5s cubic-bezier(.2,.8,.2,1) both}
-.splash-in img{width:168px;height:auto}
-.splash-in b{color:#fff;font-family:var(--font-display);font-size:1.8rem}
-.splash-bar{width:72px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
-.splash-bar em{display:block;width:40%;height:100%;border-radius:2px;background:var(--gold);animation:splBar 1s ease-in-out infinite}
-@keyframes splIn{from{opacity:0;transform:scale(.92)}}
-@keyframes splBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-@media (prefers-reduced-motion:reduce){.splash-in,.splash-bar em,.view-enter>*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.view-enter>*{animation:none!important}}
 /* dólar na tela inicial */
 .cv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .cv-row .cv-gsel{margin-top:0}
@@ -2016,11 +2006,6 @@ html,body{background:var(--ag-deep)!important}
 .qx-sum b{display:block;font-size:1.08rem;font-weight:800;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qx-sum .hi{background:linear-gradient(155deg,var(--ag-glow),var(--ag-deep));border-color:transparent}
 .qx-sum .hi span{color:rgba(255,255,255,.6)}.qx-sum .hi b{color:var(--gold)}
-/* tela de abertura */
-.splash{background:radial-gradient(90% 70% at 100% 100%,rgba(55,148,90,.35) 0%,transparent 60%),radial-gradient(50% 40% at 90% 0%,rgba(255,203,1,.12) 0%,transparent 70%),var(--ag-deep)!important}
-.splash::before{content:"";position:absolute;inset:0;background:var(--ag-topo) right top/400px 520px no-repeat;opacity:.9;pointer-events:none}
-.splash-in{position:relative}
-.splash-in::after{content:"CAMPOVENDAS";font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.36em;color:rgba(255,255,255,.5);margin-top:-8px}
 
 /* painel sem gráfico: meta e quanto falta logo abaixo do valor */
 .ag-home .h6-sp-x{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
@@ -2195,18 +2180,6 @@ svg.i{--acc:currentColor}
 .h6-tile:nth-child(2):not(#v2){animation-delay:.04s}.h6-tile:nth-child(3){animation-delay:.08s}.h6-tile:nth-child(4){animation-delay:.12s}.h6-tile:nth-child(5){animation-delay:.16s}.h6-tile:nth-child(6){animation-delay:.2s}.h6-tile:nth-child(7){animation-delay:.24s}.h6-tile:nth-child(8){animation-delay:.28s}
 .h6-kpi:not(#v2){animation-delay:.3s}
 @keyframes v2rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* ---------- abertura ---------- */
-.splash{background:radial-gradient(120% 80% at 50% 40%,#1F5433,#0B2416 70%)!important}
-.splash::before{display:none!important}
-.splash .v2-spt{position:absolute;inset:0;width:100%;height:100%;opacity:.3}
-.splash .v2-spt path{stroke-dasharray:1;stroke-dashoffset:1;animation:v2draw 1.3s var(--v2-ease) forwards}
-.splash-in{gap:14px!important;animation:none!important}
-.splash-in::after{display:none!important}
-.splash-in img{width:150px!important;opacity:0;transform:scale(.92);filter:blur(6px);animation:v2lg .9s .2s var(--v2-ease) forwards}
-.splash-in .v2-spl{display:block;height:1.5px;width:0;background:linear-gradient(90deg,transparent,#E2C46E,transparent);box-shadow:0 0 12px rgba(226,196,110,.9);animation:v2ln .8s .6s var(--v2-ease) forwards}
-.splash-in .v2-spn{font-family:var(--mono);font-size:.62rem;letter-spacing:.5em;margin-right:-.5em;color:rgba(207,232,176,0);animation:v2tx .6s .9s ease forwards}
-.splash-bar{display:none!important}
-@keyframes v2lg{to{opacity:1;transform:none;filter:none}}@keyframes v2ln{to{width:170px}}@keyframes v2tx{to{color:rgba(207,232,176,.8)}}@keyframes v2draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.main::before,.h6-tile,.h6-kpi,.h6-hc,.list .item,.card{animation:none!important}}
 /* ---------- tema escuro do sistema: mantém o claro por enquanto ---------- */
 
@@ -3027,11 +3000,11 @@ html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3
 :is(html,#a1#a2#a3#a4#a5#a6) .qi-v{display:none!important}
 :is(html,#a1#a2#a3#a4#a5#a6) .qi-r>.qi-t{display:block!important}
 }
-/* ---------- tela de entrada: continua a abertura (curvas de nível, marca e filete dourado) ---------- */
+/* ---------- tela de entrada: continua a abertura (talhões, marca e filete dourado) ---------- */
 .auth.lg{position:relative;isolation:isolate;max-width:none;margin:0;box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:#F4F6F2;font-family:var(--v3-sans);color:#10231A}
 html:has(.auth.lg),html:has(.auth.lg) body{background:#F4F6F2!important}
 .lg-brand{display:flex;flex-direction:column;align-items:center}
-.lg-brand svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.16}
+.lg-brand svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.18}
 .lg-brand svg g{stroke:#14532F}
 .lg-brand img{width:128px;height:auto;display:block}
 .lg-brand i{width:150px;height:1.5px;margin:14px 0 10px;background:linear-gradient(90deg,transparent,#B98F2E,transparent)}
@@ -4026,6 +3999,103 @@ html:has(.auth.lg),html:has(.auth.lg) body{background:#F4F6F2!important}
 })();
 </script>
 </head><body>
+<!-- ===================== abertura =====================
+     Fica no começo da página para aparecer antes de o resto carregar.
+     A marca se desenha em um traço; quando o app está pronto, o verde recolhe até o topo do Início e a marca vai para o lugar dela. -->
+<style>
+.splash{position:fixed;inset:0;z-index:400;overflow:hidden;color:#fff}
+.splash.out{pointer-events:none}
+.sp-bg{position:absolute;inset:0;background:#0E3822}
+.sp-bg svg{position:absolute;inset:0;width:100%;height:100%;opacity:.3}
+.sp-bg path{stroke-dasharray:1;animation:spDraw .85s cubic-bezier(.3,.7,.2,1) backwards}
+.sp-in{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center}
+.sp-logo{display:block;width:164px;height:auto;overflow:visible;transform-origin:0 0}
+.sp-logo .t{fill:none;stroke:currentColor;stroke-width:62;stroke-linejoin:round;stroke-dasharray:1 2;animation:spDraw .7s cubic-bezier(.5,.1,.25,1) backwards}
+.sp-logo .t2{animation-duration:.4s;animation-delay:.42s}
+.sp-logo .t3{stroke-linecap:round;animation-duration:.32s;animation-delay:.56s}
+.sp-logo .cap{fill:currentColor}
+.sp-logo .agro{fill:none;stroke:currentColor;stroke-width:24;animation:spUp .36s .62s cubic-bezier(.2,.8,.2,1) backwards}
+.sp-line{position:relative;overflow:hidden;width:176px;height:1.5px;margin:18px 0 12px;background:linear-gradient(90deg,transparent,#D9B65C,transparent);animation:spLine .42s .66s cubic-bezier(.2,.8,.2,1) backwards}
+.sp-line::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#FFF3CF,transparent);transform:translateX(-100%)}
+.splash.wait .sp-line::after{animation:spWait 1.2s ease-in-out infinite}
+.sp-name{font:500 1rem Manrope,system-ui,-apple-system,sans-serif;letter-spacing:.02em;color:#DDE8DF;animation:spFade .34s .74s ease-out backwards}
+@keyframes spDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes spUp{from{opacity:0;transform:translateY(26px)}}
+@keyframes spLine{from{transform:scaleX(0)}}
+@keyframes spFade{from{opacity:0}}
+@keyframes spWait{to{transform:translateX(100%)}}
+@media(min-width:900px){.sp-logo{width:220px}.sp-line{width:236px;margin:24px 0 14px}.sp-name{font-size:1.15rem}}
+</style>
+<div class="splash" aria-hidden="true"><div class="sp-bg"></div><div class="sp-in">
+<svg class="sp-logo" viewBox="0 0 1200 804"><circle class="cap" cx="445" cy="80" r="31"/>
+<path class="t" pathLength="1" d="M445 80C405 55 362 43 318 43C166 43 44 163 44 311C44 460 166 580 318 580C438 580 534 506 534 408V84Q534 43 575 43H1002C1071 43 1126 98 1126 168C1126 244 1071 304 1002 304H836"/>
+<path class="t t2" pathLength="1" d="M1002 304C1088 304 1152 362 1152 437C1152 513 1094 572 1018 572H856Q836 572 836 548V43"/>
+<path class="t t3" pathLength="1" d="M302 308H718"/>
+<g class="agro"><path stroke-width="12" d="M86 737H231M973 737H1118"/><path style="fill:currentColor;stroke:none" fill-rule="evenodd" d="M272 791L320 682H345L392 791H366L356 767H308L298 791ZM317 746H348L332 709Z"/><path d="M553 705A45 45 0 1 0 552 768V733M657 791V693H692C736 693 736 751 692 751H657M695 751L725 791"/><ellipse cx="872" cy="736" rx="47" ry="44"/></g></svg>
+<i class="sp-line"></i><span class="sp-name">CampoVendas</span></div></div>
+<script>
+/* talhões vistos de cima: divisas retas e pivôs centrais, longe da marca. Também usados na tela de entrada */
+window.CV_TOPO = ((w, h) => {
+  const s = Math.max(118, Math.min(190, w / 8)), R = Math.hypot(w, h) / 2 + s, n = Math.ceil(R / s); let p = "", c = "";
+  const r = (i, j) => { const v = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); };
+  const ln = (d, t) => `<path pathLength="1" style="animation-delay:${t.toFixed(2)}s" d="${d}"/>`;
+  for (let i = -n; i <= n; i++) {
+    p += ln(`M${i * s} ${-R}V${R}`, Math.min(.3, Math.abs(i) * .04));
+    for (let j = -n; j <= n; j++) {
+      const y = j * s * 1.15 + (r(i, 7) - .5) * s * .8, t = Math.min(.35, .05 + Math.hypot(i, j) * .04); p += ln(`M${i * s} ${y.toFixed(1)}h${s}`, t);
+      const cx = (i + .5) * s, cy = y + s * .575, q = s * .43;
+      if (r(i, j) > .66 && Math.abs(cy) + Math.abs(cx) * .5 > s * 1.35) { const a = r(j, i) * 6.28; c += ln(`M${(cx + q).toFixed(1)} ${cy.toFixed(1)}a${q} ${q} 0 1 1 ${-2 * q} 0a${q} ${q} 0 1 1 ${2 * q} 0`, t + .05) + ln(`M${cx.toFixed(1)} ${cy.toFixed(1)}l${(Math.cos(a) * q).toFixed(1)} ${(Math.sin(a) * q).toFixed(1)}`, t + .15); }
+    }
+  }
+  return `<svg class="v2-spt" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="spg"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff"/></radialGradient><mask id="spm" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#fff" fill-opacity=".001"/><circle cx="${w / 2}" cy="${h * .47}" r="${Math.max(w, h) * 1.1}" fill="#fff"/><circle cx="${w / 2}" cy="${h * .47}" r="${Math.min(w * .5, 260)}" fill="#000"/><circle cx="${w / 2}" cy="${h * .47}" r="${Math.min(w * .5, 260)}" fill="url(#spg)"/></mask></defs><g mask="url(#spm)" fill="none" stroke="#8FD16A" stroke-width="1"><g transform="translate(${w / 2} ${h * .47}) rotate(-14)">${p}${c}</g></g></svg>`;
+})(innerWidth, innerHeight);
+(function () {
+  const el = document.querySelector(".splash"), $ = (q) => el.querySelector(q), t0 = performance.now();
+  const calmo = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const MIN = calmo ? 500 : 1100, MAX = 4500, SAIDA = calmo ? 160 : 500;   // o app aparece assim que estiver pronto, nunca antes de a marca terminar
+  $(".sp-bg").innerHTML = window.CV_TOPO;
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", "#0E3822");
+  const caixa = (e) => { const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; };
+  /* faixa verde do Início: é para lá que o fundo recolhe */
+  const faixa = () => {
+    const h = document.querySelector("#view .ag-home"), m = document.querySelector(".main"); if (!h || !m) return null;
+    const s = getComputedStyle(h, "::before"), r = m.getBoundingClientRect(), b = h.getBoundingClientRect().top + parseFloat(s.top) + parseFloat(s.height);
+    return b > 0 && b < innerHeight ? { l: Math.max(0, r.left), b, cor: s.backgroundColor } : null;
+  };
+  const sair = () => {
+    el.classList.remove("wait"); el.classList.add("out");
+    let alvo = null;
+    const fim = () => { if (alvo) alvo.style.opacity = ""; el.remove(); };
+    setTimeout(fim, SAIDA + 20);
+    try {
+      const op = { duration: SAIDA, easing: "cubic-bezier(.6,0,.15,1)", fill: "forwards" };
+      if (calmo) return void el.animate({ opacity: [1, 0] }, op);
+      const f = faixa(), bg = $(".sp-bg"), logo = $(".sp-logo"), some = { duration: 170, easing: "ease-out", fill: "forwards" };
+      [".sp-line", ".sp-name", ".sp-bg svg"].forEach((q) => $(q).animate({ opacity: 0 }, some));
+      if (f) {
+        bg.animate({ clipPath: ["inset(0 0 0 0)", `inset(0 0 ${innerHeight - f.b}px ${f.l}px)`], backgroundColor: ["#0E3822", f.cor] }, op);
+        bg.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: SAIDA, fill: "forwards" });
+      } else bg.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: SAIDA, fill: "forwards" });   // a marca sai na frente, o fundo clareia depois
+      const img = [...document.querySelectorAll("#root img")].find((i) => window.CV_BRAND && (i.src === CV_BRAND.green || i.src === CV_BRAND.white) && caixa(i));
+      const a = logo.getBoundingClientRect(), b = img && caixa(img);
+      if (b && b.bottom > 0 && b.top < innerHeight) {
+        alvo = img; img.style.opacity = "0";                                    // uma marca só na tela durante o voo
+        const branca = img.src === CV_BRAND.white || (f && b.left >= f.l);
+        logo.animate({ transform: ["none", `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`] }, op);
+        logo.animate({ color: ["#fff", branca ? "#fff" : "#01522C"] }, { ...op, easing: "ease-in-out" });
+      } else logo.animate({ opacity: 0 }, some);
+    } catch (e) { console.error(e); }
+  };
+  const tick = () => {
+    const v = document.getElementById("view"), t = performance.now() - t0;
+    const pronto = (v && v.children.length && !v.querySelector(".skel")) || document.querySelector("#root .auth, #root .welcome");
+    if ((pronto && t >= MIN) || t > MAX) return sair();
+    if (t >= MIN) el.classList.add("wait");
+    setTimeout(tick, t < MIN ? Math.max(16, MIN - t) : 60);
+  };
+  setTimeout(tick, MIN);
+})();
+</script>
 <div id="root"><div class="loading"><span class="spinner"></span> Carregando seus dados…</div></div>
 <div class="toast-wrap" id="toasts"></div>
 <script>!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t=t||self).PDFLib={})}(this,(function(t){"use strict";
@@ -16907,7 +16977,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   const defs = document.createElement("div");
   defs.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="v2rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DE9A"/><stop offset="1" stop-color="#C9A44A"/></linearGradient></defs></svg>';
   (document.body || root).appendChild(defs.firstChild);
-  const setTheme = () => { const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", "#F6F7F4"); };
+  const setTheme = () => { if (document.querySelector(".ag-home, .splash")) return; const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", "#F6F7F4"); };
   setTheme(); setTimeout(setTheme, 1500);
 
   /* ---------- mercado: dólar automático, soja e milho atualizados por você ---------- */
@@ -17058,29 +17128,6 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   };
   watch();
 })();
-
-  /* ---------- tela de abertura ---------- */
-  window.CV_TOPO = '<svg class="v2-spt" viewBox="0 0 430 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#8FD16A" stroke-width=".8"><path pathLength="1" style="animation-delay:0.00s" d="M257 420C256 422 255 425 254 427C254 429 252 431 251 433C250 435 248 437 247 438C245 440 243 442 241 443C239 444 236 445 233 445C231 446 228 445 225 445C223 445 221 445 218 445C216 445 214 445 212 446C209 447 206 448 203 449C200 449 197 450 194 450C190 449 187 448 185 447C183 445 181 442 181 440C180 438 180 435 181 432C181 430 181 428 182 426C182 424 182 422 182 420C181 418 181 416 181 414C181 412 182 410 182 408C183 407 185 405 186 403C187 401 189 400 191 398C192 397 194 395 196 393C198 392 200 390 202 388C205 387 208 385 210 385C213 385 217 385 219 386C222 388 225 390 227 392C228 394 230 396 231 398C232 400 233 401 235 402C237 403 239 404 241 405C244 406 247 406 249 408C251 409 254 411 255 413C256 415 257 418 257 420"/><path pathLength="1" style="animation-delay:0.06s" d="M304 420C303 425 301 430 299 434C297 439 294 443 292 447C289 451 286 456 282 459C279 463 275 467 270 469C265 471 259 473 254 474C248 475 242 474 237 474C232 474 227 473 222 473C217 473 213 474 208 476C202 477 197 480 190 481C184 483 176 484 169 483C163 483 156 480 151 477C146 473 143 468 142 462C140 457 141 451 142 446C142 441 143 436 144 432C144 428 144 424 144 420C143 416 142 412 143 408C143 404 144 399 145 395C147 391 150 388 153 384C156 380 160 377 163 374C167 370 170 367 174 363C178 359 182 355 187 352C193 349 199 346 205 346C211 345 219 346 224 348C230 351 235 356 240 360C244 364 246 369 249 373C252 376 254 379 258 382C262 384 266 385 271 387C276 389 283 391 288 394C293 397 298 401 300 406C303 410 304 415 304 420"/><path pathLength="1" style="animation-delay:0.12s" d="M351 420C350 427 347 435 344 442C341 449 337 455 332 462C328 468 324 475 318 480C313 486 307 491 299 495C292 499 283 501 275 503C266 504 257 503 249 503C240 502 233 501 226 501C218 502 212 503 204 505C196 508 187 512 177 514C167 516 155 518 145 517C135 516 124 512 117 507C110 502 105 493 103 485C101 477 102 468 102 460C103 452 105 445 106 439C106 432 106 426 106 420C105 414 104 408 104 401C105 395 106 388 109 382C111 376 116 370 120 365C125 359 130 355 135 349C141 344 146 338 152 333C158 327 165 321 173 316C181 312 191 307 200 306C209 305 221 307 229 310C238 314 246 321 253 328C259 334 263 342 267 347C272 353 275 358 281 361C287 365 294 367 301 370C309 373 319 376 326 380C334 385 341 391 345 398C350 404 351 413 351 420"/><path pathLength="1" style="animation-delay:0.18s" d="M398 420C397 430 393 440 389 450C385 459 379 468 373 476C367 485 362 493 354 501C347 508 339 516 329 521C319 526 307 530 295 531C284 533 271 532 260 531C249 531 239 529 229 529C219 530 211 532 200 535C189 538 177 544 164 546C150 549 134 552 121 551C107 549 92 544 83 537C74 530 67 518 64 508C61 497 63 484 63 474C64 464 67 454 68 445C69 436 68 428 68 420C67 412 65 403 66 395C67 386 68 377 72 369C75 361 81 353 87 346C93 338 101 332 108 325C115 318 122 310 130 303C139 295 147 286 158 280C169 274 182 268 195 267C208 266 223 268 234 272C246 277 257 287 266 295C274 304 279 315 286 322C292 330 296 336 304 341C311 346 321 348 331 352C341 357 355 360 365 367C375 373 385 381 391 390C396 399 398 410 398 420"/><path pathLength="1" style="animation-delay:0.24s" d="M445 420C444 432 439 445 434 457C428 469 421 480 414 491C406 502 399 512 390 522C381 531 370 541 358 547C346 553 330 558 316 560C302 562 286 560 272 560C258 559 246 557 233 558C220 558 210 561 196 565C182 568 167 576 150 579C134 582 113 587 96 585C79 583 61 577 49 567C37 558 29 543 25 530C21 517 24 501 24 488C25 475 29 463 30 451C31 440 30 431 30 420C29 409 27 399 28 388C28 377 30 366 35 356C39 345 47 336 54 327C62 317 71 309 80 300C89 291 98 282 108 272C119 263 130 252 144 244C157 237 174 229 190 227C206 226 225 228 239 234C254 240 268 253 279 263C289 274 296 288 304 297C312 307 317 314 327 321C336 327 348 330 361 335C374 340 391 345 404 353C416 361 429 371 436 382C443 394 445 408 445 420"/><path pathLength="1" style="animation-delay:0.30s" d="M492 420C491 435 485 451 478 465C472 479 463 492 454 505C446 518 437 531 426 543C415 554 402 565 387 573C372 581 354 586 337 589C319 591 300 589 283 589C267 588 252 585 237 586C222 587 209 590 192 594C176 599 157 608 137 612C117 616 92 621 72 618C51 616 29 609 15 598C1 587 -9 569 -13 553C-18 537 -16 518 -15 502C-14 486 -9 472 -8 458C-7 444 -8 433 -8 420C-9 407 -12 395 -11 382C-10 369 -8 355 -2 343C3 330 12 319 21 307C31 296 42 287 53 276C64 265 74 253 87 242C99 231 113 217 129 208C145 199 165 190 185 188C204 186 227 189 244 196C262 204 279 219 292 231C305 244 312 260 322 272C332 283 338 293 350 300C361 308 376 311 391 318C406 324 427 330 442 339C457 349 473 361 481 375C490 388 492 405 492 420"/><path pathLength="1" style="animation-delay:0.36s" d="M539 420C538 438 530 456 523 472C516 489 505 505 495 520C485 535 475 550 462 563C449 577 434 590 417 599C399 608 378 614 357 617C337 620 315 618 295 617C276 617 258 613 240 614C223 615 208 619 188 624C169 629 147 640 124 644C100 649 71 655 48 652C24 649 -2 641 -19 628C-36 615 -47 594 -52 575C-58 557 -55 534 -54 516C-53 497 -47 480 -46 464C-44 448 -45 435 -46 420C-47 405 -50 390 -49 375C-48 360 -46 344 -39 329C-33 315 -22 301 -12 288C-1 275 12 264 25 251C38 239 50 225 65 212C80 199 95 183 114 172C133 161 157 151 179 148C202 146 228 150 249 158C270 167 290 184 305 199C320 214 329 233 340 247C351 260 359 271 372 280C386 289 403 293 421 300C439 308 463 314 481 325C498 336 517 351 527 367C536 383 540 402 539 420"/><path pathLength="1" style="animation-delay:0.42s" d="M586 420C585 440 576 461 568 480C559 499 548 517 536 534C524 552 513 569 498 584C483 599 466 615 446 625C426 635 401 642 378 646C355 649 329 646 307 646C284 645 265 641 244 642C224 643 207 648 184 654C162 659 138 671 111 677C84 682 50 689 23 686C-4 683 -34 673 -53 658C-72 643 -85 619 -91 598C-98 577 -94 551 -93 530C-91 508 -85 489 -84 471C-82 453 -83 437 -84 420C-85 403 -89 386 -88 369C-86 351 -83 333 -76 316C-69 300 -57 284 -44 269C-32 254 -17 241 -2 227C12 212 26 197 43 182C60 167 78 148 100 136C122 124 148 112 174 109C200 106 230 111 254 120C278 130 300 150 318 167C335 184 345 206 358 222C371 237 380 250 395 260C411 270 430 274 451 283C472 292 499 299 519 312C540 324 561 341 572 359C583 377 587 400 586 420"/><path pathLength="1" style="animation-delay:0.48s" d="M633 420C632 443 622 466 613 488C603 509 590 529 577 549C563 568 550 588 533 605C517 622 498 640 475 651C453 663 425 671 399 675C373 678 343 675 318 674C293 674 271 669 248 670C225 672 205 677 180 683C155 690 128 703 97 709C67 715 30 723 -1 720C-32 716 -65 705 -87 688C-108 672 -123 645 -130 621C-137 596 -133 567 -132 543C-130 520 -123 498 -121 477C-120 457 -121 439 -122 420C-123 401 -127 382 -126 362C-124 343 -121 322 -113 303C-105 284 -91 267 -77 250C-64 233 -47 219 -30 202C-14 186 2 169 21 151C40 134 60 114 85 100C110 86 140 72 169 70C198 67 232 72 259 82C286 93 311 116 331 135C350 154 362 179 376 196C391 214 401 228 418 239C436 251 458 256 481 265C504 275 535 283 558 298C581 312 605 331 617 352C630 372 634 397 633 420"/><path pathLength="1" style="animation-delay:0.54s" d="M680 420C679 445 668 471 657 495C647 519 632 541 617 563C603 585 588 607 569 626C550 645 529 664 504 677C479 690 448 699 419 703C390 708 358 704 330 703C302 702 277 697 252 698C226 700 204 705 177 713C149 720 118 735 84 742C51 749 9 757 -25 753C-60 749 -97 737 -121 718C-145 700 -161 670 -169 643C-177 616 -172 584 -171 557C-169 531 -161 507 -159 484C-157 461 -159 441 -160 420C-161 399 -166 377 -164 356C-163 334 -159 311 -150 290C-141 269 -126 250 -110 231C-95 212 -76 196 -58 178C-39 159 -22 140 -1 121C21 102 43 79 70 64C98 49 131 33 164 30C196 27 234 32 264 44C294 57 322 82 344 103C365 124 378 152 395 171C411 191 422 206 441 219C461 232 485 237 511 248C537 259 571 268 597 284C622 300 648 321 662 344C676 367 681 395 680 420"/><path pathLength="1" style="animation-delay:0.60s" d="M727 420C726 448 714 477 702 503C691 529 674 554 658 578C642 602 626 626 605 647C584 668 561 689 534 703C506 717 472 727 440 732C408 737 372 733 342 732C311 731 283 725 255 727C227 728 203 734 173 742C142 750 108 767 71 775C34 782 -12 791 -50 787C-87 783 -129 769 -155 749C-181 728 -199 695 -208 666C-217 636 -212 601 -210 571C-208 542 -199 515 -197 490C-195 465 -197 444 -198 420C-199 396 -204 373 -203 349C-201 325 -197 300 -187 277C-177 254 -160 232 -143 212C-126 191 -105 173 -85 153C-65 133 -46 112 -22 91C1 70 26 45 56 28C86 11 123 -6 159 -9C194 -13 236 -7 269 6C302 20 333 47 357 71C381 94 395 125 413 146C431 167 443 185 464 199C485 213 512 219 541 231C569 243 607 253 635 270C663 288 692 311 708 336C723 361 728 392 727 420"/></g></svg>';  // curvas de nível: também usadas na tela de entrada
-  (function splash() {
-    if (window.CV_TEST_NO_SPLASH) return;
-    const BR = window.CV_BRAND;
-    const el = document.createElement("div");
-    el.className = "splash"; el.setAttribute("aria-hidden", "true");
-    el.innerHTML = `<div class="splash-in">${BR ? `<img src="${BR.white}" alt="">` : `<b>CampoVendas</b>`}<i class="v2-spl"></i><span class="v2-spn">CAMPOVENDAS</span></div>`; el.insertAdjacentHTML("afterbegin", window.CV_TOPO);
-    document.body.appendChild(el);
-    const t0 = Date.now();
-    const done = () => {
-      if (!el.isConnected) return;
-      el.classList.add("out"); setTimeout(() => el.remove(), 380);
-    };
-    const tick = () => {
-      const view = document.getElementById("view");
-      const ready = (view && view.children.length && !view.querySelector(".skel")) || document.querySelector("#root .auth, #root .welcome");
-      if ((ready && Date.now() - t0 > 1700) || Date.now() - t0 > 4500) return done();
-      setTimeout(tick, 90);
-    };
-    setTimeout(tick, 200);
-  })();
 
   /* ---------- direção da navegação (para a animação certa) ---------- */
   let nav = "fwd";
