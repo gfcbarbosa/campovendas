@@ -2416,7 +2416,7 @@ form.per-ha .v2-hrow{margin:0 0 6px}
 /* tela inicial do Técnico: Consultoria ocupa duas colunas */
 .h6-tile[href="#/consultoria"]:not(#v2){grid-column:span 2;flex-direction:row;justify-content:center;gap:10px;background:linear-gradient(160deg,#173F28,#0B2416)!important;border-color:rgba(226,196,110,.45)!important;color:#F2F5EE!important}
 .h6-tile[href="#/consultoria"]:not(#v2)>span{background:rgba(226,196,110,.16)!important;color:#F3DE9A!important}
-.h6-tile[href="#/consultoria"]:not(#v2) b{color:#F2F5EE!important;font-size:.86rem!important}
+.h6-tile[href="#/consultoria"]:not(#v2):not(#v3) b{color:var(--ink)!important;font-size:.86rem!important}
 @media (min-width:900px){.cs-tals{grid-template-columns:repeat(3,1fr)}}
 .cs-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cs-2 .field{min-width:0}.cs-2 input,.cs-2 select{width:100%;min-width:0}
 .cs-pb small.late{color:#B4533A}
@@ -2647,6 +2647,50 @@ html[data-pal="coopercitrus"] .pn-hero:not(#v3):not(#v2),html[data-pal="cooperci
 .sw-bg span{display:inline-flex;align-items:center;gap:7px;transition:transform .15s}.sw-bg.wa{background:#1B8F4E;color:#fff}.sw-bg.wa span:last-child,.sw-bg.ok span:first-child{visibility:hidden}
 .sw-bg.ok{background:#E2C46E;color:#0E2A1A}.sw-bg.go span{transform:scale(1.1)}
 .sw-hint{margin:12px 6px 0;font-size:.84rem;color:var(--muted);text-align:center}
+/* Início com topo na cor da marca */
+html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3822;--tp2:#23704A}
+#view:has(.ag-home){overflow-x:clip}
+.ag-home:not(#v3):not(#v2){position:relative;isolation:isolate;overflow:visible!important}#view:has(.ag-home)>.h6-kpis{position:relative;z-index:1}
+.ag-home:not(#v3):not(#v2)::before{content:"";position:absolute;z-index:-1;left:-40px;right:-100vw;top:-90px!important;bottom:auto!important;height:315px!important;width:auto!important;background:linear-gradient(90deg,var(--tp1),var(--tp2) 430px)!important;display:block!important;opacity:1;border:0;border-radius:0 0 0 34px}
+.main:has(.ag-home) .topbar:not(#v3):not(#v2){background:linear-gradient(90deg,var(--tp1),var(--tp2) 430px)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+.main:has(.ag-home) .topbar .brand img:not(#v3):not(#v2){filter:brightness(0) invert(1)}
+.main:has(.ag-home) .topbar .icon-btn:not(#v3):not(#v2):not(#v1),.main:has(.ag-home) .topbar .sync:not(#v3):not(#v2):not(#v1){background:rgba(255,255,255,.15)!important;color:#fff!important;box-shadow:none!important}
+.main:has(.ag-home) .topbar .sync .txt:not(#v3):not(#v2),.main:has(.ag-home) .topbar .icon-btn svg:not(#v3):not(#v2),.ag-home .h6-hi:not(#v3):not(#v2),.ag-home .h6-hi *:not(#v3):not(#v2),.ag-home .h6-date:not(#v3):not(#v2),.ag-home .v2-tele:not(#v3):not(#v2),.ag-home .v2-tele *:not(#v3):not(#v2){color:#fff!important}
+.ag-home .v2-usd.v2-usq:not(#v3):not(#v2):not(#v1){background:rgba(255,255,255,.14)!important;border:0!important;box-shadow:none!important}
+.ag-home .v2-usq:not(#v3):not(#v2)::before,.ag-home .v2-usq:not(#v3):not(#v2)::after{display:none!important}
+.ag-home .h6-sw:not(#v3):not(#v2):not(#v1){background:rgba(255,255,255,.14)!important}
+.ag-home .h6-sw button:not(.on):not(#v3):not(#v2){color:#E8F3E5!important}.ag-home .h6-sw button:not(.on) svg:not(#v3):not(#v2){color:#F0D68A!important}
+.ag-home .h6-hero:not(#v1):not(#v3):not(#v2){background:#fff!important;color:#14251B!important;box-shadow:0 18px 42px rgba(11,36,22,.18)!important}
+.ag-home .h6-hero:not(#v1):not(#v3):not(#v2)::before,.ag-home .h6-hero:not(#v1):not(#v3):not(#v2)::after{display:none!important}
+.ag-home .h6-hero:not(#v1) .h6-lbl:not(#v3):not(#v2),.ag-home .h6-hero:not(#v1) .h6-trend:not(#v3):not(#v2),.ag-home .h6-hero:not(#v1) .h6-trend *:not(#v3):not(#v2),.ag-home .h6-hero:not(#v1) .h6-sp-x:not(#v3):not(#v2),.ag-home .h6-hero:not(#v1) .h6-sp-x span:not(#v3):not(#v2),.ag-home .h6-hero:not(#v1) .h6-ring b small:not(#v3):not(#v2):not(#v1){color:#55635A!important}
+.ag-home .h6-hero:not(#v1) .h6-big:not(#v3):not(#v2),.ag-home .h6-hero:not(#v1) .h6-ring b:not(#v3):not(#v2){color:var(--primary)!important}
+.ag-home .h6-hero:not(#v1) .h6-sp-x:not(#v3):not(#v2){border-color:#E5EAE4!important}.ag-home .h6-hero:not(#v1) .h6-sp-x b:not(#v3):not(#v2){color:#7A5A0C!important}
+.ag-home .h6-hero:not(#v1) .h6-ring circle:first-of-type:not(#v3):not(#v2){stroke:#E6EDE4!important}
+.ag-home .h6-hero:not(#v1) .h6-gsel:not(#v3):not(#v2){background:#EEF3EC!important}.ag-home .h6-hero:not(#v1) .h6-gsel button:not(#v3):not(#v2){color:#55635A!important}.ag-home .h6-hero:not(#v1) .h6-gsel button.on:not(#v3):not(#v2){background:var(--primary)!important;color:#fff!important}
+.ag-home .h6-hero:not(#v1) .h6-setgoal:not(#v3):not(#v2){color:var(--primary)!important}
+.ag-home .h6-hero:not(#v1):not(#v3):not(#v2) :is(.h6-stats,.h6-stats *,.h6-empty,.h6-leg,.h6-leg *){color:#55635A!important}.ag-home .h6-hero:not(#v1):not(#v3):not(#v2) .h6-stats b{color:var(--primary)!important}
+/* agenda em linha do tempo */
+.lt{position:relative;display:grid;gap:12px;margin:2px 0 6px}.lt::before{content:"";position:absolute;left:67px;top:20px;bottom:20px;width:2px;background:#CFE0D1}
+.lt-i{display:grid;grid-template-columns:54px 14px minmax(0,1fr);gap:7px;align-items:start;position:relative}
+.lt-h{font-size:.82rem;font-weight:700;color:var(--ink);padding-top:14px;white-space:nowrap;letter-spacing:-.02em}
+.lt-d{width:12px;height:12px;border-radius:50%;margin-top:18px;background:#1F8A50;box-shadow:0 0 0 4px var(--card)}.lt-i.vis .lt-d{background:#CFA945}.lt-i.done .lt-d{background:#B9C6BB}
+.lt-c{min-width:0;border-radius:18px;background:#F2F6F0;overflow:hidden}.lt-i.vis .lt-c{background:#FBF4DE}.lt-i.done{opacity:.65}
+.lt .ag-row:not(#v3):not(#v2){background:none!important;box-shadow:none!important;border:0;opacity:1;padding:12px 14px}
+.lt-i.next .lt-c{box-shadow:inset 0 0 0 1.5px #1F8A50}
+.lt-v{display:block;padding:12px 14px;color:inherit;text-decoration:none}.lt-v b{display:block;font-size:.98rem;font-weight:650;letter-spacing:-.01em}.lt-v>span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}.lt-v em{display:block;font-style:normal;font-size:.88rem;margin-top:7px}.lt-v .lt-x{margin-top:7px;font-weight:650;color:#6B4E08}
+.lt-now{display:grid;grid-template-columns:54px 1fr;gap:7px;align-items:center;color:#B4452A;font-size:.82rem;font-weight:700;letter-spacing:-.02em}.lt-now i{height:2px;background:#D2674A;position:relative}.lt-now i::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:#D2674A}
+#view>.lt .lt-c{background:#fff;box-shadow:var(--v3-sh)}#view>.lt .lt-d{box-shadow:0 0 0 4px #F3F6F1}
+.ag-late-h:not(#v3){letter-spacing:0;font-size:.86rem}a.ag-main{text-decoration:none;color:inherit}
+.lt-l{display:flex;align-items:center;gap:8px}.lt-l+.lt-l{border-top:1px solid #EFE3E0}.lt-l .lt-v{flex:1;min-width:0;padding:11px 0}.lt-l>em{font-style:normal;font-size:.82rem;font-weight:650;color:#9A3A20}
+/* clientes em cartões */
+.clc-s{display:flex;gap:10px;margin:2px 0 14px}.clc-s>div{flex:1 1 auto;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:var(--v3-sh);min-width:0}.clc-s .n{flex:0 0 auto}
+.clc-s span{display:block;font-size:.8rem;color:var(--muted)}.clc-s b{font-size:1.2rem;font-weight:650;letter-spacing:-.035em;color:var(--primary);white-space:nowrap}.clc-s .o b{color:#7A5A0C}
+.clc-l{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.clc{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:15px 16px;box-shadow:var(--v3-sh);color:inherit;text-decoration:none;transition:transform .15s}.clc:active{transform:scale(.985)}
+.clc-h{display:flex;gap:12px;align-items:center}.clc-h .grow{min-width:0}.clc-h b{display:block;font-size:1.03rem;font-weight:650;letter-spacing:-.015em;line-height:1.2}.clc-h small{display:block;font-size:.84rem;color:var(--muted);margin-top:3px}
+.clc-t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}.clc-t span{background:#EFF2EC;color:#46544B;border-radius:10px;padding:4px 9px;font-size:.79rem;font-weight:650}.clc-t .cu{background:#E0F0E2;color:#17663A}.clc-t em{font-style:normal;font-size:.82rem;color:var(--muted);margin-left:auto}
+.clc-b{display:flex;gap:2px;height:8px;border-radius:9px;overflow:hidden;background:#EAF0E8;margin-top:auto}.clc-b i{background:linear-gradient(90deg,#175334,#3C9A62)}.clc-b .o{background:#E2C46E}
+.clc-v{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.84rem;font-weight:650;margin-top:8px;color:var(--primary)}.clc-v .o{color:#7A5A0C}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CampoVendas"><link rel="apple-touch-icon" href="icon-180.png"><script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){var had=!!navigator.serviceWorker.controller;var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});setInterval(chk,15*60*1000);r.addEventListener("updatefound",function(){var w=r.installing;w&&w.addEventListener("statechange",function(){if(w.state==="activated"&&had&&!window.CV_UPDATE_SHOWN){window.CV_UPDATE=true;window.CV_UPDATE_SHOWN=true;var b=document.createElement("div");b.className="upd-banner";b.innerHTML="<span>Nova versão do app disponível</span><button type=button>Atualizar agora</button>";b.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(b)}})})}).catch(function(){})})}</script><script>window.CV_CLOUD_CONFIG={"url": "https://luoxidbcggzpopuxzbrs.supabase.co", "key": "sb_publishable_oaVj2I7U5fLK96_wjBkQmw_IKNPPCk8"};</script><script>/* Sincronização na nuvem (Supabase) para o app instalado.
    Cada aparelho guarda tudo localmente (funciona sem internet no campo) e, quando há conexão,
    troca as alterações com a nuvem. Conflitos são resolvidos linha a linha: o que cada aparelho
@@ -4307,6 +4351,20 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       open_cents: B.by("quotes", "client_id", c.id).filter((x) => x.is_current && OPEN.includes(x.status)).reduce((a, x) => a + x.total_cents, 0) }));
     const cities = [...new Set(B.filter("clients", (c) => !c.deleted_at && c.city).map((c) => c.city))].sort();
     return { items, cities };
+  });
+  // área e culturas da safra mais recente de cada cliente, em uma passada só (cartões da lista)
+  route("GET", "/api/client-areas", () => {
+    const out = {}, farmOf = {}, fieldOf = {}, sum = {};
+    B.filter("farms", (f) => !f.deleted_at).forEach((f) => (farmOf[f.id] = f));
+    B.filter("fields", (x) => !x.deleted_at && farmOf[x.farm_id]).forEach((x) => { fieldOf[x.id] = x; sum[x.farm_id] = (sum[x.farm_id] || 0) + (Number(x.area_ha) || 0); });
+    const of = (id) => (out[id] = out[id] || { ha: 0, season: "", crops: [] });
+    Object.values(farmOf).forEach((f) => (of(f.client_id).ha += Number(f.total_area_ha) || sum[f.id] || 0));
+    B.filter("crop_cycles", (c) => !c.deleted_at && c.crop && fieldOf[c.field_id]).forEach((c) => {
+      const o = of(farmOf[fieldOf[c.field_id].farm_id].client_id), se = c.season || "";
+      if (se > o.season) { o.season = se; o.crops = []; }
+      if (se === o.season && !o.crops.includes(c.crop)) o.crops.push(c.crop);
+    });
+    return { areas: out };
   });
   route("POST", "/api/clients/check-duplicates", (req) => ({ items: B.duplicateCandidates(req.body.name, req.body.phone, req.body.document, B.intOrNone(req.body.exclude_id)) }));
   route("POST", "/api/clients", (req) => {
@@ -7722,20 +7780,25 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
   route("/clientes", async (view, p, q) => {
     const params = new URLSearchParams({ q: q.q || "", city: q.city || "" });
     const d = await App.get("/api/clients?" + params);
-    const card = (c) => html`
-        <a class="item" href="#/clientes/${c.id}">${App.avatar(c.name, c.city)}<div class="grow">
-          <div class="title">${c.name.replace("[DEMO] ", "")} ${c.is_demo ? html`<span class="demo-badge">DEMO</span>` : ""}</div>
-          <div class="meta">${[c.property_name, c.city].filter(Boolean).join(" · ") || "Cadastro incompleto"}</div>
-          <div class="meta">${c.next_visit ? `Próxima visita ${App.date(c.next_visit)}` : c.last_visit ? `Última visita ${App.date(c.last_visit)}` : "Sem visita registrada"}${c.open_quotes ? ` · ${c.open_quotes} cotação(ões) aberta(s)` : ""}</div></div>
-          <div class="right">${c.sales_cents ? html`<div class="amount small">${App.brl(c.sales_cents)}</div><div class="tiny muted">comprado</div>` : ""}${c.open_cents ? html`<div class="tiny" style="color:var(--accent-ink)">${App.brl(c.open_cents)} aberto</div>` : ""}</div></a>`;
+    const areas = (await App.get("/api/client-areas")).areas, top = Math.max(1, ...d.items.map((c) => c.sales_cents + c.open_cents));
+    const inteiro = (v) => App.brl(v).replace(/,\d\d$/, ""), w = (v) => (v ? Math.max(3, (v / top) * 100) : 0).toFixed(1);
+    const card = (c) => { const a = areas[c.id] || { ha: 0, crops: [] };
+      return html`
+        <a class="clc" href="#/clientes/${c.id}"><div class="clc-h">${App.avIni(c.name)}<div class="grow">
+          <b>${c.name.replace("[DEMO] ", "")}${c.is_demo ? html` <span class="demo-badge">DEMO</span>` : ""}</b>
+          <small>${[c.property_name, c.city].filter(Boolean).join(" · ") || "Cadastro incompleto"}</small></div></div>
+          <div class="clc-t">${a.crops.slice(0, 3).map((x) => html`<span class="cu">${x}</span>`)}${a.ha ? html`<span>${App.num(a.ha)} ha</span>` : ""}${c.open_quotes ? html`<span>${c.open_quotes} ${c.open_quotes === 1 ? "cotação aberta" : "cotações abertas"}</span>` : ""}
+            <em>${c.next_visit ? `Próxima visita ${App.date(c.next_visit)}` : c.last_visit ? `Última visita ${App.date(c.last_visit)}` : "Sem visita registrada"}</em></div>
+          ${c.sales_cents || c.open_cents ? html`<div class="clc-b" aria-hidden="true"><i style="width:${w(c.sales_cents)}%"></i><i class="o" style="width:${w(c.open_cents)}%"></i></div>` : ""}
+          <div class="clc-v"><span>${c.sales_cents ? `${inteiro(c.sales_cents)} comprado` : "Ainda não comprou"}</span>${c.open_cents ? html`<span class="o">${inteiro(c.open_cents)} em aberto</span>` : ""}</div></a>`; };
     view.innerHTML = html`
       <div class="row between"><h1>Clientes</h1><button class="btn primary" id="new">${App.icon("plus","sm")} Cliente rápido</button></div>
       <form class="row" id="flt" style="margin-bottom:10px">
         <input name="q" type="search" placeholder="Nome, propriedade, telefone…" value="${q.q || ""}" style="flex:2;min-width:160px">
         <select name="city" style="flex:1;min-width:120px"><option value="">Todos os municípios</option>${d.cities.map((c) => html`<option ${c === q.city ? App.raw("selected") : ""}>${c}</option>`)}</select>
       </form>
-      ${d.items.length ? html`<p class="small muted" style="margin:0 0 8px">${d.items.length} cliente(s) · comprado ${App.brl(d.items.reduce((a, c) => a + c.sales_cents, 0))} · em negociação ${App.brl(d.items.reduce((a, c) => a + c.open_cents, 0))}</p>
-        <div class="list" id="cl-list">${d.items.slice(0, 60).map(card)}</div>`
+      ${d.items.length ? html`<div class="clc-s"><div><span>Comprado</span><b>${inteiro(d.items.reduce((a, c) => a + c.sales_cents, 0))}</b></div><div class="o"><span>Em negociação</span><b>${inteiro(d.items.reduce((a, c) => a + c.open_cents, 0))}</b></div><div class="n"><span>${d.items.length === 1 ? "Cliente" : "Clientes"}</span><b>${d.items.length}</b></div></div>
+        <div class="clc-l" id="cl-list">${d.items.slice(0, 60).map(card)}</div>`
         : html`<div class="card empty">Nenhum cliente encontrado.</div>`}`.s;
     App.chunkList(view, "#cl-list", d.items, card);
     view.querySelector("#new").onclick = () => App.quickClient();
@@ -8662,6 +8725,19 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     return [start, App.addDays(next.toISOString().slice(0, 10), -1)];
   }
 
+  /* linha do tempo do dia: [{ time, done, cls, body }], com um traço na hora de agora */
+  App.timeline = function (list, isToday) {
+    const now = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }).format(new Date());
+    const all = [...list].sort((a, b) => (a.time || "99").localeCompare(b.time || "99")), at = all.findIndex((x) => !x.time || x.time >= now);
+    const line = html`<div class="lt-now"><span>${now}</span><i></i></div>`, show = isToday && all.some((x) => x.time);
+    return html`<div class="lt">${all.map((x, i) => html`${show && i === at ? line : ""}<div class="lt-i ${x.cls || ""} ${x.done ? "done" : ""}"><span class="lt-h">${x.time || "dia todo"}</span><i class="lt-d"></i><div class="lt-c">${x.body}</div></div>`)}${show && at < 0 ? line : ""}</div>`;
+  };
+  App.visitLine = (v) => ({ time: v.planned_time || "", done: v.status === "realizada", cls: "vis", body: html`<a class="lt-v" href="#/visitas/${v.id}">
+      <b>${String(v.client_name || "").replace("[DEMO] ", "")}</b>
+      <span>${[v.farm_name, v.field_name, v.crop && `${v.crop} ${v.season || ""}`, v.farm_city || v.client_city].filter(Boolean).join(" · ")}</span>
+      ${v.objective ? html`<em>${v.objective}</em>` : ""}
+      <span class="lt-x">${v.status !== "agendada" ? App.chip(v.status, VST) : "Visita"}${v.date_is_estimate ? html` <span class="chip yellow">data estimada</span>` : ""}${v.conflict_note ? html` <span class="chip red">conflito</span>` : ""}</span></a>` });
+
   function visitItem(v) {
     const maps = App.mapsLink(v.latitude ? v : { address: v.address, city: v.client_city });
     return html`<a class="item" href="#/visitas/${v.id}"><div class="grow">
@@ -8701,7 +8777,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       const days = [];
       for (let x = from; x <= to; x = App.addDays(x, 1)) days.push(x);
       body = html`${days.map((day) => (byDay[day] || mode === "dia") ? html`<h3>${App.weekday(day)} ${App.date(day)}${day === App.todayISO() ? " · hoje" : ""}</h3>
-        ${(byDay[day] || []).length ? html`<div class="list">${byDay[day].map(visitItem)}</div>` : html`<p class="muted small">Sem visitas.</p>`}` : "")}
+        ${(byDay[day] || []).length ? App.timeline(byDay[day].map(App.visitLine), day === App.todayISO()) : html`<p class="muted small">Sem visitas.</p>`}` : "")}
         ${!d.items.length && mode !== "dia" ? html`<div class="card empty">Nenhuma visita neste período.</div>` : ""}`;
     }
     view.innerHTML = html`
@@ -8709,7 +8785,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <div class="row" style="margin-bottom:8px"><div class="seg">${[["dia", "Dia"], ["semana", "Semana"], ["mes", "Mês"]].map(([k, l]) => html`<button data-m="${k}" class="${mode === k ? "on" : ""}">${l}</button>`)}</div>
         <span class="spacer"></span><button class="btn sm" id="prev">‹</button><button class="btn sm" id="today">Hoje</button><button class="btn sm" id="next">›</button></div>
       <div class="bold" style="margin-bottom:6px;text-transform:capitalize">${title}</div>
-      ${d.overdue.length ? html`<div class="card tight" style="border-color:#f0c4c4"><b class="err">Visitas atrasadas (${d.overdue.length})</b><div class="list" style="margin:6px 0 0">${d.overdue.slice(0, 8).map(visitItem)}</div></div>` : ""}
+      ${d.overdue.length ? html`<div class="card tight" style="border-color:#f0c4c4"><b class="err">Visitas atrasadas (${d.overdue.length})</b><div class="lt-late">${d.overdue.slice(0, 8).map((v) => html`<div class="lt-l">${App.visitLine(v).body}<em>${App.date(v.planned_date)}</em></div>`)}</div></div>` : ""}
       ${body}
       <div class="section-title"><h2>${App.icon("tasks","")}Tarefas abertas</h2><button class="btn sm" id="newt">${App.icon("plus","sm")} Tarefa</button></div>
       ${tasks.items.length ? html`<div class="list">${tasks.items.slice(0, 30).map((t) => html`<div class="item prio-${t.priority}"><div class="grow">
@@ -10057,39 +10133,42 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const days = []; for (let i = 0; i < 7; i++) days.push(App.addDays(today, i));
     if (!days.includes(sel)) days.splice(0, 7, ...Array.from({ length: 7 }, (_, i) => App.addDays(sel, i - 3)));
     const dOpen = byDay(sel), dDone = doneItems.filter((t) => t.due_date === sel);
-    const dAll = [...dOpen, ...dDone];
-    const pct = dAll.length ? Math.round((dDone.length / dAll.length) * 100) : 0;
-    const per = (t) => !t.due_time ? "sem" : t.due_time < "12:00" ? "manha" : t.due_time < "18:00" ? "tarde" : "noite";
-    const GR = [["manha", "Manhã"], ["tarde", "Tarde"], ["noite", "Noite"], ["sem", "Sem horário"]];
+    // visitas agendadas entram na mesma linha do tempo
+    const vs = await App.get(`/api/visits?from=${[days[0], sel].sort()[0]}&to=${App.addDays(days[6] > sel ? days[6] : sel, 6)}`);
+    const visits = (d) => vs.items.filter((v) => v.status !== "cancelada" && (v.done_date || v.planned_date) === d);
+    const dVis = visits(sel), lateVis = vs.overdue, nVis = (d) => visits(d).filter((v) => v.status === "agendada").length;
+    const nDone = dDone.length + dVis.filter((v) => v.status === "realizada").length;
+    const dAll = [...dOpen, ...dDone, ...dVis];
+    const pct = dAll.length ? Math.round((nDone / dAll.length) * 100) : 0;
     const perm = canNotify() ? Notification.permission : "indisponivel";
     const nowHM = new Date().toTimeString().slice(0, 5);
     const nextId = sel === today ? (dOpen.filter((t) => t.due_time && t.due_time >= nowHM).sort((a, b) => a.due_time.localeCompare(b.due_time))[0] || {}).id : null;
     const row = (t) => { const k = KIND[t.kind] || KIND.tarefa;
       return html`<div class="ag-row ${t.done_at ? "done" : ""} ${t.id === nextId ? "next" : ""}">
-        <span class="ag-t">${t.due_time || "dia todo"}</span>
         <button type="button" class="ag-main" data-edit="${t.id}"><b>${t.title}</b>
           <span>${[t.client_name ? nm(t.client_name) : "", t.kind !== "tarefa" ? k[0] : "", t.remind !== "" && t.remind != null && !t.done_at ? (t.due_time ? `lembrete ${REM.find((x) => x[0] === String(t.remind))[1].toLowerCase()}` : "com lembrete") : "", t.repeat ? REP.find((x) => x[0] === t.repeat)[1].toLowerCase() : "", t.priority === "alta" ? "prioridade alta" : ""].filter(Boolean).join(" · ")}</span></button>
         <button type="button" class="ag-ck" data-done="${t.id}" aria-label="${t.done_at ? "Desmarcar" : "Concluir"}: ${t.title}">${t.done_at ? I("check", "sm") : ""}</button></div>`; };
-    const next6 = []; for (let i = 1; i <= 6; i++) { const d = App.addDays(sel === today ? today : sel, i); const it = byDay(d); if (it.length) next6.push([d, it]); }
+    const next6 = []; for (let i = 1; i <= 6; i++) { const d = App.addDays(sel === today ? today : sel, i); const it = [...byDay(d), ...visits(d).filter((v) => v.status === "agendada").map((v) => ({ due_time: v.planned_time, title: `Visita · ${nm(v.client_name)}` }))].sort((a, b) => (a.due_time || "99").localeCompare(b.due_time || "99")); if (it.length) next6.push([d, it]); }
     view.innerHTML = html`
       <div class="cv-hero ag-hero">
         <div class="ag-top"><div class="grow"><h1>Minha agenda</h1><div class="ag-month">${new Date(sel + "T12:00:00").toLocaleDateString("pt-BR", { month: "long", year: "numeric" }).replace(/^./, (c) => c.toUpperCase())}</div></div>
           <button type="button" class="ag-new" id="tk-new">${I("plus", "sm")} Novo</button></div>
-        <div class="ag-days">${days.map((d) => { const n = byDay(d).length + (d === today ? late.length : 0);
+        <div class="ag-days">${days.map((d) => { const n = byDay(d).length + nVis(d) + (d === today ? late.length + lateVis.length : 0);
           return html`<button type="button" class="${d === sel ? "on" : ""}" data-day="${d}" aria-label="${longDay(d)}${n ? `, ${n} compromissos` : ", livre"}">
             <span>${d === today ? "HOJE" : WD(d)}</span><b>${Number(d.slice(8))}</b><i>${Array.from({ length: Math.min(n, 4) }, () => html`<em></em>`)}</i></button>`; })}</div>
       </div>
       <div class="cv-sheet ag-sheet">
         <div class="ag-card">
           <div class="ag-dh"><div class="grow"><h2>${longDay(sel)}${sel === today ? " · hoje" : ""}</h2>
-            <div class="small muted">${dAll.length ? `${dAll.length} ${dAll.length === 1 ? "compromisso" : "compromissos"} · ${dDone.length} ${dDone.length === 1 ? "feito" : "feitos"}` : "Dia livre"}</div></div>
+            <div class="small muted">${dAll.length ? `${dAll.length} ${dAll.length === 1 ? "compromisso" : "compromissos"} · ${nDone} ${nDone === 1 ? "feito" : "feitos"}` : "Dia livre"}</div></div>
             ${dAll.length ? html`<span class="ag-pct">${pct}%</span>` : ""}</div>
           ${dAll.length ? html`<div class="cv-prog"><i style="width:${pct}%"></i></div>` : ""}
-          ${sel === today && late.length ? html`<div class="ag-late"><div class="ag-late-h">${late.length === 1 ? "ATRASADA" : `${late.length} ATRASADAS`}</div>
+          ${sel === today && late.length + lateVis.length ? html`<div class="ag-late"><div class="ag-late-h">${late.length + lateVis.length === 1 ? "1 atrasada" : `${late.length + lateVis.length} atrasadas`}</div>
+            ${lateVis.slice(0, 5).map((v) => html`<div class="ag-late-r"><a class="ag-main" href="#/visitas/${v.id}"><b>Visita · ${nm(v.client_name)}</b><span>era para ${App.date(v.planned_date)}${v.objective ? " · " + v.objective : ""}</span></a>
+              <button type="button" class="ag-move" data-resched="${v.id}">Remarcar</button></div>`)}
             ${late.slice(0, 5).map((t) => html`<div class="ag-late-r"><button type="button" class="ag-main" data-edit="${t.id}"><b>${t.title}</b><span>era para ${App.date(t.due_date)}${t.client_name ? " · " + nm(t.client_name) : ""}</span></button>
               <button type="button" class="ag-move" data-move="${t.id}">Passar p/ hoje</button></div>`)}</div>` : ""}
-          ${dAll.length ? GR.map(([k, l]) => { const it = dOpen.filter((t) => per(t) === k).sort((a, b) => (a.due_time || "").localeCompare(b.due_time || "")); return it.length ? html`<div class="ag-g">${l}</div><div class="ag-rows">${it.map(row)}</div>` : ""; }) : ""}
-          ${dDone.length ? html`<div class="ag-g">Feitos</div><div class="ag-rows">${dDone.map(row)}</div>` : ""}
+          ${dAll.length ? App.timeline([...dOpen, ...dDone].map((t) => ({ time: t.due_time || "", done: !!t.done_at, cls: t.id === nextId ? "next" : "", body: row(t) })).concat(dVis.map(App.visitLine)), sel === today) : ""}
           ${!dAll.length ? html`<div class="ag-empty">${I("calendar")}<span>Nada marcado para este dia.</span></div>` : ""}
           <form class="ag-quick" id="tk-quick"><input name="q" placeholder="Anotar rápido para ${sel === today ? "hoje" : longDay(sel).split(",")[0].toLowerCase()}…" autocomplete="off" aria-label="Anotar rápido"><button class="btn primary" aria-label="Adicionar">${I("plus", "sm")}</button></form>
         </div>
@@ -10107,6 +10186,7 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     const pb = view.querySelector("#tk-perm"); if (pb) pb.onclick = async () => { await App.askNotify(); App.render(); };
     view.querySelector("#tk-quick").onsubmit = async (e) => { e.preventDefault(); const v = e.target.q.value.trim(); if (!v) return; await App.post("/api/tasks", { title: v, due_date: sel, remind: "" }); App.toast("Anotado", "ok"); App.render(); };
     view.querySelectorAll("[data-move]").forEach((b) => (b.onclick = async () => { const t = byId[b.dataset.move]; await App.put(`/api/tasks/${t.id}`, { ...t, due_date: today }); App.toast("Passou para hoje", "ok"); App.render(); }));
+    view.querySelectorAll("[data-resched]").forEach((b) => (b.onclick = () => App.visitForm(lateVis.find((v) => String(v.id) === b.dataset.resched))));
     bindRows(view, byId);
     App.checkReminders();
   }
@@ -16295,6 +16375,7 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   App.v2Decorate = function (view) {
     try {
       const home = view && view.querySelector(".ag-home");
+      const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", home ? getComputedStyle(root).getPropertyValue("--tp1").trim() || "#0F3B24" : "#F6F7F4");
       if (home) {
         const hi = home.querySelector(".h6-hi");
         if (hi && !hi.querySelector(".v2-nm")) { const m = hi.textContent.match(/^(.*?,)\s*(.+)$/); if (m) hi.innerHTML = `${m[1]} <span class="v2-nm">${m[2]}</span>`; }
