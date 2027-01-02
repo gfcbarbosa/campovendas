@@ -6072,9 +6072,10 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     if (goal) goal = { ...goal, achieved_cents: total(goal.start_date, goal.end_date, "fechamento") };
     const active = B.filter("goals", (g) => g.start_date <= t && g.end_date >= t).map((g) => ({ ...g, achieved_cents: total(g.start_date, g.end_date, "fechamento"), span: B.daysBetween(g.start_date, g.end_date) }));
     const goalMonth = active.filter((g) => g.start_date >= ms && g.end_date <= me).sort((a, b) => a.span - b.span)[0] || null;
-    const goalGeneral = active.filter((g) => g !== goalMonth).sort((a, b) => b.span - a.span)[0] || null;
+    const ys = t.slice(0, 4) + "-01-01", ye = t.slice(0, 4) + "-12-31", isYear = (g) => g.start_date === ys && g.end_date === ye;
+    const goalGeneral = active.filter((g) => g.start_date < ms || g.end_date > me).sort((a, b) => isYear(b) - isYear(a) || b.span - a.span)[0] || null;   // meta do ano primeiro; senão, a mais longa (safra)
     const openQ = B.filter("quotes", (q) => q.is_current && B.OPEN.includes(q.status));
-    return { date: t, sections, visits_by_city: byCity, summary: { month_sales_cents: total(ms, me, "fechamento"), month: ms.slice(0, 7), month_end: me, goal, goal_month: goalMonth, goal_general: goalGeneral, open_quotes: openQ.length,
+    return { date: t, sections, visits_by_city: byCity, summary: { month_sales_cents: total(ms, me, "fechamento"), year_sales_cents: total(ys, ye, "fechamento"), month: ms.slice(0, 7), month_end: me, goal, goal_month: goalMonth, goal_general: goalGeneral, open_quotes: openQ.length,
       open_quotes_cents: openQ.reduce((a, q) => a + q.total_cents, 0) },
       notes: "Prioridades automáticas mostram o motivo; você pode alterar a prioridade, adiar ou ocultar cada item. Agrupamento por município — não há otimização de rota." };
   };
@@ -9895,13 +9896,21 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       <p class="small muted">O percentual atingido usa vendas confirmadas (ativas, líquidas de devoluções) pela data escolhida no Painel.</p>
       ${d.items.length ? html`<div class="list">${d.items.map((g) => html`<div class="item"><div class="grow"><div class="title">${g.label}</div><div class="meta">${App.date(g.start_date)} a ${App.date(g.end_date)}</div></div>
         <b class="nowrap">${brl(g.target_cents)}</b><button class="btn sm ghost" data-del="${g.id}">Excluir</button></div>`)}</div>` : html`<div class="card empty">Nenhuma meta.</div>`}`.s;
-    view.querySelector("#new").onclick = () => App.modal({
+    const y = t.slice(0, 4), K = {
+      ano: ["Do ano", `Meta ${y}`, `${y}-01-01`, `${y}-12-31`],
+      mes: ["Do mês", "Meta de " + new Date(t + "T12:00:00").toLocaleDateString("pt-BR", { month: "long", year: "numeric" }), t.slice(0, 8) + "01", App.addDays(new Date(Date.UTC(+y, +t.slice(5, 7), 1)).toISOString().slice(0, 10), -1)] };
+    const k0 = d.items.some((g) => g.start_date === K.ano[2] && g.end_date === K.ano[3]) ? "mes" : "ano";   // sem meta do ano, começa por ela
+    view.querySelector("#new").onclick = () => { App.modal({
       title: "Nova meta",
-      body: html`<form class="form">${field("label", "Descrição", { value: "Meta de " + new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) })}
-        <div class="f2">${field("start_date", "Início", { type: "date", value: t.slice(0, 8) + "01" })}${field("end_date", "Fim", { type: "date", value: App.addDays(new Date(Date.UTC(+t.slice(0, 4), +t.slice(5, 7), 1)).toISOString().slice(0, 10), -1) })}</div>
+      body: html`<form class="form"><div class="seg" role="group" aria-label="Período da meta">${Object.entries(K).map(([k, [l]]) => html`<button type="button" data-k="${k}" class="${k === k0 ? "on" : ""}" aria-pressed="${k === k0}">${l}</button>`)}</div>
+        ${field("label", "Descrição", { value: K[k0][1] })}
+        <div class="f2">${field("start_date", "Início", { type: "date", value: K[k0][2] })}${field("end_date", "Fim", { type: "date", value: K[k0][3] })}</div>
         ${App.money("target", "Valor da meta (R$)", null, { required: true })}</form>`.s,
       actions: [{ label: "Salvar", cls: "primary", onClick: async (close, m) => { await App.post("/api/goals", App.readForm(m)); close(1); App.render(); } }],
     });
+      const ks = [...document.querySelectorAll(".overlay [data-k]")], f = ks[0].closest("form");
+      ks.forEach((b) => (b.onclick = () => { ks.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+        ["label", "start_date", "end_date"].forEach((n, i) => { f.elements[n].value = K[b.dataset.k][i + 1]; }); })); };
     App.on(view, "[data-del]", "click", async (e, b) => { if (await App.confirm("Excluir meta", "Excluir esta meta?")) { await App.del(`/api/goals/${b.dataset.del}`); App.render(); } });
   }, { tab: "mais" });
 
@@ -10158,15 +10167,15 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       App.get("/api/sales?from=" + App.addDays(todayIso.slice(0, 8) + "01", -40)).catch(() => ({ items: [] })),
       App.get("/api/tasks?open=1"), App.get("/api/tasks?open=done").catch(() => ({ items: [] }))]);
     const s = d.summary;
-    const gv = App.state.settings.home_goal === "mes" ? "mes" : "geral";
-    const g = gv === "mes" ? s.goal_month : s.goal_general || s.goal_month;
+    const gv = App.state.settings.home_goal === "mes" ? "mes" : "geral";   // "geral" = meta do ano
+    const g = gv === "mes" ? s.goal_month : s.goal_general;
     const follow = ["contatos", "vencendo", "sem_acompanhamento"].flatMap((k) => (d.sections[k] || []).filter((x) => x.ref.startsWith("quote")))
       .filter((x, i, a) => a.findIndex((y) => y.link === x.link) === i).slice(0, 5);
     const toDeliver = sales.items.filter((x) => x.delivery_status !== "entregue");
     const pct = g ? Math.min(100, (g.achieved_cents / g.target_cents) * 100) : 0;
     const [yy, mm, dd] = todayIso.split("-").map(Number);
     const daysLeft = g ? Math.max(0, App.daysBetween ? App.daysBetween(todayIso, g.end_date) : Math.round((Date.parse(g.end_date) - Date.parse(todayIso)) / 864e5)) : new Date(yy, mm, 0).getDate() - dd;
-    const money = brl(g ? g.achieved_cents : s.month_sales_cents); const ci = money.lastIndexOf(",");
+    const money = brl(g ? g.achieved_cents : gv === "mes" ? s.month_sales_cents : s.year_sales_cents); const ci = money.lastIndexOf(",");
     // gráfico do mês (vendas acumuladas por dia) e comparação com o mês anterior no mesmo dia
     const ms = todayIso.slice(0, 8) + "01", pm = new Date(yy, mm - 2, 1), pms = `${pm.getFullYear()}-${String(pm.getMonth() + 1).padStart(2, "0")}-01`;
     const pmDay = `${pms.slice(0, 8)}${String(Math.min(dd, new Date(pm.getFullYear(), pm.getMonth() + 1, 0).getDate())).padStart(2, "0")}`;
@@ -10225,12 +10234,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     }
     view.innerHTML = html`${glow}${top}
       <div class="h6-hero" id="hm-hero" role="link" tabindex="0" aria-label="Abrir painel de vendas">
-        <div class="h6-hh"><span class="h6-lbl">${g ? (gv === "mes" ? `META DE ${mes.toUpperCase()}` : (g.label || "META GERAL").toUpperCase()) : `VENDIDO EM ${mes.toUpperCase()}`}</span>
+        <div class="h6-hh"><span class="h6-lbl">${g ? (gv === "mes" ? `META DE ${mes.toUpperCase()}` : (g.label || "META DO ANO").toUpperCase()) : `VENDIDO EM ${gv === "mes" ? mes.toUpperCase() : yy}`}</span>
           <span class="h6-gsel" role="group" aria-label="Meta mostrada"><button type="button" data-gv="mes" class="${gv === "mes" ? "on" : ""}" aria-pressed="${gv === "mes"}">Mês</button><button type="button" data-gv="geral" class="${gv === "geral" ? "on" : ""}" aria-pressed="${gv === "geral"}">Geral</button></span></div>
         <div class="h6-val"><div class="grow"><div class="h6-big">${ci > 0 ? money.slice(0, ci) : money}${ci > 0 ? html`<small>${money.slice(ci)}</small>` : ""}</div>
-          ${vsPrev !== null ? html`<div class="h6-trend ${vsPrev < 0 ? "down" : ""}">${I("trend", "sm")} ${g && gv !== "mes" ? html`<span>${mes}: ${brl(curTot).replace(/,\d\d$/, "")}</span>` : ""} <b>${vsPrev >= 0 ? "+" : ""}${vsPrev}%</b> ${g && gv !== "mes" ? `vs. ${prevName}` : `que ${prevName} no mesmo dia`}</div>` : html`<div class="h6-trend muted">${act.filter((x) => x.closed_date >= ms).length} ${act.filter((x) => x.closed_date >= ms).length === 1 ? "venda" : "vendas"} em ${mes}</div>`}</div>${ring}</div>
+          ${vsPrev !== null ? html`<div class="h6-trend ${vsPrev < 0 ? "down" : ""}">${I("trend", "sm")} ${gv !== "mes" ? html`<span>${mes}: ${brl(curTot).replace(/,\d\d$/, "")}</span>` : ""} <b>${vsPrev >= 0 ? "+" : ""}${vsPrev}%</b> ${gv !== "mes" ? `vs. ${prevName}` : `que ${prevName} no mesmo dia`}</div>` : html`<div class="h6-trend muted">${act.filter((x) => x.closed_date >= ms).length} ${act.filter((x) => x.closed_date >= ms).length === 1 ? "venda" : "vendas"} em ${mes}</div>`}</div>${ring}</div>
         ${g ? html`<div class="h6-sp-x"><span>meta ${brl(g.target_cents)}</span><span>${daysLeft === 0 ? "último dia" : `${daysLeft} ${daysLeft === 1 ? "dia" : "dias"}`} · faltam <b>${brl(Math.max(0, g.target_cents - g.achieved_cents))}</b></span></div>`
-          : html`<button type="button" class="h6-setgoal" id="hm-setgoal">${I("plus", "sm")} Definir meta ${gv === "mes" ? "do mês" : ""}</button>`}
+          : html`<button type="button" class="h6-setgoal" id="hm-setgoal">${I("plus", "sm")} Definir meta ${gv === "mes" ? "do mês" : "do ano"}</button>`}
       </div>
       <div class="h6-tiles">
         ${tile("#/cotacoes/nova", "plus", "Cotação", { hi: true })}${tile("#/pedido-anterior", "truck", "Pedido")}${tile("#/preco", "tag", "Calcular preço")}${tile("#/calculadora", "percent", "Juros")}
@@ -10258,13 +10267,12 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
     App.on(view, "[data-gv]", "click", async (e, b) => { if (b.dataset.gv === gv) return; App.state.settings = await App.put("/api/settings", { home_goal: b.dataset.gv }); App.render(); });
     const sg = view.querySelector("#hm-setgoal");
     if (sg) sg.onclick = () => {
-      const ms2 = s.month + "-01", me = s.month_end;
+      const ano = gv !== "mes", ms2 = ano ? `${yy}-01-01` : s.month + "-01", me = ano ? `${yy}-12-31` : s.month_end;
       App.modal({
-        title: "Meta do mês",
-        body: html`<form class="form">${App.money("target", `Quanto você quer vender em ${mes}? (R$)`, null, { required: true })}</form>`.s,
+        title: ano ? "Meta do ano" : "Meta do mês",
+        body: html`<form class="form">${App.money("target", `Quanto você quer vender em ${ano ? yy : mes}? (R$)`, null, { required: true })}</form>`.s,
         actions: [{ label: "Salvar", cls: "primary", onClick: async (close, mm2) => {
-          await App.post("/api/goals", { label: `Meta de ${mes}`, start_date: ms2, end_date: me, target: App.readForm(mm2).target });
-          if (gv !== "mes") App.state.settings = await App.put("/api/settings", { home_goal: "mes" });
+          await App.post("/api/goals", { label: ano ? `Meta ${yy}` : `Meta de ${mes}`, start_date: ms2, end_date: me, target: App.readForm(mm2).target });
           close(1); App.render(); } }],
       });
     };
@@ -10419,7 +10427,9 @@ window.CV_SOLO_HTML="\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chea
       anterior: ["Mês passado", new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 10), App.addDays(ms, -1)], ano: [`Ano ${y}`, `${y}-01-01`, `${y}-12-31`] };
     const k = P[q.p] ? q.p : "mes";
     const d = await App.get(`/api/dashboard?from=${P[k][1]}&to=${P[k][2]}&basis=fechamento`);
-    const g = d.goals.find((x) => x.start_date <= P[k][1] && x.end_date >= P[k][2]) || d.goals[0];
+    // só a meta do próprio período: a do mês não vale como meta do ano, nem o contrário
+    const inP = d.goals.filter((x) => x.start_date >= P[k][1] && x.end_date <= P[k][2] && (k !== "ano" || x.start_date.slice(0, 7) !== x.end_date.slice(0, 7)));
+    const g = inP.find((x) => x.start_date === P[k][1] && x.end_date === P[k][2]) || inP[0];
     const c = d.conversion;
     const cm = await App.get(`/api/commission?from=${P[k][1]}&to=${P[k][2]}`).catch(() => null);
     view.innerHTML = html`
