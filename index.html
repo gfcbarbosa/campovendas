@@ -2782,7 +2782,8 @@ html{--tp1:var(--hdr);--tp2:var(--hdr2)}html[data-pal="coopercitrus"]{--tp1:#0E3
 :is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .h6-hi{font-size:1.35rem!important;margin:0!important}
 :is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .h6-date{font-size:.84rem!important}
 :is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .h6-sw{grid-column:4/9!important;grid-row:1!important;align-self:end!important;margin:0 0 6px!important;z-index:2!important}
-:is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .v2-tele{grid-column:9/12!important;grid-row:1!important;align-self:center!important;justify-self:end!important;margin-right:78px!important;z-index:1!important}
+:is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .v2-tele{grid-column:9/12!important;grid-row:1!important;align-self:center!important;justify-self:end!important;margin-right:78px!important;z-index:1!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:2px 12px!important;max-width:270px!important}
+@media(max-width:1279px){:is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .h6-sw{grid-column:3/8!important;margin-left:20px!important}}
 :is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .v2-usd.v2-usq{height:50px!important;width:138px!important;padding:7px 11px!important}
 :is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .v2-usq .v2-qk{font-size:.74rem!important}:is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .v2-usq .v2-qv{font-size:1.3rem!important;margin-top:1px!important}:is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .v2-usq .v2-qp{top:6px!important;font-size:.74rem!important}
 :is(html,#a1#a2#a3#a4#a5#a6) #view:has(>.hx) .h6-hero{grid-column:1/7!important;grid-row:2!important;margin:0!important;padding:13px 18px 11px!important}
@@ -17051,27 +17052,56 @@ create policy "documentos: apagar os meus" on storage.objects for delete to auth
   }
 
   /* ---------- clima (Open-Meteo, gratuito) ---------- */
-  const WK = "cv_wx_v1";
+  const WK = "cv_wx_v2";
   const CITY = { nome: "Morrinhos · GO", lat: -17.7314, lon: -49.1003 };
-  async function weather() {
+  /* cinco previsões mundiais (duas europeias, americana, inglesa e alemã): vale o valor do meio, para uma previsão errada não mandar sozinha */
+  const WMODELS = "ecmwf_ifs,ecmwf_ifs025,gfs_seamless,ukmo_seamless,icon_seamless";
+  const WNEW = 15 * 60 * 1000, WOLD = 3 * 3600 * 1000;   // busca de novo a cada 15 min; passou de 3 h, não mostra mais
+  const wDay = (ms) => new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+  const wMid = (o, k, i) => {
+    const v = Object.keys(o || {}).filter((n) => n === k || n.startsWith(k + "_")).map((n) => i == null ? o[n] : (o[n] || [])[i]).filter((x) => typeof x === "number" && isFinite(x)).sort((x, y) => x - y);
+    const h = v.length >> 1; return !v.length ? null : v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2;
+  };
+  let wBusy = null, wFail = 0;
+  async function wAsk(extra) {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
     try {
-      const c = JSON.parse(localStorage.getItem(WK) || "null");
-      if (c && Date.now() - c.t < 30 * 60 * 1000) return c.d;
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CITY.lat}&longitude=${CITY.lon}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=2&timezone=America%2FSao_Paulo`);
-      if (!r.ok) return c ? c.d : null;
-      const j = await r.json();
-      const d = { t: Math.round(j.current.temperature_2m), w: Math.round(j.current.wind_speed_10m), p: Math.round((j.daily.precipitation_sum || [0, 0])[1] || 0) };
-      localStorage.setItem(WK, JSON.stringify({ t: Date.now(), d })); return d;
-    } catch (e) { return null; }
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CITY.lat}&longitude=${CITY.lon}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=2&timezone=America%2FSao_Paulo${extra}`, { cache: "no-store", signal: ctl.signal });
+      if (!r.ok) return null;
+      const j = await r.json(), now = Date.now(), dias = (j.daily || {}).time || [];
+      const rain = (ms) => { const i = dias.indexOf(wDay(ms)); return i < 0 ? null : wMid(j.daily, "precipitation_sum", i); };
+      const d = { t: wMid(j.current, "temperature_2m"), w: wMid(j.current, "wind_speed_10m"), h: rain(now), p: rain(now + 864e5) };
+      return d.t == null ? null : { t: now, d };
+    } catch (e) { return null; } finally { clearTimeout(to); }
+  }
+  async function wFetch() {
+    if (Date.now() - wFail < 2 * 60 * 1000) return null;   // falhou agora há pouco: não fica insistindo
+    const c = await wAsk("&models=" + WMODELS) || await wAsk("");   // se as cinco não vierem, usa a previsão padrão
+    if (!c) { wFail = Date.now(); return null; }
+    try { localStorage.setItem(WK, JSON.stringify(c)); } catch (e) { /* sem espaço: só não guarda */ }
+    return c;
+  }
+  async function weather() {
+    let c = null; try { c = JSON.parse(localStorage.getItem(WK) || "null"); } catch (e) { /* guardado ilegível */ }
+    const age = c && c.d ? Date.now() - c.t : Infinity, hoje = c && wDay(c.t) === wDay(Date.now());
+    if (hoje && age >= 0 && age < WNEW) return c;
+    const n = await (wBusy = wBusy || wFetch().finally(() => { wBusy = null; }));
+    return n || (hoje && age >= 0 && age < WOLD ? c : null);
   }
   const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>';
   const DROP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3.5s-6 6.4-6 10.6a6 6 0 0 0 12 0C18 9.9 12 3.5 12 3.5z"/></svg>';
   async function paintWx() {
     const el = document.querySelector(".v2-tele"); if (!el) return;
-    const d = await weather();
+    const c = await weather(), d = c && c.d;
     if (!d) { el.innerHTML = `<span>${CITY.nome}</span>`; return; }
-    el.innerHTML = `<span>${CITY.nome}</span><span class="wi">${SUN}<b>${d.t}°</b></span><span class="wi">${DROP}Amanhã <b>${d.p} mm</b></span><span>Vento <b>${d.w} km/h</b></span>`;
+    const n = (v) => v == null ? "—" : Math.round(v), mm = (v) => v == null ? "—" : v > 0 && v < 1 ? "<1" : Math.round(v);
+    const hora = new Date(c.t).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+    el.title = `Previsão para ${CITY.nome}, atualizada às ${hora}`;
+    el.innerHTML = `<span>${CITY.nome}${Date.now() - c.t > 2 * WNEW ? ` (${hora})` : ""}</span><span class="wi">${SUN}<b>${n(d.t)}°</b></span><span>Vento <b>${n(d.w)} km/h</b></span><span class="wi">${DROP}Hoje <b>${mm(d.h)}</b> · amanhã <b>${mm(d.p)} mm</b></span>`;
   }
+  setInterval(() => { if (!document.hidden) paintWx(); }, 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) paintWx(); });
+  addEventListener("online", () => { wFail = 0; paintWx(); });
 
   App.v2CatList = [["Herbicidas", "Herbicida"], ["Fungicidas", "Fungicida"], ["Inseticidas", "Inseticida"], ["Biológicos", "Biológico"], ["Nutrição foliar", "Nutrição foliar"],
     ["Adjuvantes", "Adjuvante"], ["Fertilizantes", "Fertilizante"], ["Sementes", "Semente"]];
